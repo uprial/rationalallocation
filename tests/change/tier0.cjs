@@ -6,7 +6,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,'../../dist',f));
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const alert='\x1b[1;31m🔴 ПРОИЗОШЛО СТРАШНОЕ! Текст тир-0 под угрозой. Остановить правку и спросить владельца, что делать.\x1b[0m';
 const reference=fs.readFileSync(path.join(__dirname,'../fixtures/tier0.json'));
-assert.equal(digest(reference),'bdd506be6bf5cd4e026c66c2b8d260bd588338540e387ef94feb691cb49cf91a',alert);
+assert.equal(digest(reference),'bf4df98e3d2d0a29753c077952e48c7862120f0d48af0a29d1e2f2468a6ad155',alert);
 const ref=JSON.parse(reference),b=ref.brochure;
 const app=read('app.js').toString();
 const blocks=html=>html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -23,8 +23,14 @@ function checkBrochure(html){
  const cells=row=>[...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map(m=>blocks(m[1]));
  assert.deepEqual(within(s,'tr').map(cells),b.table);
  assert(html.includes('href="'+ref.post+'"'));
+ assert.deepEqual(b.credit,['Ilya Roslyakov']);
+ assert.deepEqual(within(s,'address').map(blocks),b.credit);
+ assert.doesNotMatch(html,/mailto:|@|telegram|t\.me\/|\.png\b|\.jpe?g\b|print-copy/i);
  for(const img of ref.originals){
-  assert(html.includes('href="'+img.file+'"'));assert.equal(digest(read(img.file)),img.sha256,img.file);
+  const archive=path.join(__dirname,'../../assets/rial',img.file);
+  assert.equal(digest(fs.readFileSync(archive)),img.sha256,img.file);
+  assert(!html.includes(img.file)&&!html.includes(img.source));
+  assert(!fs.existsSync(path.join(__dirname,'../../dist',img.file)));
  }
 }
 function checkMethod(html,language){
@@ -42,6 +48,8 @@ function run(){
  }
  test('T0.1 Брошюра',()=>{
   const html=read('brochure.html').toString();checkBrochure(html);
+  for(const sample of ['<a href="mailto:test@example.org"></a>','<a href="https://t.me/test"></a>','<img src="poster.png">'])
+   assert.throws(()=>checkBrochure(html+sample));
   // Negative controls operate only on temporary strings in the test process.
   for(const sample of [b.question,...b.points,...b.warning,...b.table.flat(),...b.credit])
    assert.throws(()=>checkBrochure(html.replaceAll(sample,'[omitted]')),/Expected/);

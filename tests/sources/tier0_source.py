@@ -15,7 +15,7 @@ def compare():
   assert image['source'] in refs
   body=fetch(image['source'])
   assert hashlib.sha256(body).hexdigest()==image['sha256']
-  assert (root.parents[1]/'dist'/image['file']).read_bytes()==body
+  assert (root.parents[1]/'assets/rial'/image['file']).read_bytes()==body
  if os.environ.get('QA_OUT'):
   (Path(os.environ['QA_OUT'])/'brochure-source.json').write_text(json.dumps({k:ref[k] for k in ['post','originals']},indent=2))
  print('Rial post 430, both original images match')

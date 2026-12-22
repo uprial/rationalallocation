@@ -19,6 +19,16 @@ def compare(path, other, label):
         raise ValueError(f'{path.name}: {label} differs, SHA-256 {sha256(local).hexdigest()} vs {sha256(other).hexdigest()}')
 
 
+def verify_retired(base):
+    # The old URLs must not continue serving posters with the removed contacts.
+    for name in ('trakai.jpg', 'rial-v020.png', 'rial-v020p.png'):
+        status = subprocess.check_output(['curl', '-sSL', '--max-time', '20', '--output', os.devnull,
+                                          '--write-out', '%{http_code}', base + name], text=True)
+        if status not in ('404', '410'):
+            raise ValueError(f'{base}{name}: expected HTTP 404 or 410, got {status}')
+        print(name, status, 'OK')
+
+
 def verify(folder):
     files = inventory(folder)
     with tempfile.TemporaryDirectory() as work:
@@ -45,6 +55,7 @@ def verify(folder):
     with ThreadPoolExecutor(5) as pool:
         for name, size in pool.map(fetch, files):
             print(name, size, 'OK')
+    verify_retired(base)
     print(f'Identical to {base}: {len(files)} files')
 
 

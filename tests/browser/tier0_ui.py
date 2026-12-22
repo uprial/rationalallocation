@@ -1,5 +1,6 @@
 """Independent browser comparison for Tier 0. No data are collected from visitors."""
 import json,os,shutil,sys,re
+import fitz
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
@@ -57,8 +58,8 @@ def page_copy(pg):
  assert a.locator('ul > li').all_inner_texts()==copy['warning']
  assert a.locator('table tr').evaluate_all('(rs)=>rs.map(r=>Array.from(r.cells,c=>c.innerText))')==copy['table']
  assert a.locator('address > *').all_inner_texts()==copy['credit']
- assert a.locator('address a').first.get_attribute('href')=='mailto:'+copy['credit'][1]
- assert a.locator('address a').last.get_attribute('href')=='https://t.me/iroslyakov'
+ assert copy['credit']==['Ilya Roslyakov'] and not a.locator('address a').count()
+ assert not re.search(r'mailto:|@|telegram|t\.me/',pg.content(),re.I)
  assert plain(a.inner_text())==plain(' '.join([copy['title'],copy['question'],*copy['points'],*copy['warning'],*sum(copy['table'],[]),*copy['credit']]))
  assert a.locator('h1,li,th,td,address > *').evaluate_all('''xs=>xs.every(x=>x.getClientRects().length && getComputedStyle(x).visibility==="visible" && x.clientWidth+1>=x.scrollWidth)''')
  # A narrow screen must not split a single Russian word in the asset column.
@@ -72,8 +73,8 @@ def page_copy(pg):
  })''')
  assert intact,('R46 split table label',pg.viewport_size)
  assert pg.locator('.source a').get_attribute('href')==gold['post']
- assert pg.locator('.formats a').evaluate_all('(xs)=>xs.map(x=>x.getAttribute("href"))')==[x['file'] for x in gold['originals']]
- assert pg.locator('.print-copy').evaluate('el=>el.complete && el.naturalWidth===1800 && !el.getClientRects().length')
+ assert not pg.locator('.formats a,.print-copy,img:not([src="mark.svg"])').count()
+ assert not pg.evaluate(r'''performance.getEntriesByType("resource").some(r=>/\.(?:jpg|jpeg|webp|png|avif)(?:$|[?#])/i.test(r.name))''')
  assert pg.locator('nav .to-form').evaluate('(a)=>new URL(a.href).pathname')=='/'
 def scenario(w,lang):
  ctx=b.new_context(viewport={'width':w,'height':845},has_touch=w<=430,is_mobile=w<=430 and engine!='firefox')
@@ -107,12 +108,24 @@ def scenario(w,lang):
  if w in [320,390,1280]:capture(sheet,str(w))
  sheet.evaluate('window.print=()=>window.printRequested=true')
  sheet.locator('#print').click();assert sheet.evaluate('window.printRequested')
- if engine=='chromium' and w==1280:
+ if w in [390,1280]:
   sheet.emulate_media(media='print')
-  assert sheet.locator('.print-copy').is_visible() and not sheet.locator('.sheet').is_visible()
-  pdf=sheet.pdf(prefer_css_page_size=True,print_background=True)
-  assert len(re.findall(rb'/Type\s*/Page\b',pdf))==1 and len(pdf)>60000
-  if out:(out/'tier0-print.pdf').write_bytes(pdf)
+  assert sheet.locator('.sheet').is_visible() and not sheet.locator('.tools').is_visible()
+  page_copy(sheet)
+  if engine=='chromium':
+   pdf=sheet.pdf(prefer_css_page_size=True,print_background=True)
+   if out:(out/('tier0-print-'+str(w)+'.pdf')).write_bytes(pdf)
+   with fitz.open(stream=pdf,filetype='pdf') as doc:
+    assert len(doc)==1,('expected single A4 page',w,len(doc))
+    page=doc[0]
+    assert abs(page.rect.width-842)<2 and abs(page.rect.height-595)<2
+    chars=lambda x:''.join(x.split())
+    text=chars(page.get_text())
+    for line in [copy['title'],copy['question'],*copy['points'],*copy['warning'],*sum(copy['table'],[]),*copy['credit']]:
+     assert chars(line) in text,('missing printed text',line)
+    assert not re.search(r'@|mailto:|t\.me/|telegram',text,re.I) and not page.get_links()
+    assert not page.get_images(), 'print must use live text, not the poster'
+    assert all(x>0 and y>0 and r<page.rect.width and b<page.rect.height for x,y,r,b,*_ in page.get_text('words'))
  sheet.close()
  assert pg.locator('[name=country]').input_value()=='LT'
  assert not js,js

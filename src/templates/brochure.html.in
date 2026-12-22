@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Брошюра Rial · Пассивные инвестиции для начинающих — Rational Allocation</title>
-<meta name="description" content="Брошюра Rial о пассивных инвестициях. Адаптивная версия для чтения и авторские оригиналы для печати.">
+<meta name="description" content="Брошюра Rial о пассивных инвестициях. Адаптивная версия для чтения и печати на одном листе A4.">
 <meta name="theme-color" content="#f5f8fc">
 <link rel="canonical" href="{{origin}}brochure">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -22,8 +22,6 @@
  <div class="tools">
   <div class="source"><strong>Брошюра</strong><a href="https://rationalanswer.club/post/430/" target="_blank" rel="noopener noreferrer">Пост Rial</a></div>
   <div class="formats">
-   <a href="rial-v020.png" target="_blank" rel="noopener" title="Оригинал v0.20 в полном размере">Оригинал</a>
-   <a href="rial-v020p.png" target="_blank" rel="noopener" title="Оригинал v0.20p в полном размере">Моноширинная версия</a>
    <button id="print" type="button" aria-label="Печать брошюры">
     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6h-3M6 14h12v7H6zM17 11.6h1.7"/></svg>
     Печать
@@ -32,7 +30,6 @@
  </div>
  <!-- Protected copy. Source: Rial, post 430, standard edition v0.20. See AGENTS.md. -->
  {{rial/brochure.html}}
- <img class="print-copy" src="rial-v020.png" width="1800" height="976" alt="">
 </main>
 </body>
 </html>

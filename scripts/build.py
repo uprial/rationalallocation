@@ -20,7 +20,7 @@ OUTPUT = ROOT / 'dist'
 ENTRIES = json.loads((SRC / 'templates/entries.json').read_text(encoding='utf-8'))
 PUBLIC = set(ENTRIES['scripts']) | {
     'index.html', 'style.css', 'brochure.html', 'brochure.css', 'brochure.js',
-    'rial-v020.png', 'rial-v020p.png', 'mark.svg', 'manrope.ttf',
+    'mark.svg', 'manrope.ttf',
     'OFL.txt', 'unicode-license.txt', 'lucide-license.txt', 'jspdf-license.txt',
     'fonts.js', 'pdf-lib.js',
 }
@@ -84,7 +84,7 @@ def assemble(target):
         MODULES / 'jspdf/LICENSE': 'jspdf-license.txt',
         MODULES / 'lucide-static/LICENSE': 'lucide-license.txt',
     }
-    for folder in (SRC / 'ui', ASSETS / 'licenses', ASSETS / 'rial'):
+    for folder in (SRC / 'ui', ASSETS / 'licenses'):
         for path in folder.iterdir():
             if path.name in PUBLIC:
                 files[path] = path.name
@@ -111,7 +111,8 @@ def build():
         # Only retire outputs that exactly match the old bundled assets.
         for name in extra.copy():
             original = ASSETS / 'rial' / name
-            if (name == 'trakai.jpg' and original.is_file() and not (OUTPUT / name).is_symlink()
+            if (name in {'trakai.jpg', 'rial-v020.png', 'rial-v020p.png'} and original.is_file()
+                    and not (OUTPUT / name).is_symlink()
                     and (OUTPUT / name).is_file() and (OUTPUT / name).read_bytes() == original.read_bytes()):
                 (OUTPUT / name).unlink()
                 extra.remove(name)
