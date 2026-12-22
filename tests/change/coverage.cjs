@@ -16,8 +16,8 @@ function run(key){
  seen.add(key);
  const [country,pass,living,scenario='long',dest,currency,future,permit,capital]=key.split('/');
  const citizens=pass.split('+'),destination=dest||future||country;
- const v={country,citizens,living,destination,currency:currency||units[destination],income:0,capital:95000,net:3000,monthly:2000,expense:1000,until:20,duration:25,draw:1000,tolerance:4,reaction:2,experience:2,bond:2,housing:0};
- if(capital){v.capital=Number(capital);v.permit=permit;delete v.monthly}
+ const v={country,citizens,living,destination,currency:currency||units[destination],income:0,capital:95000,net:3000,expense:1000,until:20,duration:25,draw:1000,tolerance:4,reaction:2,experience:2,bond:2,housing:0};
+ if(capital){v.capital=Number(capital);v.permit=permit}
  if(scenario==='altShort')Object.assign(v,{until:4,duration:0,unavailable:['T212-IBGS']});
  if(scenario==='altAmsterdam')Object.assign(v,{until:4,duration:0,unavailable:['T212-IBGS_AS']});
  if(scenario==='altSwiss')Object.assign(v,{unavailable:['T212-XSMI']});
@@ -31,9 +31,9 @@ function run(key){
  if(scenario==='near')Object.assign(v,{until:4,duration:0});
  if(scenario==='purchase')Object.assign(v,{until:5,duration:0,purchase:300000,housing:1,homeValue:210000,outstanding:72000});
  if(scenario==='check')v.us=true;
- if(scenario==='fi')Object.assign(v,{until:0,duration:60,capital:420000,monthly:0,draw:1000,net:0,income:3});
+ if(scenario==='fi')Object.assign(v,{until:0,duration:60,capital:420000,draw:1000,net:0,income:3});
  if(scenario==='altEUR'||scenario==='altAll'||scenario==='altIndex'){
-  const disabled=['EUNA','VWCE',...(scenario==='altIndex'?['FWRA']:[]),...(scenario!=='altEUR'?['VWCE_AS','VWRA','VWRP','AGGH']:[])];
+  const disabled=['EUNA','VWCE',...(scenario==='altIndex'?['FWRA','FWIA']:[]),...(scenario!=='altEUR'?['VWCE_AS','VWRA','VWRP','AGGH']:[])];
   v.unavailable=Object.keys(markets).flatMap(k=>disabled.map(id=>k+'-'+id));
  }
  if(scenario==='monthly')v.capital=3000;

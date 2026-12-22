@@ -254,7 +254,7 @@ function resetCurrency(old){
   if(a.goal===1||num(a.duration)&&a.manualDraw)revisit.add(5);
  }
  delete a.manualDraw;
- for(const k of ['capital','expense','monthly','homeValue','outstanding','purchase','price','draw','net','existing'])delete a[k];
+ for(const k of ['capital','expense','homeValue','outstanding','purchase','price','draw','net','existing'])delete a[k];
 }
 main.addEventListener('input',e=>{
  const el=e.target;
@@ -418,7 +418,7 @@ function methodology(){
  '<details class="methodology"><summary>'+t('Методика и источники','Methodology and sources')+'</summary>'+
  '<h3>Vanguard + Charles Schwab</h3><p>'+ext(evidence.vquest,'Vanguard Investor Questionnaire')+' · '+ext(evidence.schwab,'Schwab Investor Profile Questionnaire')+'</p>'+
  '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет с равными весами. Одинаковые сроки спрашиваем один раз. При коротком горизонте Schwab завершает оценку после двух вопросов. В примере Schwab про падение на 25% мы заменили акцию на индексный фонд. Баллы за ответы сохранены.','Stocks, bonds and cash are the equal-weight average of the two questionnaires. Timing is entered once. Schwab stops after two answers for very short horizons. The 25% decline example uses a global equity index fund in place of a single stock. Its scoring is unchanged.')+'</p>'+
- '<h3>'+t('Брокеры и фонды','Brokers and funds')+'</h3><p>'+ext(accountBook.source,'IR')+' · '+ext(evidence.rial,'Rial')+' · '+ext(register.d.sipcdb,'SIPC')+' · '+ext(register.d.icf,'EU')+'</p>'+
+ '<h3>'+t('Брокеры и фонды','Brokers and funds')+'</h3><p>'+ext(accountBook.source,'IR')+' · '+ext(evidence.rial,'Rial')+' · '+ext(register.d.sipcdb,'SIPC')+' · '+ext(register.d.icf,'EU')+' · '+ext(register.d.fscsinvest,'FSCS')+' · '+ext(register.d.cipfmembers,'CIPF')+'</p>'+
  '<p>'+t('Страна расходов и примеры Rial определяют состав внутри класса активов. Сначала подбираем ETF, затем доступные обычные фонды. Для выбранных бумаг сначала используем приоритеты таблицы IR. Затем избегаем известных пересечений по хранению и смотрим, какую долю портфеля можно купить у брокера. Если портфель нельзя собрать полностью, подбор останавливается. Участие в системе компенсации относится к конкретному юридическому лицу. Защита действует при невозврате активов в пределах правил системы и не покрывает рыночные потери.','Spending country and Rial examples inform fund choice within a class. ETFs take priority, followed by eligible mutual funds. For eligible trades we follow the IR list, then avoid known custody overlaps and favour greater coverage of the portfolio. An incomplete portfolio stops the process. Protection applies to the named entity, subject to scheme rules on missing assets. It excludes market losses.')+'</p>'+
  '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. Жильё учитывается отдельно. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Для стресс-сценария повышаем ставку на 2 п. п., в Норвегии на 3 п. п. Минимальная расчётная ставка в Канаде 5,25%, в Эстонии и Литве 6%, в Норвегии 7%.','The reserve is 3 to 12 months of expenses. Housing is separate. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments. We raise the rate by 2 percentage points for the stress test, or 3 points in Norway. The minimum stress rate is 5.25% in Canada, 6% in Estonia and Lithuania, and 7% in Norway.')+'</p>'+
  '</details><p class="fineprint">'+t('Ответы остаются в этой вкладке и исчезнут после перезагрузки.','Answers stay in this tab and disappear on reload.')+'</p>';
@@ -472,8 +472,6 @@ document.addEventListener('click',e=>{
  case 'edit':showEdit();break;
  case 'cancelEdit':a=backup;backup=null;revisit.clear();editing=false;step=resultStep;render(true);break;
  case 'print':savePlan();break;
- case 'graph':$('#simulation')?.scrollIntoView();break;
- case 'orders':$('#routes')?.scrollIntoView();break;
  case 'fallbackPrint':dialog.close();window.print();break;
  case 'reset':modal(t('Начать заново?','Start over?'),'<p>'+t('Текущие ответы и расчёты будут удалены.','This will clear your current answers and calculations.')+'</p><div class="actions">'+button('close',t('Отмена','Cancel'),'soft')+button('confirmReset',d.reset,'primary')+'</div>');break;
  case 'confirmReset':dialog.close();previousChoice=null;editing=false;revisit.clear();a={};forecast={};currentChart=null;displayedPlan=null;backup=null;resultPlan=null;step=1;render(true);break;

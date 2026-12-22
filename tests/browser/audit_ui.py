@@ -30,6 +30,21 @@ def precise(lang):
   filename=Path(work)/'plan.pdf'
   dl.value.save_as(filename)
   with fitz.open(filename) as doc:verify(''.join(p.get_text() for p in doc))
+def banks():
+ for c,expected in [('LT',['Swedbank','Luminor']),('DE',['Comdirect','ING'])]:
+  setup(profile(c,c))
+  links=pg.locator('#totalDetails a').evaluate_all("ls=>ls.map(x=>[x.textContent.trim(),x.href])")
+  assert [name for name,url in links if name in expected]==expected,links
+  with tempfile.TemporaryDirectory() as work:
+   import fitz
+   with pg.expect_download() as dl:act('print')
+   filename=Path(work)/'plan.pdf'
+   dl.value.save_as(filename)
+   with fitz.open(filename) as doc:
+    text=''.join(p.get_text() for p in doc)
+    urls=[link.get('uri') for p in doc for link in p.get_links()]
+    for name,url in links:
+     if name in expected:assert name in text and url in urls,(c,name,url,urls)
 def changed_currency():
  setup(housing);edit(2)
  pg.select_option('[name=currency]','USD');submit()
@@ -58,7 +73,7 @@ def early():
  click('[name=restricted]')
  assert pg.locator('#stop').is_hidden() and pg.locator('button[type=submit]').is_enabled()
 def mutual():
- for v,keys in [(profile('US','US','USD',noETF=True),['FID','IB','SCH','VBS']),(profile('LT','BY',noETF=True),['LY','SWED','T212'])]:
+ for v,keys in [(profile('US','US','USD',exclude_funds=True),['FID','IB','SCH','VBS']),(profile('LT','BY',exclude_funds=True),['LY','SWED','T212'])]:
   setup(v)
   shown=pg.locator('[data-broker]').evaluate_all('xs=>xs.map(x=>x.dataset.broker).sort()')
   assert shown==keys,shown
@@ -73,7 +88,7 @@ def tiny():
   setup(v)
   assert sorted(pg.locator('#routes .order').evaluate_all('xs=>xs.map(x=>x.dataset.instrument)'))==['EUNA','VWCE']
 def substitute():
- setup(profile('US','US','USD',capital=9500))
+ setup(profile('US','US','USD',capital=9500,destination='FR'))
  for key in ['IB','FID','SCH']:click('[data-broker="'+key+'"]')
  click('[data-pair="VBS-VT"]')
  orders=pg.locator('#routes .order').evaluate_all('xs=>xs.map(x=>x.dataset.instrument).sort()')
@@ -215,7 +230,7 @@ with sync_playwright() as pw:
  b=launch(pw)
  ctx=b.new_context(viewport={'width':360,'height':800},locale='ru-RU')
  install_fixture(ctx)
- for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore)]:
+ for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore),('R94-banks',banks)]:
   pg=ctx.new_page()
   errors=[]
   try:

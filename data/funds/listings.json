@@ -19,8 +19,8 @@
     "SGOV": "iShares 0–3 Month Treasury Bond",
     "EWG": "iShares MSCI Germany",
     "EWU": "iShares MSCI United Kingdom",
-    "VXC": "Vanguard FTSE Global All Cap ex Canada",
-    "VCN": "Vanguard FTSE Canada All Cap",
+    "VXC": "Vanguard FTSE Global All Cap ex Canada Index ETF",
+    "VCN": "Vanguard FTSE Canada All Cap Index ETF",
     "XBB": "iShares Core Canadian Universe Bond",
     "BGBL": "Betashares Global Shares",
     "A200": "Betashares Australia 200",
@@ -40,7 +40,9 @@
     "SPYI": "State Street SPDR MSCI ACWI IMI UCITS",
     "VAGF": "Vanguard Global Aggregate Bond UCITS",
     "VGE": "Vanguard FTSE Emerging Markets Shares",
-    "FWRA": "Invesco FTSE All-World UCITS"
+    "FWRA": "Invesco FTSE All-World UCITS",
+    "VAB": "Vanguard Canadian Aggregate Bond Index ETF",
+    "VSC": "Vanguard Canadian Short-Term Corporate Bond Index ETF"
   },
   "classes": {
     "IE00BK5BQT80": {
@@ -239,6 +241,14 @@
       "fund": "VAGF",
       "src": "vagsissuer",
       "class": "GBP Hedged · Acc"
+    },
+    "CA92203E1016": {
+      "fund": "VAB",
+      "src": "vab"
+    },
+    "CA92203N1015": {
+      "fund": "VSC",
+      "src": "vsc"
     }
   },
   "listings": {
@@ -613,6 +623,41 @@
       "ccy": "GBP",
       "proof": "tvags",
       "ticker": "VAGS"
+    },
+    "VAB": {
+      "isin": "CA92203E1016",
+      "ticker": "VAB",
+      "venue": "Toronto Stock Exchange",
+      "ccy": "CAD",
+      "proof": ""
+    },
+    "VSC": {
+      "isin": "CA92203N1015",
+      "ticker": "VSC",
+      "venue": "Toronto Stock Exchange",
+      "ccy": "CAD",
+      "proof": ""
+    },
+    "FWIA": {
+      "isin": "IE000716YHJ7",
+      "ticker": "FWIA",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": ""
+    },
+    "IBCJ": {
+      "isin": "IE00B4M7GH52",
+      "ticker": "IBCJ",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": ""
+    },
+    "VUKE_X": {
+      "isin": "IE00B810Q511",
+      "ticker": "VUKE",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": ""
     }
   }
 }

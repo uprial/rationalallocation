@@ -57,6 +57,12 @@ function makePlan(){
  const view=displayedPlan;
  title(t('Распределить ','Allocate ')+money(resultPlan.b.total));
  for(const item of view.budget)row(...item);
+ if(view.banks.length){
+  para(t('Резервный счёт','Reserve account'),10,true,ink,4);
+  for(const {name,url} of view.banks){
+   if(url)links([[url,name]]);else para(name,10,false,ink,4);
+  }
+ }
  if(view.housing){
   const home=view.housing;
   title(home.name);

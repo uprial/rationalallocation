@@ -52,10 +52,10 @@ test('R20','Продажа паёв и депозитарий при второ�
  }
  return n;
 });
-test('R21','Два дополнительных листинга с прямыми карточками, исключения SGOV сохранены',()=>{
- for(const [id,code] of [['IBGS_AS','IBGS.NL'],['CHSPI','CHSPI.CH']]){
-  assert.equal(refs[listings[id].proof],'https://www.trading212.com/trading-instruments/invest/'+code);
- }
+test('R21','Листинг IBGS, швейцарский CHSPI в архиве, исключения SGOV сохранены',()=>{
+ assert.equal(refs[listings.IBGS_AS.proof],'https://www.trading212.com/trading-instruments/invest/IBGS.NL');
+ assert(!listings.CHSPI);
+ assert.equal(require('../fixtures/instruments.json').CHSPI.source,'https://www.trading212.com/trading-instruments/invest/CHSPI.CH');
  assert(!listings.SGOV.proof);
  return 3;
 });

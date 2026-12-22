@@ -1,4 +1,5 @@
 'use strict';
+const {unavailableEtfs}=require('./support.cjs');
 const assert=require('node:assert/strict');
 const {profile,date}=require('./support.cjs');
 const {build,accessFor,gate,offer,register}=require('./plans.cjs');
@@ -32,7 +33,7 @@ for(const pass of ['BY','RU+BY','BY+RU','BY+BE','BE+BY','RU','BE']){
 }
 const by=profile('BE','BY'),x=accessFor(by);
 assert.deepEqual(x.candidates,['LY']);
-for(const patch of [{exclusions:['LY']},{restricted:true},{citizens:['BY','US']},{noETF:true},{living:'FR'}])assert(gate({...by,...patch},1));
+for(const patch of [{exclusions:['LY']},{restricted:true},{citizens:['BY','US']},{unavailable:unavailableEtfs},{living:'FR'}])assert(gate({...by,...patch},1));
 assert.equal(build({...by,unavailable:['LY-VAGF']},date).stop,'bonds');
 assert.equal(register.entity('LY','GB'),null);
 for(const c of ['GB','CA','US','AU'])assert(!accessFor(profile(c,c)).candidates.includes('LY'));

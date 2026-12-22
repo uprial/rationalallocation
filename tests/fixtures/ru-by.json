@@ -1,33 +1,174 @@
 {
   "brokers": {
-    "defaultEU": {"RU":["T212","IB"], "BY":["T212"]},
-    "BE":{"RU":["IB","LY"], "BY":["LY"]},
-    "DE":{"RU":["IB","T212"], "BY":["T212"]},
-    "LT":{"RU":["IB","LY"], "BY":["T212","LY"]},
-    "AU":{"RU":["EXP","STK"], "BY":["EXP","STK"]},
-    "CA":{"RU":[], "BY":[]},
-    "NZ":{"RU":["STK"], "BY":["STK"]},
-    "GB":{"RU":[], "BY":[]},
-    "US":{"RU":["FID","SCH"], "BY":["FID","SCH"]}
+    "defaultEU": {
+      "RU": [
+        "T212",
+        "IB"
+      ],
+      "BY": [
+        "T212"
+      ]
+    },
+    "BE": {
+      "RU": [
+        "IB",
+        "LY"
+      ],
+      "BY": [
+        "LY"
+      ]
+    },
+    "DE": {
+      "RU": [
+        "IB",
+        "ING"
+      ],
+      "BY": [
+        "ING",
+        "T212"
+      ]
+    },
+    "LT": {
+      "RU": [
+        "IB",
+        "LY"
+      ],
+      "BY": [
+        "T212",
+        "LY"
+      ]
+    },
+    "AU": {
+      "RU": [
+        "EXP",
+        "STK"
+      ],
+      "BY": [
+        "EXP",
+        "STK"
+      ]
+    },
+    "CA": {
+      "RU": [
+        "TD"
+      ],
+      "BY": [
+        "TD"
+      ]
+    },
+    "NZ": {
+      "RU": [
+        "STK"
+      ],
+      "BY": [
+        "STK"
+      ]
+    },
+    "GB": {
+      "RU": [
+        "HL"
+      ],
+      "BY": [
+        "HL"
+      ]
+    },
+    "US": {
+      "RU": [
+        "FID",
+        "SCH"
+      ],
+      "BY": [
+        "FID",
+        "SCH"
+      ]
+    }
   },
   "orders": {
     "LT": {
-      "RU": {"IB":{"EUNA":17.5,"VWCE":31}, "LY":{"VWCE":49}},
-      "BY": {"T212":{"EUNA":17.5,"VWCE":31}, "LY":{"VWCE":49}}
+      "RU": {
+        "IB": {
+          "EUNA": 17.5,
+          "VWCE": 31
+        },
+        "LY": {
+          "VWCE": 49
+        }
+      },
+      "BY": {
+        "T212": {
+          "EUNA": 17.5,
+          "VWCE": 31
+        },
+        "LY": {
+          "VWCE": 49
+        }
+      }
     },
     "BE": {
-      "RU": {"IB":{"EUNA":17.5,"VWCE":31}, "LY":{"VWCE":49}},
-      "BY": {"LY":{"VWCE":80,"VAGF":17.5}}
+      "RU": {
+        "IB": {
+          "EUNA": 17.5,
+          "VWCE": 31
+        },
+        "LY": {
+          "VWCE": 49
+        }
+      },
+      "BY": {
+        "LY": {
+          "VWCE": 80,
+          "VAGF": 17.5
+        }
+      }
     }
   },
   "weights": {
-    "defaultEU":{"VWCE":80,"EUNA":17.5},
-    "DE":{"VWCE":64,"EXS1":16,"EUNA":17.5},
-    "FR":{"VWCE":64,"CAC":16,"EUNA":17.5},
-    "IT":{"VWCE":64,"IMIB":16,"EUNA":17.5},
-    "PL":{"VWCE":64,"SPOL":16,"EUNA":17.5},
-    "NZ":{"VT":80,"BND":17.5},
-    "AU":{"VT":80,"BND":17.5},
-    "US":{"VT":64,"VTI":16,"BND":17.5}
+    "defaultEU": {
+      "VWCE": 80,
+      "EUNA": 17.5
+    },
+    "DE": {
+      "VWCE": 64,
+      "EXS1": 16,
+      "EUNA": 17.5
+    },
+    "FR": {
+      "VWCE": 64,
+      "CAC": 16,
+      "EUNA": 17.5
+    },
+    "IT": {
+      "VWCE": 64,
+      "IMIB": 16,
+      "EUNA": 17.5
+    },
+    "PL": {
+      "VWCE": 64,
+      "SPOL": 16,
+      "EUNA": 17.5
+    },
+    "NZ": {
+      "VT": 80,
+      "BND": 17.5
+    },
+    "AU": {
+      "VT": 80,
+      "BND": 17.5
+    },
+    "US": {
+      "VTI": 56,
+      "VXUS": 24,
+      "BND": 17.5
+    },
+    "CA": {
+      "VCN": 16,
+      "VXC": 64,
+      "VAB": 17.5
+    },
+    "GB": {
+      "HLAW": 64,
+      "HLFT": 16,
+      "HLAG": 17.5
+    }
   }
 }

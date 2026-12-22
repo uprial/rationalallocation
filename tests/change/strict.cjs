@@ -1,11 +1,12 @@
 'use strict';
+const {unavailableEtfs}=require('./support.cjs');
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {build}=require('./plans.cjs'),{allocate}=require('../../dist/logic');
 const base=require('./support.cjs').profile('LT','BY');
 delete base.futurePermit; // Legacy fixture predates the future residence question.
 const calc=patch=>build({...base,...patch});
 const tests={
- R32(){const m=calc({country:'US',citizens:['US'],currency:'USD',destination:'US',noETF:true}).m;assert(m.accounts.length);assert(m.pieces.filter(z=>z.broker).every(z=>z.fund.type==='mutual'))},
+ R32(){const m=calc({country:'US',citizens:['US'],currency:'USD',destination:'US',unavailable:unavailableEtfs}).m;assert(m.accounts.length);assert(m.pieces.filter(z=>z.broker).every(z=>z.fund.type==='mutual'))},
  R33(){for(const v of [{country:'KZ'},{permit:'none'},{country:'BY'},{restricted:true},{citizens:['BY','US']},{exclusions:['SWED','SEB','T212','IB','LY']}]){const p=calc(v);assert(p.stop&&!p.ready&&!p.m)}},
  R34(){
   const banned=new RegExp(fs.readFileSync(path.join(__dirname,'../fixtures/no-delegation.txt'),'utf8').trim(),'iu');
@@ -22,7 +23,7 @@ const tests={
  }},
  R36(){const z=allocate(base);assert(z.vanguard&&z.schwab);for(const [i,k] of ['stocks','bonds','cash'].entries())assert.equal(z[k],(z.vanguard[i]+z.schwab[i])/2)},
  R37(){const p=calc({moving:true,future:'BY',moveDate:'2028-07'});assert(p.stop&&!p.ready&&!p.m)},
- R38(){assert(calc({capital:0,net:1000}).stop);assert(calc({country:'LT',noETF:true,until:20}).m?.accounts.some(a=>a.key==='SWED'))}
+ R38(){assert(calc({capital:0,net:1000}).stop);assert(calc({country:'LT',unavailable:unavailableEtfs,until:20}).m?.accounts.some(a=>a.key==='SWED'))}
 };
 let failures=0;
 for(const [id,test] of Object.entries(tests))try{test();console.log(id,'ok')}catch(e){failures++;console.error(id,e.message.slice(0,148))}

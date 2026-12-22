@@ -31,7 +31,7 @@ const protectionBook=(()=>{
  const providers={};
  const fund=(broker,name,ticker,ccy,identifier,link,min,years)=>{
   providers[identifier]=broker;
-  return {name,ticker,ccy,identifier,isin:ccy==='EUR'?identifier:null,type:'mutual',url:d[link],min,years};
+  return {name,ticker,ccy,identifier,isin:identifier.length===12?identifier:null,type:'mutual',url:d[link],min,years};
  };
 {{funds/mutual.js}}
  return {d,entities,intl,entity,mutual,providers,eligible,markets,aliases,overlaps};

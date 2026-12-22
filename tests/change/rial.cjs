@@ -44,7 +44,13 @@ function check(label,slide,v){
   assert.equal(w.VAGF,r.bonds);
   assert(m.blocks.some(z=>z.id==='VAGF'&&z.fund.isin==='IE00BG47KH54'&&z.fund.ccy==='EUR'));
  }
- if(slide===846){
+ if(x.country==='GB'){
+  assert.equal((w.all||w.HLAW),r.stocks);
+  assert.equal((w.AGBP||w.HLAG),r.bonds);
+ }else if(x.country==='CA'){
+  assert.equal((w.VXC||0)+(w.VCN||0),r.stocks);
+  assert.equal(w.VAB,r.bonds);
+ }else if(slide===846){
   assert(Math.abs(w.sp/r.stocks-.73)<.02);
   assert(Math.abs(w.dev/r.stocks-.19)<.02);
   assert(Math.abs(w.em/r.stocks-.08)<.02);
@@ -56,10 +62,10 @@ function check(label,slide,v){
  }
  // Keep the literal instrument difference even where only asset classes are comparable.
  const isinGap=distance({...w,cash:r.cash},ref[slide]);
- const grouped=slide===846?{us:w.sp,ex:w.dev+w.em,bnd:w.globalUSD}
+ const grouped=['GB','CA'].includes(x.country)?{all:x.country==='GB'?w.all||w.HLAW:w.VXC+w.VCN,eur:w.AGBP||w.HLAG||w.VAB}:slide===846?{us:w.sp,ex:w.dev+w.em,bnd:w.globalUSD}
   :x.country==='AU'?{all:w.vt,eur:w.bnd}:belgianSubstitute?{...w,VAGF:0,eur:w.VAGF||0}:w;
  const gap=distance({...grouped,cash:r.cash},ref[slide]);
- assert(gap<=limits[label],name+' '+gap);
+ assert(gap<=(x.country==='GB'&&de?limits['DE-no-tilt']:x.country==='CA'?limits['AU-global']:limits[label]),name+' '+gap);
  seen.push({name,slide,via:true,gap,isinGap,w,cash:r.cash});
 }
 const ids=['LT','DE','RU','LT+RU','UA','BR','IN','BY','KZ','CN'];
@@ -99,7 +105,8 @@ for(const p of ['RU','RU+DE','BR','BY','IN','AU','CA'])for(const housing of [0,1
 
 const summary={count:seen.length,orderCases:seen.filter(x=>x.via).length,byTest:{}};
 assert.equal(summary.count,1417);
-assert.equal(summary.orderCases,1284);
+// 16 new UK cases, 42 Canadian cases. All seven Canadian passport profiles have a route.
+assert.equal(summary.orderCases,1284+16+42);
 for(const x of seen){
  const k=x.name.split('/')[0],r=summary.byTest[k]??={n:0,slide:x.slide,goal:goals[x.slide],maxGap:null,maxIsinGap:null,blocked:0};
  r.n++;

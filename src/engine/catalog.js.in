@@ -3,7 +3,7 @@ const fundCatalogue={{funds/listings.json}};
 const listings=Object.fromEntries(Object.entries(fundCatalogue.listings).map(([key,row])=>{
  const cls=fundCatalogue.classes[row.isin];
  const name=[fundCatalogue.funds[cls.fund],cls.class].filter(Boolean).join(' · ');
- return [key,{name,...row,src:cls.src}];
+ return [key,{name,...row,src:cls.src,portfolio:cls.fund}];
 }));
 const catalogueGeo=typeof module==='undefined'?geography:require('./geography');
 const refs=catalogueGeo.resolveSource(catalogueGeo.sourceBook.instruments);

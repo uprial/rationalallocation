@@ -52,8 +52,7 @@ for(const [country,citizen,allowed] of [['LT','RU',['SWED','IB','T212']],['LT','
 // Independence is never inferred simply from a count of brands.
 for(const country of ['AT','FR','ES','NL','IT','LT','DE','CY','PL','GB'])for(const p of ['BY','RU','UA'])for(const capital of [95000,170000,420000]){
 
- const v=profile(country,p,{capital}),plan=build(v);audit(v,plan,country!=='GB');
- if(country==='GB')continue;
+ const v=profile(country,p,{capital}),plan=build(v);audit(v,plan,true);
  const m=plan.m;
  const keys=m.accounts.map(a=>a.key);
  const shared=keys.includes('T212')&&keys.includes('IB');

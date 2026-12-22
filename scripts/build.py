@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from catalogue import public_input
 
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
@@ -39,7 +40,7 @@ def inventory(folder):
     return [files[name] for name in sorted(files)]
 
 
-def include(match):
+def include(match, full=False):
     name = match.group(1)
     if name == 'origin':
         return ENTRIES['origin']
@@ -49,13 +50,7 @@ def include(match):
     if not path.is_relative_to(DATA):
         raise ValueError(f'Invalid template input {name}')
     payload = path.read_text(encoding='utf-8').rstrip('\n')
-    if path.suffix == '.json':
-        data = json.loads(payload)
-        if name == 'sources/index.json':
-            data.pop('archive', None)
-            return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
-    return payload
-
+    return payload if full else public_input(name, payload)
 
 def pdf_fonts():
     # Keep the original OpenType metadata deterministic, independent of the build clock.
@@ -79,7 +74,7 @@ def icons():
     return 'const icons=' + json.dumps(selected) + ';'
 
 
-def assemble(target):
+def assemble(target, full=False):
     files = {
         ASSETS / 'mark.svg': 'mark.svg',
         ASSETS / 'fonts/manrope.ttf': 'manrope.ttf',
@@ -96,7 +91,7 @@ def assemble(target):
     for folder in (SRC / 'templates', SRC / 'engine'):
         for path in folder.glob('*.in'):
             source = path.read_text(encoding='utf-8')
-            built = re.sub(r'\{\{([a-z0-9._/-]+)\}\}', include, source)
+            built = re.sub(r'\{\{([a-z0-9._/-]+)\}\}', lambda m: include(m, full), source)
             (target / path.stem).write_text(built, encoding='utf-8', newline='\n')
     (target / 'icons.js').write_text(icons(), encoding='utf-8')
     (target / 'fonts.js').write_text(pdf_fonts(), encoding='utf-8')

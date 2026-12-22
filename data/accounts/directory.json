@@ -93,12 +93,15 @@
     },
     "ING": {
       "name": "ING Deutschland",
-      "country": "ingb",
+      "country": "ingdepot",
       "market": "ingx",
       "venues": [
         "Deutsche Börse Xetra"
       ],
-      "ir": "ING"
+      "ir": "ING",
+      "route": {
+        "DE": "ING"
+      }
     },
     "SEB": {
       "name": "SEB Lietuva",
@@ -141,11 +144,14 @@
     },
     "HL": {
       "name": "Hargreaves Lansdown",
-      "country": "hlr",
+      "country": "hlstart",
       "market": "ukconv",
       "venues": [
         "London Stock Exchange"
-      ]
+      ],
+      "route": {
+        "GB": "HL"
+      }
     },
     "FID": {
       "name": "Fidelity",
@@ -183,11 +189,14 @@
     },
     "TD": {
       "name": "TD Direct Investing",
-      "country": "td",
+      "country": "tdcash",
       "market": "td",
       "venues": [
         "Toronto Stock Exchange"
-      ]
+      ],
+      "route": {
+        "CA": "TD"
+      }
     },
     "AU": {
       "name": "CommSec",
@@ -305,6 +314,27 @@
       "scheme": "SIPC",
       "registry": "sipcdb",
       "source": "vgdisclosure"
+    },
+    "HL": {
+      "name": "Hargreaves Lansdown Asset Management Limited",
+      "scheme": "FSCS",
+      "code": "FCA 115248",
+      "registry": "fscsinvest",
+      "source": "hlprotection"
+    },
+    "TD": {
+      "name": "TD Waterhouse Canada Inc.",
+      "scheme": "CIPF",
+      "code": "CIRO · TD Direct Investing",
+      "registry": "cipfmembers",
+      "source": "tdprotection"
+    },
+    "ING": {
+      "name": "ING-DiBa AG",
+      "scheme": "EdB",
+      "code": "EdB 1137",
+      "source": "edbclaim",
+      "registry": "edbregister"
     }
   },
   "order": {
@@ -318,11 +348,14 @@
       "SWED",
       "T212",
       "IB",
-      "LY"
+      "LY",
+      "ING"
     ],
     "other": [
       "EXP",
-      "STK"
+      "STK",
+      "HL",
+      "TD"
     ]
   },
   "overlaps": [

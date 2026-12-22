@@ -4,10 +4,17 @@ import concurrent.futures,datetime,hashlib,json,os,re,subprocess,sys
 from lxml import html
 from ir import parse
 import product_checks
-root=Path(__file__).parent
+root=Path(__file__).resolve().parent
+import tempfile
+sys.path.insert(0,str(root.parents[1]/'scripts'))
+from build import assemble
+_work=tempfile.TemporaryDirectory()
+_src=Path(_work.name)
+(_src/'dist').mkdir()
+assemble(_src/'dist',full=True)
 def read(n):return json.loads((root.parent/'fixtures'/(n+'.json')).read_text())
 def js(expr):
- return json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify("+expr+"))"],cwd=root.parents[1]))
+ return json.loads(subprocess.check_output(['node','-e',"console.log(JSON.stringify("+expr+"))"],cwd=_src))
 refs=js("require('./dist/catalog').refs")
 listings=js("require('./dist/catalog').listings")
 reviews=js("require('./dist/review').reviewedProducts")
@@ -20,7 +27,7 @@ def regional(key,field):
  prefix=markets[key][field]
  return {prefix+c for c in ('AU','NZ')} if key=='STK' else {prefix}
 market_links=set().union(*(regional(k,f) for k in markets for f in ('country','market')))
-urls={k:refs[k] for k in market_links|{'ruact','byact','t212s','ibIreland','schcust','schprot','fws','fwraB','sebsec','sebetf'}}
+urls={k:refs[k] for k in market_links|{'hlr','ingb','td','ruact','byact','t212s','ibIreland','schcust','schprot','fws','fwraB','sebsec','sebetf'}}
 lightyear=js("require('./dist/review').lightyear")
 for k in ['lyMarkets','lyBE','lyLT','lyLTEligibility','lyLTTerms',*('lyLT'+t for t in lightyear),'lyLicence','lyEFSA','lyScheme','lyFund','vaguissuer','vagsissuer',*('ly'+t for t in lightyear)]:
  urls[k]=refs[k]
@@ -70,6 +77,7 @@ assert entities==read('t212-regions')['entities'],'T212 entity or location chang
 assert set(geo['t212'])==set(read('t212-regions')['codes'])
 # Require substantive content. Redirects to marketing or sign-in pages cannot verify a listing.
 tokens={
+ 'hlstart':['Be a UK resident for tax purposes'],'tdcash':['TD Direct Investing','temporary'], 'ingdepot':['Direkt-Depot'],
  'lyEligibility':['Belgium','tax resident or citizen of the United States'],
  'lyTerms':['What ETFs does Lightyear offer?','exchange-traded funds'],
  'stakeOpenNZ':['Be a New Zealand resident','valid visa','certified copy of an overseas passport','bank account in your name'],

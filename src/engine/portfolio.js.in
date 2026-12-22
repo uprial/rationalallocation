@@ -14,7 +14,7 @@ function accessFor(v){
  const docs=review.residenceDocuments(ids,residence,core.euStates,v.permit);
  let reason='',pool=[];
  if(v.restricted)reason='restricted';
- else if(!ids.length||tax==='MULTI'||v.multiTax||ids.includes('MULTI'))reason='tax';
+ else if(!ids.length||tax==='MULTI'||ids.includes('MULTI'))reason='tax';
  else if(tax!==residence)reason='cross';
  else if(barredPassport(ids))reason='passport';
  else if(us&&residence!=='US')reason='us';
@@ -25,7 +25,7 @@ function accessFor(v){
  const venuePool=reason?[]:book.venues;
  const candidates=venuePool.filter(k=>!v.exclusions?.includes(k));
  if(!reason&&!candidates.length)reason=venuePool.length?'excluded':'country';
- const access={residence,tax,us,docs,book,venuePool,candidates,family:eea?'UCITS':'US',reason};
+ const access={residence,tax,us,docs,book,venuePool,candidates,family:eea?'UCITS':['GB','CA'].includes(residence)?residence:'US',reason};
  if(!reason&&!anyProduct(v,access))access.reason='product';
  return access;
 }
@@ -42,14 +42,24 @@ function offer(v,x,k,id){
   if(v.currency&&mf.ccy!==v.currency&&k==='SWED')return null;
   return {fund:mf,url:mf.url,proof:'fund'};
  }
- if(v.noETF)return null;
+ // A UK address does not establish an EU residence permit. For RU/BY
+ // passports outside the nationality exceptions, use UK-authorised OEICs.
+ if(k==='HL'&&core.passports(v).some(c=>c==='RU'||c==='BY')&&!core.passports(v).some(c=>core.euStates.includes(c)))return null;
  const f=universe.listings[id];
  if(!f||!f.isin||!f.ticker||!f.venue)return null;
- if(x.family==='US'?!f.isin.startsWith('US'):!['DE','IE','LU','FR','IT'].includes(f.isin.slice(0,2)))return null;
+ if(x.family==='CA'?!f.isin.startsWith('CA'):x.family==='US'?!f.isin.startsWith('US'):!['DE','IE','LU','FR','IT'].includes(f.isin.slice(0,2)))return null;
  const refs=universe.refs;
  const found=(url,proof,extra={})=>url?{fund:f,url,proof,...extra}:null;
  if(k==='T212')return found(refs[f.proof],'card');
  if(!markets[k].venues.includes(f.venue))return null;
+ if(k==='HL'||k==='TD'){
+  const e=review.productEvidence(k,id,f,x.residence);
+  return e.proof==='listing'?found(refs[e.instrumentSource],'listed',{terms:refs[k==='HL'?'hlfees':'tdlist']}):null;
+ }
+ if(k==='ING'){
+  const e=review.productEvidence(k,id,f,x.residence);
+  return e.proof==='listing'?found(refs.ingpage+f.isin,'listed',{terms:refs.ingx}):null;
+ }
  if(k==='LY'){
   const e=review.productEvidence(k,id,f,x.residence);
   return e.proof==='listing'?found(refs[e.instrumentSource],'listed',{terms:refs.lyMarkets,executionMic:e.executionMic}):null;
@@ -71,9 +81,9 @@ function offer(v,x,k,id){
 }
 {{portfolios/selection.js}}
 for(const [family,rule] of Object.entries(fundRules)){
- const anchor=rule.regional[0][0];
+ const anchor=rule.regional[0]?.[0];
  const direct=rule.world.concat(rule.mutual.map(basket=>basket[0][0]));
- rule.equity=direct.concat(anchor);
+ rule.equity=anchor?direct.concat(anchor):direct;
  rule.shortFunds=[...new Set(Object.values(rule.short).flat())];
  rule.entry=[...new Set([...direct,...rule.shortFunds,...Object.values(rule.long).flat()])];
  if(family==='US')rule.entry.push(anchor);
@@ -81,7 +91,7 @@ for(const [family,rule] of Object.entries(fundRules)){
 function anyProduct(v,x){
  const rule=fundRules[x.family];
  const available=id=>x.candidates.some(k=>offer(v,x,k,id));
- return rule.entry.some(available)||rule.regional.every(([id])=>available(id));
+ return rule.entry.some(available)||rule.regional.length>0&&rule.regional.every(([id])=>available(id));
 }
 // Even the least risky Schwab row needs stocks outside its two-question exit.
 // Check feasibility as soon as the time horizon makes a class mandatory.
@@ -161,6 +171,7 @@ function model(v,r,amount,add,access,allowTilt=true){
   return null;
  };
  function group(weight,group){
+  if(!group.length)return null;
   const shares=core.splitAmount(weight*2,group.map(row=>row[1]));
   const list=group.map(([id],i)=>block('world',shares[i]/2,[id])).filter(Boolean);
   return list.reduce((s,b)=>s+b.weight,0)===weight?list:null;
@@ -169,17 +180,31 @@ function model(v,r,amount,add,access,allowTilt=true){
   const livingOff=core.num(v.until)===0&&core.num(v.duration)>=30;
   const localCode=rule.local[v.destination];
   const tilt=allowTilt&&localCode&&!v.home&&!livingOff&&(core.num(v.until)>5||core.num(v.duration)>10);
-  const local=tilt?block('local',Math.round(r.stocks*.4)/2,[localCode]):null;
+  const local=tilt?block('local',Math.round(r.stocks*.4)/2,access.family==='GB'&&localCode==='VUKE'?[localCode,'HLFT']:[localCode].flat()):null;
   const w=r.stocks-(local?.weight||0);
   const world=rule.world.slice();
   const preferred=world.findIndex(id=>universe.listings[id].ccy===curr);
   if(preferred>0)world.unshift(world.splice(preferred,1)[0]);
   const broad=block('world',w,world);
   const grouped=()=>group(w,rule.regional);
-  const equity=(livingOff&&grouped())||(broad&&[broad])||grouped();
+  // VT contains 62.4% US in the same-date issuer snapshot. Recreate that sleeve
+  // with VTI + VXUS when feasible, then count the domestic increment exactly once.
+  // VXC already excludes Canada. Do not add a second VCN slice on top of the tilt.
+  const partition=()=>{
+   if(access.family==='CA'&&local){
+    const outside=block('world',w,['VXC']);
+    return outside?[outside]:null;
+   }
+   if(local?.id==='VTI'&&broad?.id==='VT'){
+    const parts=group(w,[['VTI',62.4],['VXUS',37.6]]);
+    if(parts)return parts;
+   }
+   return null;
+  };
+  const equity=partition()||(livingOff&&grouped())||(broad&&[broad])||grouped();
   if(equity){
    // A regional substitute can already be the local ETF. Allocate it once per account.
-   const same=local&&equity.find(b=>b.id===local.id);
+   const same=local&&equity.find(b=>b.fund.isin===local.fund.isin);
    if(same){same.localWeight=local.weight;same.weight+=local.weight}
    blocks.push(...equity);
    if(local&&!same)blocks.push(local);
@@ -188,13 +213,18 @@ function model(v,r,amount,add,access,allowTilt=true){
    // A global mutual-fund portfolio is possible only when every required slice is available.
    let mutual;
    for(const basket of rule.mutual){
-    mutual=group(r.stocks,basket);
+    const keepLocal=access.family==='GB'&&local;
+    mutual=group(keepLocal?w:r.stocks,basket);
+    if(mutual&&keepLocal)mutual.push(local);
     if(mutual)break;
    }
    if(!mutual)return {stop:'equity'};
    blocks.push(...mutual);
   }
  }
+ // A different listing or currency class is not additional diversification.
+ const exposures=blocks.filter(b=>b.fund).map(b=>universe.listings[b.id]?.portfolio||b.fund.identifier);
+ if(new Set(exposures).size!==exposures.length)return allowTilt?model(v,r,amount,add,access,false):{stop:'equity'};
  if(r.bonds){
   const choices=short?rule.short:rule.long;
   const options=choices[curr==='AED'?'USD':curr]||choices.default;
@@ -237,9 +267,12 @@ function model(v,r,amount,add,access,allowTilt=true){
    rows.forEach((row,j)=>row[key]=amounts[j]);
   });
  }
- if(pieces.some(z=>z.broker&&Math.max(z.value,z.add)<(z.fund.min||1))){
+ const tooSmall=z=>z.broker==='HL'&&z.fund.type==='mutual'&&v.currency==='GBP'
+  ?(z.value>0&&z.value<100)||(z.add>0&&z.add<25)||(!z.value&&!z.add)
+  :Math.max(z.value,z.add)<(v.currency===z.fund.ccy?z.fund.min||1:1);
+ if(pieces.some(z=>z.broker&&tooSmall(z))){
   // Only the optional tilt may be folded back into global equities. Recheck all minima.
-  if(allowTilt&&blocks.some(b=>b.kind==='local'))return model(v,r,amount,add,access,false);
+  if(allowTilt&&blocks.some(b=>b.kind==='local'||b.localWeight))return model(v,r,amount,add,access,false);
   return {stop:'amount'};
  }
  const accounts=selected.filter(k=>totals[k]>0).map(k=>({key:k,weight:totals[k],protection:register.entity(k,access.residence),rows:pieces.filter(p=>p.broker===k)}));

@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('fs');
 const {build,project,markets}=require('./plans.cjs');
 const {allocate,housing,budget,splitAmount}=require('../../dist/logic.js');
 const date=new Date(2026,11,21);
-const ref=require('./support.cjs').household({living:'',moving:false,monthly:2300,cost:12,net:6300,existing:200});
+const ref=require('./support.cjs').household({living:'',moving:false,cost:12,net:6300,existing:200});
 let cases=[],risk=0,loans=0,paths=0,orders=0;
 const sum=(pieces,f)=>pieces.reduce((n,p)=>n+p[f],0);
 
@@ -63,16 +63,22 @@ assert.equal(loans,12800);assert.equal(orders,8352);
 const impact=[];
 const mortgage={housing:3},move={moving:true,future:'US',moveDate:'2027-08'};
 function diff(key,variant,base={}){
- const x={...ref,...base},y={...x,[key]:variant};
+ const x={...ref,duration:30,...base},y={...x,[key]:variant};
+ if(key==='goal')y.duration=variant===1?0:30; // Same transition as the form.
  function outcome(v){
   const p=build(v,date);if(!p.ready)return p.stop;
   const rows=m=>m?.pieces.map(z=>[z.id,z.broker,z.value,z.add]);
-  return [rows(p.m),rows(p.future),p.h.down,p.h.payment,p.h.allocated,p.h.loan,project(v,p).paths[1].points];
+  return [rows(p.m),rows(p.future),p.h.down,p.h.payment,p.h.allocated,p.h.loan,p.h.equity,project(v,p).gap,project(v,p).paths[1].points];
  }
  assert.notDeepEqual(outcome(x),outcome(y),key);impact.push(key);
 }
-for(const [k,value] of Object.entries({country:'US',living:'FR',restricted:true,us:true,noETF:true,citizens:['BY'],destination:'FR',currency:'USD',capital:150000,expense:4500,housing:1,income:4,until:4,duration:1,draw:6500}))diff(k,value);
-diff('net',3800,{monthly:undefined,net:4300});
+for(const [k,value] of Object.entries({country:'US',living:'FR',restricted:true,us:true,citizens:['BY'],destination:'FR',currency:'USD',capital:150000,expense:4500,housing:1,income:4,until:4,duration:45,draw:6500}))diff(k,value);
+diff('goal',1,{goal:0,purchase:250000});
+diff('purchase',5500000,{duration:0,goal:1,purchase:100000});
+diff('homeValue',260000,{housing:1,homeValue:235000,outstanding:78000});
+diff('outstanding',91000,{housing:1,homeValue:235000,outstanding:78000});
+diff('citizens',['RU','DE'],{citizens:['RU'],permit:'none'});
+diff('net',3800,{net:4300});
 diff('permit','none',{citizens:['RU']});
 diff('moving',true,{...move,moving:false});diff('moveDate','2029-08',move);diff('future','LT',move);
 diff('futurePermit','none',{...move,future:'LT',citizens:['RU']});
@@ -80,12 +86,17 @@ for(const [k,value] of Object.entries({houseCountry:'FR',price:270000,cost:8,net
 for(const k of Object.keys(low)){
  let changed=false;
  for(let i=0;i<200&&!changed;i++){
-  const v={...ref,until:i%31+1,duration:i%23};
+  const v={...ref,until:i%31+1,duration:[30,45,60][i%3]};
   Object.keys(low).forEach((q,j)=>v[q]=(i*(j+1)+j)%(Math.max(high[q]??4,low[q])+1));
   const results=[low[k],high[k]??4].map(n=>allocate({...v,[k]:n}).stocks);
   if(results[0]!==results[1]){diff(k,high[k]??4,{...v,[k]:low[k]});changed=true}
  }
  assert(changed,k);
 }
+// Every new question must have a witness comparing two concrete outcomes.
+const app=fs.readFileSync(require('node:path').join(__dirname,'../../dist/app.js'),'utf8');
+const fields=new Set([...app.matchAll(/(?:question|cash|select|country|check|radios|numberField)\('([a-zA-Z]+)'/g)].map(m=>m[1]));
+for(const field of ['citizens','permit','futurePermit','moveDate','duration','band'])fields.add(field);
+assert.deepEqual([...fields].filter(k=>!impact.includes(k)),[]);
 const stats={profiles:cases.length,loans,orders,impact};
 write('results',{stats,cases});console.log('Scenarios',cases.length,loans,orders,impact.length);

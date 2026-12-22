@@ -76,6 +76,9 @@ if live:
     run('published/verify_live.py')
 if regular or phase in ('logic', 'release'):
     run('change/parity.py')
+    run('change/reachability.cjs')
+    run('change/routes.cjs')
+    run('change/pruning.py')
     run('change/all.cjs')
     run('change/data.py')
 if regular or phase in ('tier0', 'browser', 'checkout', 'release', 'published'):
@@ -111,6 +114,7 @@ if regular or phase in ('tier0', 'browser', 'checkout', 'release', 'published'):
         run('published/compare.py')
 if phase in ('push', 'sources', 'release'):
     run('sources/sources.py')
+    run('sources/new_routes.py')
     run('sources/vanguard.py')
     run('sources/mortgages.py')
 if phase == 'release':

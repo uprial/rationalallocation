@@ -12,7 +12,7 @@ function test(code,label,fn){
 }
 
 test('R01','Расходы в Швейцарии без IB',()=>{
- const p=calc({citizens:['BY'],currency:'CHF',destination:'CH'});
+ const p=calc({citizens:['BY'],currency:'CHF',destination:'CH',exclusions:['ING']});
  assert(p.m.accounts.every(a=>a.key==='T212'));
  assert(p.m.pieces.some(x=>x.id==='XSMI'));
 });
@@ -52,7 +52,7 @@ test('R08','Жильё и резерв не финансируют снятия'
 test('R09','Изменение только числа брокеров не меняет сумму актива',()=>{
  for(let capital=130000;capital<130100;capital++){
   const totals=m=>Object.fromEntries(m.blocks.map(z=>[z.id,z.value]));
-  const two=calc({capital}).m,one=calc({capital,exclusions:['T212']}).m;
+  const two=calc({capital}).m,one=calc({capital,exclusions:['T212','ING']}).m;
   assert.equal(two.accounts.length,2);assert.equal(one.accounts.length,1);
   assert.deepEqual(totals(two),totals(one),String(capital));
  }

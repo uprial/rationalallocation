@@ -20,8 +20,8 @@ function remember(keys){
  fs.writeFileSync(file,JSON.stringify(merged,null,1)+'\n');
 }
 const international=Object.assign({},...Object.values(require('../fixtures/international.json')));
-const schemes={'4.1-1/31':'Tagatisfond','SEC 8-69161':'SIPC','C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
-const mutual={SWED:['SWGL','SWEM','SWB'],FID:['FSKAX','FTIHX','FXNAX'],SCH:['SWISX','SWTSX','SFENX','SWAGX']};
+const schemes={'EdB 1137':'EdB','FCA 115248':'FSCS','CIRO · TD Direct Investing':'CIPF','4.1-1/31':'Tagatisfond','SEC 8-69161':'SIPC','C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
+const mutual={HL:['HLAW','HLFT','HLST','HLAG'],SWED:['SWGL','SWEM','SWB'],FID:['FSKAX','FTIHX','FXNAX'],SCH:['SWISX','SWTSX','SFENX','SWAGX']};
 function supported(v,c=v.country,permit=v.permit){
  const ids=v.citizens;
  if(v.restricted||ids.some(x=>['IR','SY','CU','KP'].includes(x)))return false;
@@ -32,7 +32,7 @@ function supported(v,c=v.country,permit=v.permit){
   return true;
  }
  if(['NO','IS','LI'].includes(c))return !ids.some(x=>x==='RU'||x==='BY');
- return c==='US'||c==='NZ'||c in international;
+ return c==='US'||c==='GB'||c==='CA'||c==='NZ'||c in international;
 }
 function audit(v,p,expected=undefined){
  if(expected!==undefined)assert.equal(p.ready,expected,JSON.stringify([v.country,v.citizens,v.permit,v.until,v.destination,v.currency,p.stop]));
@@ -63,6 +63,9 @@ function audit(v,p,expected=undefined){
    if(v.citizens.includes('BY'))assert.notEqual(key,'IB');
    if(['FID','SCH','VBS'].includes(key))assert.equal(c,'US');
    if(key==='VBS')assert(v.citizens.includes('US'));
+   if(key==='HL')assert.equal(c,'GB');
+   if(key==='TD')assert.equal(c,'CA');
+   if(key==='ING')assert.equal(c,'DE');
    if(key==='LY')assert(['BE','LT'].includes(c));
    if(key==='EXP')assert(c in international);
    if(key==='STK')assert(c==='NZ'||c==='AU');
@@ -77,7 +80,7 @@ function audit(v,p,expected=undefined){
     if(z.fund.type==='mutual'){
      assert(mutual[key]?.includes(z.id)&&z.proof==='fund'&&z.fund.identifier&&!z.fund.venue);
     }else{
-     assert(!v.noETF);assert.equal(z.fund.venue,catalog[z.id].venue);assert.equal(catalog[z.id].id.length===9?z.fund.isin.slice(2,-1):z.fund.isin,catalog[z.id].id);
+     assert.equal(z.fund.venue,catalog[z.id].venue);assert.equal(catalog[z.id].id.length===9?z.fund.isin.slice(2,-1):z.fund.isin,catalog[z.id].id);
      assert(['contract','card','vanguard','listed'].includes(z.proof));if(z.proof==='listed')assert(z.terms?.startsWith('https://'));
      if(z.proof==='card')assert(catalog[z.id].catalogue);
      if(z.proof==='contract')assert(z.contractId);
@@ -87,4 +90,7 @@ function audit(v,p,expected=undefined){
   assert.equal(m.accounts.flatMap(a=>a.rows).length,m.pieces.length-m.hold.length);
  }
 }
-module.exports={legacyProfile,household,remember,base,high,low,units,codes,profile,date,sum,write,audit,supported,read};
+// Exclude concrete broker–listing pairs, the same IDs as the result controls.
+const allEtfs=Object.keys(catalog);
+const unavailableEtfs=Object.keys(require('../../dist/portfolio').markets).flatMap(k=>allEtfs.map(id=>k+'-'+id));
+module.exports={unavailableEtfs,legacyProfile,household,remember,base,high,low,units,codes,profile,date,sum,write,audit,supported,read};

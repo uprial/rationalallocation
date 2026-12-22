@@ -83,7 +83,7 @@ function plan(patch){
  return p;
 }
 const current=plan({});
-assert.deepEqual(current.m.accounts.map(a=>a.key),['IB','T212']);
+assert.deepEqual(current.m.accounts.map(a=>a.key),['IB','ING']);
 assert.deepEqual(plan({capital:24000}).m.accounts.map(a=>a.key),['IB']);
 assert(current.m.pieces.some(r=>r.id==='EUNA'));
 assert(plan({until:4,duration:0}).m.pieces.some(r=>r.id==='IBCA'));

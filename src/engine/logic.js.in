@@ -24,8 +24,7 @@ function splitAmount(amount,weights,total=100){
 }
 function cashFlow(v){
  const net=num(v.net),expense=num(v.expense);
- // Old imported cases have a separate, explicitly declared savings amount.
- const balance=v.monthly==null?net-expense:num(v.monthly);
+ const balance=net-expense;
  return {net,expense,balance,surplus:Math.max(0,balance),deficit:Math.max(0,-balance)};
 }
 function budget(v){

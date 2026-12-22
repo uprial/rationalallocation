@@ -24,8 +24,10 @@ assert.equal(loan.h.monthly,2000-loan.h.payment);
 // the purchase. One unit less each month must fall short even after relocation.
 for(const v of [base,mort,{...base,moving:true,future:'US',moveDate:'2030-01'}, {...base,until:2}]){
  const one={...v,goal:1,duration:0,purchase:1456789,draw:99999};
- const end=n=>{const z={...one,monthly:one.net-one.expense+n};return project(z,build(z,date)).paths[1].points.at(-1)};
- const sim=project(one,build(one,date));
+ // The signed loan and housing budget do not change with a later top-up.
+ const initial=build(one,date);
+ const end=n=>project(one,{...initial,b:{...initial.b,surplus:initial.b.surplus+n}}).paths[1].points.at(-1);
+ const sim=project(one,initial);
  assert.equal(sim.purchase,one.purchase);
  assert.equal(sim.draw,0);
  assert.equal(sim.paths[1].points.length,one.until+1);

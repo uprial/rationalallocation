@@ -20,7 +20,7 @@ def run(w,h,locale,touch,extra):
  language(pg,lang)
  before=pg.evaluate('()=>[localStorage.length,sessionStorage.length,document.cookie]')
  count=len(requests)
- vs=[profile(lang=lang),profile('US','US','USD',lang=lang,noETF=True),profile('KZ','RU','KZT',lang=lang),profile('LT','RU','EUR',noETF=True,lang=lang)]
+ vs=[profile(lang=lang),profile('US','US','USD',lang=lang,exclude_funds=True),profile('KZ','RU','KZT',lang=lang),profile('LT','RU','EUR',exclude_funds=True,lang=lang)]
  if extra:vs.extend([profile('DE','DE',lang=lang,housing=3,houseCountry='DE',price=85000,down=20,rate=4,cost=2,term=20),profile('US','US','USD',lang=lang,capital=800000)])
  for v,e in zip(vs,expected(vs)):
   start=time.monotonic();z=check(pg,v,e);times.append(round((time.monotonic()-start)*1000))

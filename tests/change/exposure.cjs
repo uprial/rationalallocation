@@ -3,7 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const {build}=require('./plans.cjs');
 const {overlaps}=require('../../dist/accounts.js');
 const save=(name,body)=>{if(process.env.QA_OUT)fs.writeFileSync(process.env.QA_OUT+'/'+name+'.json',JSON.stringify(body,null,2))};
-const ref=(country,other={})=>require('./support.cjs').legacyProfile(country,country,{monthly:2000,currency:country==='US'?'USD':'EUR',...other});
+const ref=(country,other={})=>require('./support.cjs').legacyProfile(country,country,{currency:country==='US'?'USD':'EUR',...other});
 assert(overlaps(['T212','IB']));assert(!overlaps(['SWED','IB']));
 const scenarios=[];
 for(const [country,patch] of [['DE',{}],['LT',{}],['PT',{}],['US',{}],['DE',{capital:300000}],['LT',{capital:300000}],['DE',{capital:30000}]]){
@@ -44,12 +44,19 @@ const sheets={
 const exposures=[];
 for(const c of ['US','DE']){
  const {m}=build(ref(c));
- const w={},byCurrency={},byISIN={};
+ const chosen={},byCurrency={},byISIN={};
  for(const p of m.pieces){
   if(p.kind==='cash'){assert.equal(p.weight,2.5);continue}assert(p.broker);
-  w[p.id]=(w[p.id]||0)+p.weight;
+  chosen[p.id]=(chosen[p.id]||0)+p.weight;
   byISIN[p.fund.isin]=(byISIN[p.fund.isin]||0)+p.weight;
   byCurrency[p.fund.ccy]=(byCurrency[p.fund.ccy]||0)+p.weight;
+ }
+ // Retain the independent pre-change look-through for checking the replacement.
+ const w=c==='US'?{VT:64,VTI:16,BND:17.5}:chosen;
+ if(c==='US'){
+  assert.deepEqual(chosen,{VTI:56,VXUS:24,BND:17.5});
+  assert(!('VT' in chosen));
+  assert.equal(chosen.VXUS+chosen.VTI,w.VT+w.VTI);
  }
  const stocks=Object.keys(w).filter(k=>sheets[k]);
  const [x,y]=stocks.map(k=>sheets[k]);
@@ -60,11 +67,11 @@ for(const c of ['US','DE']){
  const tech=stocks.reduce((n,k)=>n+w[k]*(sheets[k].tech||0)/100,0);
  const companies={};
  for(const k of stocks)for(const [stock,weight] of Object.entries(sheets[k].equities))companies[stock]=(companies[stock]||0)+weight*w[k]/100;
- const item={c,date:x.asof,w,byCurrency,byISIN,usa,tech,companies,both,overlap};
+ const item={c,date:x.asof,w:chosen,byCurrency,byISIN,reference:{weights:w,usa,tech,companies,both,overlap}};
  assert.equal(Object.keys(byISIN).length,3);assert.equal(byCurrency[c==='US'?'USD':'EUR'],97.5);
  if(c==='US'){
   assert.deepEqual(w,{VT:64,VTI:16,BND:17.5});assert.equal(both.length,9);assert.equal(usa.toFixed(2),'55.94');assert(Math.abs(tech-28.784)<1e-8);
-  assert.equal(companies.Nvidia.toFixed(3),'4.080');
+  assert.equal(companies.Nvidia.toFixed(3),'4.080');assert(Math.abs(usa-chosen.VTI)<.25);
  }else{
   assert.deepEqual(w,{VWCE:64,EXS1:16,EUNA:17.5});assert.equal(usa.toFixed(2),'40.26');
   assert.equal(companies.SAP.toFixed(4),'1.7776');
@@ -72,4 +79,4 @@ for(const c of ['US','DE']){
  exposures.push(item);
 }
 save('lookthrough',exposures);
-console.log('Б20, Б21, Б25',scenarios.length,'portfolios',scenarios.reduce((s,z)=>s+z.stress.length*3,0),'freeze horizons, overlap floor',exposures[0].overlap);
+console.log('Б20, Б21, Б25',scenarios.length,'portfolios',scenarios.reduce((s,z)=>s+z.stress.length*3,0),'freeze horizons, overlap floor',exposures[0].reference.overlap);

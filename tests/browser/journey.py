@@ -60,8 +60,11 @@ def run(b,touch):
  assert not p.locator('.countryList [role=option] small',has_text='LT').count()
  f.press('Escape');act('omit2')
  sub();assert val('currency')=='EUR'
- p.check('[name=moving]');pick('future','Canad','CA')
+ p.check('[name=moving]');pick('future','KZ','KZ')
  assert p.is_disabled('button[type=submit]') and p.is_visible('#stop')
+ # R95. A move to Canada must clear the prior unsupported-country stop.
+ pick('future','Canad','CA')
+ assert p.is_enabled('button[type=submit]') and p.is_hidden('#stop')
  assert val('destination')=='CA' and val('currency')=='CAD'
  p.uncheck('[name=moving]');pick('destination','испан','ES')
  assert val('destination')=='ES'
@@ -118,11 +121,16 @@ def run(b,touch):
  act('edit');act('goto3');field('net',4500);sub()
  assert '1055' not in digits('.cashflow') and '96137' not in digits('.dashboard')
 
+ v=profile('DE','DE',moving=True,future='CA',moveDate=str(p.evaluate('new Date().getFullYear()+1'))+'-12',capital=230000)
+ check(p,v,expected([v])[0])
+ assert p.locator('#future .order').count() and 'TD' in p.locator('#future').inner_text()
  v=profile('DE','DE',moving=True,future='US',moveDate=str(p.evaluate('new Date().getFullYear()+1'))+'-12',capital=230000)
  check(p,v,expected([v])[0])
  assert p.locator('#future .order').count() and p.locator('#plot svg').count()
  p.locator('#alternatives>summary').click()
  for item in ['IB','T212']:p.locator('[data-broker='+item+']').click()
+ assert 'ING' in p.locator('#routes').inner_text() and p.locator('#routes .order').count()
+ p.locator('[data-broker=ING]').click()
  assert p.is_visible('.halted') and not p.locator('.order,[data-act=print]').count()
  act('restore')
  assert p.is_visible('#routes')

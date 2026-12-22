@@ -78,6 +78,6 @@ const baseline=results.filter(x=>x.pass.length===2);
 const rows=baseline.flatMap(x=>(x.accounts||[]).flatMap(a=>a.rows));
 const summary={cases,success,stopped:cases-success,orders,baseline:baseline.length,complete:baseline.filter(x=>x.accounts).length,rows:rows.length};
 console.log('RU + BY',summary);
-assert.equal(cases,10620);assert.equal(baseline.length,64);assert.equal(summary.complete,60);
+assert.equal(cases,10620);assert.equal(baseline.length,64);assert.equal(summary.complete,64);
 assert(rows.length>0&&rows.every(x=>x.url&&!['market','enquiry','quote','comparison'].includes(x.proof)));
 write('ru-by',{summary,results,problems});

@@ -1,7 +1,9 @@
 const sumRows=rows=>rows.reduce((a,b)=>a+b.value,0);
 const dot=k=>'<i class="swatch" style="background:'+palette[k]+'"></i>';
-function bankNote(){return t('Резервный счёт','Reserve account')}
-function bankDisplay(x){return x.book.banks[0]?.[0]||t('Текущий счёт','Existing bank account')}
+function reserveBanks(plan){
+ if(!plan.b.reserve)return [];
+ return plan.today.book.banks.map(([name,url])=>({name,url}));
+}
 function blockName(b,m){
  if(b.kind==='cash')return t('Деньги на счёте','Cash');
  if(b.kind==='local')return countryName(a.destination);
@@ -9,6 +11,8 @@ function blockName(b,m){
  if(['VXUS','FTIHX'].includes(b.id))return t('Мир без США','World ex US');
  if(['SWISX','EXUS'].includes(b.id))return t('Развитые рынки без США','Developed ex US');
  if(['VTI','VUAA','SWTSX','FSKAX'].includes(b.id))return t('Акции США','US stocks');
+ if(b.id==='VXC')return t('Мир без Канады','World ex Canada');
+ if(b.id==='VCN')return t('Акции Канады','Canadian stocks');
  if(b.id==='SWGL')return t('Развитые рынки','Developed markets');
  if(b.id==='SWB')return t('Корпоративные облигации','Corporate bonds');
  return placeName(b.kind,m);
@@ -38,6 +42,14 @@ function substitutions(m){
   if(m.access.residence==='NZ')list.push(t('Для Stake нужны местный банковский счёт на своё имя и гражданство Новой Зеландии или действующая виза. Для иностранного паспорта нужна заверенная копия.','Stake requires a local bank account in your name and New Zealand citizenship or a valid visa. Use a certified copy of an overseas passport.'));
   list.push(t('В Stake отключите передачу бумаг взаймы в Wall St → Settings → Trade Settings → Stock Lending Settings. На переданные взаймы бумаги защита SIPC может не распространяться.','In Stake turn off stock lending under Wall St → Settings → Trade Settings → Stock Lending Settings. SIPC protection may not apply to securities on loan.'));
  }
+ if(m.accounts.some(a=>['HL','TD','ING'].includes(a.key)))list.push(t('Условия расчёта — одобрение счёта брокером и отсутствие персональных санкций.','The plan assumes account approval and no personal sanctions.'));
+ if(m.accounts.some(a=>a.key==='HL'))list.push(t('HL Fund and Share Account · 18+, проживание и налоговое резидентство в Великобритании. Срок проживания или намерение остаться — от 12 месяцев.','HL Fund and Share Account · 18+, UK resident and UK tax resident. Stay or intended stay of at least 12 months.'));
+ if(m.accounts.some(a=>a.key==='TD')){
+  list.push(t('TD Direct Investing · Cash, без маржинального кредита. Для временных резидентов — заявка в отделении TD Canada Trust с паспортом, SIN и разрешением на работу или учёбу со сроком более 6 месяцев до окончания.','TD Direct Investing · Cash account, no margin. Temporary residents apply at TD Canada Trust with a passport, SIN and work or study permit valid for more than six months.'));
+  if(m.pieces.some(z=>z.id==='VSC'))list.push(t('VSC · корпоративные облигации CAD, ориентир индекса 1–5 лет. Возможны убытки из-за кредитного риска.','VSC tracks a 1–5 year CAD corporate bond index. Credit risk can lead to losses.'));
+ }
+ if(m.pieces.some(z=>z.id==='HLST'))list.push(t('L&G Short Dated · корпоративные облигации с кредитным риском. Срок менее 5 лет короче рекомендованного фондом.','L&G Short Dated carries corporate credit risk. The fund recommends a holding period of at least five years.'));
+ if(m.pieces.some(z=>z.broker==='HL'&&z.fund.type==='mutual'))list.push(t('Британские фонды HL · минимум £100 разово или £25 в месяц на фонд по Direct Debit.','HL UK funds · minimum £100 per lump sum or £25 a month per fund by Direct Debit.'));
  if(m.shared)list.push(t('У Trading 212 и IBKR возможен общий хранитель.','Trading 212 and IBKR may share a custodian.'));
  if(m.pieces.some(z=>z.fund?.type==='mutual'))list.push(t('Для долей без доступного ETF выбраны обычные фонды. Покупка у брокера по сумме, без биржевой заявки.','Mutual funds cover allocations without an available ETF. Use a direct amount-based fund purchase.'));
  if(m.pieces.some(z=>z.id==='SWB'))list.push(t('В облигационной части — корпоративные бумаги Европы с кредитным риском.','The bond allocation holds European corporate debt with credit risk.'));
@@ -75,6 +87,8 @@ function routeContent(m,later){
   const p=acc.protection;
   const open=acc.key==='LY'&&m.access.residence==='LT'?refs.lyLTEligibility:acc.key==='STK'?refs[markets.STK.country+m.access.residence]:acc.key==='EXP'?register.d[register.intl[m.access.residence]]:acc.key==='VBS'?register.d.vgstart:acc.key==='T212'?register.d.tgeo:acc.key==='SWED'?register.d.sw:refs[markets[acc.key].country];
   const links=[[open,t('Условия счёта','Account information')],[p.source,t('Защита активов','Investor protection')]];
+  if(acc.key==='HL')links.push([refs.hlidentity,t('Документы','Documents')],[refs.hlfees,t('Тарифы','Fees')]);
+  if(acc.key==='TD')links.push([refs.tdentry,t('Документы','Documents')],[refs.tdfees,t('Тарифы','Fees')]);
   if(acc.key==='STK')links.push([refs['stakeLend'+m.access.residence],'Stock Lending']);
   if(acc.key==='LY')links.push(m.access.residence==='LT'?[refs.lyLT,'Lietuvos bankas']:[refs.lyBE,'FSMA']);
   const rows=acc.rows.map(z=>{
@@ -128,13 +142,9 @@ const accountAmount=(m,acc)=>mainAmount(m,{value:sumRows(acc.rows),add:acc.rows.
 function bankRows(plan){
  const {b,h}=plan,rows=[];
  rows.push([t('Оставить в резерве','Keep as reserve')+' · '+b.months+t(' мес.',' mo'),money(b.reserve)]);
- if(b.reserve)rows.push([bankNote(plan.today),bankDisplay(plan.today)]);
- if(b.missing){
-  if(b.reserve<b.target)rows.push([t('До полного резерва','Reserve shortfall'),money(b.target-b.reserve)]);
-  return rows;
- }
+ if(b.reserve&&!plan.today.book.banks.length)rows.push([t('Резервный счёт','Reserve account'),t('Текущий счёт','Existing bank account')]);
  if(h.allocated)rows.push([t('Отложить на квартиру и сделку','Set aside for purchase and costs'),money(h.allocated)]);
- if(plan.ready&&h.liquid)rows.push([t('На финансовый портфель','Financial portfolio'),money(h.liquid)]);
+ if(h.liquid)rows.push([t('На финансовый портфель','Financial portfolio'),money(h.liquid)]);
  return rows;
 }
 function rateReference(c,unit){
@@ -163,7 +173,7 @@ function homeData(h){
  }
  const rows=[[t('Предел цены без кредита','Cash price ceiling'),money(h.cashMax)]];
  if(h.loanMode&&h.cap)rows.push([t('Предел цены с ипотекой','Mortgage price ceiling'),money(h.max)]);
- if(h.loan&&!h.gap)rows.push([t('Остаток после платежа','Savings after payment'),money(h.monthly)+perMo()]);
+ if(h.loan)rows.push([t('Остаток после платежа','Savings after payment'),money(h.monthly)+perMo()]);
  if(h.loanMode)rows.push([t('Лимит платежа по бюджету','Monthly payment limit'),money(h.cap)+perMo()]);
  if(h.price){
   rows.push([t('Цена квартиры','Purchase price'),money(h.price)],[t('Расходы на сделку','Closing costs')+' · '+rateView(h.cost),money(h.fees)]);
@@ -174,15 +184,12 @@ function homeData(h){
    [t('Проверка при ','Stress at ')+rateView(h.stress/100),money(h.stressPay)+perMo()]);
   }
   rows.push([t('Нужно собственных денег','Cash needed'),money(h.need)]);
-  if(h.gap)rows.push([t('Не хватает','Shortfall'),money(h.gap)]);
-  else{
    rows.push([t('Останется после сделки','Liquid assets left'),money(h.liquid)]);
    if(h.equityShare!=null){
     rows.push([t('Стоимость жилья за вычетом ипотеки','Home value less mortgage'),money(h.equity)],
      [t('Чистый капитал с учётом резерва','Net wealth including reserve'),money(h.netAssets)],
      [t('Доля жилья в чистом капитале','Home equity share of net worth'),percent(h.equityShare)]);
    }
-  }
  }
  return rows;
 }
@@ -191,7 +198,7 @@ function homeContent(h){
  if(h.owned)return {...common,notes:[t('Стоимость жилья учитываем в чистом капитале. На покупку фондов идут только финансовые активы за вычетом резерва.','Your home counts towards net worth. Fund purchases use financial assets after setting aside your reserve.')]};
  const src=[sourceByCountry[h.c],h.loanMode&&borrowing[h.c]?.source,euStates.includes(h.c)?'eu':'',euStates.includes(h.c)?'mort':'',h.c==='DE'?'de4':'',h.c==='CA'?'ca3':'',h.c==='AU'?'aurestr':''].filter(Boolean);
  const labels={nzland:'LINZ',eesti:'Eesti Pank',ltRLR:'Lietuvos bankas',fiLTC:'FIN-FSA',noLTV:'Finansdepartementet',seLTV:'Finansdepartementet',sg:'SLA',ru1:t('Банк России · ПДН','Bank of Russia'),kz2:'Отбасы банк',de4:'Sparkasse · '+t('Расходы','Fees'),de5:'Sparkasse',lt5:'Swedbank',uk:'MoneyHelper',ie:'Central Bank of Ireland',es2:'Banco de España',pt:'Banco de Portugal',us:'CFPB',au3:'MoneySmart',ca2:'FCAC',ca3:'CMHC',pl:'gov.pl',ae:'UAE',aurestr:'Foreign Investment',eu:t('Право покупки в ЕС','EU purchase rights'),mort:t('Ипотека в ЕС','EU mortgages')};
- const status=h.gap?t('Сначала накопить','Save first'):h.gate!=='domestic'?t('Бюджет покупки','Purchase budget'):!h.price?t('Бюджет поиска','Search budget'):h.loan?t('Платёж в пределах бюджета','Payment within budget'):t('Хватает своих денег','Cash covers the cost');
+ const status=h.gate!=='domestic'?t('Бюджет покупки','Purchase budget'):!h.price?t('Бюджет поиска','Search budget'):h.loan?t('Платёж в пределах бюджета','Payment within budget'):t('Хватает своих денег','Cash covers the cost');
  const notes=[];
  if(h.loanMode)notes.push(rateReference(h.c,a.currency));
  notes.push(t('Расчёт бюджета по заданным условиям. Бюджет не гарантирует право покупки или выдачу кредита.','Budget scenario only. Purchase rights and loan approval are unverified.')+' '+[...new Set(src)].map(k=>ext(evidence[k],labels[k])).join(' · '));
@@ -210,7 +217,7 @@ function planContent(plan){
  const {m,b,h}=plan;
  const tags=[countryName(a.country),countryName(a.destination),a.currency];
  return {title:t('Ваш портфель','Your portfolio'),tags:`${t('Резидентство · ','Residence · ')+tags[0]+'　 '+t('Расходы · ','Spending · ')+tags[1]+' · '+tags[2]}`,
-  cashflow:`${num(a.until)?(m.add?(t('Пополнять портфель на ','Contribute '))+money(m.add)+perMo():b.deficit?t('До начала выплат снимать по ','Until planned withdrawals draw ')+money(b.deficit)+perMo():t('Без ежемесячных пополнений','No monthly contributions')):t('Начать снятия сейчас','Start withdrawals now')}${h.planned&&h.loan?t(' после платежа по ипотеке',' after mortgage service'):''}`,budget:bankRows(plan),scores:scores(plan.r),
+  cashflow:`${num(a.until)?(m.add?(t('Пополнять портфель на ','Contribute '))+money(m.add)+perMo():b.deficit?t('До начала выплат снимать по ','Until planned withdrawals draw ')+money(b.deficit)+perMo():t('Без ежемесячных пополнений','No monthly contributions')):t('Начать снятия сейчас','Start withdrawals now')}${h.planned&&h.loan?t(' после платежа по ипотеке',' after mortgage service'):''}`,budget:bankRows(plan),banks:reserveBanks(plan),scores:scores(plan.r),
   housing:h.active?homeContent(h):null,routes:[m,plan.future].filter(Boolean).map((value,i)=>routeContent(value,i>0)),
   allocation:m.blocks.map(z=>({kind:z.kind,label:blockName(z,m)+' · '+percent(z.weight),amount:mainAmount(m,z)}))};
 }
@@ -235,6 +242,7 @@ function resultPage(){
   <details id="totalDetails"><summary>${t('Из накоплений','From savings')} · ${money(b.total)}
    <span><span class="whenClosed">${t('Показать расчёт','Show breakdown')}</span><span class="whenOpen">${t('Свернуть','Collapse')}</span>${icon('chevron-down',16)}</span></summary>
    ${lines(view.budget)}
+   ${view.banks.length?financialRow(t('Резервный счёт','Reserve account'),view.banks.map(({name,url})=>url?ext(url,name):name).join(' · ')):''}
   </details>
   <div class="resultActions">${mainButton()}</div>
  </div>

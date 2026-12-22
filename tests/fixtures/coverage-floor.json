@@ -1,0 +1,57 @@
+[
+ [
+  "AE AR BR BS CH CL CO CR EC GT ID IL IN KR MX MY PA PE PY QA TH TT TW UY",
+  "CU IR KP SY US",
+  "EXP"
+ ],
+ [
+  "AT BG CY CZ DK EE ES FI FR GR HR HU IE IT LU LV MT NL PL PT RO SE SI SK",
+  "CU IR KP SY US",
+  "IB T212"
+ ],
+ [
+  "AU",
+  "CU IR KP SY US",
+  "EXP STK"
+ ],
+ [
+  "BE",
+  "CU IR KP SY US",
+  "IB LY"
+ ],
+ [
+  "CA",
+  "CU IR KP SY US",
+  "TD"
+ ],
+ [
+  "DE",
+  "CU IR KP SY US",
+  "IB ING T212"
+ ],
+ [
+  "GB",
+  "CU IR KP SY US",
+  "HL"
+ ],
+ [
+  "IS LI NO",
+  "BY CU IR KP RU SY US",
+  "IB T212"
+ ],
+ [
+  "LT",
+  "CU IR KP SY US",
+  "IB LY SWED T212"
+ ],
+ [
+  "NZ",
+  "CU IR KP SY US",
+  "STK"
+ ],
+ [
+  "US",
+  "CU IR KP SY",
+  "FID IB SCH VBS"
+ ]
+]

@@ -1,4 +1,5 @@
 'use strict';
+const {unavailableEtfs}=require('./support.cjs');
 const assert=require('node:assert/strict');
 const {profile,date,units,write}=require('./support.cjs');
 const {accessFor,build,register,offer,gate}=require('./plans.cjs');
@@ -35,7 +36,7 @@ for(const c of ['NZ','AU']){
   }
   assert(!offer(v,a,key,'VWCE'));
   assert(gate({...v,exclusions:[key,'EXP']},1));
-  assert(gate({...v,noETF:true},1));
+  assert(gate({...v,unavailable:unavailableEtfs},1));
   const alternative=plan(c,id,{exclusions:['EXP'],unavailable:['STK-VT']});
   assert.deepEqual(alternative.accounts[0].rows.map(z=>z.id).sort(),['BND','VTI','VXUS']);
   scenarios.push([c,id,key]);
@@ -69,7 +70,7 @@ for(const [branch,group] of Object.entries(regions))for(const [c,[code]] of Obje
   assert.deepEqual(a[0].rows.map(x=>x.id).sort(),['BND','VT']);
   assert(a[0].rows.every(z=>z.terms.includes('etf-trading')));
   assert.equal(plan(c,id,{until:4}).blocks.find(b=>b.kind==='bonds').id,'SGOV');
-  assert(gate(profile(c,id,{noETF:true}),1));
+  assert(gate(profile(c,id,{unavailable:unavailableEtfs}),1));
   assert(gate(profile(c,id,{restricted:true}),1));
   scenarios.push([c,id,'EXP']);
  }

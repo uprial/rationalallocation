@@ -8,7 +8,7 @@ host=target(sys.argv[1] if len(sys.argv)>1 else None)
 out=Path('screens');out.mkdir(exist_ok=True)
 move=str(date.today().year+1)+'-08'
 cases=[
- profile(),profile(noETF=True),profile('US','US','USD',noETF=True),profile('US','US','USD',capital=980000),
+ profile(),profile(exclude_funds=True),profile('US','US','USD',exclude_funds=True),profile('US','US','USD',capital=980000),
  profile('LT','LT',until=0,duration=60,currency='USD',capital=432000,net=0),
  profile('DE','DE',capital=3000),profile('DE','RU+DE',housing=3,price=320000,capital=230000,houseCountry='DE',down=20,net=4300,expense=2000,cost=6.5,rate=5,term=25),
  profile('CY','RU',until=1,duration=0),profile('PL','BY','PLN',**high),

@@ -26,7 +26,8 @@ function productEvidence(key,id,fund,residence){
   if(isin===fund.isin)return {...hit('contract','ibkr'+contractId),contractId,brokerTicker};
  }
  const entry=regionalOffers[key];
- if(entry&&fund.venue==='Deutsche Börse Xetra'&&entry.ids.includes(fund.isin)){
+ if(entry&&fund.venue==='Deutsche Börse Xetra'&&(entry.ids.includes(fund.isin)||key==='ING'&&ingExtra.includes(fund.isin))){
+  if(key==='ING'&&residence==='DE'&&fund.ccy==='EUR')return hit('listing','ingpage');
   if(key==='SC'){
    if(['DE','AT','ES','FR','IT','NL'].includes(residence))return hit(entry.level,'etm'+residence);
   }else return hit(entry.level,key==='SEB'&&['VWCE','EUNA'].includes(id)?'seb'+id:entry.source);
@@ -36,7 +37,7 @@ function productEvidence(key,id,fund,residence){
    ?hit('listing','STK'+residence+id):hit('none');
  }
  if(quotePages[key]?.includes(id))return hit(key==='HL'?'listing':'quote',key+id);
- if(key==='TD'&&['VCN','VXC'].includes(id))return hit('catalogue','tdlist');
+ if(key==='TD'&&residence==='CA'&&['VCN','VXC','VAB','VSC'].includes(id)&&fund.ccy==='CAD'&&fund.ticker===id&&fund.venue==='Toronto Stock Exchange')return hit('listing',fund.src);
  const source=productSource(key,fund);
  if(source)return hit('instrument',source);
  return hit(key==='T212'?'card':key==='FID'?'quote':key==='EXP'?'enquiry':['FIN','TB'].includes(key)?'model':'market');

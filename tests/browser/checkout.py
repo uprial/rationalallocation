@@ -14,7 +14,7 @@ from scenarios import eu, group_cases
 def verify(case, view):
     c, p, mode, _ = case
     if p in ('RU', 'BY') and mode in ('basic', 'permit-temporary', 'permit-permanent'):
-        ok = c in eu or c in ('US', 'AU', 'NZ', 'AE', 'QA', 'CH')
+        ok = c in eu or c in ('US', 'AU', 'NZ', 'GB', 'CA', 'AE', 'QA', 'CH')
         assert bool(view['orders']) == ok, (case, view['stop'])
     if not view['stop'] and mode not in ('836', '840', '846'):
         assert view['mix'] == [80, 17.5, 2.5]

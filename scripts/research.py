@@ -18,7 +18,11 @@ def distinct(pairs):
 
 def rows(name):
     data = json.loads((ARCHIVE / (name + '.json')).read_text(), object_pairs_hook=distinct)
-    if name == 'house-index':
+    if name == 'review-2026-12':
+        for section in ('archived','hl','funds','ca'):
+            for key, record in data[section].items():
+                yield dict(checked=data['checked'], section=section, id=key, **record)
+    elif name == 'house-index':
         for series in data:
             fields = ('nominal_2010', 'yoy_pct', 'real_2010', 'real_yoy_pct') if series['segment'] == 'all' else ('yoy_pct', 'flag')
             for period, point in series.pop('quarters').items():

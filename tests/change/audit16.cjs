@@ -10,7 +10,7 @@ function run(id,fn){
  catch(error){console.error(id,error.message);results[id]=false;process.exitCode=1}
 }
 const us=profile('US','US',{exclusions:['FID','SCH','IB'],unavailable:['VBS-VT']});
-const eu=profile('DE','DE',{destination:'US',unavailable:['IB','T212'].flatMap(k=>['VWCE','VWCE_AS','VWRA','VWRP','FWRA','SPYI'].map(id=>k+'-'+id))});
+const eu=profile('DE','DE',{destination:'US',unavailable:['IB','T212','ING'].flatMap(k=>['VWCE','VWCE_AS','VWRA','VWRP','FWRA','FWIA','SPYI'].map(id=>k+'-'+id))});
 for(const [id,v,symbol,total] of [['R47-VTI',us,'VTI',62.5],['R47-VUAA',eu,'VUAA',63]]){
  run(id,()=>{
   for(const capital of [9500,95000,950000]){

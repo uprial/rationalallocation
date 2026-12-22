@@ -41,10 +41,10 @@ const checkList=ids=>{
 };
 for(const [family,r] of Object.entries(fundRules)){
  for(const ids of [r.world,...Object.values(r.short),...Object.values(r.long)])checkList(ids);
- for(const group of [r.regional,...r.mutual]){
+ for(const group of [...(r.regional.length?[r.regional]:[]),...r.mutual]){
   checkList(group.map(x=>x[0]));assert.equal(group.reduce((sum,z)=>sum+z[1],0),100);
  }
- for(const id of Object.values(r.local))assert(listings[id],id);
+ for(const id of Object.values(r.local).flat())assert(listings[id],id);
  // Adding an eligible listing to a sleeve must also make it visible to the early gate.
  for(const id of r.world)assert(r.entry.includes(id)&&r.equity.includes(id),family+' '+id);
  for(const id of Object.values(r.short).flat())assert(r.entry.includes(id)&&r.shortFunds.includes(id));

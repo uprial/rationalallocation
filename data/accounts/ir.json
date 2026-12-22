@@ -208,7 +208,7 @@
     "DE": [
       [
         "Comdirect",
-        "$instruments.matrixIR"
+        "$banks.DE0"
       ],
       [
         "ING",

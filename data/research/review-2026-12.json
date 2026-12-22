@@ -1,0 +1,236 @@
+{
+  "checked": "2026-12-22",
+  "archived": {
+    "SC": {
+      "entity": "Scalable Capital Bank GmbH",
+      "sources": [
+        "https://de.scalable.capital/en/legal-information",
+        "$sc65",
+        "https://help.scalable.capital/en/account-opening-09f032ac/what-is-the-identification-process-e2505d6a",
+        "$sc533",
+        "https://help.scalable.capital/en/trading-1541d52f/which-securities-can-be-traded-via-the-scalable-broker-080ce645",
+        "https://www.deutschepost.de/dam/jcr:2f2c2ca3-f3c3-40a2-911e-4916dc1af7ef/dp-postident-ausweisliste-filiale.pdf",
+        "$edbregister",
+        "$edbclaim",
+        "$etmDE",
+        "$etmAT",
+        "$etmES",
+        "$etmFR",
+        "$etmNL",
+        "$etmIT"
+      ]
+    },
+    "DKB": {
+      "entity": "Deutsche Kreditbank Aktiengesellschaft",
+      "sources": [
+        "$dr",
+        "https://www.dkb.de/fragen-antworten/was-muss-ich-zum-depot-wissen",
+        "$dkbsavings",
+        "https://www.dkb.de/fragen-antworten/wie-sind-meine-einlagen-abgesichert",
+        "$edbregister",
+        "$edbclaim"
+      ]
+    },
+    "SEB": {
+      "entity": "AB SEB bankas, LT 112021238",
+      "sources": [
+        "https://www.lb.lt/en/sfi-financial-market-participants/ab-seb-bankas",
+        "$iidbro",
+        "https://www.iidraudimas.lt/en/following-the-merger-of-seb-banks-the-deposit-insurance-and-investor-protection-systems-will-change/",
+        "https://www.seb.lt/en/bank-merger",
+        "$sebacc",
+        "$sebsec",
+        "$sebetf",
+        "$seblist",
+        "$sebprice"
+      ]
+    },
+    "BOL": {
+      "entity": "KBC Bank NV, BE 0462.920.226",
+      "sources": [
+        "https://www.bolero.be/fr/devenez-client",
+        "$bolmarket",
+        "$bolcat",
+        "https://www.bolero.be/uploads/media/66c461498190f/conditions-generales-fr.pdf",
+        "https://www.fsma.be/en/party/kbc-bank",
+        "https://garantiefonds.belgium.be/sites/default/files/Rapports%20annuels/Rapport%20d'activit%C3%A9%20-%20Fonds%20de%20protection%202025%20-%20FR.pdf",
+        "https://garantiefonds.belgium.be/fr/systemes-de-protection"
+      ]
+    },
+    "NZ": {
+      "entity": "Sharesies Limited",
+      "sources": [
+        "https://intercom.help/sharesies/en/articles/1390115-sign-up-to-sharesies",
+        "https://intercom.help/sharesies/en/articles/1738992-id-you-need-to-sign-up-to-sharesies",
+        "https://www.sharesies.nz/terms-and-conditions",
+        "$shnz"
+      ]
+    },
+    "FIN": {
+      "entity": "Акционерное общество «Инвестиционная компания «ФИНАМ»",
+      "sources": [
+        "https://www.cbr.ru/vfs/finmarkets/files/supervision/list_brokers.xlsx",
+        "https://www.cbr.ru/registries/rcb/"
+      ]
+    },
+    "TB": {
+      "entity": "Акционерное общество \"ТБанк\"",
+      "sources": [
+        "https://www.cbr.ru/vfs/finmarkets/files/supervision/list_brokers.xlsx",
+        "https://www.cbr.ru/registries/rcb/"
+      ]
+    },
+    "AU": {
+      "entity": "Commonwealth Securities Limited, ABN 60 067 254 399 AFSL 238814",
+      "sources": [
+        "https://www.commsec.com.au/",
+        "$au",
+        "https://www.commsec.com.au/content/dam/EN/PDFs/Terms-and-Conditions/sharetradingtermsandconditions.pdf",
+        "https://www.segc.com.au/"
+      ]
+    },
+    "Q": {
+      "entity": "Questrade, Inc.",
+      "sources": [
+        "$can",
+        "$cipfmembers",
+        "https://www.questrade.com/cash-account"
+      ]
+    }
+  },
+  "hl": {
+    "hlindividual": {
+      "url": "$hlstart",
+      "terms": [
+        "Be 18 years old or over",
+        "Be a UK resident for tax purposes",
+        "Open a Fund and Share Account"
+      ]
+    },
+    "hlopen": {
+      "url": "$hlr",
+      "terms": [
+        "live in the UK and a UK resident for tax purposes",
+        "company number 01896481",
+        "register number 115248"
+      ]
+    },
+    "hlmifid": {
+      "url": "$hlidentity",
+      "terms": [
+        "we need both nationality details and NCI from a client",
+        "GB United Kingdom UK National Insurance number",
+        "All other countries National Passport Number",
+        "clients who want to buy or sell shares, ETFs/ETCs"
+      ]
+    },
+    "hlprotect": {
+      "url": "$hlprotection",
+      "terms": [
+        "Hargreaves Lansdown Asset Management Limited is authorised by the FCA to hold client money and client assets",
+        "The FSCS can award up to £85,000"
+      ]
+    },
+    "hltc": {
+      "url": "https://www.hl.co.uk/__data/assets/pdf_file/0015/37122/Online-Ts-and-Cs.pdf",
+      "terms": [
+        "HLAM is authorised and regulated by the FCA (reference number: 115248)",
+        "You must be aged 18 or over to invest",
+        "We offer a full range of services to UK residents",
+        "For these purposes you are deemed to be resident in a country if you have lived, or move with the intention of living, in that country for 12 months or more.",
+        "You are not permitted to hold or deal in Funds if you are, or become, a US Person (under Regulation S of the US Securities Act 1933).",
+        "This account must be a UK bank account in your name and controlled by you."
+      ]
+    },
+    "fscs": {
+      "url": "$fscsinvest",
+      "terms": [
+        "£85,000 per eligible person, per firm",
+        "poor investment performance"
+      ]
+    }
+  },
+  "funds": {
+    "GB00BMJJJF91": {
+      "kiid": "https://www.fundslibrary.co.uk/FundsLibrary.DataRetrieval//Documents.aspx?type=point_of_sale&id=21db7ab2-ae28-46df-a101-90d39d1e5a19&user=hl_website_documents",
+      "terms": [
+        "You can buy or sell holdings in this fund through a Stocks and Shares ISA , Lifetime ISA , SIPP or Fund and Share Account",
+        "Minimum investment: £100.00 Available in a direct debit plan: Yes Minimum direct debit value: £25.00",
+        "Net ongoing charge : 0.13%",
+        "FTSE All-World Index"
+      ]
+    },
+    "GB00B80QFR50": {
+      "kiid": "https://www.fundslibrary.co.uk/FundsLibrary.DataRetrieval//Documents.aspx?type=point_of_sale&id=5a6aee4f-6ae1-4239-a245-4c6b8ba95319&user=hl_website_documents",
+      "terms": [
+        "You can buy or sell holdings in this fund through a Stocks and Shares ISA , Lifetime ISA , SIPP or Fund and Share Account",
+        "Minimum investment: £100.00 Available in a direct debit plan: Yes Minimum direct debit value: £25.00",
+        "Net ongoing charge : 0.10%",
+        "FTSE 100 Index"
+      ]
+    },
+    "GB00BQS9P051": {
+      "kiid": "https://www.fundslibrary.co.uk/FundsLibrary.DataRetrieval//Documents.aspx?type=point_of_sale&id=c04c0b91-928e-48d8-8fdc-2194e7cca6c0&user=hl_website_documents",
+      "terms": [
+        "You can buy or sell holdings in this fund through a Stocks and Shares ISA , Lifetime ISA , SIPP or Fund and Share Account",
+        "Minimum investment: £100.00 Available in a direct debit plan: Yes Minimum direct debit value: £25.00",
+        "Net ongoing charge : 0.14%",
+        "Bloomberg Global Aggregate 500MM Index"
+      ]
+    },
+    "GB00BKGR3F07": {
+      "kiid": "https://www.fundslibrary.co.uk/FundsLibrary.DataRetrieval//Documents.aspx?type=point_of_sale&id=6a78a167-62db-4459-8876-4a5589028178&user=hl_website_documents",
+      "terms": [
+        "You can buy or sell holdings in this fund through a Stocks and Shares ISA , Lifetime ISA , SIPP or Fund and Share Account",
+        "Minimum investment: £100.00 Available in a direct debit plan: Yes Minimum direct debit value: £25.00",
+        "Net ongoing charge : 0.08%",
+        "Markit iBoxx Sterling Corporates 1-5 Index"
+      ]
+    }
+  },
+  "ca": {
+    "tdcom": {
+      "url": "$tdlist",
+      "terms": [
+        "TD Direct Investing is a division of TD Waterhouse Canada Inc."
+      ]
+    },
+    "tdcash": {
+      "url": "$tdcash",
+      "terms": [
+        "18 years old or the age of majority in your province / territory",
+        "TD Direct Investing non-registered cash account",
+        "Foreign Passport",
+        "Canadian Temporary Social Insurance Number (SIN)",
+        "Canadian work or study permit, with an expiry greater than 6 months from the date you apply",
+        "The account application cannot be completed online for temporary residents.",
+        "book an appointment at your nearest TD Canada Trust branch"
+      ]
+    },
+    "cirocomb": {
+      "url": "https://www.ciro.ca/office-investor/dealers-we-regulate?combine=Waterhouse",
+      "terms": [
+        "TD Waterhouse Canada Inc."
+      ]
+    },
+    "cipfmember": {
+      "url": "$cipfmembers",
+      "terms": [
+        "TD Waterhouse Canada Inc."
+      ]
+    },
+    "cipflim": {
+      "url": "$tdprotection",
+      "terms": [
+        "There is no requirement that you live in or be a citizen of Canada",
+        "The member firm has become insolvent",
+        "has failed to return or account for property",
+        "$1 million for all general accounts combined (such as cash accounts, margin accounts, TFSAs and FHSAs)",
+        "$1 million for all registered retirement accounts combined",
+        "$1 million for all registered education savings plans",
+        "180 days of the date of the member firm’s insolvency",
+        "Does CIPF guarantee the value of your investment?No."
+      ]
+    }
+  }
+}

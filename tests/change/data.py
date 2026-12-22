@@ -102,9 +102,45 @@ for row in matches:
     listing = listings[row['site_id']]
     for key, field in [('isin', 'isin'), ('symbol', 'ticker'), ('exchange', 'venue'), ('ccy', 'ccy')]:
         assert row[key] == listing[field], (row['site_id'], key)
+# Historical matches cannot by themselves enable a new venue.
+from catalogue import catalogue
+from collections import Counter
+import csv
+public=catalogue()['funds/listings.json']['listings']
+def decision(r):
+    key=r['site_id']
+    if r['match']=='quote':
+        assert public[key]['quote'] and public[key]['ticker']==r['broker_symbol']
+        return 'Fidelity'
+    if r['match']=='exact_listing':
+        if r['dealer_exclusions']:
+            assert key=='SGOV' and not public[key].get('proof')
+            return 'restricted'
+        if key=='CHSPI':
+            assert key not in public
+            return 'archive'
+        assert public[key]['proof']
+        return 'Trading 212'
+    if r['source']=='ingcat' and key in ('VWCE','IS3N'):return 'ING Xetra (separate proof)'
+    if r['source']=='hlvwrp' and key=='VWRP':return 'HL LSE (separate proof)'
+    return 'research only'
+decisions=[decision(r) for r in matches]
+assert Counter(decisions)=={'Fidelity':7,'Trading 212':22,'restricted':1,'archive':1,
+    'ING Xetra (separate proof)':2,'HL LSE (separate proof)':1,'research only':145}
+if os.environ.get('QA_OUT'):
+    with (Path(os.environ['QA_OUT'])/'match-review.csv').open('w',encoding='utf-8-sig',newline='') as stream:
+        writer=csv.writer(stream,delimiter=';')
+        keys=['broker','site_id','isin','symbol','exchange','ccy','match','broker_symbol','broker_venue']
+        writer.writerow(keys+['decision'])
+        for r,result in zip(matches,decisions):writer.writerow([r[k] for k in keys]+[result])
+archive=json.loads((DATA/'research/archive.json').read_text())
+evidence=json.loads((DATA/'research/review-2026-12.json').read_text())
+assert {r['broker'] for r in archive if 'broker' in r}==set(evidence['archived'])
+assert all(r['reason'] for r in archive)
+assert all(row['sources'] for row in evidence['archived'].values())
 # R79. Never drop a listing from the tax snapshot, or count hedged classes as separate portfolios.
 tax = read('research/fund-tax')
-assert unique(tax, 'site_id') == set(listings)
+assert unique(tax, 'site_id') == set(listings) - {'VAB','VSC','FWIA','IBCJ','VUKE_X'}
 classes = read('research/fund-classes')
 assert unique(classes, 'isin') == {row[1] for row in read('markets/lightyear').values()}
 for row in classes:

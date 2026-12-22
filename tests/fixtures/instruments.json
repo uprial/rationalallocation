@@ -518,5 +518,52 @@
   "snapshot": "a741bfc9151c7df3e19e093d341a214bc57ff7f331b25e74fd34d14671394e15",
   "quote": null,
   "catalogue": true
+ },
+ "VAB": {
+  "id": "CA92203E1016",
+  "code": "VAB",
+  "venue": "Toronto Stock Exchange",
+  "ccy": "CAD",
+  "source": "https://www.vanguard.ca/en/investor/products/products-group/etfs/VAB",
+  "snapshot": "ae62e1899dc14fd76399b036b91c67333195ae5ee9546d4f5a8159827cc2464c",
+  "quote": null,
+  "catalogue": false
+ },
+ "VSC": {
+  "id": "CA92203N1015",
+  "code": "VSC",
+  "venue": "Toronto Stock Exchange",
+  "ccy": "CAD",
+  "source": "https://www.vanguard.ca/en/investor/products/products-group/etfs/VSC",
+  "snapshot": "cc738f230dc32899a8b6d37d86a41b40a6224adb8ab12fea6c5228cf896ce452",
+  "quote": null,
+  "catalogue": false
+ },
+ "FWIA": {
+  "id": "IE000716YHJ7",
+  "code": "FWIA",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.justetf.com/en/etf-profile.html?isin=IE000716YHJ7",
+  "quote": null,
+  "catalogue": false
+ },
+ "IBCJ": {
+  "id": "IE00B4M7GH52",
+  "code": "IBCJ",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.justetf.com/en/etf-profile.html?isin=IE00B4M7GH52",
+  "quote": null,
+  "catalogue": false
+ },
+ "VUKE_X": {
+  "id": "IE00B810Q511",
+  "code": "VUKE",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.justetf.com/en/etf-profile.html?isin=IE00B810Q511",
+  "quote": null,
+  "catalogue": false
  }
 }

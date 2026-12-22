@@ -74,7 +74,7 @@
   if(!next())return view();
  }
  // Reproduce a mutual-only account with the actual result controls. No test hooks in the site.
- if(v.noETF&&get('#routes')){
+ if(v.exclude_funds&&get('#routes')){
   const k=v.country==='US'?'FID':'SWED';
   get('[data-only="'+k+'"]').click();
   for(let i=0;i<20;i++){
