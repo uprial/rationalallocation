@@ -22,10 +22,10 @@ function flow(){
 }
 const count=()=>flow().length;
 function labels(){
- d.titles=t(['Насколько устойчив ваш доход?','Где вы живёте и платите налоги?','Где будете тратить деньги?','Сколько остаётся каждый месяц?','Что у вас с жильём?','Для чего вы инвестируете?','Ваш опыт и горизонт','Что вы сделаете при падении?','Как вы обычно принимаете решения?','Какой разброс вам подходит?','Опыт и отношение к риску','Какой риск вам подходит?'],
- ['How stable is your income?','Where do you live and pay tax?','Where will you spend your money?','How much do you save each month?','What are your housing plans?','What are you investing for?','Experience and holding period','What would you do in a downturn?','How do you make decisions?','Which range would you choose?','Experience and attitude to risk','Which risk would you accept?']);
- d.intros=t(['Доход сейчас и в будущем, включая зарплату и пенсию.','Укажите все гражданства. Мы сами подберём доступные фонды и брокеров. Если подходящих нет, сразу скажем.','В этой валюте будут все суммы. Смена валюты очистит поля с суммами.','Из дохода после налогов вычтем расходы. Остаток пойдёт на ваши цели.','Учитываем жильё отдельно от денег, которые можно вложить в фонды.','Выберите одну цель для этого портфеля.','Vanguard · Долгосрочные вложения и опыт с ценными бумагами.','Vanguard · Если такое уже случалось, выберите своё фактическое действие.','Vanguard · Насколько вы согласны с каждым утверждением?','Vanguard · Возможный результат за год при вложении 10 000 долларов.','Schwab · Отдельная шкала знаний и готовности к риску.','Schwab · Примеры условные, будущая доходность неизвестна.'],
- ['Your current and future income, including salary and pension.','Include all citizenships. We match brokers and funds automatically and tell you immediately if none fit.','All amounts use this currency. Switching it clears entered amounts.','Spending is deducted from take-home pay.','We separate the home budget from investable funds.','Choose one goal for this portfolio.','Vanguard · Long-term investment plans and experience.','Vanguard · If this happened to you, use your actual response.','Vanguard · How strongly do you agree with each statement?','Vanguard · Hypothetical one-year outcomes on $10,000.','Schwab · Separate scales for knowledge and risk tolerance.','Schwab · These hypothetical outcomes are not forecasts.']);
+ d.titles=t(['Насколько устойчив ваш доход?','Страна и гражданство','Где будете тратить деньги?','Сколько остаётся каждый месяц?','Что у вас с жильём?','Для чего вы инвестируете?','Ваш опыт и горизонт','Что вы сделаете при падении?','Как вы обычно принимаете решения?','Какой разброс вам подходит?','Опыт и отношение к риску','Какой риск вам подходит?'],
+ ['How stable is your income?','Residence and citizenship','Where will you spend your money?','How much do you save each month?','What are your housing plans?','What are you investing for?','Experience and holding period','What would you do in a downturn?','How do you make decisions?','Which range would you choose?','Experience and attitude to risk','Which risk would you accept?']);
+ d.intros=t(['Доход сейчас и в будущем, включая зарплату и пенсию.','Укажите все гражданства. По этим данным подберём доступных брокеров и фонды.','В этой валюте будут все суммы. Смена валюты очистит поля с суммами.','Сначала выделим резерв, затем рассчитаем взнос в портфель.','Учитываем жильё отдельно от денег, которые можно вложить в фонды.','Выберите одну цель для этого портфеля.','Vanguard · Долгосрочные вложения и опыт с ценными бумагами.','Vanguard · Если такое уже случалось, выберите своё фактическое действие.','Vanguard · Насколько вы согласны с каждым утверждением?','Vanguard · Возможный результат за год при вложении 10 000 долларов.','Schwab · Отдельная шкала знаний и готовности к риску.','Schwab · Примеры условные, будущая доходность неизвестна.'],
+ ['Your current and future income, including salary and pension.','Include all citizenships so we can match eligible brokers and funds.','All amounts use this currency. Switching it clears entered amounts.','We set aside a reserve before calculating your contribution.','We separate the home budget from investable funds.','Choose one goal for this portfolio.','Vanguard · Long-term investment plans and experience.','Vanguard · If this happened to you, use your actual response.','Vanguard · How strongly do you agree with each statement?','Vanguard · Hypothetical one-year outcomes on $10,000.','Schwab · Separate scales for knowledge and risk tolerance.','Schwab · These hypothetical outcomes are not forecasts.']);
 }
 function riskFields(i){
  const level=t(['Полностью не согласен','Не согласен','Скорее согласен','Согласен','Полностью согласен'],['Strongly disagree','Disagree','Somewhat agree','Agree','Strongly agree']);
@@ -112,8 +112,8 @@ function fields(){
  const cash=(key,label,hint)=>numberField(key,label,hint);
  switch(step){
  case 0:return radios('income',t(['Очень устойчивый','Устойчивый','Скорее устойчивый','Нестабильный','Очень нестабильный'],['Very stable','Stable','Somewhat stable','Unstable','Very unstable']),[3,3,6,9,12].map(n=>t('Резерв на '+n+' мес.',n+' months of reserves')));
- case 1:return select('country',t('Налоговое резидентство','Tax residence'),optionsByCountry(true),pickCountry())+
- select('living',t('Страна проживания','Country of residence'),names,t('Та же страна','Same as tax residence'),true)+
+ case 1:return '<div class="countriesRow">'+select('country',t('Налоговое резидентство','Tax residence'),optionsByCountry(true),pickCountry())+
+ select('living',t('Страна проживания','Country of residence'),names,t('Та же страна','Same as tax residence'),true)+'</div>'+
  '<div id="citizens">'+citizensArea()+'</div><div id="permitBox">'+permitField()+'</div>'+
  check('us',t('Есть налоговый статус США, в том числе грин-карта','I have US tax status, including a green card'))+
  check('restricted',t('Мне ограничили покупку иностранных бумаг','I face restrictions on foreign securities'));
@@ -192,6 +192,10 @@ function previewHome(){
     financialRow(h.loan?t('Останется после ипотеки в месяц','Monthly savings after mortgage'):t('Откладываете в месяц','Monthly savings'),money(h.monthly)));
 }
 
+// The thin lines at the edges share a small vector path generator. No image download.
+const focusLines=`<svg class="wave" aria-hidden="true" focusable="false" viewBox="0 0 1480 530" preserveAspectRatio="none" stroke="currentColor" fill="none">${Array.from({length:28},(_,i)=>
+ `<path d="M-12 ${104+i*9.5} C175 ${48+i*14} 170 ${345+i*3} 380 ${376+i*6} S610 ${454+i*5} 800 ${461+i*6} T1180 ${351+i*7} C1280 ${320+i*6} 1330 ${8+i*12} 1520 ${44+i*9}"/>`).join('')}</svg>`;
+
 function render(focus=false,retainText=true){
  const drafts=!focus&&retainText?countryDrafts():new Map();
  closeCountry();
@@ -200,17 +204,18 @@ function render(focus=false,retainText=true){
  document.documentElement.lang=lang;
  document.title='Rational Allocation — '+t('подбор пассивного портфеля','passive portfolio planner');
  $('nav').ariaLabel=t('Меню','Menu');
- $('#nav').innerHTML=button('how',d.how,'wide')+button('method',d.method,'wide')+`<span class="divider"></span><div class="language">${icon('globe',18)}<select id="lang" aria-label="${t('Язык','Language')}"><option ${lang==='ru'?'selected':''}>RU</option><option ${lang==='en'?'selected':''}>EN</option></select>${icon('chevron-down',16)}</div>`+button('menu',icon('menu',24),'mobile');
- $('#nav .mobile').ariaLabel=t('Меню','Menu');
- $('#foot').innerHTML=`<span>${icon('shield-check',18)}${t('Ответы не сохраняются после перезагрузки','Reloading clears your answers')}</span><a class="brochure-link" href="brochure.html" target="_blank" rel="noopener noreferrer" hreflang="ru">${icon('book-open',18)}${t('Брошюра','Brochure (RU)')}</a><span>${t('Не является индивидуальной инвестиционной рекомендацией','For education only. This is not individual investment advice.')}</span>`;
+ $('#nav').innerHTML=`<div class="resources">
+  ${button('how',d.how,'nav-item')}${button('method',d.method,'nav-item')}
+  <a class="nav-item brochure-link" href="brochure.html" target="_blank" rel="noopener noreferrer" hreflang="ru">${icon('book-open',17)}${t('Брошюра','Brochure (RU)')}</a>
+ </div><div class="language">${icon('globe',18)}<select id="lang" aria-label="${t('Язык','Language')}"><option ${lang==='ru'?'selected':''}>RU</option><option ${lang==='en'?'selected':''}>EN</option></select>${icon('chevron-down',16)}</div>`;
+ $('#foot').innerHTML=`<span>${icon('shield-check',16)}${t('Ответы не сохраняются после перезагрузки','Reloading clears your answers')}</span><span>${t('Не является индивидуальной инвестиционной рекомендацией','For education only. This is not individual investment advice.')}</span>`;
  if(step===resultStep){main.innerHTML=resultPage(); if($('#plot'))drawChart()}
  else main.innerHTML=`<section class="quiz">
-  <aside class="art"><div><h1>${t('Ваш пассивный<br>портфель','Your passive<br>portfolio')}</h1>
-   <p>${t('Получите план покупок с суммами по фондам и брокерам с учётом бюджета на жильё.','Estimate your home budget and see which funds to buy with each broker.')}</p></div><div class="photocredit">${t('Тракай, Литва','Trakai, Lithuania')} · ${t('Курс Rial, слайд 360','Rial, slide 360')}</div></aside>
+  ${step===1?focusLines:''}
   <form class="question" novalidate>
    <div class="meta"><span>${t('Шаг','Step')} ${step+1} ${t('из','of')} ${count()}</span><span>${icon('clock-3',17)}${t('≈ 6 минут','≈ 6 minutes')}</span></div>
    <div class="progress" aria-hidden="true"></div>
-   <div class="questionHead"><h2 tabindex="-1" id="heading">${d.titles[step]}</h2><p id="intro">${d.intros[step]}</p></div>
+   <div class="questionHead"><h1 tabindex="-1" id="heading">${d.titles[step]}</h1><p id="intro">${d.intros[step]}</p></div>
    ${fields()}
    <div id="stop" role="alert" hidden></div>
    <div class="error" id="error" role="alert"></div>
@@ -220,7 +225,7 @@ function render(focus=false,retainText=true){
  setupCountries(drafts);updateCount();previewSavings();previewHome();refreshGate();
  if(focus){
   const h=$('#heading');h?.focus({preventScroll:true});
-  if(innerWidth<761&&step!==1&&step!==resultStep){
+  if(innerWidth<761&&step!==1&&step!==resultStep&&innerHeight<600){
     const y=$('.question').getBoundingClientRect().top+scrollY-8;
     window.scrollTo(0,Math.min(y,document.documentElement.scrollHeight-innerHeight));
   }else window.scrollTo(0,0);
@@ -443,7 +448,6 @@ document.addEventListener('click',e=>{
  switch(action){
  case 'more':{const drafts=countryDrafts();(a.citizens??=['']).push('');$('#citizens').innerHTML=citizensArea();setupCountries(drafts);refreshGate();$('#search-citizen'+(a.citizens.length-1)).focus();break}
  case 'auto':{const old=a.currency;a.manualCurrency=false;a.manualCountry=false;updateDefault();resetCurrency(old);render(false,false);break}
- case 'menu':modal(t('Меню','Menu'),button('how',d.how,'review')+button('method',d.method,'review'));break;
  case 'how':modal(d.how,`<h3>${t('Опишите одну цель','Choose one goal')}</h3><p>${t('Укажите накопления, доходы и расходы. Сначала выделим резерв и бюджет на квартиру, затем распределим остальное по счетам.','Enter total liquid savings, take-home pay and spending. We set aside a reserve and home budget before assigning funds to accounts.')}</p>
  <h3>${t('Сравните варианты','Compare options')}</h3><p>${t('Посмотрите доли акций, облигаций и денег и суммы покупок. Ответы можно менять. Результат можно скачать в PDF.','See an example split of stocks, bonds and cash and amounts per fund. Change answers to compare scenarios. Download your result as a PDF.')}</p><h3>${t('Без регистрации','No registration')}</h3><p>${t('Сайт считает всё в памяти этой вкладки. Ответы не отправляются на сервер и исчезнут после перезагрузки страницы.','Calculations run in this tab. The site does not send answers to a server. Reloading clears them.')}</p><p>${d.disclaimer}</p>${button('method',t('Методика и источники','Methodology and sources'),'link','book-open')}`);break;
  case 'method':modal(t('Методика и источники','Methodology and sources'),methodology());break;

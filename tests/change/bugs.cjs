@@ -9,8 +9,10 @@ const plan=opts=>build({...ref,...opts},when);
 const sum=(arr,key)=>arr.reduce((s,z)=>s+z[key],0);
 const checks=[];
 function test(name,fn){fn();checks.push(name)}
-test('Обложка из курса Rial и поиск вместо перебора списка',()=>{
- assert(file('index.html').includes('trakai.jpg'));assert(file('style.css').includes('url(trakai.jpg)'));
+test('Фокус без фото и поиск страны вместо перебора списка',()=>{
+ for(const name of ['index.html','app.js','style.css'])
+  assert.doesNotMatch(file(name),/trakai|Тракай|photocredit|\.(?:jpg|jpeg|png|webp|avif)\b/i,name);
+ assert(!fs.existsSync(path.join(__dirname,'../../dist/trakai.jpg')));
  const score=vm.runInNewContext(file('country.js')+'\ncountryScore');
  for(const [code,txt] of [['LT','Lietuva'],['LT','литв'],['RU','РФ'],['US','США'],['DE','герм'],['DE','deut'],['GB','uk'],['CZ','Česko'],['NZ','new zea']])assert(score({value:code,label:code},txt)>=0);
  assert.equal(score({value:'DE',label:'Germany'},'ZZZ'),-1);

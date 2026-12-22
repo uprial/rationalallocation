@@ -46,7 +46,7 @@ function setupCountries(drafts=new Map()){
   field.id='search-'+sel.name;field.setAttribute('role','combobox');
   field.setAttribute('aria-label',label.textContent);field.setAttribute('aria-expanded','false');
   field.setAttribute('aria-controls',id);field.setAttribute('aria-autocomplete','list');
-  field.placeholder=sel.required?t('Введите название или код страны','Type a country or code'):sel.options[0].text;
+  field.placeholder=sel.required?t('Название или код','Country or code'):sel.options[0].text;
   field.setAttribute('aria-required',String(sel.required));
   wrap.parentNode.htmlFor=field.id;
   sel.dataset.enhanced='1';sel.hidden=true;

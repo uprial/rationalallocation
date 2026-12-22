@@ -92,7 +92,7 @@ function stopped(plan){
  const restore=a.exclusions?.length||a.unavailable?.length;
  return `<section class="panel halted"><h1 id="heading" tabindex="-1">${t('Подбор остановлен','No available plan')}</h1><p role="alert">${stopMessage(plan.stop)}</p><div class="resultActions">${previousChoice?button('undoSelection',t('Отменить последнее исключение','Undo last exclusion'),'soft'):''}${restore?button('restore',t('Вернуть счета и фонды','Restore brokers and funds'),'primary'):''}${mainButton()}</div></section>`;
 }
-const palette={world:'#245fee',local:'#7497f8',bonds:'#0a9c92',cash:'#e5a02d'};
+const palette={world:'#1c54ee',local:'#89a3ff',bonds:'#1aa598',cash:'#efb347'};
 const namesFor=()=>({world:t('Акции мира','Global shares'),local:t('Акции страны расходов','Local shares'),bonds:t('Облигации','Bonds'),cash:t('Деньги в банке','Bank cash')});
 const placeName=(kind,m)=>kind==='local'?countryName(a.destination):namesFor()[kind];
 const financialRow=(key,value)=>`<div class="ledger"><span>${key}</span><b>${value}</b></div>`;
@@ -182,26 +182,35 @@ function resultPage(){
  currentChart=null;
  const plan=resultPlan=build(a);if(!plan.ready)return stopped(plan);
  previousChoice=null;
- const {b,h,m,r,ready}=plan;
+ const {b,h,m,ready}=plan;
  const title=t('Ваш портфель','Your portfolio');
  const tags=[countryName(a.country),countryName(a.destination),a.currency];
  return `<article class="result"><section class="summary panel">
  <div class="summaryHead"><div><p class="eyebrow">${t('План действий','Action plan')}</p><h1 id="heading" tabindex="-1">${title}</h1></div>${button('print',d.print,'soft','download')}</div>
  <p class="tags">${t('Резидентство · ','Residence · ')+tags[0]+'　 '+t('Расходы · ','Spending · ')+tags[1]+' · '+tags[2]}</p>
- <div class="dashboard"><div><h3>${t('Из накоплений','From savings')} · ${money(b.total)}</h3>${lines(bankRows(plan))}</div>
- ${ready?`<div class="split"><h3>${t('Целевые доли портфеля','Target holdings')}</h3>
- <div class="assetStack">${m.blocks.map(z=>`<i style="width:${z.weight}%;background:${palette[z.kind]}"></i>`).join('')}</div>
- ${m.blocks.map(z=>financialRow(dot(z.kind)+blockName(z,m)+' · '+percent(z.weight),mainAmount(m,z))).join('')}</div>`:''}</div>
- ${ready?`<div class="cashflow">${num(a.until)?(m.add?(t('Пополнять портфель на ','Contribute '))+money(m.add)+perMo():b.deficit?t('До начала выплат снимать по ','Until planned withdrawals draw ')+money(b.deficit)+perMo():t('Без ежемесячных пополнений','No monthly contributions')):t('Начать снятия сейчас','Start withdrawals now')}${h.planned&&h.loan?t(' после платежа по ипотеке',' after mortgage service'):''}</div>`:!h.active?'<p class="task">'+prepAction(b)+'</p>':''}
- ${ready?modelExplanation():''}
- <div class="resultActions">${mainButton()}</div></section>
+ <div class="dashboard">
+  <div class="amount"><span>${t('На финансовый портфель','Investable assets')}</span><b>${money(m.amount)}</b>
+  <div class="cashflow">${num(a.until)?(m.add?(t('Пополнять портфель на ','Contribute '))+money(m.add)+perMo():b.deficit?t('До начала выплат снимать по ','Until planned withdrawals draw ')+money(b.deficit)+perMo():t('Без ежемесячных пополнений','No monthly contributions')):t('Начать снятия сейчас','Start withdrawals now')}${h.planned&&h.loan?t(' после платежа по ипотеке',' after mortgage service'):''}</div></div>
+  <div class="split" role="group" aria-label="${t('Целевые доли портфеля','Target holdings')}">
+   ${m.blocks.map(z=>financialRow(dot(z.kind)+blockName(z,m)+' · '+percent(z.weight),mainAmount(m,z))).join('')}
+  </div>
+  <div class="assetStack" aria-hidden="true">${m.blocks.map(z=>`<i style="width:${z.weight}%;background:${palette[z.kind]}"></i>`).join('')}</div>
+ </div>
+ <div class="proofBar">
+  <details id="totalDetails"><summary>${t('Из накоплений','From savings')} · ${money(b.total)}
+   <span><span class="whenClosed">${t('Показать расчёт','Show breakdown')}</span><span class="whenOpen">${t('Свернуть','Collapse')}</span>${icon('chevron-down',16)}</span></summary>
+   ${lines(bankRows(plan))}
+  </details>
+  <div class="resultActions">${mainButton()}</div>
+ </div>
+ ${modelExplanation()}</section>
  ${h.active?homePanel(h):''}
  ${ready?routingView(m)+(plan.future?routingView(plan.future,true):'')+simulationPanel(m):''}
  <div class="resultActions bottom">${button('edit',d.edit,'soft','pencil')}${button('print',d.print,'primary','download')}</div></article>`;
 }
 
 const chartKeys=()=>t(['Слабый','Базовый','Сильный'],['Low','Base','High']);
-const chartColors=['#cf7920','#245fee','#008f88'];
+const chartColors=['#c96518','#1c54ee','#298ec1'];
 const chartValue=(v,unit=a.currency)=>money(Math.round(v),unit);
 const shortValue=v=>new Intl.NumberFormat(lang,{notation:'compact',maximumFractionDigits:1}).format(v);
 const rateView=v=>new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(v*100)+'%';

@@ -53,8 +53,11 @@ function run(){
   assert.throws(()=>checkMethod('<p>Before</p>'+html,lang));
   assert.throws(()=>checkMethod(html.replace(ref.methodology[lang],'[omitted]'),lang));
  });
- test('T0.3 Ссылка внизу анкеты',()=>{
-  assert.match(app,/\$\('#foot'\)\.innerHTML=.*href="brochure\.html".*Брошюра/);
+ test('T0.3 Все три ссылки в шапке анкеты',()=>{
+  const header=app.slice(app.indexOf("$('#nav').innerHTML"),app.indexOf("$('#foot').innerHTML"));
+  for(const key of ["button('how'","button('method'",'href="brochure.html"','Брошюра'])assert(header.includes(key),key);
+  assert.equal(app.split('href="brochure.html"').length,2);
+  assert.doesNotMatch(app,/button\('menu'/);
  });
  assert.deepEqual(failed,[],alert);
 }

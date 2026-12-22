@@ -32,7 +32,13 @@ def run(b,touch):
   else:f.press('Enter')
   assert val(k)==c,(q,val(k))
  assert p.locator('.progress span').count()==4
- assert 'trakai.jpg' in p.eval_on_selector('.art','el=>getComputedStyle(el).backgroundImage')
+ assert not p.locator('.art,.photocredit').count()
+ assert p.locator('.questionHead h1').is_visible()
+ assert p.locator('.question').evaluate('q=>Math.abs(q.getBoundingClientRect().left+q.offsetWidth/2-document.documentElement.clientWidth/2)<2')
+ assert p.locator('.question').evaluate('q=>q.offsetWidth<=650')
+ assert p.locator('.progress .current').count()==1
+ assert p.locator('#nav .brochure-link').is_visible()
+ assert p.locator('footer a.brochure-link').count()==0
 
  p.select_option('#lang','EN')
  pick('country','UK','GB');pick('country','Ukraine','UA')
@@ -88,6 +94,12 @@ def run(b,touch):
   sub()
  body=p.inner_text('.result');clean(body)
  assert '1055' in digits('.cashflow') and '96137' in digits('.dashboard')
+ assert p.locator('.dashboard .assetStack').is_visible()
+ assert p.locator('.dashboard .amount').is_visible()
+ assert p.locator('#nav .brochure-link').is_visible()
+ p.locator('#totalDetails > summary').click()
+ assert p.locator('#totalDetails .ledger').first.is_visible()
+ p.locator('#totalDetails > summary').click()
  assert 'VWCE' in body and 'EUNA' in body and p.locator('.account').count()==1
  assert p.locator('#scores tbody tr').count()==3
  # R13: rerouting must restore keyboard focus without a script error.

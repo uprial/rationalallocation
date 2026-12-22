@@ -20,7 +20,19 @@ def capture(pg,label):
  if out and engine=='chromium':
   pg.screenshot(path=out/('tier0-'+label+'.png'),full_page=True)
 def method(pg,lang,w):
- if pg.locator('#nav .mobile').is_visible():pg.locator('#nav .mobile').click()
+ links=pg.locator('#nav [data-act=how],#nav [data-act=method],#nav a.brochure-link')
+ assert links.count()==3
+ assert links.evaluate_all('''xs=>xs.every((e,i)=>{
+   const r=e.getBoundingClientRect();
+   return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth+0.5 &&
+     r.width>0 && r.height>=40 && getComputedStyle(e).visibility==='visible' &&
+     e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) &&
+     xs.every((n,j)=>i===j||r.right<=n.getBoundingClientRect().left+0.5||r.left>=n.getBoundingClientRect().right-0.5)
+ })'''),(w,lang,'navigation')
+ assert not pg.locator('footer .brochure-link,[data-act=menu]').count()
+ pg.locator('#nav [data-act=how]').click()
+ assert pg.locator('dialog[open] .modalBody').is_visible()
+ pg.locator('dialog[open] [data-act=close]').click()
  pg.locator('[data-act=method]:visible').first.click()
  body=pg.locator('dialog[open] .modalBody')
  lead=body.locator(':scope > :first-child')
@@ -71,15 +83,23 @@ def scenario(w,lang):
  ctx.on('weberror',lambda e:js.append(str(e.error)))
  pg=ctx.new_page();pg.goto(host)
  pg.select_option('#lang',lang.upper())
+ # The first question must show the full placeholder even at two-column breakpoints.
+ pg.evaluate('document.fonts.ready')
+ assert pg.locator('.question input[data-search]').evaluate_all('''inputs=>inputs.length>0&&inputs.every(x=>{
+  const style=getComputedStyle(x),ctx=document.createElement('canvas').getContext('2d');
+  ctx.font=[style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+  return ctx.measureText(x.placeholder).width<=x.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)+1;
+ })'''),(w,lang,'country placeholder clipped')
  pg.locator('#search-country').fill('LT');pg.locator('#search-country').press('Enter')
  assert pg.locator('[name=country]').input_value()=='LT'
  method(pg,lang,w)
  fit(pg,'main')
- link=pg.locator('footer a.brochure-link')
+ assert not pg.evaluate(r'''performance.getEntriesByType("resource").some(r=>/\.(?:jpg|jpeg|webp|png|avif)(?:$|[?#])/i.test(r.name))''')
+ link=pg.locator('#nav a.brochure-link')
  assert link.is_visible() and link.get_attribute('href')=='brochure.html'
  assert link.inner_text()==('Брошюра' if lang=='ru' else 'Brochure (RU)')
  assert link.get_attribute('target')=='_blank' and 'noopener' in link.get_attribute('rel')
- if w==390:capture(pg,'footer')
+ if w==390:capture(pg,'navigation')
  with ctx.expect_page() as popup:link.click()
  sheet=popup.value;sheet.wait_for_load_state('load')
  assert urlparse(sheet.url).path.rstrip('/') in ['/brochure','/brochure.html']
@@ -105,7 +125,7 @@ with sync_playwright() as pw:
   options['executable_path']=os.environ.get(engine.upper()) or shutil.which('chromium')
  if engine=='firefox' and os.environ.get('QA_FIREFOX'):options['executable_path']=os.environ['QA_FIREFOX']
  b=getattr(pw,'chromium' if engine in ['edge','chrome'] else engine).launch(**options)
- sizes=[(1280,'ru'),(320,'ru'),(390,'ru'),(768,'en'),(1440,'en')] if engine=='chromium' else [(390,'ru'),(1280,'ru'),(768,'en')]
+ sizes=[(1280,'ru'),(320,'en'),(320,'ru'),(390,'ru'),(521,'ru'),(768,'en'),(1440,'en')] if engine=='chromium' else [(320,'ru'),(390,'ru'),(1280,'ru'),(768,'en')]
  try:result=[scenario(w,l) for w,l in sizes]
  finally:b.close()
 if out:(out/('tier0-'+engine+'.json')).write_text(json.dumps(result))

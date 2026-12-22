@@ -61,7 +61,13 @@ class Inventory(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'style.css'):
                 inventory(folder)
             style.write_bytes(b'x')
-            self.assertEqual(len(inventory(folder)), 29)
+            # Keep the independent file list separate from the build allowlist.
+            expected = set('''index.html brochure.html style.css brochure.css brochure.js mark.svg
+                manrope.ttf OFL.txt unicode-license.txt lucide-license.txt jspdf-license.txt
+                icons.js geography.js logic.js content.js catalog.js accounts.js review.js
+                registry.js portfolio.js plan-view.js export.js country.js app.js fonts.js pdf-lib.js
+                rial-v020.png rial-v020p.png'''.split())
+            self.assertEqual({item.name for item in inventory(folder)}, expected)
             (folder / 'private.txt').touch()
             with self.assertRaisesRegex(ValueError, 'private.txt'):
                 inventory(folder)

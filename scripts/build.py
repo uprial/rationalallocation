@@ -20,7 +20,7 @@ OUTPUT = ROOT / 'dist'
 ENTRIES = json.loads((SRC / 'templates/entries.json').read_text(encoding='utf-8'))
 PUBLIC = set(ENTRIES['scripts']) | {
     'index.html', 'style.css', 'brochure.html', 'brochure.css', 'brochure.js',
-    'trakai.jpg', 'rial-v020.png', 'rial-v020p.png', 'mark.svg', 'manrope.ttf',
+    'rial-v020.png', 'rial-v020p.png', 'mark.svg', 'manrope.ttf',
     'OFL.txt', 'unicode-license.txt', 'lucide-license.txt', 'jspdf-license.txt',
     'fonts.js', 'pdf-lib.js',
 }
@@ -86,7 +86,7 @@ def assemble(target):
     }
     for folder in (SRC / 'ui', ASSETS / 'licenses', ASSETS / 'rial'):
         for path in folder.iterdir():
-            if path.suffix in {'.css', '.js', '.txt', '.png', '.jpg'}:
+            if path.name in PUBLIC:
                 files[path] = path.name
     for origin, name in files.items():
         shutil.copyfile(origin, target / name)
@@ -108,6 +108,13 @@ def build():
         stage = Path(folder)
         assemble(stage)
         extra = {p.name for p in OUTPUT.iterdir()} - {p.name for p in stage.iterdir()}
+        # Only retire outputs that exactly match the old bundled assets.
+        for name in extra.copy():
+            original = ASSETS / 'rial' / name
+            if (name == 'trakai.jpg' and original.is_file() and not (OUTPUT / name).is_symlink()
+                    and (OUTPUT / name).is_file() and (OUTPUT / name).read_bytes() == original.read_bytes()):
+                (OUTPUT / name).unlink()
+                extra.remove(name)
         if extra:
             raise RuntimeError(f'Unexpected files in dist/. Move them before building: {sorted(extra)}')
         for path in stage.iterdir():
