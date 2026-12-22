@@ -47,7 +47,7 @@ for(const country of codes){
 // Independent per-broker plans, alternative spending countries and explicit rejected orders.
 const regions=['DE','LT','US','AU','NZ','GB','CA','CY','PL','BE','AE','LV','EE'];
 for(const c of regions)for(const id of [c,'BY']){
- for(const destination of ['US','GB','FR','IT','PL','CH','DE','CA','LT']){
+ for(const destination of ['US','GB','FR','IT','PL','CH','DE','CA','LT','ES','AT','AU','GR','NL']){
   for(const until of [20,2])for(const currency of new Set([units[destination],units[c]])){
    const base=profile(c,id,{destination,currency,until,duration:until===2?0:30,permit:'permanent'});
    const x=accessFor(base);
@@ -58,7 +58,7 @@ for(const c of regions)for(const id of [c,'BY']){
      for(let i=0;i<funds.length;i++){
       const p=check({...v,unavailable});if(!p.ready)break;
       assert.deepEqual(p.m.accounts.map(a=>a.key),[k]);
-      const row=p.m.pieces.find(z=>z.broker&&(z.kind==='bonds')===bond);
+      const row=p.m.pieces.filter(z=>z.broker&&(z.kind==='bonds')===bond).at(bond?-1:0);
       if(!row)break;
       const pair=k+'-'+row.id;
       assert(!unavailable.includes(pair));unavailable=unavailable.concat(pair);

@@ -23,7 +23,7 @@ for(const v of [profile('LT','BY'),profile('US','US'),profile('DE'),profile('PL'
 }
 for(const code of ['US','LT']){
  const v=profile(code),pool=accessFor(v).candidates;
- const unavailable=pool.flatMap(k=>['VWCE','VWCE_AS','VWRA','VWRP','FWRA','SPYI','IS3N','VUAA','EXUS','VT','VTI','VXUS','BND','EUNA','AGGH','VAGF'].map(f=>k+'-'+f));
+ const unavailable=pool.flatMap(k=>['VWCE','VWCE_AS','VWRA','VWRP','FWRA','SPYI','IS3N','VUAA','EXUS','VT','VTI','VXUS','BND','EUNH','IBCA','IBGS','IBGS_AS','EUNA','AGGH','VAGF'].map(f=>k+'-'+f));
  const patch={...v,unavailable},p=build(patch);
  audit(patch,p,true);
  assert(p.m.pieces.filter(z=>z.broker).every(z=>z.fund.type==='mutual'));

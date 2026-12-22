@@ -140,7 +140,7 @@ assert all(r['reason'] for r in archive)
 assert all(row['sources'] for row in evidence['archived'].values())
 # R79. Never drop a listing from the tax snapshot, or count hedged classes as separate portfolios.
 tax = read('research/fund-tax')
-assert unique(tax, 'site_id') == set(listings) - {'VAB','VSC','FWIA','IBCJ','VUKE_X'}
+assert unique(tax, 'site_id') == set(listings) - set('X03G IS0L IS0M IS0P IFRB EUNH IGLT CBU7 CS1 GRE XB4A IAEX SXR2 SAUS'.split()) - {'VAB','VSC','FWIA','IBCJ','VUKE_X'}
 classes = read('research/fund-classes')
 assert unique(classes, 'isin') == {row[1] for row in read('markets/lightyear').values()}
 for row in classes:

@@ -158,7 +158,7 @@ function fields(){
   '<fieldset class="years"><legend>'+t('Сколько лет будете снимать деньги','How long will withdrawals last?')+'</legend>'+
   [30,45,60].map(n=>`<label class="choice"><input type="radio" name="duration" value="${n}" ${a.duration===n?'checked':''}><strong>${n} ${t('лет','years')}</strong></label>`).join('')+'</fieldset>'+
   cash('draw',t('Сколько снимать из портфеля в месяц','Monthly withdrawals from your portfolio'),'2 000')+
-  (a.housing===3&&housing(a).loan?info(t('Платёж по новой ипотеке добавим автоматически до конца её срока.','We add the new mortgage payment automatically until the loan ends.')):''):'');
+  (a.housing===3&&planHousing(a).loan?info(t('Платёж по новой ипотеке добавим автоматически до конца её срока.','We add the new mortgage payment automatically until the loan ends.')):''):'');
  default:return riskFields(step);
  }
 }
@@ -176,14 +176,17 @@ function previewSavings(){
 function previewHome(){
  const el=$('#homePreview');if(!el)return;
  if(validate(4)){el.textContent='';return}
- const b=budget(a),h=housing(a,b);
+ const b=budget(a),h=planHousing(a,b);
  if(h.owned){
   el.innerHTML=financialRow(t('Стоимость жилья за вычетом ипотеки','Home equity'),money(h.equity))+
-   financialRow(t('Чистый капитал вместе с жильём','Net worth including your home'),money(h.netAssets));
+   financialRow(t('Чистый капитал вместе с жильём','Net worth including your home'),money(h.netAssets))+
+   (h.over?financialRow(t('До доли жилья 20% нужно накопить ещё','Further savings to reach 20% home equity'),money(h.over)):'');
   return;
  }
  if(!Number.isFinite(h.max))return;
- el.innerHTML=financialRow(t('Предел цены по бюджету','Budget ceiling'),money(h.max))+
+ el.innerHTML=financialRow(t('Предел цены при доле жилья до 20%','Price ceiling at up to 20% home equity'),money(h.max))+
+  (h.limited?financialRow(t('Расчёт для покупки за','Revised purchase budget'),money(h.price)):'')+
+  (h.loan?financialRow(t('Первоначальный взнос','Down payment'),money(h.down)):'')+
   (h.planned?financialRow(t('Расходы на сделку','Closing costs'),money(h.fees)):'')+
   (h.loan?financialRow(t('Платёж в месяц','Monthly payment'),money(h.payment)):'')+
   (h.equityShare!=null?financialRow(t('Доля жилья в чистом капитале','Home equity share of net worth'),percent(h.equityShare)):'')+
@@ -419,8 +422,9 @@ function methodology(){
  '<h3>Vanguard + Charles Schwab</h3><p>'+ext(evidence.vquest,'Vanguard Investor Questionnaire')+' · '+ext(evidence.schwab,'Schwab Investor Profile Questionnaire')+'</p>'+
  '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет с равными весами. Одинаковые сроки спрашиваем один раз. При коротком горизонте Schwab завершает оценку после двух вопросов. В примере Schwab про падение на 25% мы заменили акцию на индексный фонд. Баллы за ответы сохранены.','Stocks, bonds and cash are the equal-weight average of the two questionnaires. Timing is entered once. Schwab stops after two answers for very short horizons. The 25% decline example uses a global equity index fund in place of a single stock. Its scoring is unchanged.')+'</p>'+
  '<h3>'+t('Брокеры и фонды','Brokers and funds')+'</h3><p>'+ext(accountBook.source,'IR')+' · '+ext(evidence.rial,'Rial')+' · '+ext(register.d.sipcdb,'SIPC')+' · '+ext(register.d.icf,'EU')+' · '+ext(register.d.fscsinvest,'FSCS')+' · '+ext(register.d.cipfmembers,'CIPF')+'</p>'+
- '<p>'+t('Страна расходов и примеры Rial определяют состав внутри класса активов. Сначала подбираем ETF, затем доступные обычные фонды. Для выбранных бумаг сначала используем приоритеты таблицы IR. Затем избегаем известных пересечений по хранению и смотрим, какую долю портфеля можно купить у брокера. Если портфель нельзя собрать полностью, подбор останавливается. Участие в системе компенсации относится к конкретному юридическому лицу. Защита действует при невозврате активов в пределах правил системы и не покрывает рыночные потери.','Spending country and Rial examples inform fund choice within a class. ETFs take priority, followed by eligible mutual funds. For eligible trades we follow the IR list, then avoid known custody overlaps and favour greater coverage of the portfolio. An incomplete portfolio stops the process. Protection applies to the named entity, subject to scheme rules on missing assets. It excludes market losses.')+'</p>'+
- '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. Жильё учитывается отдельно. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Для стресс-сценария повышаем ставку на 2 п. п., в Норвегии на 3 п. п. Минимальная расчётная ставка в Канаде 5,25%, в Эстонии и Литве 6%, в Норвегии 7%.','The reserve is 3 to 12 months of expenses. Housing is separate. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments. We raise the rate by 2 percentage points for the stress test, or 3 points in Norway. The minimum stress rate is 5.25% in Canada, 6% in Estonia and Lithuania, and 7% in Norway.')+'</p>'+
+ '<p>'+t('Страна расходов и примеры Rial определяют состав внутри класса активов. В акциях ориентир — 80% мира и 20% страны расходов, если там нет своего жилья. Для долгосрочных облигаций — поровну мировой фонд и госбумаги в валюте расходов, когда обе части доступны. Приоритет у ETF, затем у индексных фондов. Активный фонд допустим только для облигаций, когда нет подходящего индексного варианта. Для выбранных бумаг сначала используем приоритеты таблицы IR. Затем избегаем известных пересечений по хранению и смотрим, какую долю портфеля можно купить у брокера. Если портфель нельзя собрать полностью, подбор останавливается. Участие в системе компенсации относится к конкретному юридическому лицу. Защита действует при невозврате активов в пределах правил системы и не покрывает рыночные потери.','Spending country and Rial examples inform fund choice within a class. Long-term targets are 80% global and 20% local within equities without a local home, and half global and half spending-currency government bonds where both are available. ETFs come first, then index mutual funds. Active funds are a last resort for bonds only. For eligible trades we follow the IR list, then avoid known custody overlaps and favour greater coverage of the portfolio. An incomplete portfolio stops the process. Protection applies to the named entity, subject to scheme rules on missing assets. It excludes market losses.')+'</p>'+
+ '<p>'+t('Раз в год сокращаем срок до цели на год и заново усредняем ответы Vanguard и Schwab. После начала снятий сохраняем доли. Ориентир по числу счетов зависит от капитала в годах расходов. До 5 лет — один, от 5 — два, от 12 — три, от 20 — четыре. От 25 лет — по два в США, Европе и стране расходов без повтора регионов. Учитываем только доступные счета.','Each year we shorten the time to the goal and average Vanguard and Schwab again. Targets stay fixed during withdrawals. The account target rises from one to two, three and four at 5, 12 and 20 years of expenses. From 25 years, target two in each distinct region of the US, Europe and the spending country, subject to eligibility.')+'</p>'+
+ '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. При покупке доля жилья за вычетом ипотеки ограничена 20% чистого капитала после расходов на сделку. В расчёт входит собственное жильё. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Для стресс-сценария повышаем ставку на 2 п. п., в Норвегии на 3 п. п. Минимальная расчётная ставка в Канаде 5,25%, в Эстонии и Литве 6%, в Норвегии 7%.','The reserve is 3 to 12 months of expenses. Home equity after purchase is limited to 20% of net worth after closing costs. This includes owner-occupied homes. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments. We raise the rate by 2 percentage points for the stress test, or 3 points in Norway. The minimum stress rate is 5.25% in Canada, 6% in Estonia and Lithuania, and 7% in Norway.')+'</p>'+
  '</details><p class="fineprint">'+t('Ответы остаются в этой вкладке и исчезнут после перезагрузки.','Answers stay in this tab and disappear on reload.')+'</p>';
 
 }

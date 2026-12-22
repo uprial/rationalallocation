@@ -121,13 +121,19 @@ function makePlan(){
    s.points.slice(1).forEach((v,i)=>p.line(x(i),pos(s.points[i]),x(i+1),pos(v)));
   });
   p.setLineWidth(.65);y=base+40;
-  row(t('Годовая доходность','Annual return'),purchase?t('К покупке','At purchase'):t('К цели  /  В конце','At goal  /  Final'));
+  row(t('Начальные ставки до расходов','Initial gross rates'),purchase?t('К покупке','At purchase'):t('К цели  /  В конце','At goal  /  Final'));
   paths.forEach((s,i)=>{
    lineText(scenarioLabel(s,i),left,y,10,true,chartColors[i]);
    lineText(purchase?money(wholeAvailable(s.points[end])):chartValue(s.points[years])+'  /  '+chartValue(s.points[end]),553,y,10,true,ink,'right');y+=19;
   });
   for(const msg of currentChart.notices)para(msg,10,true,ink);
   para(chartDisclaimer(),10);
+  const net=netSummary(currentChart);
+  title(net.fee);row(net.periods[0],net.periods.slice(1).join('  /  '));
+  for(const [label,one,all] of net.costsRows)row(label,one+'  /  '+all);
+  for(const note of net.notes)para(note,9.5);
+  title(net.title);para(net.hint,10);
+  for(const [label,...weights] of net.schedule)row(label,riskText(weights));
  }
  return p;
 }

@@ -84,10 +84,133 @@
     }
   },
   "orders": {
+    "AT": {
+      "RU": {
+        "T212": {
+          "EUNA": 4.5,
+          "EUNH": 4,
+          "XB4A": 8,
+          "VWCE": 32
+        },
+        "IB": {
+          "EUNA": 4,
+          "EUNH": 5,
+          "XB4A": 8,
+          "VWCE": 32
+        }
+      }
+    },
+    "BE": {
+      "RU": {
+        "IB": {
+          "EUNA": 8.5,
+          "EUNH": 9,
+          "VWCE": 31
+        },
+        "LY": {
+          "VWCE": 49
+        }
+      }
+    },
+    "BG": {
+      "RU": {
+        "T212": {
+          "EUNA": 4.5,
+          "EUNH": 4,
+          "VWCE": 40
+        },
+        "IB": {
+          "EUNA": 4,
+          "EUNH": 5,
+          "VWCE": 40
+        }
+      }
+    },
+    "HR": "BG",
+    "CY": "BG",
+    "EE": "BG",
+    "FI": "BG",
+    "FR": {
+      "RU": {
+        "T212": {
+          "EUNA": 4.5,
+          "IFRB": 4,
+          "CAC": 8,
+          "VWCE": 32
+        },
+        "IB": {
+          "EUNA": 4,
+          "IFRB": 5,
+          "CAC": 8,
+          "VWCE": 32
+        }
+      }
+    },
+    "DE": {
+      "RU": {
+        "IB": {
+          "X03G": 9,
+          "EXS1": 8,
+          "VWCE": 32
+        },
+        "ING": {
+          "EUNA": 8.5,
+          "EXS1": 8,
+          "VWCE": 32
+        }
+      },
+      "BY": {
+        "ING": {
+          "EUNA": 8.5,
+          "EXS1": 8,
+          "VWCE": 32
+        },
+        "T212": {
+          "X03G": 9,
+          "EXS1": 8,
+          "VWCE": 32
+        }
+      }
+    },
+    "GR": {
+      "RU": {
+        "T212": {
+          "EUNA": 4.5,
+          "EUNH": 4,
+          "GRE": 8,
+          "VWCE": 32
+        },
+        "IB": {
+          "EUNA": 4,
+          "EUNH": 5,
+          "GRE": 8,
+          "VWCE": 32
+        }
+      }
+    },
+    "IE": "BG",
+    "IT": {
+      "RU": {
+        "T212": {
+          "EUNA": 4.5,
+          "IS0M": 4,
+          "IMIB": 8,
+          "VWCE": 32
+        },
+        "IB": {
+          "EUNA": 4,
+          "IS0M": 5,
+          "IMIB": 8,
+          "VWCE": 32
+        }
+      }
+    },
+    "LV": "BG",
     "LT": {
       "RU": {
         "IB": {
-          "EUNA": 17.5,
+          "EUNA": 8.5,
+          "EUNH": 9,
           "VWCE": 31
         },
         "LY": {
@@ -96,7 +219,8 @@
       },
       "BY": {
         "T212": {
-          "EUNA": 17.5,
+          "EUNA": 8.5,
+          "EUNH": 9,
           "VWCE": 31
         },
         "LY": {
@@ -104,20 +228,38 @@
         }
       }
     },
-    "BE": {
+    "LU": "BG",
+    "MT": "BG",
+    "NL": {
       "RU": {
-        "IB": {
-          "EUNA": 17.5,
-          "VWCE": 31
+        "T212": {
+          "EUNA": 4.5,
+          "EUNH": 4,
+          "IAEX": 8,
+          "VWCE": 32
         },
-        "LY": {
-          "VWCE": 49
+        "IB": {
+          "EUNA": 4,
+          "EUNH": 5,
+          "IAEX": 8,
+          "VWCE": 32
         }
-      },
-      "BY": {
-        "LY": {
-          "VWCE": 80,
-          "VAGF": 17.5
+      }
+    },
+    "PT": "BG",
+    "SK": "BG",
+    "SI": "BG",
+    "ES": {
+      "RU": {
+        "T212": {
+          "IS0P": 9,
+          "CS1": 8,
+          "VWCE": 32
+        },
+        "IB": {
+          "EUNA": 8.5,
+          "CS1": 8,
+          "VWCE": 32
         }
       }
     }
@@ -125,50 +267,88 @@
   "weights": {
     "defaultEU": {
       "VWCE": 80,
+      "EUNA": 8.5,
+      "EUNH": 9
+    },
+    "AT": {
+      "VWCE": 64,
+      "XB4A": 16,
+      "EUNA": 8.5,
+      "EUNH": 9
+    },
+    "BE": {
+      "VWCE": 80,
+      "VAGF": 8.5,
+      "IBGS": 9
+    },
+    "CZ": {
+      "VWCE": 80,
       "EUNA": 17.5
+    },
+    "DK": "CZ",
+    "FR": {
+      "VWCE": 64,
+      "CAC": 16,
+      "EUNA": 8.5,
+      "IFRB": 9
     },
     "DE": {
       "VWCE": 64,
       "EXS1": 16,
-      "EUNA": 17.5
+      "EUNA": 8.5,
+      "X03G": 9
     },
-    "FR": {
+    "GR": {
       "VWCE": 64,
-      "CAC": 16,
-      "EUNA": 17.5
+      "GRE": 16,
+      "EUNA": 8.5,
+      "EUNH": 9
     },
+    "HU": "CZ",
     "IT": {
       "VWCE": 64,
       "IMIB": 16,
-      "EUNA": 17.5
+      "EUNA": 8.5,
+      "IS0M": 9
+    },
+    "NL": {
+      "VWCE": 64,
+      "IAEX": 16,
+      "EUNA": 8.5,
+      "EUNH": 9
     },
     "PL": {
       "VWCE": 64,
       "SPOL": 16,
       "EUNA": 17.5
     },
-    "NZ": {
-      "VT": 80,
-      "BND": 17.5
+    "RO": "CZ",
+    "ES": {
+      "VWCE": 64,
+      "CS1": 16,
+      "EUNA": 8.5,
+      "IS0P": 9
     },
+    "SE": "CZ",
     "AU": {
       "VT": 80,
       "BND": 17.5
+    },
+    "CA": {
+      "VXC": 64,
+      "VCN": 16,
+      "VAB": 17.5
+    },
+    "NZ": "AU",
+    "GB": {
+      "HLAW": 64,
+      "HLFT": 16,
+      "HLAG": 17.5
     },
     "US": {
       "VTI": 56,
       "VXUS": 24,
       "BND": 17.5
-    },
-    "CA": {
-      "VCN": 16,
-      "VXC": 64,
-      "VAB": 17.5
-    },
-    "GB": {
-      "HLAW": 64,
-      "HLFT": 16,
-      "HLAG": 17.5
     }
   }
 }

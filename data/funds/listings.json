@@ -42,7 +42,21 @@
     "VGE": "Vanguard FTSE Emerging Markets Shares",
     "FWRA": "Invesco FTSE All-World UCITS",
     "VAB": "Vanguard Canadian Aggregate Bond Index ETF",
-    "VSC": "Vanguard Canadian Short-Term Corporate Bond Index ETF"
+    "VSC": "Vanguard Canadian Short-Term Corporate Bond Index ETF",
+    "IS0L": "iShares Germany Govt Bond (Dist)",
+    "IS0M": "iShares Italy Govt Bond (Dist)",
+    "IS0P": "iShares Spain Govt Bond (Dist)",
+    "IFRB": "iShares France Govt Bond (Dist)",
+    "EUNH": "iShares Core EUR Govt Bond (Dist)",
+    "IGLT": "iShares Core UK Gilts (Dist)",
+    "CBU7": "iShares USD Treasury Bond 3-7yr (Acc)",
+    "CS1": "Amundi IBEX 35 (Acc)",
+    "GRE": "Amundi MSCI Greece (Dist)",
+    "XB4A": "Xtrackers ATX (Acc)",
+    "IAEX": "iShares AEX (Dist)",
+    "SXR2": "iShares MSCI Canada (Acc)",
+    "SAUS": "iShares MSCI Australia (Acc)",
+    "X03G": "Xtrackers II Germany Government Bond (Acc)"
   },
   "classes": {
     "IE00BK5BQT80": {
@@ -249,6 +263,62 @@
     "CA92203N1015": {
       "fund": "VSC",
       "src": "vsc"
+    },
+    "IE00B5V94313": {
+      "fund": "IS0L",
+      "src": "issuerIS0L"
+    },
+    "IE00B7LW6Y90": {
+      "fund": "IS0M",
+      "src": "issuerIS0M"
+    },
+    "IE00B428Z604": {
+      "fund": "IS0P",
+      "src": "issuerIS0P"
+    },
+    "IE00B7LGZ558": {
+      "fund": "IFRB",
+      "src": "issuerIFRB"
+    },
+    "IE00B4WXJJ64": {
+      "fund": "EUNH",
+      "src": "issuerEUNH"
+    },
+    "IE00B1FZSB30": {
+      "fund": "IGLT",
+      "src": "issuerIGLT"
+    },
+    "IE00B3VWN393": {
+      "fund": "CBU7",
+      "src": "issuerCBU7"
+    },
+    "FR0010655746": {
+      "fund": "CS1",
+      "src": "issuerCS1"
+    },
+    "FR0010405431": {
+      "fund": "GRE",
+      "src": "issuerGRE"
+    },
+    "LU0659579063": {
+      "fund": "XB4A",
+      "src": "issuerXB4A"
+    },
+    "IE00B0M62Y33": {
+      "fund": "IAEX",
+      "src": "issuerIAEX"
+    },
+    "IE00B52SF786": {
+      "fund": "SXR2",
+      "src": "issuerSXR2"
+    },
+    "IE00B5377D42": {
+      "fund": "SAUS",
+      "src": "issuerSAUS"
+    },
+    "LU0643975161": {
+      "fund": "X03G",
+      "src": "issuerX03G"
     }
   },
   "listings": {
@@ -658,6 +728,104 @@
       "venue": "Deutsche Börse Xetra",
       "ccy": "EUR",
       "proof": ""
+    },
+    "IS0L": {
+      "isin": "IE00B5V94313",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": "cardIS0L",
+      "ticker": "IS0L"
+    },
+    "IS0M": {
+      "isin": "IE00B7LW6Y90",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": "cardIS0M",
+      "ticker": "IS0M"
+    },
+    "IS0P": {
+      "isin": "IE00B428Z604",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": "cardIS0P",
+      "ticker": "IS0P"
+    },
+    "IFRB": {
+      "isin": "IE00B7LGZ558",
+      "venue": "Euronext Amsterdam",
+      "ccy": "EUR",
+      "proof": "cardIFRB",
+      "ticker": "IFRB"
+    },
+    "EUNH": {
+      "isin": "IE00B4WXJJ64",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": "cardEUNH",
+      "ticker": "EUNH"
+    },
+    "IGLT": {
+      "isin": "IE00B1FZSB30",
+      "venue": "London Stock Exchange",
+      "ccy": "GBP",
+      "proof": "cardIGLT",
+      "ticker": "IGLT"
+    },
+    "CBU7": {
+      "isin": "IE00B3VWN393",
+      "venue": "London Stock Exchange",
+      "ccy": "USD",
+      "proof": "cardCBU7",
+      "ticker": "CBU7"
+    },
+    "CS1": {
+      "isin": "FR0010655746",
+      "venue": "Euronext Paris",
+      "ccy": "EUR",
+      "proof": "cardCS1",
+      "ticker": "CS1"
+    },
+    "GRE": {
+      "isin": "FR0010405431",
+      "venue": "Euronext Paris",
+      "ccy": "EUR",
+      "proof": "cardGRE",
+      "ticker": "GRE"
+    },
+    "XB4A": {
+      "isin": "LU0659579063",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": "cardXB4A",
+      "ticker": "XB4A"
+    },
+    "IAEX": {
+      "isin": "IE00B0M62Y33",
+      "venue": "Euronext Amsterdam",
+      "ccy": "EUR",
+      "proof": "cardIAEX",
+      "ticker": "IAEX"
+    },
+    "SXR2": {
+      "isin": "IE00B52SF786",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": "cardSXR2",
+      "ticker": "SXR2"
+    },
+    "SAUS": {
+      "isin": "IE00B5377D42",
+      "venue": "Borsa Italiana",
+      "ccy": "EUR",
+      "proof": "cardSAUS",
+      "ticker": "SAUS"
+    },
+    "X03G": {
+      "isin": "LU0643975161",
+      "venue": "Deutsche Börse Xetra",
+      "ccy": "EUR",
+      "proof": "cardX03G",
+      "ticker": "X03G"
     }
   }
 }

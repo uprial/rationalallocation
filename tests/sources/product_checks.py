@@ -39,7 +39,7 @@ def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes):
         'NYSE Arca':['ARCA'],'Nasdaq':['NASDAQ'],'NYSE':['NYSE'],'Toronto Stock Exchange':['TSE'],
         'ASX':['ASX'],'Euronext Amsterdam':['AEB']}
  rows=json.loads(raw['ibcontracts'])['secdef']
- assert len(rows)==len(set(r['conid'] for r in contracts.values()))==40
+ assert len(rows)==len(set(r['conid'] for r in contracts.values()))==52
  products=set()
  for key,q in requests.items():
   for r in json.loads(raw[key])['products']:

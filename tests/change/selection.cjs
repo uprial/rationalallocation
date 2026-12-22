@@ -35,9 +35,11 @@ for(const [country,citizen,allowed] of [['LT','RU',['SWED','IB','T212']],['LT','
    assert(!options.length&&!allowed.includes('SWED'));log.stopped++;continue;
   }
   const m=p.m;
-  const b=m.blocks.find(b=>b.weight===weight);
+  const b=m.blocks.find(b=>options.includes(b.id));
+  const split=!stock&&m.blocks.some(z=>z.anchor)&&b;
+  const expected=split?8.5:weight;
   if(options.length){
-   assert(b&&b.value===weight*1000&&b.add===weight*20);
+   assert(b&&b.weight===expected&&b.value===expected*1000&&b.add===expected*20);
    const best=Math.min(...options.map(distance));
    assert.equal(distance(b.id),best,country+citizen+' '+mask+' '+b.id);
    assert.deepEqual(b.options,eligible(b.id));
@@ -45,6 +47,7 @@ for(const [country,citizen,allowed] of [['LT','RU',['SWED','IB','T212']],['LT','
   }else{
    const parts=m.blocks.filter(z=>z.kind===(stock?'world':'bonds'));
    if(parts.every(z=>z.fund.type==='mutual'))log.mutual++;
+   else if(!stock){assert(parts.every(z=>z.anchor));log.grouped++}
    else{assert.deepEqual(parts.map(z=>z.id),['VUAA','EXUS','IS3N']);log.grouped++}
   }
  }

@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
-const {allocate,budget,defaultsFor,passports,cashFlow}=require('../../dist/logic.js');
+const {housing,allocate,budget,defaultsFor,passports,cashFlow}=require('../../dist/logic.js');
 const {build,project}=require('./plans.cjs');
 const file=f=>fs.readFileSync(path.join(__dirname,'../../dist/',f),'utf8');
 const when=new Date(2026,11,21);
@@ -24,15 +24,17 @@ test('Дубли гражданств и их порядок не дают ли�
 test('Один бюджет и один ипотечный платёж',()=>{
  assert.deepEqual(cashFlow(ref),{net:4300,expense:2000,balance:2300,surplus:2300,deficit:0});
  const {b,h,m}=plan({});
- assert.deepEqual([h.loan,h.payment,h.stressPay,h.fees,b.reserve,h.liquid,m.add],[212937,1245,1505,20800,6000,96137,1055]);
- assert.equal(sum(m.pieces,'add'),1055);
+ assert.deepEqual([h.loan,h.payment,h.stressPay,h.fees,b.reserve,h.liquid,m.add],[172768,1010,1222,14038,6000,166770,1290]);
+ const raw=housing(ref);
+ assert.deepEqual([raw.loan,raw.payment,raw.stressPay,raw.fees,b.reserve,raw.liquid,raw.monthly],[212937,1245,1505,20800,6000,96137,1055]);
+ assert.equal(sum(m.pieces,'add'),1290);
  const next=plan({existing:200});
  assert.equal(next.b.surplus,2300);assert.equal(next.h.cap,1305);assert.equal(next.m.add,2300-next.h.payment);
  assert.equal(plan({housing:0}).m.add,2300);
 });
 test('Смена страны и поправка собственных расходов на сделку',()=>{
  assert.deepEqual(['DE','LT','GB','CA','NZ','US','FR'].map(k=>defaultsFor(k)[1]),[6.5,1,3,2,1,3,7]);
- assert.equal(plan({cost:0}).h.fees,0);assert.equal(plan({cost:'1,5'}).h.fees,4800);
+ assert.equal(plan({cost:0}).h.fees,0);assert.equal(housing({...ref,cost:'1,5'}).fees,4800);
  assert.equal(plan({housing:2,price:150000}).h.monthly,2300);
 });
 test('Дефицит до даты снятий уменьшает капитал один раз',()=>{
@@ -41,9 +43,10 @@ test('Дефицит до даты снятий уменьшает капита�
  assert.equal(p.m.add,0);assert.equal(p.b.deficit,300);
 
  let balance=224000;
- const growth=(1+(p.r.stocks*.04+p.r.bonds*.01)/100)**(1/12);
+
  for(let i=1;i<=120;i++){
-  balance=balance*growth-300;
+  const r=allocate({...v,until:Math.max(0,v.until-Math.floor((i-1)/12))});
+  balance=balance*(1+(r.stocks*.04+r.bonds*.01)/100)**(1/12)-300-sim.paths[1].debits[i-1];
   if(i%12===0)assert(Math.abs(sim.paths[1].points[i/12]-balance)<.00001);
  }
 });

@@ -68,12 +68,12 @@ for(const c of ['US','DE']){
  const companies={};
  for(const k of stocks)for(const [stock,weight] of Object.entries(sheets[k].equities))companies[stock]=(companies[stock]||0)+weight*w[k]/100;
  const item={c,date:x.asof,w:chosen,byCurrency,byISIN,reference:{weights:w,usa,tech,companies,both,overlap}};
- assert.equal(Object.keys(byISIN).length,3);assert.equal(byCurrency[c==='US'?'USD':'EUR'],97.5);
+ assert.equal(Object.keys(byISIN).length,c==='DE'?4:3);assert.equal(byCurrency[c==='US'?'USD':'EUR'],97.5);
  if(c==='US'){
   assert.deepEqual(w,{VT:64,VTI:16,BND:17.5});assert.equal(both.length,9);assert.equal(usa.toFixed(2),'55.94');assert(Math.abs(tech-28.784)<1e-8);
   assert.equal(companies.Nvidia.toFixed(3),'4.080');assert(Math.abs(usa-chosen.VTI)<.25);
  }else{
-  assert.deepEqual(w,{VWCE:64,EXS1:16,EUNA:17.5});assert.equal(usa.toFixed(2),'40.26');
+  assert.deepEqual(w,{VWCE:64,EXS1:16,EUNA:8.5,X03G:9});assert.equal(usa.toFixed(2),'40.26');
   assert.equal(companies.SAP.toFixed(4),'1.7776');
  }
  exposures.push(item);

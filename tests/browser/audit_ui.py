@@ -200,9 +200,9 @@ def goal_rounding():
  total=number(pg.locator('#purchasePlan b').nth(1))
  chart=number(pg.locator('#chartFigures b').nth(1))
  parts=sum(map(number,pg.locator('#assetYear .baseParts b').all()))
- assert total==chart==parts==230045,(total,chart,parts)
+ assert total==chart==parts==225334,(total,chart,parts)
  assert number(pg.locator('#purchasePlan b').nth(2))==300000-total
- assert number(pg.locator('#purchasePlan b').nth(3))==1102
+ assert number(pg.locator('#purchasePlan b').nth(3))==1197
 def manual_restore():
  # R88. Undo the unusable order without discarding earlier broker choices.
  setup(profile('LT','LT'))

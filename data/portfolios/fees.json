@@ -1,0 +1,802 @@
+{
+  "date": "2026-12-22",
+  "fx": {
+    "source": "$registers.costExchange",
+    "period": "2026-12",
+    "base": "EUR",
+    "rates": {
+      "AED": 4.02855,
+      "AFN": 73.46,
+      "ALL": 89.795,
+      "AMD": 394.5,
+      "AOA": 1008.82,
+      "ARS": 1754.48963,
+      "AUD": 1.6431,
+      "AWG": 1.98322,
+      "AZN": 1.86269,
+      "BAM": 1.95583,
+      "BBD": 2.20685,
+      "BDT": 137.40078,
+      "BHD": 0.41311,
+      "BIF": 3295.836,
+      "BMD": 1.0957,
+      "BND": 1.4155,
+      "BOB": 12.98952,
+      "BRL": 6.0246,
+      "BSD": 1.0957,
+      "BTN": 101.904,
+      "BWP": 15.61414,
+      "BYN": 3.2927,
+      "BZD": 2.20367,
+      "CAD": 1.5608,
+      "CDF": 2545.355,
+      "CHF": 0.9157,
+      "CLP": 1140.24021,
+      "CNY": 7.2912,
+      "COP": 3889.40629,
+      "CRC": 486.46341,
+      "CUP": 26.3256,
+      "CVE": 110.265,
+      "CZK": 24.435,
+      "DJF": 195.11678,
+      "DKK": 7.4737,
+      "DOP": 65.68245,
+      "DZD": 150.4655,
+      "EGP": 60.13207,
+      "ERN": 16.51768,
+      "ETB": 177.656,
+      "EUR": 1,
+      "FJD": 2.51668,
+      "FKP": 0.83504,
+      "GBP": 0.83504,
+      "GEL": 2.84045,
+      "GHS": 13.0147,
+      "GIP": 0.83504,
+      "GMD": 82.045,
+      "GNF": 9729.505,
+      "GTQ": 8.37717,
+      "GYD": 229.45,
+      "HKD": 8.5774,
+      "HNL": 29.45647,
+      "HTG": 143.75836,
+      "HUF": 369.73,
+      "IDR": 20136.83,
+      "ILS": 3.6261,
+      "INR": 101.904,
+      "IQD": 1435.367,
+      "IRR": 2139198.6606,
+      "ISK": 137.2,
+      "JMD": 173.1514,
+      "JOD": 0.77685,
+      "JPY": 174.81,
+      "KES": 142.985,
+      "KGS": 95.84236,
+      "KHR": 4476,
+      "KMF": 492.615,
+      "KRW": 1462.65,
+      "KWD": 0.33846,
+      "KYD": 0.90943,
+      "KZT": 501.57,
+      "LAK": 24737.855,
+      "LBP": 98119.935,
+      "LKR": 365.2675,
+      "LRD": 179.6948,
+      "LSL": 18.9949,
+      "LYD": 7.1105,
+      "MAD": 10.98545,
+      "MDL": 20.145,
+      "MGA": 5039,
+      "MKD": 61.505,
+      "MMK": 5040.22,
+      "MNT": 3957.6684,
+      "MOP": 8.85106,
+      "MRU": 44.7866,
+      "MUR": 51.435,
+      "MVR": 16.93952,
+      "MWK": 1901.66595,
+      "MXN": 21.3794,
+      "MYR": 4.517,
+      "MZN": 69.755,
+      "NAD": 18.9949,
+      "NGN": 1493.6,
+      "NIO": 40.32176,
+      "NOK": 10.685,
+      "NPR": 162.26445,
+      "NZD": 1.999,
+      "OMR": 0.42186,
+      "PAB": 1.0957,
+      "PEN": 3.80449,
+      "PGK": 4.93114,
+      "PHP": 69.828,
+      "PKR": 303.238,
+      "PLN": 4.4678,
+      "PYG": 7058.32957,
+      "QAR": 3.98835,
+      "RON": 5.3437,
+      "RSD": 117.63,
+      "RUB": 90.02805,
+      "RWF": 1621.09,
+      "SAR": 4.11024,
+      "SBD": 8.85765,
+      "SCR": 15.2788,
+      "SDG": 9214.425,
+      "SEK": 11.208,
+      "SGD": 1.4132,
+      "SHP": 0.83504,
+      "SLE": 24.81761,
+      "SOS": 626.88,
+      "SRD": 41.08985,
+      "SSP": 6520.67144,
+      "STN": 24.5,
+      "SYP": 133.34,
+      "SZL": 18.9949,
+      "THB": 37.177,
+      "TJS": 10.16262,
+      "TMT": 3.83495,
+      "TND": 3.3449,
+      "TOP": 2.66,
+      "TRY": 55.6474,
+      "TTD": 7.4481,
+      "TWD": 36.14835,
+      "TZS": 2950.665,
+      "UAH": 49.43048,
+      "UGX": 4727.5,
+      "USD": 1.0957,
+      "UYU": 44.61143,
+      "UZS": 13135.13107,
+      "VES": 1013.74301,
+      "VND": 28304.67025,
+      "VUV": 132.365,
+      "WST": 3.07522,
+      "XAF": 655.957,
+      "XCD": 2.96935,
+      "XCG": 1.9613,
+      "XOF": 655.957,
+      "XPF": 119.355,
+      "YER": 584.55595,
+      "ZAR": 18.9949,
+      "ZMW": 22.7991,
+      "ZWG": 29.26653,
+      "KPW": 118.91891891891892
+    },
+    "notes": "KPW per EUR = 110 / 0.925 (UN accounting rate only, 15 Dec 2026).",
+    "supplement": "$registers.costExchangeUN"
+  },
+  "brokers": {
+    "LY": {
+      "account": 0,
+      "trade": 0,
+      "fx": 0.0035,
+      "sources": [
+        "$registers.costlybe",
+        "$registers.costltp"
+      ]
+    },
+    "STK": {
+      "account": 0,
+      "trade": {
+        "USD": {
+          "min": 3,
+          "pct": 0.0001
+        }
+      },
+      "fx": {
+        "AU": {
+          "USD_per_AUD": 0.0055
+        },
+        "NZ": {
+          "pct": 0.003
+        }
+      },
+      "sources": [
+        "$registers.coststkAU",
+        "$registers.coststkNZ"
+      ]
+    },
+    "SCH": {
+      "account": 0,
+      "trade": 0,
+      "fx": {
+        "upper": 0.03
+      },
+      "sources": [
+        "$registers.costschprice",
+        "$registers.costschguide"
+      ]
+    },
+    "EXP": {
+      "account": 0,
+      "trade": 0,
+      "fx": {
+        "upper": 0.03
+      },
+      "sources": [
+        "$registers.costschipr",
+        "$instruments.schwabetf",
+        "$registers.costschone",
+        "$registers.costschguide"
+      ]
+    },
+    "ING": {
+      "account": 0,
+      "trade": {
+        "EUR": {
+          "flat": 4.9,
+          "pct": 0.0025,
+          "cap": 69.9,
+          "venueExtra": 2.9
+        }
+      },
+      "fx": null,
+      "sources": [
+        "$instruments.ingx",
+        "$registers.costingpdf"
+      ]
+    },
+    "T212": {
+      "account": 0,
+      "trade": 0,
+      "fx": 0.0015,
+      "sources": [
+        "$registers.costt212app",
+        "$registers.costt212fx"
+      ]
+    },
+    "SWED": {
+      "account": 0,
+      "trade": 0,
+      "fx": null,
+      "sources": [
+        "$registers.sw"
+      ]
+    },
+    "HL": {
+      "account": {
+        "GBP": {
+          "ETF": {
+            "pct": 0.0035,
+            "monthCap": 12.5
+          },
+          "mutual": {
+            "bands": [
+              [
+                250000,
+                0.0035
+              ],
+              [
+                1000000,
+                0.0025
+              ],
+              [
+                2000000,
+                0.001
+              ],
+              [
+                null,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "trade": {
+        "GBP": {
+          "ETF": 6.95,
+          "mutual": 1.95
+        }
+      },
+      "fx": {
+        "GBP": {
+          "bands": [
+            [
+              10000,
+              0.0099
+            ],
+            [
+              25000,
+              0.005
+            ],
+            [
+              null,
+              0.002
+            ]
+          ]
+        }
+      },
+      "sources": [
+        "$instruments.hlfees",
+        "$registers.costhlfx",
+        "$registers.costHLAGGUCost",
+        "$registers.costHLIB01Cost",
+        "$registers.costHLVWRPCost"
+      ]
+    },
+    "FID": {
+      "account": 0,
+      "trade": 0,
+      "fx": null,
+      "sources": [
+        "$registers.fprice"
+      ]
+    },
+    "TD": {
+      "account": {
+        "CAD": {
+          "quarterly": 25,
+          "belowBalance": 15000,
+          "waivedIfMonthlyPreauthorizedAtLeast": 100,
+          "waivedIntroMonths": 6
+        }
+      },
+      "trade": 0,
+      "fx": null,
+      "sources": [
+        "$instruments.tdfees",
+        "$instruments.tdlist"
+      ]
+    },
+    "IB": {
+      "account": 0,
+      "trade": {
+        "US": 0,
+        "IE": {
+          "pct": 0.0005,
+          "min": {
+            "EUR": 3,
+            "GBP": 3,
+            "CHF": 5,
+            "USD": 4
+          },
+          "ETFExecutionExtraEUR": {
+            "Euronext Amsterdam": 0.75,
+            "Euronext Paris": 0.75,
+            "Euronext Brussels": 0.75
+          }
+        }
+      },
+      "fx": 0.0003,
+      "sources": [
+        "$instruments.ibfee",
+        "$registers.costibeu",
+        "$registers.costibfx",
+        "$registers.costibfxeu",
+        "$registers.costibfree"
+      ]
+    },
+    "VBS": {
+      "account": {
+        "USD": {
+          "annual": 25,
+          "withFullEDelivery": 0
+        }
+      },
+      "trade": 0,
+      "fx": null,
+      "sources": [
+        "$registers.vgdisclosure"
+      ]
+    }
+  },
+  "funds": {
+    "VWCE": {
+      "pct": 0.14,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vftse"
+    },
+    "VWRA": {
+      "pct": 0.14,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vftse"
+    },
+    "VWRP": {
+      "pct": 0.14,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vftse"
+    },
+    "EUNA": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.aggh"
+    },
+    "AGGU": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.aggu"
+    },
+    "AGBP": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.ukagg"
+    },
+    "IBGS": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.ibgov"
+    },
+    "IB01": {
+      "pct": 0.07,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$registers.costIB01"
+    },
+    "IGLS": {
+      "pct": 0.07,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$registers.costIGLS"
+    },
+    "EXS1": {
+      "pct": 0.16,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.dax"
+    },
+    "CAC": {
+      "pct": 0.25,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costCAC"
+    },
+    "SPOL": {
+      "pct": 0.74,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$registers.costSPOL"
+    },
+    "VUKE": {
+      "pct": 0.09,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costVUKE"
+    },
+    "IMIB": {
+      "pct": 0.35,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$registers.costIMIB"
+    },
+    "VUAA": {
+      "pct": 0.07,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costVUAA"
+    },
+    "XSMI": {
+      "pct": 0.3,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costXSMI"
+    },
+    "VT": {
+      "pct": 0.06,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$instruments.vtip"
+    },
+    "VTI": {
+      "pct": 0.03,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$instruments.vtip3"
+    },
+    "BND": {
+      "pct": 0.03,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$instruments.bndp"
+    },
+    "SGOV": {
+      "pct": 0.09,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$instruments.vb"
+    },
+    "EWG": {
+      "pct": 0.49,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$instruments.iwusa"
+    },
+    "EWU": {
+      "pct": 0.5,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$instruments.iwuk"
+    },
+    "AGGS": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.chdoc"
+    },
+    "VXC": {
+      "pct": 0.21,
+      "type": "passive",
+      "metric": "MER",
+      "url": "$instruments.vxc"
+    },
+    "VCN": {
+      "pct": 0.05,
+      "type": "passive",
+      "metric": "MER",
+      "url": "$instruments.vcn"
+    },
+    "IBCA": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.ibgov"
+    },
+    "VWCE_AS": {
+      "pct": 0.14,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vftse"
+    },
+    "AGGH": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.aggh"
+    },
+    "IBGS_AS": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.ibgov"
+    },
+    "EXUS": {
+      "pct": 0.15,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costEXUS"
+    },
+    "IS3N": {
+      "pct": 0.18,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$registers.costIS3N"
+    },
+    "VXUS": {
+      "pct": 0.05,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$instruments.vxus5"
+    },
+    "SPYI": {
+      "pct": 0.17,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$registers.costSPYI"
+    },
+    "VAGF": {
+      "pct": 0.08,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vagfissuer"
+    },
+    "FWRA": {
+      "pct": 0.15,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costFWRA"
+    },
+    "VAGU": {
+      "pct": 0.08,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vaguissuer"
+    },
+    "VAGS": {
+      "pct": 0.08,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vagsissuer"
+    },
+    "VAB": {
+      "pct": 0.08,
+      "type": "passive",
+      "metric": "MER",
+      "url": "$instruments.vab"
+    },
+    "VSC": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "MER",
+      "url": "$instruments.vsc"
+    },
+    "FWIA": {
+      "pct": 0.15,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costFWRA"
+    },
+    "IBCJ": {
+      "pct": 0.74,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$registers.costSPOL"
+    },
+    "VUKE_X": {
+      "pct": 0.09,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$registers.costVUKE"
+    },
+    "HLAW": {
+      "pct": 0.13,
+      "type": "passive",
+      "metric": "Net OCF",
+      "url": "$registers.HLAW"
+    },
+    "HLFT": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "Net OCF",
+      "url": "$registers.HLFT"
+    },
+    "HLAG": {
+      "pct": 0.14,
+      "type": "passive",
+      "metric": "Net OCF",
+      "url": "$registers.HLAG"
+    },
+    "HLST": {
+      "pct": 0.08,
+      "type": "passive",
+      "metric": "Net OCF",
+      "url": "$registers.HLST"
+    },
+    "FSKAX": {
+      "pct": 0.015,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$registers.costFSKAX"
+    },
+    "FTIHX": {
+      "pct": 0.06,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$registers.costFSKAX"
+    },
+    "FXNAX": {
+      "pct": 0.025,
+      "type": "passive",
+      "metric": "Expense ratio",
+      "url": "$registers.costFSKAX"
+    },
+    "SWTSX": {
+      "pct": 0.03,
+      "type": "passive",
+      "metric": "Total expense ratio",
+      "url": "$registers.swtsx"
+    },
+    "SWISX": {
+      "pct": 0.06,
+      "type": "passive",
+      "metric": "Total expense ratio",
+      "url": "$registers.swisx"
+    },
+    "SFENX": {
+      "pct": 0.39,
+      "type": "passive",
+      "metric": "Total expense ratio",
+      "url": "$registers.sfenx"
+    },
+    "SWAGX": {
+      "pct": 0.04,
+      "type": "passive",
+      "metric": "Total expense ratio",
+      "url": "$registers.swagx"
+    },
+    "SWGL": {
+      "pct": 0.21,
+      "type": "passive",
+      "metric": "Ongoing costs",
+      "url": "$registers.costSWGL"
+    },
+    "SWEM": {
+      "pct": 0.34,
+      "type": "passive",
+      "metric": "Ongoing costs",
+      "url": "$registers.costSWEM"
+    },
+    "SWB": {
+      "pct": 0.61,
+      "type": "active",
+      "metric": "Ongoing costs",
+      "url": "$registers.costSWB"
+    },
+    "IS0L": {
+      "pct": 0.2,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerIS0L"
+    },
+    "IS0M": {
+      "pct": 0.2,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerIS0M"
+    },
+    "IS0P": {
+      "pct": 0.2,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerIS0P"
+    },
+    "IFRB": {
+      "pct": 0.2,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerIFRB"
+    },
+    "EUNH": {
+      "pct": 0.07,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerEUNH"
+    },
+    "IGLT": {
+      "pct": 0.07,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerIGLT"
+    },
+    "CBU7": {
+      "pct": 0.07,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerCBU7"
+    },
+    "CS1": {
+      "pct": 0.3,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerCS1"
+    },
+    "GRE": {
+      "pct": 0.55,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerGRE"
+    },
+    "XB4A": {
+      "pct": 0.25,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerXB4A"
+    },
+    "IAEX": {
+      "pct": 0.3,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerIAEX"
+    },
+    "SXR2": {
+      "pct": 0.48,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerSXR2"
+    },
+    "SAUS": {
+      "pct": 0.5,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerSAUS"
+    },
+    "X03G": {
+      "pct": 0.15,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.issuerX03G"
+    }
+  }
+}

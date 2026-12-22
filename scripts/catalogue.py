@@ -46,7 +46,7 @@ def catalogue():
         keep.update(line.get(k) for k in ('proof','quote'))
     for b in brokers['brokers'].values():
         keep.update((b['market'],b['country']))
-    keep.update(re.findall(r'\$instruments\.(\w+)',json.dumps([ir,refs['registers'],refs['planning']])))
+    keep.update(re.findall(r'\$instruments\.(\w+)',json.dumps([ir,refs['registers'],refs['planning'],load('portfolios/fees.json')])))
     refs['instruments'] = {k:v for k,v in refs['instruments'].items() if k in keep or
                             re.match(r'^(?:ly(?:LT)?|HL|SCH|STK|stake)[A-Z]', k)}
     records = list(rows('matches'))

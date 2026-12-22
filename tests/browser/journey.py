@@ -83,7 +83,7 @@ def run(b,touch):
  pick('houseCountry','герм','DE');assert val('cost')=='6.5' and val('rate')=='4.26'
  field('rate','5')
  field('price',320000)
- assert '1245' in digits('#homePreview') and '1055' in digits('#homePreview')
+ assert '1010' in digits('#homePreview') and '1290' in digits('#homePreview')
  sub()
  p.check('[name=goal][value="0"]');field('until',20)
  p.check('[name=duration][value="30"]');field('draw',2000);sub()
@@ -96,15 +96,22 @@ def run(b,touch):
    else:el.select_option(str(base[key]))
   sub()
  body=p.inner_text('.result');clean(body)
- assert '1055' in digits('.cashflow') and '96137' in digits('.dashboard')
+ assert '215960' in digits('.homePlan') and '320000' in digits('.homePlan')
+ assert '1290' in digits('.cashflow') and '166770' in digits('.dashboard')
  assert p.locator('.dashboard .assetStack').is_visible()
  assert p.locator('.dashboard .amount').is_visible()
  assert p.locator('#nav .brochure-link').is_visible()
  p.locator('#totalDetails > summary').click()
  assert p.locator('#totalDetails .ledger').first.is_visible()
  p.locator('#totalDetails > summary').click()
- assert 'VWCE' in body and 'EUNA' in body and p.locator('.account').count()==1
+ assert 'VWCE' in body and 'EUNA' in body and p.locator('.account').count()==2
  assert p.locator('#scores tbody tr').count()==3
+ for selector in ('#costs','#rebalance'):
+  p.locator(selector+'>summary').click()
+  assert p.locator(selector+' tbody tr').count()>=2
+  assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+ assert p.locator('#costs tbody tr').count()==5
+ assert int(digits('#costs tbody tr:last-child td:last-child'))>int(digits('#costs tbody tr:last-child td:first-of-type'))>0
  # R13: rerouting must restore keyboard focus without a script error.
  p.locator('#alternatives>summary').click()
  broker=p.locator('[data-broker=IB]')
@@ -117,9 +124,9 @@ def run(b,touch):
  act('edit');act('goto2')
  p.select_option('[name=currency]','USD');sub()
  assert not val('capital') and not val('net') and not val('expense') and not p.locator('[name=existing]').count()
- act('cancelEdit');assert '96137' in digits('.dashboard')
+ act('cancelEdit');assert '166770' in digits('.dashboard')
  act('edit');act('goto3');field('net',4500);sub()
- assert '1055' not in digits('.cashflow') and '96137' not in digits('.dashboard')
+ assert '1290' not in digits('.cashflow') and '166770' in digits('.dashboard') and '1490' in digits('.cashflow')
 
  v=profile('DE','DE',moving=True,future='CA',moveDate=str(p.evaluate('new Date().getFullYear()+1'))+'-12',capital=230000)
  check(p,v,expected([v])[0])

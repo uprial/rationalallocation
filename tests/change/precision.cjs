@@ -1,7 +1,7 @@
 'use strict';
 // Reference arithmetic is intentionally different from the production implementation.
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {housing}=require('../../dist/logic.js'),{build,project}=require('./plans.cjs');
+const {housing,allocate}=require('../../dist/logic.js'),{build,project}=require('./plans.cjs');
 const now=new Date(2026,11,21),totals={depleted:0,fees:0,zero:0,plans:0,months:0};
 const base=require('./support.cjs').legacyProfile('DE','DE',{living:'',net:10000,expense:2000,capital:300000,housing:3,houseCountry:'DE',price:100000,down:20,cost:1.1,rate:4,term:20,draw:1800});
 const ceilRate=(price,milli)=>Number((BigInt(price)*BigInt(milli)+99999n)/100000n);
@@ -37,13 +37,12 @@ for(const buy of [0,3]){
  assert(plan.ready);
  const s=project(v,plan),row=s.paths[1],end=(until+duration)*12;
  assert.equal(!!plan.future,month<end);
- const rates=z=>z.pieces.reduce((r,p)=>r+(!p.broker||z.access.defer?0:p.kind==='bonds'?1:4)*p.weight,0)/10000;
- const start=rates(plan.m),later=plan.future?rates(plan.future):start;
  let amount=plan.h.liquid;
  for(let i=1;i<=end;i++){
-  const rate=i<=month?start:later;
+  const risk=allocate({...v,until:Math.max(0,until-Math.floor((i-1)/12))});
+  const rate=(4*risk.stocks+risk.bonds)/10000;
   const payment=i<=plan.h.term*12?plan.h.payment:0;
-  amount=Math.max(0,amount*Math.pow(1+rate,1/12)+(i<=until*12?2300:-1800)-payment);
+  amount=Math.max(0,amount*Math.pow(1+rate,1/12)+(i<=until*12?2300:-1800)-payment-row.debits[i-1]);
   if(i===month&&plan.future){
    assert(Math.abs(amount-row.atMove)<1e-5);
    assert.equal(Math.round(amount),plan.future.amount);

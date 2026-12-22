@@ -342,5 +342,101 @@
   "currency": "EUR",
   "exchange": "BVME.ETF",
   "primary": "BVME.ETF"
+ },
+ "IAEX": {
+  "conid": 37036623,
+  "symbol": "IAEX",
+  "isin": "IE00B0M62Y33",
+  "currency": "EUR",
+  "exchange": "AEB",
+  "primary": "AEB"
+ },
+ "GRE": {
+  "conid": 42443509,
+  "symbol": "GRE1",
+  "isin": "FR0010405431",
+  "currency": "EUR",
+  "exchange": "SBF",
+  "primary": "SBF"
+ },
+ "IGLT": {
+  "conid": 42725180,
+  "symbol": "IGLT",
+  "isin": "IE00B1FZSB30",
+  "currency": "GBP",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "CS1": {
+  "conid": 54197774,
+  "symbol": "CS1",
+  "isin": "FR0010655746",
+  "currency": "EUR",
+  "exchange": "SBF",
+  "primary": "SBF"
+ },
+ "EUNH": {
+  "conid": 68490077,
+  "symbol": "EUNH",
+  "isin": "IE00B4WXJJ64",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "SXR2": {
+  "conid": 75098201,
+  "symbol": "SXR2",
+  "isin": "IE00B52SF786",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "CBU7": {
+  "conid": 79000132,
+  "symbol": "CSBGU7",
+  "isin": "IE00B3VWN393",
+  "currency": "USD",
+  "exchange": "LSEETF",
+  "primary": "EBS"
+ },
+ "X03G": {
+  "conid": 97530214,
+  "symbol": "X03G",
+  "isin": "LU0643975161",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "BVME.ETF"
+ },
+ "IFRB": {
+  "conid": 107113276,
+  "symbol": "IFRB",
+  "isin": "IE00B7LGZ558",
+  "currency": "EUR",
+  "exchange": "AEB",
+  "primary": "AEB"
+ },
+ "IS0M": {
+  "conid": 107113294,
+  "symbol": "IS0M",
+  "isin": "IE00B7LW6Y90",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "XB4A": {
+  "conid": 111306673,
+  "symbol": "XB4A",
+  "isin": "LU0659579063",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "SAUS": {
+  "conid": 148430711,
+  "symbol": "SAUS",
+  "isin": "IE00B5377D42",
+  "currency": "EUR",
+  "exchange": "BVME.ETF",
+  "primary": "BVME.ETF"
  }
 }

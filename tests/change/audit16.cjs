@@ -29,7 +29,9 @@ run('R61-regional-projection',()=>{
   // Combining orders for one symbol must not change the local risk exposure.
   assert.equal(q.m.local,16);
   assert.equal(p.m.local,q.m.local);
-  assert.deepEqual(project(v,p).paths,project(v,q).paths);
+  const first=project(v,p,{gross:true}),second=project(v,q,{gross:true});
+  assert.deepEqual(first.paths,second.paths);
+  assert.notEqual(project(v,p).paths[1].costs.fund,project(v,q).paths[1].costs.fund);
  }
 });
 run('R48-optional-local',()=>{

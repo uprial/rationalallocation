@@ -34,7 +34,8 @@ for(const pass of ['BY','RU+BY','BY+RU','BY+BE','BE+BY','RU','BE']){
 const by=profile('BE','BY'),x=accessFor(by);
 assert.deepEqual(x.candidates,['LY']);
 for(const patch of [{exclusions:['LY']},{restricted:true},{citizens:['BY','US']},{unavailable:unavailableEtfs},{living:'FR'}])assert(gate({...by,...patch},1));
-assert.equal(build({...by,unavailable:['LY-VAGF']},date).stop,'bonds');
+assert(build({...by,unavailable:['LY-VAGF']},date).m.blocks.some(b=>b.id==='IBGS'));
+assert.equal(build({...by,unavailable:['LY-VAGF','LY-IBGS']},date).stop,'bonds');
 assert.equal(register.entity('LY','GB'),null);
 for(const c of ['GB','CA','US','AU'])assert(!accessFor(profile(c,c)).candidates.includes('LY'));
 // R77. Do not equate the primary listing with the execution market, or reuse another share class.

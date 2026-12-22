@@ -1,10 +1,14 @@
 // Instrument coverage reflects public evidence, not account permissions.
 const review=typeof module==='undefined'?{productEvidence,residenceDocuments,custodySummary}:require('./review.js');
 const directory=typeof module==='undefined'?{accountOptions,overlaps}:require('./accounts.js');
-const core=typeof module==='undefined'?{completions,passports,euStates,budget,housing,allocate,inMonths,num,sensitive,splitAmount}:require('./logic.js');
+const core=typeof module==='undefined'?{completions,passports,euStates,budget,planHousing,allocate,inMonths,num,sensitive,splitAmount}:require('./logic.js');
 const universe=typeof module==='undefined'?{listings,refs,ibCountries}:require('./catalog.js');
 const register=typeof module==='undefined'?protectionBook:require('./registry');
 const markets=register.markets;
+const expensesBook=(typeof module==='undefined'?geography:require('./geography')).resolveSource({{portfolios/fees.json}});
+for(const [id,f] of Object.entries(register.mutual))f.active=expensesBook.funds[id]?.type==='active';
+const euroArea=c=>eea14.includes(c)||['GB','CH','MC','AD','SM','RS','ME','AL','BA','MK','MD','UA','BY','RU'].includes(c);
+const brokerRegion=c=>euroArea(c)?'Europe':c;
 const eea14=(typeof module==='undefined'?geography:require('./geography')).eeaStates;
 const barredPassport=ids=>ids.some(k=>['IR','SY','KP','CU'].includes(k));
 function accessFor(v){
@@ -37,7 +41,7 @@ function offer(v,x,k,id){
  const {d,mutual}=register;
  const mf=mutual[id];
  if(mf){
-  if(register.providers[mf.identifier]!==k)return null;
+  if(register.providers[mf.identifier]!==k||mf.active&&id!=='SWB')return null;
   if(k==='SWED'&&v.until!=null&&v.until!==''&&core.num(v.until)<mf.years)return null;
   if(v.currency&&mf.ccy!==v.currency&&k==='SWED')return null;
   return {fund:mf,url:mf.url,proof:'fund'};
@@ -118,7 +122,7 @@ function gate(v,phase=5){
   const b=core.budget(v);
   if(b.missing||!b.free&&!b.surplus)return 'budget';
   if(phase>=4){
-   const h=core.housing(v,b);
+   const h=core.planHousing(v,b);
    if(h.gap||(!h.liquid&&!h.monthly))return 'housing';
    const missing=phase>=5?feasibility(v,x):'';
    if(missing)return missing;
@@ -130,18 +134,21 @@ function gate(v,phase=5){
 function strategy(v,r,amount,expense){
  const years=amount&&expense?amount/(expense*12):null;
  const noSecurities=r.type!=='mix'||r.cash===100;
- const areas=['US','CA','GB',...core.euStates];
- const target=noSecurities?0:years===null?1:years>=25?(areas.includes(v.destination)?4:v.destination==='MULTI'?4:6):years>=12?3:years>=5?2:1;
- return {years,target};
+ const zones=[...new Set(['US','Europe',...(v.destination&&v.destination!=='MULTI'?[brokerRegion(v.destination)]:[])])];
+ const target=noSecurities?0:years===null?1:years>=25?2*zones.length:years>=20?4:years>=12?3:years>=5?2:1;
+ return {years,target,zones};
 }
 // Compare the owner's eligible accounts first. Unknown custody is not proof of
 // independence, so penalise only documented intersections with an earlier pick.
-function rankBrokers(access,chosen,weights){
+function rankBrokers(access,chosen,weights,zones=[]){
  const ir=access.book.primary;
  const position=k=>ir.includes(k)?ir.indexOf(k):Infinity;
+ const zone=k=>brokerRegion(register.entity(k,access.residence)?.seat);
+ const occupied=chosen.map(zone);
+ const load=k=>!zones.length?0:zones.includes(zone(k))?Math.min(2,occupied.filter(x=>x===zone(k)).length):2;
  const overlap=k=>Number(chosen.some(other=>directory.overlaps([k,other])));
  return access.venuePool.filter(k=>k in weights&&!chosen.includes(k)).sort((a,b)=>
-  position(a)-position(b)||overlap(a)-overlap(b)||weights[b]-weights[a]);
+  position(a)-position(b)||overlap(a)-overlap(b)||load(a)-load(b)||weights[b]-weights[a]);
 }
 function brokerOrder(access,blocks,keys){
  const chosen=[];
@@ -155,7 +162,7 @@ function brokerOrder(access,blocks,keys){
 function model(v,r,amount,add,access,allowTilt=true){
  const {candidates,reason}=access;
  if(reason)return {stop:reason};
- const {target,years}=strategy(v,r,amount,core.num(v.expense));
+ const {target,years,zones}=strategy(v,r,amount,core.num(v.expense));
  const blocks=[],rule=fundRules[access.family],curr=v.currency,short=shortBonds(v);
  const block=(kind,weight,ids)=>{
   if(!weight)return null;
@@ -179,7 +186,7 @@ function model(v,r,amount,add,access,allowTilt=true){
  if(r.stocks){
   const livingOff=core.num(v.until)===0&&core.num(v.duration)>=30;
   const localCode=rule.local[v.destination];
-  const tilt=allowTilt&&localCode&&!v.home&&!livingOff&&(core.num(v.until)>5||core.num(v.duration)>10);
+  const tilt=allowTilt&&localCode&&!v.home&&(core.num(v.until)>5||core.num(v.duration)>10);
   const local=tilt?block('local',Math.round(r.stocks*.4)/2,access.family==='GB'&&localCode==='VUKE'?[localCode,'HLFT']:[localCode].flat()):null;
   const w=r.stocks-(local?.weight||0);
   const world=rule.world.slice();
@@ -228,9 +235,22 @@ function model(v,r,amount,add,access,allowTilt=true){
  if(r.bonds){
   const choices=short?rule.short:rule.long;
   const options=choices[curr==='AED'?'USD':curr]||choices.default;
-  const b=block('bonds',r.bonds,options);
-  if(!b)return {stop:'bonds'};
-  blocks.push(b);
+  const home=domesticBonds[curr];
+  const specific=[home?.[v.destination]].flat().filter(Boolean);
+  const ids=home?[...specific,...home.fallback]:[];
+  const eligible=access.family==='UCITS'||access.family==='GB';
+  const base=block('bonds',r.bonds,options.filter(id=>!register.mutual[id]?.active));
+  const local=!short&&eligible&&ids.length?block('bonds',r.bonds,ids):null;
+  if(local)local.anchor=specific.includes(local.id)?v.destination:curr;
+  // Active bond funds are the last resort for this class, regardless of their fee.
+  if(!base&&!local){
+   const last=block('bonds',r.bonds,options.filter(id=>register.mutual[id]?.active));
+   if(!last)return {stop:'bonds'};
+   blocks.push(last);
+  }else if(allowTilt&&base&&local&&base.weight>=1&&base.fund.isin!==local.fund.isin&&!base.fund.type){
+   local.weight=Math.round(r.bonds)/2;base.weight-=local.weight;
+   blocks.push(base,local);
+  }else blocks.push(!base||base.fund.type&&local?local:base);
  }
  if(r.cash)blocks.push({kind:'cash',weight:r.cash,id:'',options:[],offers:{}});
  const available=candidates.filter(k=>blocks.some(b=>b.options.includes(k)));
@@ -241,7 +261,7 @@ function model(v,r,amount,add,access,allowTilt=true){
   if(selected.length>=target&&!missing.length)break;
   const needed=missing.length?missing:blocks;
   const weights=Object.fromEntries(available.map(k=>[k,needed.reduce((s,b)=>s+(b.options.includes(k)?b.weight:0),0)]).filter(([,n])=>n));
-  selected.push(rankBrokers(access,selected,weights)[0]);
+  selected.push(rankBrokers(access,selected,weights,zones)[0]);
  }
  const totals=Object.fromEntries(selected.map(k=>[k,0]));
  for(const b of blocks.slice().sort((a,b)=>a.options.length-b.options.length||a.weight-b.weight)){
@@ -272,13 +292,17 @@ function model(v,r,amount,add,access,allowTilt=true){
   :Math.max(z.value,z.add)<(v.currency===z.fund.ccy?z.fund.min||1:1);
  if(pieces.some(z=>z.broker&&tooSmall(z))){
   // Only the optional tilt may be folded back into global equities. Recheck all minima.
-  if(allowTilt&&blocks.some(b=>b.kind==='local'||b.localWeight))return model(v,r,amount,add,access,false);
+  if(allowTilt&&blocks.some(b=>b.kind==='local'||b.localWeight||b.anchor))return model(v,r,amount,add,access,false);
   return {stop:'amount'};
  }
  const accounts=selected.filter(k=>totals[k]>0).map(k=>({key:k,weight:totals[k],protection:register.entity(k,access.residence),rows:pieces.filter(p=>p.broker===k)}));
+ for(const a of accounts)a.region=brokerRegion(a.protection.seat);
+ const regions=[...new Set([...zones,...accounts.map(a=>a.region)])].map(region=>({
+  region,count:accounts.filter(a=>a.region===region).length,goal:zones.includes(region)?2:0
+ }));
  const custody=review.custodySummary(accounts,access,[]);
  const local=blocks.reduce((n,b)=>n+(b.kind==='local'?b.weight:b.localWeight||0),0);
- return {amount,add,access,accounts,blocks,pieces,hold:pieces.filter(z=>!z.broker),years,local,world:r.stocks-local,short,custody,shared:!!custody.risks.length,target,available};
+ return {regions,amount,add,access,accounts,blocks,pieces,hold:pieces.filter(z=>!z.broker),years,local,world:r.stocks-local,short,custody,shared:!!custody.risks.length,target,available};
 }
 function possibleStop(v,now=new Date()){
  const reason=gate(v);
@@ -295,7 +319,7 @@ function build(v,now=new Date()){
  const stop=gate(v);
  const fail=reason=>({stop:reason,ready:false,m:null,future:null});
  if(stop)return fail(stop);
- const b=core.budget(v),h=core.housing(v,b),today=accessFor(v);
+ const b=core.budget(v),h=core.planHousing(v,b),today=accessFor(v);
  const p={...v,capital:h.liquid,home:h.localHome},r=core.allocate(p);
  const until=core.num(v.until),duration=core.num(v.duration);
  const move=v.moving?core.inMonths(v.moveDate,now):null;
@@ -304,13 +328,12 @@ function build(v,now=new Date()){
  if(m.stop)return fail(m.stop);
  let future=null;
  if(move>0&&move<(until+duration)*12){
-  const k=monthlyGrowth(scenarioRates[1],appliedWeights(m));
-  let balance=m.amount;
-  for(let i=1;i<=move;i++)balance=Math.max(0,balance*k+netFlow(v,b,h,i));
+  const prefix={b,h,m,r,move,future:null};
+  const balance=evaluatePath(v,prefix,calendar(v,prefix,move),1,0,core.num(v.draw),true).value;
   const remaining=Math.max(0,until-move/12);
   const next={...nextResidence(p),until:remaining,duration:Math.min(duration,(until*12+duration*12-move)/12),capital:Math.round(balance)};
   const nextAdd=remaining>0?b.surplus-(move<h.term*12?h.payment:0):0;
-  future=model(next,r,next.capital,nextAdd,accessFor(next));
+  future=model(next,core.allocate({...p,until:Math.max(0,until-Math.floor(move/12))}),next.capital,nextAdd,accessFor(next));
   if(future.stop)return fail('move-'+future.stop);
  }
  return {b,h,r,ready:true,move,today,m,future};
@@ -325,48 +348,5 @@ function appliedWeights(m){
 }
 function rateFor(row,w){return row.reduce((s,z,i)=>s+w[i]*z/100,0)}
 function monthlyGrowth(row,w){return (1+rateFor(row,w))**(1/12)}
-function netFlow(v,b,h,i){
- const cash=i<=core.num(v.until)*12?b.surplus-b.deficit:-core.num(v.draw);
- return cash-(i<=h.term*12?h.payment:0);
-}
-function project(v,plan){
- const {m,h,future,move,b}=plan,years=core.num(v.until),spendingYears=core.num(v.duration);
- const draw=spendingYears?core.num(v.draw):0,principal=m.amount;
- const initial=appliedWeights(m),later=future?appliedWeights(future):initial;
- const purchase=spendingYears?0:core.num(v.purchase);
- let extra=0,maxDraw=null;
- const paths=scenarioRates.map((row,index)=>{
-  const rate=rateFor(row,initial),after=rateFor(row,later),points=[principal];
-  const k=monthlyGrowth(row,initial),k2=monthlyGrowth(row,later);
-  let value=principal,missing=0,empty=0,discount=1,pv=principal,pvAdds=0,pvDraws=0,atMove=null;
-  for(let i=1;i<=(years+spendingYears)*12;i++){
-   const debtService=i<=h.term*12?h.payment:0;
-   const growth=future&&i>move?k2:k;
-   const next=value*growth+netFlow(v,b,h,i);
-   if(index===1){
-    discount/=growth;
-    pv+=((i<=years*12?b.surplus-b.deficit:0)-debtService)*discount;
-    if(i<=years*12){
-     pvAdds+=discount;
-     // New savings also need to cover any cash deficit before the purchase.
-     if(purchase)extra=Math.max(extra,Math.ceil(-pv/pvAdds-1e-8));
-    }else pvDraws+=discount;
-   }
-   if(future&&i===move)atMove=Math.max(0,next);
-   if(next<0){missing-=next;if(!empty)empty=i}
-   value=Math.max(0,next);
-   if(i%12===0)points.push(value);
-  }
-  if(index===1&&purchase&&pvAdds){
-   extra=Math.max(extra,Math.ceil((purchase*discount-pv)/pvAdds-1e-8));
-  }
-  if(index===1&&pvDraws){
-   maxDraw=Math.max(0,Math.floor(pv/pvDraws+1e-8));
-   if(pvAdds)extra=Math.max(0,Math.ceil((draw*pvDraws-pv)/pvAdds-1e-8));
-  }
-  return {rate,after,points,missing,empty,atMove};
- });
- const gap=Math.max(0,Math.ceil(purchase-paths[1].points.at(-1)-1e-8));
- return {paths,purchase,gap,extra,maxDraw,years,spendingYears,add:m.add,draw,principal,initial,later,weightsAt:month=>future&&month>=move?later:initial};
-}
-if(typeof module!=='undefined')module.exports={fundRules,rankBrokers,brokerOrder,possibleStop,accessFor,strategy,model,project,build,markets,scenarioRates,kindIndex,gate,offer,register};
+{{portfolios/forecast.js}}
+if(typeof module!=='undefined')module.exports={expensesBook,fundRules,rankBrokers,brokerOrder,possibleStop,accessFor,strategy,model,project,build,markets,scenarioRates,kindIndex,gate,offer,register};

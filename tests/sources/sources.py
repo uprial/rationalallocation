@@ -139,7 +139,7 @@ source=raw['t212etf'].decode()
 start=source.index('[',source.index('"instruments":['))
 products=json.JSONDecoder().raw_decode(source,start)[0]
 stats={'lightyear':len(lightyear),'card':0,'quote':0,'brokerISIN':0}
-exchanges={'Euronext Amsterdam':[57],'SIX Swiss Exchange':[158],'Borsa Italiana':[75],'Deutsche Börse Xetra':[166],'Euronext Paris':[162],'London Stock Exchange':[70,154]}
+exchanges={'Euronext Amsterdam':[57,164],'SIX Swiss Exchange':[158],'Borsa Italiana':[75],'Deutsche Börse Xetra':[166],'Euronext Paris':[162],'London Stock Exchange':[70,154]}
 def listed(products,x):
  return sum(1 for r in products if r.get('isin')==x['id'] and r.get('currency')==x['ccy']
             and r.get('shortName')==x['code'] and r.get('exchangeId') in exchanges[x['venue']]

@@ -9,7 +9,7 @@ const {supported}=require('./support.cjs');
 // Check the reason for every refusal, separately from the form's early-stop logic.
 // Eligibility here means that an offer is present in our evidence catalogue.
 const {offer}=require('./plans.cjs');
-const {allocate,budget,housing,inMonths}=require('../../dist/logic');
+const {allocate,budget,planHousing:housing,inMonths}=require('../../dist/logic');
 function verifyReason(v,stop){
  const before=stop.replace(/^move-/,''),moves=stop!==before;
  const b=budget(v),h=housing(v,b),r=allocate(v);
@@ -39,9 +39,15 @@ function verifyReason(v,stop){
   case 'budget':assert(b.missing||(!b.free&&!b.surplus));break;
   case 'amount':{
    assert(moves&&month>0&&month<12*(v.until+v.duration));
-   const growth=(1+(4*r.stocks+r.bonds)/10000)**(1/12);
+   const stay={...v,moving:false},plan=build(stay,date);
+   assert(plan.ready);
+   const costs=project(stay,plan).paths[1].debits;
    let val=h.liquid;
-   for(let j=1;j<=month;j++)val=Math.max(0,growth*val+(j<=v.until*12?v.net-v.expense:-v.draw)-(j<=h.term*12?h.payment:0));
+   for(let j=1;j<=month;j++){
+    const risk=allocate({...v,until:Math.max(0,v.until-Math.floor((j-1)/12))});
+    const growth=(1+(4*risk.stocks+risk.bonds)/10000)**(1/12);
+    val=Math.max(0,growth*val+(j<=v.until*12?v.net-v.expense:-v.draw)-(j<=h.term*12?h.payment:0)-costs[j-1]);
+   }
    assert(Math.round(val)===0&&(left===0||v.net<=v.expense));
    break;
   }
@@ -81,11 +87,17 @@ for(let i=0;i<18000;i++){
   const sim=project(v,p);
   const recalc=(add,draw,scenario)=>{
    const rates=[[-.02,-.01,-.015],[.04,.01,0],[.065,.025,.005]][scenario];
-   const growth=target=>Math.pow(1+(rates[0]*p.r.stocks+(scenario===0?0.01*target.local:0)+rates[1]*p.r.bonds+rates[2]*p.r.cash)/100,1/12);
-   const firstK=growth(p.m),secondK=p.future?growth(p.future):firstK;
+   const debit=(add||draw!==v.draw?sim.run(add,draw,scenario):sim.paths[scenario]).debits;
+   let growth;
    let count=0,x=h.liquid,miss=0,first=0;
    for(let j=1;j<=12*(v.until+v.duration);j++){
-    x=x*(p.future&&j>p.move?secondK:firstK)+(j<=12*v.until?net-expense+add:-draw)-(j<=12*h.term?h.payment:0);
+    if(j%12===1||j===p.move+1){
+     const risk=allocate({...v,until:Math.max(0,v.until-Math.floor((j-1)/12))});
+     const [w,l,b,c]=sim.weightsAt(j-1);
+     assert.equal(risk.stocks,w+l);assert.equal(risk.bonds,b);assert.equal(risk.cash,c);
+     growth=Math.pow(1+(rates[0]*risk.stocks+(scenario===0?0.01*l:0)+rates[1]*risk.bonds+rates[2]*risk.cash)/100,1/12);
+    }
+    x=x*growth-debit[j-1]+(j<=12*v.until?net-expense+add:-draw)-(j<=12*h.term?h.payment:0);
     if(x<0){if(!first)first=j;miss-=x;x=0}
     if(j%12===0&&add===0&&draw===v.draw)assert(Math.abs(x-sim.paths[scenario].points[j/12])<0.005);
     count++;

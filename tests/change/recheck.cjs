@@ -47,7 +47,7 @@ test('R07','Оба периода подчиняются ограничения�
 });
 test('R08','Жильё и резерв не финансируют снятия',()=>{
  const v={...ref,until:0,duration:30,housing:2},p=build(v);
- assert.equal(project(v,p).principal,124000);
+ assert.equal(project(v,p).principal,178000);assert.equal(p.h.equityShare,20);
 });
 test('R09','Изменение только числа брокеров не меняет сумму актива',()=>{
  for(let capital=130000;capital<130100;capital++){

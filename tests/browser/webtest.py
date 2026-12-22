@@ -68,17 +68,23 @@ with sync_playwright() as pw:
        assert pg.locator('#chartFigures b').nth(1).inner_text()==pg.locator('#purchasePlan b').nth(1).inner_text()
        for val in pg.locator('#purchasePlan b').all_inner_texts():
         assert ''.join(val.split()).replace(',','.') in tidy,val
+      assert ('Ежегодная ребалансировка' if lang=='RU' else 'Annual rebalancing') in text
+      assert ('Расходы в базовом сценарии' if lang=='RU' else 'Base case costs') in text
       for key,id,ticker,wgt,initial,add,reg,url in e['orders']+e['future']:
        assert ticker in text and reg in text,(ticker,reg)
        assert str(wgt)+'%' in tidy
        for n in [initial,add]:
         if n:assert str(n) in tidy.replace('.',''),(id,n)
       if any(o[0]=='STK' for o in e['orders']):
+       assert pg.locator('#routes a[href*="hellostake.com"][href$="/pricing"]').count()==1
        assert 'DriveWealth' in text and 'Stock Lending Settings' in ' '.join(text.split())
        region=v['country'].lower()
        links=pg.locator('#routes a').evaluate_all('(xs)=>xs.map(x=>x.href).filter(x=>x.includes("hellostake.com"))')
        assert len(links)>=6 and all('hellostake.com/'+region+'/' in x for x in links),links
       if any(o[0]=='LY' for o in e['orders']):
+       links=pg.locator('#routes a[href*="lightyear.com"][href*="/pricing"]').evaluate_all('(xs)=>xs.map(x=>x.href)')
+       code='lt-lt' if v['country']=='LT' else 'en-be'
+       assert links and all('/'+code+'/' in link for link in links),links
        assert 'Lightyear Europe AS' in text and 'Tagatisfond' in text
        if v['currency']=='EUR':
         assert 'XGAT' in text and 'Tradegate' in pg.locator('#routes').inner_text()

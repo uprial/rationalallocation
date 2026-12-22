@@ -31,4 +31,6 @@ for commit in dict.fromkeys(commits):
         else:
             subprocess.run(['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=here, env=env, check=True)
         phase = 'push' if commit else 'change'
+        env.update(RA_COMPARISON_REPO=str(root), RA_COMPARISON_REF=commit+'^' if commit else 'HEAD',
+                   QA_OUT=str(root / 'reports' / hook))
         subprocess.run([sys.executable, 'scripts/check.py', phase], cwd=here, env=env, check=True)

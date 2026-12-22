@@ -250,91 +250,104 @@
       "code": "C423427",
       "scheme": "ICS / ICCL",
       "registry": "icclistib",
-      "source": "ibie"
+      "source": "ibie",
+      "seat": "IE"
     },
     "TCY": {
       "name": "Trading 212 Markets Ltd",
       "code": "398/21",
       "scheme": "ICF",
       "registry": "cfirm",
-      "source": "tprotect"
+      "source": "tprotect",
+      "seat": "CY"
     },
     "TDE": {
       "name": "Trading 212 EU GmbH",
       "code": "10109603",
       "scheme": "EdW",
       "registry": "edwpdf",
-      "source": "tprotect"
+      "source": "tprotect",
+      "seat": "DE"
     },
     "LY": {
       "name": "Lightyear Europe AS",
       "code": "4.1-1/31",
       "scheme": "Tagatisfond",
       "registry": "lyFund",
-      "source": "lyScheme"
+      "source": "lyScheme",
+      "seat": "EE"
     },
     "SWED": {
       "name": "Swedbank, AB",
       "code": "LB000298",
       "scheme": "IID",
       "registry": "iidbro",
-      "source": "iidlimit"
+      "source": "iidlimit",
+      "seat": "LT"
     },
     "IBUS": {
       "name": "Interactive Brokers LLC",
       "code": "SEC 8-47257",
       "scheme": "SIPC",
       "registry": "sipcdb",
-      "source": "ibprotect"
+      "source": "ibprotect",
+      "seat": "US"
     },
     "FID": {
       "name": "Fidelity Brokerage Services LLC",
       "code": "SEC 8-23292",
       "scheme": "SIPC",
       "registry": "sipcdb",
-      "source": "fprice"
+      "source": "fprice",
+      "seat": "US"
     },
     "SCH": {
       "name": "Charles Schwab & Co., Inc.",
       "code": "SEC 8-16514",
       "scheme": "SIPC",
       "registry": "sipcdb",
-      "source": "schcust"
+      "source": "schcust",
+      "seat": "US"
     },
     "DW": {
       "name": "DriveWealth, LLC",
       "code": "SEC 8-69161",
       "scheme": "SIPC",
       "registry": "sipcdb",
-      "source": "drivewealth"
+      "source": "drivewealth",
+      "seat": "US"
     },
     "VBS": {
       "name": "Vanguard Marketing Corporation",
       "code": "SEC 8-21570",
       "scheme": "SIPC",
       "registry": "sipcdb",
-      "source": "vgdisclosure"
+      "source": "vgdisclosure",
+      "seat": "US"
     },
     "HL": {
       "name": "Hargreaves Lansdown Asset Management Limited",
       "scheme": "FSCS",
       "code": "FCA 115248",
       "registry": "fscsinvest",
-      "source": "hlprotection"
+      "source": "hlprotection",
+      "seat": "GB"
     },
     "TD": {
       "name": "TD Waterhouse Canada Inc.",
       "scheme": "CIPF",
       "code": "CIRO · TD Direct Investing",
       "registry": "cipfmembers",
-      "source": "tdprotection"
+      "source": "tdprotection",
+      "seat": "CA"
     },
     "ING": {
       "name": "ING-DiBa AG",
       "scheme": "EdB",
       "code": "EdB 1137",
       "source": "edbclaim",
-      "registry": "edbregister"
+      "registry": "edbregister",
+      "seat": "DE"
     }
   },
   "order": {

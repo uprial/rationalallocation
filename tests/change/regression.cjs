@@ -61,7 +61,7 @@ for(const c of cases)for(const destination of ['US','GB','DE','LT','FR','AU','CA
 
 assert.equal(loans,12800);assert.equal(orders,8352);
 const impact=[];
-const mortgage={housing:3},move={moving:true,future:'US',moveDate:'2027-08'};
+const mortgage={housing:3,capital:850000},move={moving:true,future:'US',moveDate:'2027-08'};
 function diff(key,variant,base={}){
  const x={...ref,duration:30,...base},y={...x,[key]:variant};
  if(key==='goal')y.duration=variant===1?0:30; // Same transition as the form.

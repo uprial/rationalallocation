@@ -40,13 +40,14 @@ function audit(v,p,expected=undefined){
  assert(!p.stop&&p.m);
  const {b,h,r}=p;
  assert.equal(b.total,b.reserve+h.allocated+h.liquid);
- const exact=allocate(v);
  for(const m of [p.m,p.future].filter(Boolean)){
+  const exact=allocate(m===p.m?v:{...v,until:Math.max(0,v.until-Math.floor(p.move/12))});
+  const risk=m===p.m?r:exact;
   const c=m.access.residence;
   assert(m.accounts.length>0&&m.pieces.length&&!m.access.reason);
   const weights=['stocks','bonds','cash'].map((k,i)=>{
    const w=sum(m.pieces.filter(z=>i===0?['world','local'].includes(z.kind):z.kind===k),'weight');
-   assert.equal(w,(r.vanguard[i]+r.schwab[i])/2);assert.equal(w,exact[k]);return w;
+   assert.equal(w,(risk.vanguard[i]+risk.schwab[i])/2);assert.equal(w,exact[k]);return w;
   });
   assert.equal(sum(m.pieces,'weight'),100);
   assert.equal(sum(m.pieces,'value'),m.amount);

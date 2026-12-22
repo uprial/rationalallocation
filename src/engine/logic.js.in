@@ -81,11 +81,12 @@ function housing(v,b=budget(v)){
  const effective=loanMode?Math.max(downPct,rule.floor??0):100;
  const maxLoan=p=>Math.max(0,Math.min(limit,p-pricePortion(p,effective)));
  const required=p=>p+pricePortion(p,num(v.cost))-maxLoan(p);
- function ceiling(cash,mortgage){
+ function ceiling(cash,mortgage,limited=false){
   let lo=0,hi=Math.floor(cash+(mortgage?Math.min(limit,99*cash):0));
   if(!Number.isSafeInteger(hi))return 0;
   while(lo<hi){const mid=Math.ceil((lo+hi)/2);
-   if(mid+pricePortion(mid,num(v.cost))-(mortgage?maxLoan(mid):0)<=cash)lo=mid;else hi=mid-1;
+   const stake=mid-(mortgage?maxLoan(mid):0),closing=pricePortion(mid,num(v.cost));
+   if(stake+closing<=cash&&(!limited||5*stake+closing<=b.total))lo=mid;else hi=mid-1;
   }
   return lo;
  }
@@ -102,8 +103,18 @@ function housing(v,b=budget(v)){
  const netAssets=equity===null?null:equity+(b.free-allocated)+b.reserve;
  const equityShare=netAssets>0?100*equity/netAssets:null;
  return {active:true,equity,netAssets,equityShare,c,gate,payByIncome,price,fees,cost,rate,cap,stress,stressPay,years,effective,loanMode,loan,down,need,allocated,gap,months,payment,term:years,
-  cashMax:ceiling(b.free,false),max:ceiling(b.free,loanMode),liquid:b.free-allocated,queued,carrying,monthly,
+  riskMax:ceiling(b.free,loanMode,true),riskCashMax:ceiling(b.free,false,true),cashMax:ceiling(b.free,false),max:ceiling(b.free,loanMode),liquid:b.free-allocated,queued,carrying,monthly,
   localHome:!!price&&c===v.destination,planned:!!price};
+}
+// Do not sell existing property. New purchases must pass both the cash-flow and net equity tests.
+function planHousing(v,b=budget(v)){
+ const raw=housing(v,b);
+ if(!raw.active)return raw;
+ if(raw.owned)return {...raw,over:Math.max(0,4*raw.equity-b.total)};
+ const limited=raw.price>raw.riskMax&&!raw.gap;
+ const h=limited?housing({...v,price:raw.riskMax},b):raw;
+ return {...h,requested:raw.price,limited,max:raw.riskMax,cashMax:raw.riskCashMax,
+  maxDown:Math.max(0,Math.min(b.free-h.fees,Math.floor((b.total-h.fees)/5)))};
 }
 // Vanguard Investor Questionnaire (11 answers) and Schwab 0326-R6ZM (7).
 // Keep scores independent. Options here are one-based as in originals.json.
@@ -162,4 +173,4 @@ function* completions(v){
   if(!tried.has(key)){tried.add(key);yield z}
  }
 }
-if(typeof module!=='undefined')module.exports={completions,riskAverage,questionnaire,allocate,cashFlow,euStates:logicEU,defaultsFor,mortgageRateFor,borrowing,budget,housing,inMonths,paymentFactor,splitAmount,passports,num,sensitive};
+if(typeof module!=='undefined')module.exports={completions,riskAverage,questionnaire,allocate,cashFlow,euStates:logicEU,defaultsFor,mortgageRateFor,borrowing,budget,housing,planHousing,inMonths,paymentFactor,splitAmount,passports,num,sensitive};

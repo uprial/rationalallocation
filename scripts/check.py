@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from previous import previous
 from coverage_report import report
 from build import build, ROOT, ENTRIES
 
@@ -70,54 +71,73 @@ def engines():
         yield name
 
 
-build()  # Includes the independent Tier 0 checks.
-passed.add('change/tier0.cjs')
-if live:
-    run('published/verify_live.py')
-if regular or phase in ('logic', 'release'):
-    run('change/parity.py')
-    run('change/reachability.cjs')
-    run('change/routes.cjs')
-    run('change/pruning.py')
-    run('change/all.cjs')
-    run('change/data.py')
-if regular or phase in ('tier0', 'browser', 'checkout', 'release', 'published'):
-    if not shutil.which('chromium'):
-        raise RuntimeError('Chromium is required. Install it or run the smaller npm run test:logic suite.')
-    if phase == 'published':
-        site = env.pop('SITE')
-        (out / 'local').mkdir()
-        env['QA_OUT'] = str(out / 'local')
-        browser('original_ui')
-        browser('webtest')
-        browser('checkout', '--combined', '--paired')
-        env['SITE'] = site
-        (out / 'live').mkdir()
-        env['QA_OUT'] = str(out / 'live')
-    if regular or phase in ('release', 'published'):
-        for name in ('audit_ui', 'journey', 'original_ui'):
-            browser(name)
-    if phase in ('browser', 'release', 'published'):
-        for engine in engines():
-            browser('tier0_ui', engine)
-            browser('browser', engine)
-        browser('webtest', *([env['SITE']] if live else []))
-    if regular or phase == 'tier0':
-        browser('tier0_ui', 'chromium')
-    if regular:
-        browser('checkout', '--smoke')
-    if phase in ('checkout', 'release', 'published'):
-        flags = ['--live'] if live else []
-        browser('checkout', '--combined', *flags)
-    if phase == 'published':
-        env['QA_OUT'] = str(out)
-        run('published/compare.py')
-if phase in ('push', 'sources', 'release'):
-    run('sources/sources.py')
-    run('sources/new_routes.py')
-    run('sources/vanguard.py')
-    run('sources/mortgages.py')
-if phase == 'release':
-    run('release/package.py')
-report(out, phase, passed)
-print(f'\nPassed: {phase}. Reports: {out}')
+def verify():
+    build()  # Includes the independent Tier 0 checks.
+    passed.add('change/tier0.cjs')
+    if regular or phase in ('logic', 'release', 'published'):
+        with previous(ROOT, env):
+            run('change/brochure.cjs')
+    if live:
+        run('published/verify_live.py')
+    if regular or phase in ('logic', 'release'):
+        run('change/parity.py')
+        run('change/reachability.cjs')
+        run('change/routes.cjs')
+        run('change/pruning.py')
+        run('change/all.cjs')
+        run('change/data.py')
+    if regular or phase in ('tier0', 'browser', 'checkout', 'release', 'published'):
+        if not shutil.which('chromium'):
+            raise RuntimeError('Chromium is required. Install it or run the smaller npm run test:logic suite.')
+        if phase == 'published':
+            site = env.pop('SITE')
+            (out / 'local').mkdir()
+            env['QA_OUT'] = str(out / 'local')
+            browser('original_ui')
+            browser('webtest')
+            browser('checkout', '--combined', '--paired')
+            env['SITE'] = site
+            (out / 'live').mkdir()
+            env['QA_OUT'] = str(out / 'live')
+        if regular or phase in ('release', 'published'):
+            for name in ('audit_ui', 'journey', 'original_ui'):
+                browser(name)
+        if phase in ('browser', 'release', 'published'):
+            for engine in engines():
+                browser('tier0_ui', engine)
+                browser('browser', engine)
+            browser('webtest', *([env['SITE']] if live else []))
+        if regular or phase == 'tier0':
+            browser('tier0_ui', 'chromium')
+        if regular:
+            browser('checkout', '--smoke')
+        if phase in ('checkout', 'release', 'published'):
+            flags = ['--live'] if live else []
+            browser('checkout', '--combined', *flags)
+        if phase == 'published':
+            env['QA_OUT'] = str(out)
+            run('published/compare.py')
+    if phase in ('push', 'sources', 'release'):
+        run('sources/sources.py')
+        run('sources/new_routes.py')
+        run('sources/vanguard.py')
+        run('sources/mortgages.py')
+    if phase == 'release':
+        run('release/package.py')
+    report(out, phase, passed)
+    print(f'\nPassed: {phase}. Reports: {out}')
+
+
+status = {'phase': phase, 'status': 'incomplete'}
+try:
+    verify()
+    status['status'] = 'passed'
+except BaseException as exc:
+    policy = isinstance(exc, subprocess.CalledProcessError) and any(
+        str(x).endswith('brochure.cjs') for x in exc.cmd) and (out / 'brochure.json').exists()
+    status['status'] = 'stopped-on-brochure-regression' if policy else 'technical-failure'
+    status['error'] = str(exc)
+    raise
+finally:
+    status['passed'] = sorted(passed)
+    (out / 'technical.json').write_text(json.dumps(status, ensure_ascii=False, indent=2)+'\n')

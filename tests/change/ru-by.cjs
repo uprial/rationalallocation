@@ -6,6 +6,7 @@ const {euStates}=require('../../dist/logic.js');
 const {EU,FVEY}=require('../fixtures/regions.json');
 const {brokers,weights,orders:orderBook}=require('../fixtures/ru-by.json');
 const countries={...EU,...FVEY};
+const reference=(book,c)=>typeof book[c]==='string'?book[book[c]]:book[c];
 assert.equal(Object.keys(EU).length,27);
 assert.deepEqual(Object.keys(EU).sort(),[...euStates].sort());
 assert.deepEqual(Object.keys(FVEY).sort(),['AU','CA','GB','NZ','US']);
@@ -27,12 +28,12 @@ function verifyBaseline(country,pass,accounts,stop){
  const context=country+'/'+pass, expected=(brokers[country]??brokers.defaultEU)[pass];
  assert.deepEqual((accounts||[]).map(a=>a.key),expected,context+' brokers');
  if(!expected.length){assert.equal(accounts,null,context+' stop');assert.equal(stop,'country',context);return}
- const specific=orderBook[country]?.[pass];
+ const specific=reference(orderBook,country)?.[pass];
  if(specific){
   assert.deepEqual(Object.fromEntries(accounts.map(a=>[a.key,Object.fromEntries(a.rows.map(z=>[z.id,z.weight]))])),specific,context);
   return;
  }
- const mix=weights[country]??weights.defaultEU;
+ const mix=reference(weights,country)??weights.defaultEU;
  for(const [i,account] of accounts.entries()){
   const actual=Object.fromEntries(account.rows.map(row=>[row.id,row.weight]));
   const target=Object.fromEntries(Object.entries(mix).map(([id,w])=>{

@@ -515,3 +515,8 @@ form .plus{font-size:.9rem;margin:11px 0 8px;line-height:1.5;font-weight:690}
 .methodology[open] h3:first-of-type{margin-top:0}
 .methodology a{overflow-wrap:anywhere}
 .modalBody .fineprint{font-size:.875rem;line-height:1.45;margin-top:16px}
+#netPlan table{width:100%;font-variant-numeric:tabular-nums;table-layout:fixed}
+#netPlan th,#netPlan td{white-space:normal;overflow-wrap:anywhere;text-align:right;padding:10px 4px}
+#netPlan tr>:first-child{text-align:left}
+#netPlan #costs tr:last-child>*{font-weight:750;color:var(--ink)}
+@media(max-width:540px){#netPlan table{font-size:12px}#rebalance tr>:nth-child(3){width:31%}#netPlan th,#netPlan td{padding:9px 2px}}

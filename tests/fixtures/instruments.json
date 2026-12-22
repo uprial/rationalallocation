@@ -565,5 +565,145 @@
   "source": "https://www.justetf.com/en/etf-profile.html?isin=IE00B810Q511",
   "quote": null,
   "catalogue": false
+ },
+ "IS0L": {
+  "id": "IE00B5V94313",
+  "code": "IS0L",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IS0L.DE",
+  "snapshot": "3aa28c4f184e99068d604a6b5b19e36950492916578673e4edb8204e25661ac8",
+  "quote": null,
+  "catalogue": true
+ },
+ "IS0M": {
+  "id": "IE00B7LW6Y90",
+  "code": "IS0M",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IS0M.DE",
+  "snapshot": "99ff7b8b83a32b4f53a9dba3479bfc040de424fd4bd389ea26b31e9113bdcd11",
+  "quote": null,
+  "catalogue": true
+ },
+ "IS0P": {
+  "id": "IE00B428Z604",
+  "code": "IS0P",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IS0P.DE",
+  "snapshot": "465b79e2bb302e38a45842f760aa161b9635d00e9dd038a67d5a6fc01a340367",
+  "quote": null,
+  "catalogue": true
+ },
+ "IFRB": {
+  "id": "IE00B7LGZ558",
+  "code": "IFRB",
+  "venue": "Euronext Amsterdam",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IFRB.NL",
+  "snapshot": "f7119ed6f328c776129371d3a60314c70fc3914e1388c5195ef3ff4e1bc2aff6",
+  "quote": null,
+  "catalogue": true
+ },
+ "EUNH": {
+  "id": "IE00B4WXJJ64",
+  "code": "EUNH",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/EUNH.DE",
+  "snapshot": "5d531d30824433539c0ea16333d5f24a7cf46170033d3a6095a4987239aab89c",
+  "quote": null,
+  "catalogue": true
+ },
+ "IGLT": {
+  "id": "IE00B1FZSB30",
+  "code": "IGLT",
+  "venue": "London Stock Exchange",
+  "ccy": "GBP",
+  "source": "https://www.trading212.com/trading-instruments/invest/IGLT.GB",
+  "snapshot": "ffea7a7b070a336cc231aa1931499fdc5f617812bae3b0032710491cf4747ad1",
+  "quote": null,
+  "catalogue": true
+ },
+ "CBU7": {
+  "id": "IE00B3VWN393",
+  "code": "CBU7",
+  "venue": "London Stock Exchange",
+  "ccy": "USD",
+  "source": "https://www.trading212.com/trading-instruments/invest/CBU7.GB",
+  "snapshot": "c2a53ad25ded99c3aa42e3c7341313b817ba3c0ae7d0881bf418769ce7b6074f",
+  "quote": null,
+  "catalogue": true
+ },
+ "CS1": {
+  "id": "FR0010655746",
+  "code": "CS1",
+  "venue": "Euronext Paris",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/CS1.FR",
+  "snapshot": "397aa3697ba0bb776dcc31f2434de994f6a0b00fe9549e71b6aa8eb10640e17d",
+  "quote": null,
+  "catalogue": true
+ },
+ "GRE": {
+  "id": "FR0010405431",
+  "code": "GRE",
+  "venue": "Euronext Paris",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/GRE.FR",
+  "snapshot": "a7dd82fcf444b11c93110daba779eea1f9a893550c2a6cf7611aa7dd7c28f5b8",
+  "quote": null,
+  "catalogue": true
+ },
+ "XB4A": {
+  "id": "LU0659579063",
+  "code": "XB4A",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/XB4A.DE",
+  "snapshot": "3ef3231c9dbbe3f810a5cb31e504232c27412ca65b172415623a6a15485b6037",
+  "quote": null,
+  "catalogue": true
+ },
+ "IAEX": {
+  "id": "IE00B0M62Y33",
+  "code": "IAEX",
+  "venue": "Euronext Amsterdam",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IAEX.NL",
+  "snapshot": "d9b1d7db6ee797e4a55eb45c2313db05bf75d630089614ad970d6bae3fb69911",
+  "quote": null,
+  "catalogue": true
+ },
+ "SXR2": {
+  "id": "IE00B52SF786",
+  "code": "SXR2",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/SXR2.DE",
+  "snapshot": "864eab7eff7f85d82b7f93176c809558ca2988d4ea1e971a617c8f94d21126d3",
+  "quote": null,
+  "catalogue": true
+ },
+ "SAUS": {
+  "id": "IE00B5377D42",
+  "code": "SAUS",
+  "venue": "Borsa Italiana",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/SAUS.IT",
+  "snapshot": "365b0c6c90d2135f5102020f1a7c90bab5453996052ae5ef1cbe841be533e90f",
+  "quote": null,
+  "catalogue": true
+ },
+ "X03G": {
+  "id": "LU0643975161",
+  "code": "X03G",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/X03G.DE",
+  "snapshot": "f28ead6a916769ef8261dc084859134eb5a3464d948cbe114a51e8f5ea45695e",
+  "quote": null,
+  "catalogue": true
  }
 }

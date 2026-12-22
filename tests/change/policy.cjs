@@ -1,0 +1,83 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {profile,high,date,household}=require('./support.cjs');
+const {build,project,strategy,expensesBook}=require('../../dist/portfolio');
+const {allocate,planHousing}=require('../../dist/logic');
+const v=profile('DE','DE',{...high,capital:300000,net:4250,expense:2000,draw:2000,until:20,duration:60});
+const plan=build(v,date),sim=project(v,plan);
+for(let y=0;y<=v.until;y++){
+ const r=allocate({...v,until:v.until-y}),[w,l,b,c]=sim.weightsAt(y*12);
+ assert.deepEqual([w+l,b,c],[r.stocks,r.bonds,r.cash],'year '+y);
+}
+assert(sim.weightsAt(240)[0]+sim.weightsAt(240)[1]<plan.r.stocks);
+for(const [years,n] of [[4.99,1],[5,2],[11.99,2],[12,3],[19.99,3],[20,4],[24.99,4],[25,4]]){
+ assert.equal(strategy(v,plan.r,years*12000,1000).target,n);
+}
+assert.equal(strategy({...v,destination:'CA'},plan.r,300000,1000).target,6);
+assert(plan.m.regions.every(x=>x.count===plan.m.accounts.filter(a=>a.region===x.region).length));
+const h=planHousing(household({housing:2,capital:606000,price:300000,cost:5}));
+assert.equal(h.price,120000);
+assert.equal(h.equityShare,20);
+assert.equal(h.requested,300000);
+assert.equal(planHousing({...v,housing:1,homeValue:220000,outstanding:20000}).over,500000);
+const mort=planHousing(household({housing:3}));
+assert(mort.equityShare<=20&&mort.price<mort.requested&&mort.loan>0);
+assert.equal(mort.price,mort.down+mort.loan);
+for(const c of ['DE','FR','IT','ES']){
+ const m=build(profile(c,c,{capital:920000,duration:30}),date).m;
+ assert(m.local>0&&Math.abs(m.local-.2*(m.local+m.world))<=.25,c);
+ const bonds=m.blocks.filter(b=>b.kind==='bonds');
+ assert.equal(bonds.length,2,c);
+ assert.equal(bonds.filter(b=>b.anchor===c).length,1,c);
+ assert(Math.abs(bonds[0].weight-bonds[1].weight)<=.5);
+}
+const lt=profile('LT','BY',{duration:30}),normal=build(lt,date);
+assert(!normal.m.pieces.some(b=>b.id==='SWB'));
+const only=build({...lt,exclusions:normal.today.venuePool.filter(k=>k!=='SWED')},date);
+assert(only.m.pieces.some(b=>b.id==='SWB'&&b.kind==='bonds'&&b.fund.active));
+assert(expensesBook.funds.SWB.pct>.5);
+const base=sim.paths[1];
+assert(base.costs.fund>0&&base.costs.fund>base.first.fund&&base.costs.trade>0);
+assert(base.points.at(-1)<project(v,plan,{gross:true}).paths[1].points.at(-1));
+// Fixed tariffs independent of the runtime catalogue, with no withdrawals or monthly buys.
+const onlyBroker=(c,id,k,patch={})=>{
+ const x=profile(c,id,{capital:103000,net:1000,expense:1000,until:20,duration:30,...patch});
+ const v={...x,exclusions:build(x,date).today.venuePool.filter(z=>z!==k)};
+ const p=build(v,date);
+ assert(p.ready,c+k);
+ return {m:p.m,r:project(v,p)};
+};
+for(const [k,f] of Object.entries(expensesBook.funds)){
+ assert(Number.isFinite(f.pct)&&f.pct>=0&&f.url.startsWith('https://'),k);
+ if(f.type==='active')assert.equal(k,'SWB');
+}
+const {r:ib,m:invested}=onlyBroker('DE','DE','IB');
+const ibFees=ib.paths[1].first;
+const rates={VWCE:.14,EUNA:.1,EXS1:.16,X03G:.15};
+const holdings=invested.pieces.filter(x=>x.broker);
+const annual=holdings.reduce((n,x)=>n+x.value*rates[x.id]/100,0);
+const trades=holdings.reduce((n,x)=>n+Math.max(3,x.value*.0005),0);
+assert(Math.abs(ib.paths[1].debits[0]-annual/12-trades)<1e-8);
+assert.equal(ibFees.trade,trades);
+assert.equal(ibFees.account+ibFees.fx,0);
+const hl=onlyBroker('GB','GB','HL').r.paths[1].first;
+assert.equal(hl.account,150);
+assert.equal(hl.trade,4*6.95);
+const ca=onlyBroker('CA','CA','TD',{capital:13000}).r.paths[1].first;
+assert.equal(ca.account,50);
+const foreign=onlyBroker('DE','DE','T212',{currency:'PLN',destination:'PL'}).r.paths[1].first;
+assert(Math.abs(foreign.fx-97500*.0015)<1e-6);
+assert.equal(foreign.account+foreign.trade,0);
+for(const s of sim.paths){
+ assert(Math.abs(s.debits.reduce((x,y)=>x+y,0)-s.costs.total)<.001);
+ assert(Math.abs(s.costs.fund+s.costs.account+s.costs.trade+s.costs.fx-s.costs.total)<.001);
+}
+// With the upper FX tariff a UAE resident spending CAD runs out before the move.
+// No sales, conversion or fund expenses can accrue on a depleted account.
+const drawdown=profile('AE','RU',{...high,income:4,net:4004,expense:2075,capital:104384,until:0,duration:26,draw:427,destination:'FR',currency:'CAD'});
+const net=project(drawdown,build(drawdown,date)),depleted=net.paths[1];
+assert.equal(depleted.empty,237);
+assert.equal(build({...drawdown,moving:true,future:'LT',moveDate:'2047-09'},date).stop,'move-amount');
+assert(depleted.debits.slice(depleted.empty).every(n=>n===0));
+assert.equal(net.maxDraw,353);
+console.log('Brochure rules: annual averages, fees, concentration, local sleeves, broker regions, active fallback OK');
