@@ -1,12 +1,44 @@
-import concurrent.futures,subprocess,os
-base=os.environ.get('SITE','https://rationalallocation.com/').rstrip('/')+'/'
+"""Compare every public file with a second build and the actual HTTP response."""
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
 from pathlib import Path
-src=Path(__file__).resolve().parents[2]/'dist'
-def verify(f):
- data=subprocess.check_output(['curl','-fsSL','--max-time','20',base+('' if f.name=='index.html' else f.name)])
- print(f.name,len(data),data==f.read_bytes(),flush=True)
- return data==f.read_bytes()
-with concurrent.futures.ThreadPoolExecutor(5) as pool:
- results=list(pool.map(verify,sorted(src.glob('*'))))
- assert all(results)
- print('OK',len(results))
+import os
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from build import assemble, inventory
+
+
+def compare(path, other, label):
+    local = path.read_bytes()
+    if local != other:
+        raise ValueError(f'{path.name}: {label} differs, SHA-256 {sha256(local).hexdigest()} vs {sha256(other).hexdigest()}')
+
+
+def verify(folder):
+    files = inventory(folder)
+    with tempfile.TemporaryDirectory() as work:
+        stage = Path(work)
+        assemble(stage)
+        for path in files:
+            compare(path, (stage / path.name).read_bytes(), 'second build')
+    print(f'Identical builds: {len(files)} files', flush=True)
+    base = os.environ.get('SITE', 'https://rationalallocation.com/').rstrip('/') + '/'
+
+    def fetch(path):
+        url = base + ('' if path.name == 'index.html' else path.name)
+        body = subprocess.check_output(['curl', '-fsSL', '--max-time', '20', '--compressed', url])
+        compare(path, body, url)
+        return path.name, len(body)
+
+    with ThreadPoolExecutor(5) as pool:
+        for name, size in pool.map(fetch, files):
+            print(name, size, 'OK')
+    print(f'Identical to {base}: {len(files)} files')
+
+
+if __name__ == '__main__':
+    verify(ROOT / 'dist')

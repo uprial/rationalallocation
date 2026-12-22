@@ -1,770 +1,218 @@
-[
-  {
-    "country": "AT",
-    "country_ru": "Австрия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
+{
+  "countries": {
+    "AT": {
+      "country_ru": "Австрия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "BE": {
+      "country_ru": "Бельгия",
+      "ibkr_list": 1,
+      "t212_list": 0,
+      "t212_entity": null
+    },
+    "BG": {
+      "country_ru": "Болгария",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "HR": {
+      "country_ru": "Хорватия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "CY": {
+      "country_ru": "Кипр",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "CZ": {
+      "country_ru": "Чехия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "DK": {
+      "country_ru": "Дания",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "EE": {
+      "country_ru": "Эстония",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "FI": {
+      "country_ru": "Финляндия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "FR": {
+      "country_ru": "Франция",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "DE": {
+      "country_ru": "Германия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "GR": {
+      "country_ru": "Греция",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "HU": {
+      "country_ru": "Венгрия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "IE": {
+      "country_ru": "Ирландия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "IT": {
+      "country_ru": "Италия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "LV": {
+      "country_ru": "Латвия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "LT": {
+      "country_ru": "Литва",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "LU": {
+      "country_ru": "Люксембург",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "MT": {
+      "country_ru": "Мальта",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "NL": {
+      "country_ru": "Нидерланды",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "PL": {
+      "country_ru": "Польша",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "PT": {
+      "country_ru": "Португалия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "RO": {
+      "country_ru": "Румыния",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "SK": {
+      "country_ru": "Словакия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "SI": {
+      "country_ru": "Словения",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 Markets Ltd."
+    },
+    "ES": {
+      "country_ru": "Испания",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "SE": {
+      "country_ru": "Швеция",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 EU GmbH"
+    },
+    "AU": {
+      "country_ru": "Австралия",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 AU PTY Ltd."
+    },
+    "CA": {
+      "country_ru": "Канада",
+      "ibkr_list": 1,
+      "t212_list": 0,
+      "t212_entity": null
+    },
+    "NZ": {
+      "country_ru": "Новая Зеландия",
+      "ibkr_list": 1,
+      "t212_list": 0,
+      "t212_entity": null
+    },
+    "GB": {
+      "country_ru": "Великобритания",
+      "ibkr_list": 1,
+      "t212_list": 1,
+      "t212_entity": "Trading 212 UK Ltd."
+    },
+    "US": {
+      "country_ru": "США",
+      "ibkr_list": 1,
+      "t212_list": 0,
+      "t212_entity": null
+    }
   },
-  {
-    "country": "AT",
-    "country_ru": "Австрия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "BE",
-    "country_ru": "Бельгия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
-  },
-  {
-    "country": "BE",
-    "country_ru": "Бельгия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
-  },
-  {
-    "country": "BG",
-    "country_ru": "Болгария",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "BG",
-    "country_ru": "Болгария",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "HR",
-    "country_ru": "Хорватия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "HR",
-    "country_ru": "Хорватия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "CY",
-    "country_ru": "Кипр",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "CY",
-    "country_ru": "Кипр",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "CZ",
-    "country_ru": "Чехия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "CZ",
-    "country_ru": "Чехия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "DK",
-    "country_ru": "Дания",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "DK",
-    "country_ru": "Дания",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "EE",
-    "country_ru": "Эстония",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "EE",
-    "country_ru": "Эстония",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "FI",
-    "country_ru": "Финляндия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "FI",
-    "country_ru": "Финляндия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "FR",
-    "country_ru": "Франция",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "FR",
-    "country_ru": "Франция",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "DE",
-    "country_ru": "Германия",
-    "citizenship": "RU",
-    "public_cases": 2,
-    "opened_reports": 0,
-    "evidence": "Scalable Capital — Закрытие · Scalable Capital — Отказ",
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "DE",
-    "country_ru": "Германия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "GR",
-    "country_ru": "Греция",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "GR",
-    "country_ru": "Греция",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "HU",
-    "country_ru": "Венгрия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "HU",
-    "country_ru": "Венгрия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "IE",
-    "country_ru": "Ирландия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "IE",
-    "country_ru": "Ирландия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "IT",
-    "country_ru": "Италия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "IT",
-    "country_ru": "Италия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "LV",
-    "country_ru": "Латвия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "LV",
-    "country_ru": "Латвия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "LT",
-    "country_ru": "Литва",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "LT",
-    "country_ru": "Литва",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "LU",
-    "country_ru": "Люксембург",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "LU",
-    "country_ru": "Люксембург",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "MT",
-    "country_ru": "Мальта",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "MT",
-    "country_ru": "Мальта",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "NL",
-    "country_ru": "Нидерланды",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "NL",
-    "country_ru": "Нидерланды",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "PL",
-    "country_ru": "Польша",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "PL",
-    "country_ru": "Польша",
-    "citizenship": "BY",
-    "public_cases": 2,
-    "opened_reports": 0,
-    "evidence": "Revolut — Покупки ограничены · Trading 212 — Проверка адреса",
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "PT",
-    "country_ru": "Португалия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "PT",
-    "country_ru": "Португалия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "RO",
-    "country_ru": "Румыния",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "RO",
-    "country_ru": "Румыния",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "SK",
-    "country_ru": "Словакия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "SK",
-    "country_ru": "Словакия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "SI",
-    "country_ru": "Словения",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "SI",
-    "country_ru": "Словения",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 Markets Ltd."
-  },
-  {
-    "country": "ES",
-    "country_ru": "Испания",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "ES",
-    "country_ru": "Испания",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "SE",
-    "country_ru": "Швеция",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "SE",
-    "country_ru": "Швеция",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 EU GmbH"
-  },
-  {
-    "country": "AU",
-    "country_ru": "Австралия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 AU PTY Ltd."
-  },
-  {
-    "country": "AU",
-    "country_ru": "Австралия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 AU PTY Ltd."
-  },
-  {
-    "country": "CA",
-    "country_ru": "Канада",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
-  },
-  {
-    "country": "CA",
-    "country_ru": "Канада",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
-  },
-  {
-    "country": "NZ",
-    "country_ru": "Новая Зеландия",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
-  },
-  {
-    "country": "NZ",
-    "country_ru": "Новая Зеландия",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
-  },
-  {
-    "country": "GB",
-    "country_ru": "Великобритания",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 UK Ltd."
-  },
-  {
-    "country": "GB",
-    "country_ru": "Великобритания",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 1,
-    "t212_entity": "Trading 212 UK Ltd."
-  },
-  {
-    "country": "US",
-    "country_ru": "США",
-    "citizenship": "RU",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "ruact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
-  },
-  {
-    "country": "US",
-    "country_ru": "США",
-    "citizenship": "BY",
-    "public_cases": 0,
-    "opened_reports": 0,
-    "evidence": null,
-    "source": "byact",
-    "ibkr_list": 1,
-    "t212_list": 0,
-    "t212_entity": null
+  "passports": {
+    "RU": {
+      "source": "ruact",
+      "reports": {
+        "DE": {
+          "public_cases": 2,
+          "opened_reports": 0,
+          "evidence": "Scalable Capital — Закрытие · Scalable Capital — Отказ"
+        }
+      }
+    },
+    "BY": {
+      "source": "byact",
+      "reports": {
+        "PL": {
+          "public_cases": 2,
+          "opened_reports": 0,
+          "evidence": "Revolut — Покупки ограничены · Trading 212 — Проверка адреса"
+        }
+      }
+    }
   }
-]
+}

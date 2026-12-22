@@ -16,6 +16,7 @@
     "test:sources": "python3 scripts/check.py sources",
     "test:tier0": "python3 scripts/check.py tier0",
     "test:release": "python3 scripts/check.py release",
+    "test:files": "python3 scripts/check.py files",
     "test:published": "python3 scripts/check.py published"
   },
   "devDependencies": {

@@ -22,6 +22,7 @@
   orders:all('#routes .order').map(e=>[e.dataset.company,e.dataset.instrument,e.innerText]),
   mix:all('#scores tbody tr:last-child td').map(el=>parseFloat(el.textContent.replace(',','.'))),
   future:all('#future .order').map(e=>[e.dataset.company,e.dataset.instrument]),
+  links:all('main a').map(x=>x.href),
   title:get('#heading')?.innerText,
   text:get('main').textContent,invalid:all('main a').some(x=>!x.href.startsWith('https://')),
   overflow:document.documentElement.scrollWidth>innerWidth,

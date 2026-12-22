@@ -1,8 +1,8 @@
 'use strict';
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
-const {profile,units,write,date,supported,audit,codes}=require('./support.cjs');
+const {profile,units,write,remember,date,supported,audit,codes}=require('./support.cjs');
 const {build}=require('../../dist/portfolio'),{euStates}=require('../../dist/logic');
-const fixture=require('../fixtures/regions.json'),geo={...fixture.europe,...fixture.additional},countries=Object.keys(geo).sort();
+const fixture=require('../fixtures/regions.json'),geo={...fixture.EU,GB:fixture.FVEY.GB,...fixture.otherEurope,...fixture.additional},countries=Object.keys(geo).sort();
 assert.equal(countries.length,56);
 for(const c of [...euStates,...fixture.postSoviet,'GB','AE'])assert(countries.includes(c),c);
 const s={countries:56,pairs:0,profiles:0,full:0,stopped:0,dual:0,cross:0,blocked:0,orders:0};
@@ -33,9 +33,7 @@ for(const c of countries){
  const locked=profile(c,'RU',{restricted:true});audit(locked,build(locked,date),false);s.blocked++;
 }
 if(failures.length){
- const f=process.env.RA_FAILURES||path.join(__dirname,'../fixtures/country-regressions.json');
- const previous=fs.existsSync(f)?JSON.parse(fs.readFileSync(f)):[];
- fs.writeFileSync(f,JSON.stringify([...new Set([...previous,...failures])].sort(),null,1)+'\n');
+ remember(failures);
  throw Error('New missing listings: '+failures.slice(0,8));
 }
 assert.deepEqual([s.profiles,s.pairs,s.dual,s.cross,s.blocked],[6272,3136,6104,3136,56]);

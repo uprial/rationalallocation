@@ -5,17 +5,25 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tempfile
 from build import build, ROOT
 
+if not __debug__:
+    raise SystemExit('Python assertions are disabled. Unset PYTHONOPTIMIZE and remove -O.')
+
 TESTS = ROOT / 'tests'
-PHASES = ('logic', 'change', 'tier0', 'checkout', 'browser', 'sources', 'release', 'published')
+PHASES = ('logic', 'change', 'push', 'tier0', 'checkout', 'browser', 'sources', 'release', 'files', 'published')
 parser = argparse.ArgumentParser()
 parser.add_argument('phase', choices=PHASES)
 phase = parser.parse_args().phase
-live = phase == 'published'
+regular = phase in ('change', 'push')
+live = phase in ('files', 'published')
 env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
 out = Path(env.get('QA_OUT') or ROOT / 'reports' / phase).resolve()
 out.mkdir(parents=True, exist_ok=True)
+if phase == 'published':
+    # Never accept stale local files from a previous (possibly interrupted) run.
+    out = Path(tempfile.mkdtemp(prefix='pair-', dir=out))
 env['QA_OUT'] = str(out)
 env.pop('RA_FIXTURE', None)
 if live:
@@ -30,7 +38,7 @@ def run(script, *args):
     # Fail explicitly instead of leaving a hung browser running indefinitely.
     timeout = int(env.get('RA_SUITE_TIMEOUT', '900'))
     try:
-        subprocess.run([*prefix, str(TESTS / script), *args], env=env, cwd=out, check=True, timeout=timeout)
+        subprocess.run([*prefix, str(TESTS / script), *args], env=env, cwd=env['QA_OUT'], check=True, timeout=timeout)
     except subprocess.TimeoutExpired as exc:
         raise SystemExit(f'{script} {args} timed out after {timeout}s. Check the browser runtime and network.') from exc
 
@@ -56,13 +64,24 @@ def engines():
 build()  # Includes the independent Tier 0 checks.
 if live:
     run('published/verify_live.py')
-if phase in ('logic', 'change', 'release'):
+if regular or phase in ('logic', 'release'):
+    run('change/parity.py')
     run('change/all.cjs')
     run('change/data.py')
-if phase in ('change', 'tier0', 'browser', 'checkout', 'release', 'published'):
+if regular or phase in ('tier0', 'browser', 'checkout', 'release', 'published'):
     if not shutil.which('chromium'):
         raise RuntimeError('Chromium is required. Install it or run the smaller npm run test:logic suite.')
-    if phase in ('change', 'release', 'published'):
+    if phase == 'published':
+        site = env.pop('SITE')
+        (out / 'local').mkdir()
+        env['QA_OUT'] = str(out / 'local')
+        browser('original_ui')
+        browser('webtest')
+        browser('checkout', '--combined', '--paired')
+        env['SITE'] = site
+        (out / 'live').mkdir()
+        env['QA_OUT'] = str(out / 'live')
+    if regular or phase in ('release', 'published'):
         for name in ('audit_ui', 'journey', 'original_ui'):
             browser(name)
     if phase in ('browser', 'release', 'published'):
@@ -70,15 +89,17 @@ if phase in ('change', 'tier0', 'browser', 'checkout', 'release', 'published'):
             browser('tier0_ui', engine)
             browser('browser', engine)
         browser('webtest', *([env['SITE']] if live else []))
-    if phase in ('change', 'tier0'):
+    if regular or phase == 'tier0':
         browser('tier0_ui', 'chromium')
-    if phase == 'change':
+    if regular:
         browser('checkout', '--smoke')
     if phase in ('checkout', 'release', 'published'):
         flags = ['--live'] if live else []
-        browser('checkout', *flags)
-        browser('checkout', '--regions', *flags)
-if phase in ('sources', 'release'):
+        browser('checkout', '--combined', *flags)
+    if phase == 'published':
+        env['QA_OUT'] = str(out)
+        run('published/compare.py')
+if phase in ('push', 'sources', 'release'):
     run('sources/sources.py')
     run('sources/vanguard.py')
 if phase == 'release':

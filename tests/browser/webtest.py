@@ -1,11 +1,12 @@
 from fixture import install_fixture
 from playwright.sync_api import sync_playwright
-from rendered import check,profile,expected,high,clean
+from rendered import check,profile,expected,high,clean,observation
 from pathlib import Path
 import fitz,sys,shutil,json,re,os
 from datetime import date
 host=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3198/'
-if host.startswith('http://127.'):os.environ['RA_FIXTURE']='1'
+if len(sys.argv)==1:os.environ['RA_FIXTURE']='1'
+else:os.environ.pop('RA_FIXTURE',None)
 out=Path('screens');out.mkdir(exist_ok=True)
 move=str(date.today().year+1)+'-08'
 cases=[
@@ -57,7 +58,7 @@ with sync_playwright() as pw:
       z['pages']=len(doc)
     else:
      assert z['stop'] and pg.is_disabled('button[type=submit]') and pg.is_visible('#stop'),e
-    summary.append(dict(lang=lang,index=i,w=w,pages=z.get('pages',0),stop=e['stop']))
+    summary.append(dict(lang=lang,index=i,w=w,pages=z.get('pages',0),stop=e['stop'],observed=observation(z)))
    except Exception as exc:
     print(code,repr(exc)[:320],flush=True);fail.append(code)
     pg.reload()

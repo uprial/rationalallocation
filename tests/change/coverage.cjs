@@ -1,14 +1,14 @@
 'use strict';
 // A matching route must be present in the visible model. An application for access is not approval.
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const {build,markets}=require('../../dist/portfolio.js'),{listings}=require('../../dist/catalog.js');
-const read=k=>vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../dist/'+k[0]+'.js'),'utf8')+'\n'+k[1]);
-const codes=read(['content','regions']),units=read(['geography','units']);
-const states='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE AU CA NZ GB US'.split(' ');
+const assert=require('node:assert/strict');
+const {build,markets}=require('../../dist/portfolio.js');
+const {EU,FVEY}=require('../fixtures/regions.json');
+const {base,audit,low,high,supported,write,date,remember,codes,units}=require('./support.cjs');
+const states=[...Object.keys(EU),...Object.keys(FVEY)];
 assert.equal(new Set(states).size,32);
-const saved=path.join(__dirname,'../fixtures/country-regressions.json');
-const failures=new Map(),fixed=fs.existsSync(saved)?JSON.parse(fs.readFileSync(saved)):[],seen=new Set();
-const {base,audit,low,high,supported,write,date}=require('./support.cjs');
+const fixed=require('../fixtures/country-regressions.json');
+assert.equal(new Set(fixed).size,fixed.length);
+const failures=new Map(),seen=new Set();
 const status={};let total=0,orders=0,funded=0;
 function run(key){
  if(seen.has(key))return;
@@ -91,10 +91,7 @@ for(const c of states){
 }
 for(const v of ['LT/RU+BY/DE/long','DE/DE+RU/DE/long','BE/BY//long','NZ/RU//long','LT/US/DE/long','CY/RU//check','ES/RU+ES//long','DE/RU//long/DE/USD','US/DE/DE/long','PL/BY//short','BE/BY//bonds','DE/DE//long/RU/RUB'])run(v);
 if(failures.size){
- // Hooks build in a temporary directory, so write new failures back to the working repository.
- const file=process.env.RA_FAILURES||saved;
- const keys=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):[];
- fs.writeFileSync(file,JSON.stringify([...new Set([...keys,...fixed,...failures.keys()])].sort(),null,1)+'\n');
+ remember([...fixed,...failures.keys()]);
  console.error('First missed fixtures',Array.from(failures).slice(0,6));
  throw Error(failures.size+' broken combinations persisted in country-regressions.json');
 }

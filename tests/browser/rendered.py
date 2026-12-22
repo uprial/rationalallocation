@@ -1,10 +1,12 @@
 """Shared black-box assertions for the visible HTML, downloadable PDF and stop screens."""
 import json,re,subprocess
+from hashlib import sha256
 from pathlib import Path
 src=Path(__file__).resolve().parent
 path=(src/'path.js').read_text()
-base=dict(net=3000,expense=1000,capital=95000,until=20,duration=25,draw=1000,income=0,holding=4,experience=2,bond=2,range=1,flight=1,tip=1,reaction=2,smooth=1,knowledge=2,appetite=1,owned=2,stock25=2,band=2,housing=0,permit='temporary',futurePermit='temporary',lang='RU')
-high=dict(reaction=3,bond=3,experience=4,flight=0,tip=0,range=2,smooth=0,knowledge=3,appetite=2,owned=3,stock25=3,band=4)
+samples=json.loads((src.parent/'fixtures'/'profiles.json').read_text())
+base=dict(samples['base'],lang='RU')
+high=samples['high']
 def profile(c='LT',p='BY',currency='EUR',**kwargs):
  return {**base,'country':c,'citizens':p.split('+'),'destination':c,'currency':currency,**kwargs}
 def expected(v):
@@ -13,6 +15,10 @@ bad=(src.parent/'fixtures'/'no-delegation.txt').read_text().strip()
 def clean(s):
  m=re.search(bad,s,re.I)
  assert not m,s[max(0,m.start()-38):m.end()+52]
+def observation(view):
+ # Keep what the visitor actually saw separate from the Node reference calculation.
+ fields=('stop','orders','future','mix','pdf','links')
+ return {**{k:view[k] for k in fields}, 'text_sha256':sha256(view['text'].encode()).hexdigest()}
 def check(pg,v,e):
  z=pg.evaluate(path,v)
  clean(z['text'])

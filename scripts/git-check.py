@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import tempfile
+from inventory import check_sources
 
 root = Path(__file__).resolve().parent.parent
 hook = sys.argv[1]
@@ -14,6 +15,7 @@ commits = [None] if hook == 'pre-commit' else [line.split()[1] for line in sys.s
 for commit in dict.fromkeys(commits):
     if commit and not commit.strip('0'):
         continue
+    check_sources(root, commit)
     with tempfile.TemporaryDirectory() as folder:
         here = Path(folder)
         if commit:
@@ -24,9 +26,9 @@ for commit in dict.fromkeys(commits):
         if not (here / 'scripts/check.py').is_file():
             raise RuntimeError('Missing test entry point in staged project')
         same_lock = (here / 'package-lock.json').read_bytes() == (root / 'package-lock.json').read_bytes()
-        if same_lock and (root / 'node_modules').is_dir():
+        if not commit and same_lock and (root / 'node_modules').is_dir():
             (here / 'node_modules').symlink_to(root / 'node_modules', target_is_directory=True)
         else:
-            subprocess.run(['npm', 'ci', '--ignore-scripts'], cwd=here, env=env, check=True)
-        for phase in (['change', 'sources'] if commit else ['change']):
-            subprocess.run([sys.executable, 'scripts/check.py', phase], cwd=here, env=env, check=True)
+            subprocess.run(['npm', 'ci', '--ignore-scripts', '--no-audit', '--no-fund'], cwd=here, env=env, check=True)
+        phase = 'push' if commit else 'change'
+        subprocess.run([sys.executable, 'scripts/check.py', phase], cwd=here, env=env, check=True)

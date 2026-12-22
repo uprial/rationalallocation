@@ -1,39 +1,22 @@
 {
-  "EU": {
-    "AT":"EUR", "BE":"EUR", "BG":"EUR", "HR":"EUR", "CY":"EUR", "CZ":"CZK",
-    "DK":"DKK", "EE":"EUR", "FI":"EUR", "FR":"EUR", "DE":"EUR", "GR":"EUR",
-    "HU":"HUF", "IE":"EUR", "IT":"EUR", "LV":"EUR", "LT":"EUR", "LU":"EUR",
-    "MT":"EUR", "NL":"EUR", "PL":"PLN", "PT":"EUR", "RO":"RON", "SK":"EUR",
-    "SI":"EUR", "ES":"EUR", "SE":"SEK"
-  },
-  "FVEY": {"AU":"AUD", "CA":"CAD", "NZ":"NZD", "GB":"GBP", "US":"USD"},
   "brokers": {
     "defaultEU": {"RU":["T212","IB"], "BY":["T212"]},
-    "AT":{"RU":["T212","SC"], "BY":["T212","SC"]},
-    "BE":{"RU":["BOL","IB"], "BY":["BOL"]},
-    "DE":{"RU":["SC","IB"], "BY":["SC","ING"]},
-    "ES":{"RU":["T212","SC"], "BY":["T212","SC"]},
-    "FR":{"RU":["T212","SC"], "BY":["T212","SC"]},
-    "IT":{"RU":["T212","SC"], "BY":["T212","SC"]},
-    "LT":{"RU":["SWED","IB"], "BY":["SWED","SEB"]},
-    "NL":{"RU":["T212","SC"], "BY":["T212","SC"]},
-    "AU":{"RU":["AU","IB"], "BY":["AU"]},
-    "CA":{"RU":["Q","TD"], "BY":["Q","TD"]},
-    "NZ":{"RU":["NZ"], "BY":["NZ"]},
-    "GB":{"RU":["T212","HL"], "BY":["T212","HL"]},
+    "BE":{"RU":["IB"], "BY":[]},
+    "DE":{"RU":["IB","T212"], "BY":["T212"]},
+    "LT":{"RU":["IB","T212"], "BY":["T212"]},
+    "AU":{"RU":["EXP"], "BY":["EXP"]},
+    "CA":{"RU":[], "BY":[]},
+    "NZ":{"RU":[], "BY":[]},
+    "GB":{"RU":[], "BY":[]},
     "US":{"RU":["FID","SCH"], "BY":["FID","SCH"]}
   },
   "weights": {
-    "defaultEU":{"VWCE":75,"EUNA":25},
-    "BE_BY":{"VWCE_AS":75,"AGGH":25},
-    "DE":{"VWCE":60,"EXS1":15,"EUNA":25},
-    "FR":{"VWCE":60,"CAC":15,"EUNA":25},
-    "IT":{"VWCE":60,"IMIB":15,"EUNA":25},
-    "PL":{"VWCE":60,"SPOL":15,"EUNA":25},
-    "AU":{"BGBL":54,"VGE":6,"A200":15,"OZBD":25},
-    "CA":{"VXC":60,"VCN":15,"XBB":25},
-    "NZ":{"TWF":60,"FNZ":15,"NZB":25},
-    "GB":{"VWRP":60,"VUKE":15,"AGBP":25},
-    "US":{"VT":60,"VTI":15,"BND":25}
+    "defaultEU":{"VWCE":80,"EUNA":17.5},
+    "DE":{"VWCE":64,"EXS1":16,"EUNA":17.5},
+    "FR":{"VWCE":64,"CAC":16,"EUNA":17.5},
+    "IT":{"VWCE":64,"IMIB":16,"EUNA":17.5},
+    "PL":{"VWCE":64,"SPOL":16,"EUNA":17.5},
+    "AU":{"VT":80,"BND":17.5},
+    "US":{"VT":64,"VTI":16,"BND":17.5}
   }
 }

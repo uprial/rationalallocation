@@ -1,16 +1,21 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {build,accessFor,project,register}=require('../../dist/portfolio'),{allocate}=require('../../dist/logic');
-const {EU}=require('../fixtures/ru-by.json'),catalog=require('../fixtures/instruments.json');
+const {EU}=require('../fixtures/regions.json'),catalog=require('../fixtures/instruments.json');
 const read=(k,name)=>vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../dist/'+k+'.js'),'utf8')+'\n'+name);
 const units=read('geography','units'),codes=read('content','regions');
-const base={income:0,holding:4,experience:2,bond:2,range:1,flight:1,tip:1,reaction:2,smooth:1,knowledge:2,appetite:1,owned:2,stock25:2,band:2,housing:0,net:3000,expense:1000,capital:95000,until:20,duration:25,draw:1000,permit:'temporary',futurePermit:'temporary'};
-const high={reaction:3,bond:3,experience:4,flight:0,tip:0,range:2,smooth:0,knowledge:3,appetite:2,owned:3,stock25:3,band:4};
-const low={holding:0,experience:0,reaction:0,bond:0,range:0,flight:4,tip:4,smooth:4,knowledge:0,appetite:0,owned:0,stock25:0,band:0};
+const {base,high,low}=require('../fixtures/profiles.json');
 const profile=(country,id=country,other={})=>({...base,country,citizens:id.split('+'),destination:country,currency:units[country],...other});
 const date=new Date(2026,11,22);
 const sum=(list,k)=>list.reduce((s,p)=>s+p[k],0);
 const write=(k,v)=>{if(process.env.QA_OUT)fs.writeFileSync(path.join(process.env.QA_OUT,k+'.json'),JSON.stringify(v,null,1))};
+// Hooks run a temporary checkout. Persist only the failed combinations in the working history.
+function remember(keys){
+ const file=process.env.RA_FAILURES||path.join(__dirname,'../fixtures/country-regressions.json');
+ const previous=fs.existsSync(file)?JSON.parse(fs.readFileSync(file)):[];
+ const merged=[...new Set([...previous,...keys])].sort();
+ fs.writeFileSync(file,JSON.stringify(merged,null,1)+'\n');
+}
 const schemes={'C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
 const mutual={SWED:['SWGL','SWEM','SWB'],FID:['FSKAX','FTIHX','FXNAX'],SCH:['SWISX','SWTSX','SFENX','SWAGX']};
 function supported(v,c=v.country,permit=v.permit){
@@ -76,4 +81,4 @@ function audit(v,p,expected=undefined){
   assert.equal(m.accounts.flatMap(a=>a.rows).length,m.pieces.length-m.hold.length);
  }
 }
-module.exports={base,high,low,units,codes,profile,date,sum,write,audit,supported,read};
+module.exports={remember,base,high,low,units,codes,profile,date,sum,write,audit,supported,read};

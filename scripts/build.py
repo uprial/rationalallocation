@@ -18,6 +18,25 @@ DATA = ROOT / 'data'
 SRC = ROOT / 'src'
 OUTPUT = ROOT / 'dist'
 ENTRIES = json.loads((SRC / 'templates/entries.json').read_text(encoding='utf-8'))
+PUBLIC = set(ENTRIES['scripts']) | {
+    'index.html', 'style.css', 'brochure.html', 'brochure.css', 'brochure.js',
+    'trakai.jpg', 'rial-v020.png', 'rial-v020p.png', 'mark.svg', 'manrope.ttf',
+    'OFL.txt', 'unicode-license.txt', 'lucide-license.txt', 'jspdf-license.txt',
+    'fonts.js', 'pdf-lib.js',
+}
+
+
+def inventory(folder):
+    """Only nonempty, regular public files. An incomplete build must never pass comparison."""
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError(f'Expected a local directory: {folder}')
+    files = {path.name: path for path in folder.iterdir()}
+    missing, extra = PUBLIC - files.keys(), files.keys() - PUBLIC
+    invalid = [name for name, path in files.items()
+               if path.is_symlink() or not path.is_file() or not path.stat().st_size]
+    if missing or extra or invalid:
+        raise ValueError(f'{folder}: missing={sorted(missing)}, extra={sorted(extra)}, invalid={sorted(invalid)}')
+    return [files[name] for name in sorted(files)]
 
 
 def include(match):
@@ -76,9 +95,7 @@ def assemble(target):
             (target / path.stem).write_text(built, encoding='utf-8', newline='\n')
     (target / 'icons.js').write_text(icons(), encoding='utf-8')
     (target / 'fonts.js').write_text(pdf_fonts(), encoding='utf-8')
-    for name in ENTRIES['scripts']:
-        if not (target / name).is_file():
-            raise FileNotFoundError(name)
+    inventory(target)
 
 
 def build():

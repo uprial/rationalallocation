@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const {build}=require('../../dist/portfolio'),{allocate}=require('../../dist/logic');
-const base={country:'LT',destination:'LT',currency:'EUR',citizens:['BY'],permit:'temporary',net:3000,expense:1000,capital:95000,until:20,duration:25,draw:1000,income:0,holding:4,experience:2,bond:2,range:1,flight:1,tip:1,reaction:2,smooth:1,knowledge:2,appetite:1,owned:2,stock25:2,band:2,housing:0};
+const base=require('./support.cjs').profile('LT','BY');
+delete base.futurePermit; // Legacy fixture predates the future residence question.
 const calc=patch=>build({...base,...patch});
 const tests={
  R32(){const m=calc({country:'US',citizens:['US'],currency:'USD',destination:'US',noETF:true}).m;assert(m.accounts.length);assert(m.pieces.filter(z=>z.broker).every(z=>z.fund.type==='mutual'))},
