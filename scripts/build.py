@@ -50,7 +50,10 @@ def include(match):
         raise ValueError(f'Invalid template input {name}')
     payload = path.read_text(encoding='utf-8').rstrip('\n')
     if path.suffix == '.json':
-        json.loads(payload)
+        data = json.loads(payload)
+        if name == 'sources/index.json':
+            data.pop('archive', None)
+            return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     return payload
 
 

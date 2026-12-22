@@ -1,10 +1,10 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
 const {allocate,budget,defaultsFor,passports,cashFlow}=require('../../dist/logic.js');
-const {build,project}=require('../../dist/portfolio.js');
+const {build,project}=require('./plans.cjs');
 const file=f=>fs.readFileSync(path.join(__dirname,'../../dist/',f),'utf8');
 const when=new Date(2026,11,21);
-const ref={...require('./support.cjs').base,country:'DE',citizens:['DE'],destination:'DE',currency:'EUR',income:0,capital:230000,expense:2000,net:4300,existing:0,housing:3,houseCountry:'DE',price:320000,down:20,cost:6.5,rate:5,term:25,until:20,duration:26,draw:2000,tolerance:4,reaction:2,experience:2,bond:2};
+const ref=require('./support.cjs').household({housing:3});
 const plan=opts=>build({...ref,...opts},when);
 const sum=(arr,key)=>arr.reduce((s,z)=>s+z[key],0);
 const checks=[];

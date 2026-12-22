@@ -1,7 +1,7 @@
 'use strict';
 // Dedicated, offline release gate. Never take the list of expected countries or orders from the router.
 const assert=require('node:assert/strict');
-const {build}=require('../../dist/portfolio.js');
+const {build}=require('./plans.cjs');
 const {euStates}=require('../../dist/logic.js');
 const {EU,FVEY}=require('../fixtures/regions.json');
 const {brokers,weights,orders:orderBook}=require('../fixtures/ru-by.json');

@@ -1,11 +1,11 @@
 'use strict';
 // Regression cases from the independent broker and cash-flow audit.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const {build,project,markets}=require('../../dist/portfolio');
+const {build,project,markets}=require('./plans.cjs');
 const {euStates}=require('../../dist/logic');
 const {listings,refs}=require('../../dist/catalog');
 const read=f=>fs.readFileSync(path.join(__dirname,'../../dist/'+f+'.js'),'utf8');
-const profile={...require('./support.cjs').base,country:'CY',citizens:['BY'],permit:'temporary',destination:'CY',currency:'EUR',income:0,net:2500,expense:1000,capital:95000,until:20,duration:25,draw:1000,tolerance:4,reaction:2,experience:2,bond:2,housing:0};
+const profile=require('./support.cjs').legacyProfile('CY','BY',{net:2500});
 const calc=(extra={})=>build({...profile,...extra},new Date(2026,11,22));
 const results=[];
 function test(id,label,fn){
@@ -14,7 +14,7 @@ function test(id,label,fn){
 }
 test('R18','Британское сокращение UK не выбирает Украину',()=>{
  const score=vm.runInNewContext(read('country')+'\ncountryScore');
- const regions=vm.runInNewContext(read('content')+'\nregions');
+ const regions=vm.runInNewContext(read('geography')+'\nregions');
  let n=0;
  for(const lang of ['en','ru']){
   const names=new Intl.DisplayNames(lang,{type:'region'});

@@ -1,0 +1,338 @@
+{
+  "brokers": {
+    "LY": {
+      "name": "Lightyear",
+      "country": "lyEligibility",
+      "market": "lyTerms",
+      "venues": [
+        "Deutsche Börse Xetra",
+        "London Stock Exchange"
+      ],
+      "route": {
+        "flag": "lightyear",
+        "entity": "LY"
+      }
+    },
+    "STK": {
+      "name": "Stake Wall St",
+      "country": "stakeOpen",
+      "market": "stakeTerms",
+      "venues": [
+        "NYSE Arca",
+        "NYSE",
+        "Nasdaq"
+      ],
+      "route": {
+        "flag": "stake",
+        "entity": "DW"
+      }
+    },
+    "EXP": {
+      "name": "Schwab International",
+      "country": "schwabintl",
+      "market": "schwabetf",
+      "venues": [
+        "NYSE Arca",
+        "NYSE",
+        "Nasdaq"
+      ],
+      "route": {
+        "flag": "schwab",
+        "entity": "SCH"
+      }
+    },
+    "NZ": {
+      "name": "Sharesies NZ",
+      "country": "sh",
+      "market": "shnz",
+      "venues": [
+        "NZX"
+      ]
+    },
+    "BOL": {
+      "name": "Bolero (KBC)",
+      "country": "bolero",
+      "market": "bolmarket",
+      "venues": [
+        "Deutsche Börse Xetra",
+        "Euronext Amsterdam",
+        "Euronext Paris",
+        "Borsa Italiana",
+        "Toronto Stock Exchange",
+        "NYSE",
+        "Nasdaq",
+        "London Stock Exchange"
+      ]
+    },
+    "FIN": {
+      "name": "Финам",
+      "country": "matrixIR",
+      "market": "course",
+      "venues": [
+        "MOEX"
+      ],
+      "ir": "Финам"
+    },
+    "TB": {
+      "name": "Т-Банк",
+      "country": "matrixIR",
+      "market": "course",
+      "venues": [
+        "MOEX"
+      ],
+      "ir": "Tinkoff"
+    },
+    "SC": {
+      "name": "Scalable Capital",
+      "country": "sc65",
+      "market": "sc533",
+      "venues": [
+        "Deutsche Börse Xetra"
+      ],
+      "ir": "Scalable Capital"
+    },
+    "ING": {
+      "name": "ING Deutschland",
+      "country": "ingb",
+      "market": "ingx",
+      "venues": [
+        "Deutsche Börse Xetra"
+      ],
+      "ir": "ING"
+    },
+    "SEB": {
+      "name": "SEB Lietuva",
+      "country": "sebacc",
+      "market": "sebprice",
+      "venues": [
+        "Deutsche Börse Xetra"
+      ],
+      "ir": "Seb"
+    },
+    "T212": {
+      "name": "Trading 212 Invest",
+      "country": "t212",
+      "market": "t212c",
+      "venues": [],
+      "route": {
+        "byCountry": "t212"
+      },
+      "ir": "Trading212"
+    },
+    "SWED": {
+      "name": "Swedbank Lietuva",
+      "country": "ltb",
+      "market": "swab",
+      "venues": [
+        "Deutsche Börse Xetra"
+      ],
+      "route": {
+        "LT": "SWED"
+      },
+      "ir": "Swedbank"
+    },
+    "DKB": {
+      "name": "DKB",
+      "country": "dr",
+      "market": "dr",
+      "venues": [
+        "Deutsche Börse Xetra"
+      ]
+    },
+    "HL": {
+      "name": "Hargreaves Lansdown",
+      "country": "hlr",
+      "market": "ukconv",
+      "venues": [
+        "London Stock Exchange"
+      ]
+    },
+    "FID": {
+      "name": "Fidelity",
+      "country": "fidaccount",
+      "market": "fidp",
+      "venues": [
+        "NYSE Arca",
+        "NYSE",
+        "Nasdaq"
+      ],
+      "route": {
+        "US": "FID"
+      }
+    },
+    "SCH": {
+      "name": "Charles Schwab",
+      "country": "schus",
+      "market": "sch",
+      "venues": [
+        "NYSE Arca",
+        "NYSE",
+        "Nasdaq"
+      ],
+      "route": {
+        "US": "SCH"
+      }
+    },
+    "Q": {
+      "name": "Questrade",
+      "country": "can",
+      "market": "can",
+      "venues": [
+        "Toronto Stock Exchange"
+      ]
+    },
+    "TD": {
+      "name": "TD Direct Investing",
+      "country": "td",
+      "market": "td",
+      "venues": [
+        "Toronto Stock Exchange"
+      ]
+    },
+    "AU": {
+      "name": "CommSec",
+      "country": "au",
+      "market": "au",
+      "venues": [
+        "ASX"
+      ]
+    },
+    "IB": {
+      "name": "Interactive Brokers",
+      "country": "ib",
+      "market": "ibfee",
+      "venues": [
+        "London Stock Exchange",
+        "Deutsche Börse Xetra",
+        "Euronext Amsterdam",
+        "Euronext Paris",
+        "Borsa Italiana",
+        "Toronto Stock Exchange",
+        "ASX",
+        "NYSE",
+        "NYSE Arca",
+        "Nasdaq",
+        "SIX Swiss Exchange"
+      ],
+      "route": {
+        "US": "IBUS",
+        "eea": "IBIE"
+      },
+      "ir": "IB IE"
+    },
+    "VBS": {
+      "name": "Vanguard Brokerage Services",
+      "country": "vgstart",
+      "market": "vgtrade",
+      "venues": [
+        "NYSE Arca",
+        "Nasdaq",
+        "NYSE"
+      ],
+      "route": {
+        "US": "VBS",
+        "citizen": "US"
+      }
+    }
+  },
+  "entities": {
+    "IBIE": {
+      "name": "Interactive Brokers Ireland Limited",
+      "code": "C423427",
+      "scheme": "ICS / ICCL",
+      "registry": "icclistib",
+      "source": "ibie"
+    },
+    "TCY": {
+      "name": "Trading 212 Markets Ltd",
+      "code": "398/21",
+      "scheme": "ICF",
+      "registry": "cfirm",
+      "source": "tprotect"
+    },
+    "TDE": {
+      "name": "Trading 212 EU GmbH",
+      "code": "10109603",
+      "scheme": "EdW",
+      "registry": "edwpdf",
+      "source": "tprotect"
+    },
+    "LY": {
+      "name": "Lightyear Europe AS",
+      "code": "4.1-1/31",
+      "scheme": "Tagatisfond",
+      "registry": "lyFund",
+      "source": "lyScheme"
+    },
+    "SWED": {
+      "name": "Swedbank, AB",
+      "code": "LB000298",
+      "scheme": "IID",
+      "registry": "iidbro",
+      "source": "iidlimit"
+    },
+    "IBUS": {
+      "name": "Interactive Brokers LLC",
+      "code": "SEC 8-47257",
+      "scheme": "SIPC",
+      "registry": "sipcdb",
+      "source": "ibprotect"
+    },
+    "FID": {
+      "name": "Fidelity Brokerage Services LLC",
+      "code": "SEC 8-23292",
+      "scheme": "SIPC",
+      "registry": "sipcdb",
+      "source": "fprice"
+    },
+    "SCH": {
+      "name": "Charles Schwab & Co., Inc.",
+      "code": "SEC 8-16514",
+      "scheme": "SIPC",
+      "registry": "sipcdb",
+      "source": "schcust"
+    },
+    "DW": {
+      "name": "DriveWealth, LLC",
+      "code": "SEC 8-69161",
+      "scheme": "SIPC",
+      "registry": "sipcdb",
+      "source": "drivewealth"
+    },
+    "VBS": {
+      "name": "Vanguard Marketing Corporation",
+      "code": "SEC 8-21570",
+      "scheme": "SIPC",
+      "registry": "sipcdb",
+      "source": "vgdisclosure"
+    }
+  },
+  "order": {
+    "US": [
+      "FID",
+      "SCH",
+      "IB",
+      "VBS"
+    ],
+    "eea": [
+      "SWED",
+      "T212",
+      "IB",
+      "LY"
+    ],
+    "other": [
+      "EXP",
+      "STK"
+    ]
+  },
+  "overlaps": [
+    [
+      "IB",
+      "T212"
+    ],
+    [
+      "SCH",
+      "EXP"
+    ]
+  ]
+}

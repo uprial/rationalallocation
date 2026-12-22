@@ -1,7 +1,7 @@
 'use strict';
 // Deliberately separate reference model for the substitution ranking. Never import
 // the production alternative list. Compare index/FX characteristics, not prices.
-const {build,markets}=require('../../dist/portfolio.js');
+const {build,markets}=require('./plans.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const spec={
  VWCE:['all','FTSE','EUR','X'],VWCE_AS:['all','FTSE','EUR','A'],VWRA:['all','FTSE','USD','L'],VWRP:['all','FTSE','GBP','L'],
@@ -13,7 +13,7 @@ const {profile,audit,write}=require('./support.cjs');
 const routes={IB:'XALM',SWED:'',T212:'XLM'};
 const log={cases:0,original:0,isin:0,benchmark:0,segment:0,stopped:0,mutual:0,grouped:0};
 for(const [country,citizen,allowed] of [['LT','RU',['SWED','IB','T212']],['LT','BY',['SWED','T212']],['LT','RU',['SWED']],['PL','BY',['T212']],['CY','RU',['IB']],['BE','BY',[]],['CY','RU',['T212','IB']]]){
- for(const allowedIds of universe)for(let mask=0;mask<2**allowedIds.length;mask++)for(const partial of [false,true]){
+ for(const allowedIds of universe)for(let mask=0;mask<(allowed.length?2**allowedIds.length:1);mask++)for(const partial of (allowed.length>1&&mask?[false,true]:[false])){
   const rejected=[];
   for(const k of allowed)allowedIds.forEach((id,i)=>{if((mask>>i)&1&&(!partial||k===allowed[0]))rejected.push(k+'-'+id)});
 

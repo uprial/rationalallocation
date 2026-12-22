@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('fs');
-const {build,project,markets}=require('../../dist/portfolio.js');
+const {build,project,markets}=require('./plans.cjs');
 const {allocate,housing,budget,splitAmount}=require('../../dist/logic.js');
 const date=new Date(2026,11,21);
-const ref={...require('./support.cjs').base,income:0,country:'DE',living:'',citizens:['DE'],moving:false,destination:'DE',currency:'EUR',capital:230000,expense:2000,monthly:2300,housing:0,houseCountry:'DE',price:320000,down:20,cost:12,rate:5,term:25,net:6300,existing:200,until:20,duration:26,draw:2000,tolerance:4,reaction:2,experience:2,bond:2};
+const ref=require('./support.cjs').household({living:'',moving:false,monthly:2300,cost:12,net:6300,existing:200});
 let cases=[],risk=0,loans=0,paths=0,orders=0;
 const sum=(pieces,f)=>pieces.reduce((n,p)=>n+p[f],0);
 
@@ -52,12 +52,14 @@ for(const houseCountry of ['DE','IE','CA','AU','LT','GB','RU','FR'])for(const ra
  assert(housing({...v,price:h.cashMax,housing:2}).gap===0&&housing({...v,price:h.cashMax+1,housing:2}).gap>0);
  loans++;
 }
+const scenarios=new Set(),{unique}=require('./plans.cjs');
 for(const c of cases)for(const destination of ['US','GB','DE','LT','FR','AU','CA','PL'])for(const currency of ['EUR','USD','CAD','AUD','JPY','GBP'])for(const capital of [0,6000,6600,125999,300000,99999999999]){
  const v={...c.v,capital,destination,currency};
+ if(!unique(scenarios,v,date))continue;
  audit(v,build(v,date));orders++;
 }
 
-assert.equal(loans,12800);assert.equal(orders,8640);
+assert.equal(loans,12800);assert.equal(orders,8352);
 const impact=[];
 const mortgage={housing:3},move={moving:true,future:'US',moveDate:'2027-08'};
 function diff(key,variant,base={}){

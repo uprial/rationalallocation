@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {profile,date}=require('./support.cjs');
-const {build,accessFor,gate,offer,register}=require('../../dist/portfolio');
+const {build,accessFor,gate,offer,register}=require('./plans.cjs');
 const {productEvidence}=require('../../dist/review');
 const {listings}=require('../../dist/catalog');
 const ids=['VWCE','SPYI','VUAA','EXUS','EXS1','VAGF','VWRP','VWRA','VUKE','IGLS','IBGS','IB01','VAGS','VAGU'];

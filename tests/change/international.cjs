@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {profile,date,units,write}=require('./support.cjs');
-const {accessFor,build,register,offer,gate}=require('../../dist/portfolio');
+const {accessFor,build,register,offer,gate}=require('./plans.cjs');
 const regions=require('../fixtures/international.json');
 const scenarios=[];
 function plan(c,id,overrides={}){

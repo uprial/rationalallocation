@@ -1,2 +1,22 @@
-const units = {{geography/currencies.json}};
-const evidence = {{sources/planning.json}};
+// The selectable regions, currencies and broker locations have different coverage.
+const countryBook={{geography/countries.json}};
+const locationsWith=key=>Object.keys(countryBook).filter(c=>countryBook[c][key]);
+const countryValues=key=>Object.fromEntries(locationsWith(key).map(c=>[c,countryBook[c][key]]));
+const regions=locationsWith('selectable'),units=countryValues('currency');
+const euStates=locationsWith('eu'),eeaStates=euStates.concat(locationsWith('eeaOnly'));
+const ibCountries=locationsWith('ib');
+const sourceBook={{sources/index.json}};
+function resolveSource(value){
+ if(typeof value==='string'&&value.startsWith('$')){
+  const [book,key]=value.slice(1).split('.');
+  const url=sourceBook[book]?.[key];
+  if(!url?.startsWith('https://'))throw Error('Missing source '+value);
+  return url;
+ }
+ if(Array.isArray(value))return value.map(resolveSource);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,resolveSource(v)]));
+ return value;
+}
+const evidence=resolveSource(sourceBook.planning);
+const geography={regions,units,countryBook,countryValues,euStates,eeaStates,ibCountries,sourceBook,resolveSource};
+if(typeof module!=='undefined')module.exports=geography;

@@ -3,7 +3,7 @@ from pathlib import Path
 import json,shutil,os,sys
 from playwright.sync_api import sync_playwright
 from rendered import src,profile,check,expected
-from fixture import install_fixture
+from fixture import install_fixture, launch
 raw=json.loads((src.parent/'fixtures'/'originals.json').read_text())['profiles']
 # Independently transcribed Schwab horizon exceptions and model portfolios, pages 2–4.
 def fixture(p):
@@ -28,7 +28,7 @@ for original in originals:
 # Reference rows for the corresponding one-off, 30 and 30-year choices.
 presets={4:[[30,70,0],[20,50,30],[25,60,15]],7:[[60,40,0],[60,35,5],[60,37.5,2.5]],12:[[50,50,0],[20,50,30],[35,50,15]]}
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ b=launch(pw)
  pg=b.new_page();install_fixture(pg.context)
  pg.goto(site)
  rows=[]

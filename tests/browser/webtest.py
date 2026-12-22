@@ -1,12 +1,10 @@
-from fixture import install_fixture
+from fixture import install_fixture, target, launch, load_form
 from playwright.sync_api import sync_playwright
 from rendered import check,profile,expected,high,clean,observation
 from pathlib import Path
 import fitz,sys,shutil,json,re,os
 from datetime import date
-host=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3198/'
-if len(sys.argv)==1:os.environ['RA_FIXTURE']='1'
-else:os.environ.pop('RA_FIXTURE',None)
+host=target(sys.argv[1] if len(sys.argv)>1 else None)
 out=Path('screens');out.mkdir(exist_ok=True)
 move=str(date.today().year+1)+'-08'
 cases=[
@@ -27,12 +25,12 @@ cases=[
  profile('BE','BY'),profile('BE','RU',housing=1,homeValue=215000,outstanding=52000),profile('BE','BY','GBP',duration=45),profile('BE','BY','USD')]
 summary=[];fail=[]
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ b=launch(pw)
  plans=expected(cases)
  for lang in ['RU','EN']:
   pg=b.new_page();install_fixture(pg.context)
-  js=[];pg.on('pageerror',lambda e:js.append(str(e)))
-  pg.set_default_timeout(12000);pg.goto(host)
+  js=[]
+  pg.set_default_timeout(12000);load_form(pg,host,js)
   for i,(v,e) in enumerate(zip(cases,plans)):
    v={**v,'lang':lang};w=[320,360,390,430,768,1024,1280,1440][(i+(4 if lang=='EN' else 0))%8]
    pg.set_viewport_size(dict(width=w,height=880))
@@ -43,7 +41,10 @@ with sync_playwright() as pw:
     if i in (0,1,2,3,6,9,11,14,15,20,23):pg.screenshot(path=out/(code+'.png'),full_page=True)
     if i<14 or i>=30:
      assert not z['stop'],z['stop']
-     with pg.expect_download() as dl:pg.locator('[data-act=print]:visible').first.click()
+     for action in ('edit','print'):
+      assert pg.locator(f'.result [data-act={action}]').count()==2
+      assert pg.locator(f'.result .bottom [data-act={action}]').is_visible()
+     with pg.expect_download() as dl:pg.locator('[data-act=print]:visible').nth(-1 if i%2 else 0).click()
      filename=out/(code+'.pdf');dl.value.save_as(filename)
      with fitz.open(filename) as doc:
       assert 1<=len(doc)<=6
@@ -53,6 +54,11 @@ with sync_playwright() as pw:
        assert page.get_text().strip()
        for x,y,x1,y1,*_ in page.get_text('words'):assert x>=0 and y>=0 and x1<=page.rect.width+.5 and y1<=page.rect.height+.5
       tidy=''.join(text.split()).replace(',','.')
+      pdf_links={l.get('uri') for page in doc for l in page.get_links()}
+      for val in pg.locator('.cashflow,.homePlan .metrics b,.account .order strong,.account .order b,.account h3').all_inner_texts():
+       assert ''.join(val.split()).replace(',','.') in tidy,(code,val)
+      for url in pg.locator('.order a,.account .firm a').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))'):
+       assert url in pdf_links,(code,url)
       if v['housing']==1:
        for n in (215000,52000,163000,258000):assert str(n) in tidy.replace('.','')
       if v['duration']==0:

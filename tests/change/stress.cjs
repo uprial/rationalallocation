@@ -1,14 +1,14 @@
 'use strict';
 // Deterministic cash flow stress cases. The reference rates are independent of project().
 const {profile,low,high,units,date,audit,write}=require('./support.cjs');
-const {build,project,accessFor}=require('../../dist/portfolio');
-const {euStates}=require('../../dist/logic');
+const {build,project,accessFor}=require('./plans.cjs');
+const euStates=Object.keys(require('../fixtures/regions.json').EU);
 const assert=require('node:assert/strict');
 
 const {supported}=require('./support.cjs');
 // Check the reason for every refusal, separately from the form's early-stop logic.
 // Eligibility here means that an offer is present in our evidence catalogue.
-const {offer}=require('../../dist/portfolio');
+const {offer}=require('./plans.cjs');
 const {allocate,budget,housing,inMonths}=require('../../dist/logic');
 function verifyReason(v,stop){
  const before=stop.replace(/^move-/,''),moves=stop!==before;
@@ -49,6 +49,8 @@ function verifyReason(v,stop){
  }
 }
 
+// Keep the full set of generated answers stable even if the country directory is reordered.
+const cohort=require('node:crypto').createHash('sha256');
 let n=7813;const rand=nmax=>{n=Math.imul(n,1664525)+1013904223>>>0;return Math.floor(n/4294967296*nmax)},pick=a=>a[rand(a.length)];
 const countries=[...euStates,'US','AE','AU','CH','QA','NO','LI','IS'];
 const stats={seed:n,total:0,plans:0,after:0,stops:{},errors:0,months:0};
@@ -65,6 +67,7 @@ for(let i=0;i<18000;i++){
   if(pool.length>1)v.exclusions=[pick(pool)];
   v.unavailable=pool.flatMap(k=>['VWCE','VWRA','VWRP','VWCE_AS','FWRA','SPYI','VT','BND','AGGU','EUNA','VUAA','EXUS','IS3N','VTI','FXNAX'].filter(()=>rand(9)<3).map(id=>k+'-'+id));
  }
+ cohort.update(JSON.stringify(v,Object.keys(v).sort())+'\n');
  stats.total++;
  try{
   const p=build(v,date);audit(v,p);
@@ -108,6 +111,8 @@ for(let i=0;i<18000;i++){
   if(mistakes.length<10)mistakes.push({v,error:err.stack.slice(0,400)});
  }
 }
+stats.inputDigest=cohort.digest('hex');
+assert.equal(stats.inputDigest,'903496e02bd87b42560bfe8979151ee0b4c8d76daf4eb623dd8f1097029f1112','Stress cohort changed');
 console.log('Projection stress tests',stats);
 write('stress',{stats,mistakes});
 assert.equal(stats.errors,0,JSON.stringify(mistakes));

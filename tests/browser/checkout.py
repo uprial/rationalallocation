@@ -6,7 +6,7 @@ import shutil
 import sys
 import traceback
 from playwright.sync_api import sync_playwright
-from fixture import install_fixture
+from fixture import install_fixture, launch, load_form
 from rendered import check, exclude, expected, observation
 from scenarios import eu, group_cases
 
@@ -34,13 +34,12 @@ def run(opts):
     results, errors, js = {}, [], []
     complete = passed = 0
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=shutil.which('chromium'))
+        browser = launch(pw)
         ctx = browser.new_context(viewport=dict(width=390, height=844), locale='ru-RU', is_mobile=True, has_touch=True)
         install_fixture(ctx)
         pg = ctx.new_page()
-        pg.on('pageerror', lambda e: js.append(str(e)))
         pg.set_default_timeout(3900)
-        pg.goto(site, timeout=30000)
+        load_form(pg,site,js)
         for i, ((answers, labels), plan) in enumerate(zip(jobs, plans, strict=True)):
             try:
                 view = check(pg, answers, plan)

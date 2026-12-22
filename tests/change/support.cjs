@@ -1,11 +1,14 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const {build,accessFor,project,register}=require('../../dist/portfolio'),{allocate}=require('../../dist/logic');
+const {allocate}=require('../../dist/logic');
 const {EU}=require('../fixtures/regions.json'),catalog=require('../fixtures/instruments.json');
 const read=(k,name)=>vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../dist/'+k+'.js'),'utf8')+'\n'+name);
-const units=read('geography','units'),codes=read('content','regions');
+const units=read('geography','units'),codes=read('geography','regions');
 const {base,high,low}=require('../fixtures/profiles.json');
 const profile=(country,id=country,other={})=>({...base,country,citizens:id.split('+'),destination:country,currency:units[country],...other});
+const legacyProfile=(country,id=country,patch={})=>profile(country,id,{tolerance:4,...patch});
+const household=(patch={})=>legacyProfile('DE','DE',{capital:230000,expense:2000,net:4300,
+ existing:0,houseCountry:'DE',price:320000,down:20,cost:6.5,rate:5,term:25,duration:26,draw:2000,...patch});
 const date=new Date(2026,11,22);
 const sum=(list,k)=>list.reduce((s,p)=>s+p[k],0);
 const write=(k,v)=>{if(process.env.QA_OUT)fs.writeFileSync(path.join(process.env.QA_OUT,k+'.json'),JSON.stringify(v,null,1))};
@@ -84,4 +87,4 @@ function audit(v,p,expected=undefined){
   assert.equal(m.accounts.flatMap(a=>a.rows).length,m.pieces.length-m.hold.length);
  }
 }
-module.exports={remember,base,high,low,units,codes,profile,date,sum,write,audit,supported,read};
+module.exports={legacyProfile,household,remember,base,high,low,units,codes,profile,date,sum,write,audit,supported,read};

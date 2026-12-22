@@ -1,7 +1,7 @@
 """Critical interactions with the actual page. Uses the tested snapshot without opening a listening port."""
 import re, shutil, pathlib, os, json
 from playwright.sync_api import sync_playwright
-from fixture import install_fixture
+from fixture import install_fixture, launch, language
 site='http://127.0.0.1:3198/'
 if not os.environ.get('SITE'):os.environ['RA_FIXTURE']='1'
 def run(b,touch):
@@ -40,10 +40,10 @@ def run(b,touch):
  assert p.locator('#nav .brochure-link').is_visible()
  assert p.locator('footer a.brochure-link').count()==0
 
- p.select_option('#lang','EN')
+ language(p,'EN')
  pick('country','UK','GB');pick('country','Ukraine','UA')
  p.fill('#search-country',' UK ');p.press('#search-country','Tab');assert val('country')=='GB'
- p.select_option('#lang','RU')
+ language(p,'RU')
  pick('country','deutsch','DE',True)
  pick('living','фра','FR',True)
  p.fill('#search-living','');p.press('#search-living','Tab');assert not val('living')
@@ -138,7 +138,7 @@ def run(b,touch):
  p.close()
  return 'touch' if touch else 'keyboard'
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ b=launch(pw)
  result=[run(b,x) for x in (False,True)]
  b.close()
  print('UI regression',result)

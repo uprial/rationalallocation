@@ -1,20 +1,39 @@
-// Exact contracting firms. No parent-brand inheritance of coverage.
-const documents14={{sources/registers.json}};
+// Stable broker and entity IDs. Market evidence alone is never permission to open an account.
 const protectionBook=(()=>{
- const d=documents14;
- const eu=(name,code,scheme,registry,source)=>({name,code,scheme,registry:d[registry],source:d[source]});
- const sipc=(name,code,source)=>eu(name,'SEC 8-'+code,'SIPC','sipcdb',source);
-{{accounts/entities.js}}
- function entity(k,c){
-  if(k==='T212')return cy.includes(c)?entities.TCY:de.includes(c)?entities.TDE:null;
-  if(k==='IB')return c==='US'?entities.IBUS:entities.IBIE;
-  if(k==='LY')return ['BE','LT'].includes(c)?entities.LY:null;
-  if(k==='STK')return stakeRegions.includes(c)?entities.DW:null;
-  if(k==='EXP')return intl[c]?entities.SCH:null;
-  return entities[k];
+ const geo=typeof module==='undefined'?geography:require('./geography');
+ const d=geo.resolveSource(geo.sourceBook.registers);
+ const {brokers,entities,order,overlaps}={{accounts/directory.json}};
+ const intl=geo.countryValues('schwab');
+ for(const firm of Object.values(entities)){
+  firm.source=d[firm.source];firm.registry=d[firm.registry];
  }
- const fund=(name,ticker,ccy,identifier,link,min,years)=>({name,ticker,ccy,identifier,isin:ccy==='EUR'?identifier:null,type:'mutual',url:d[link],min,years});
+ const markets={},aliases={};
+ for(const [key,{route,ir,...market}] of Object.entries(brokers)){
+  markets[key]=market;
+  if(ir)aliases[key]=ir;
+ }
+ function entity(k,c){
+  const r=brokers[k]?.route,location=geo.countryBook[c];
+  if(!r||!location)return null;
+  const code=r.byCountry?location[r.byCountry]:r.flag?(location[r.flag]?r.entity:null):
+    (r[c]??(geo.eeaStates.includes(c)?r.eea:null));
+  return entities[code]||null;
+ }
+ function eligible(residence,ids){
+  const area=residence==='US'?'US':geo.eeaStates.includes(residence)?'eea':'other';
+  return order[area].filter(k=>{
+   const route=brokers[k].route;
+   if(route.citizen&&!ids.includes(route.citizen))return false;
+   if(k==='IB'&&!geo.countryBook[residence]?.ib)return false;
+   return !!entity(k,residence)?.scheme;
+  });
+ }
+ const providers={};
+ const fund=(broker,name,ticker,ccy,identifier,link,min,years)=>{
+  providers[identifier]=broker;
+  return {name,ticker,ccy,identifier,isin:ccy==='EUR'?identifier:null,type:'mutual',url:d[link],min,years};
+ };
 {{funds/mutual.js}}
- return {d,entities,intl,entity,mutual};
+ return {d,entities,intl,entity,mutual,providers,eligible,markets,aliases,overlaps};
 })();
 if(typeof module!=='undefined')module.exports=protectionBook;

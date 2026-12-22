@@ -1,8 +1,8 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),assert=require('node:assert/strict');
-const {build,project,markets}=require('../../dist/portfolio'),{refs,listings}=require('../../dist/catalog');
+const {build,project,markets}=require('./plans.cjs'),{refs,listings}=require('../../dist/catalog');
 const read=(file,s,ctx={})=>vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../dist/'+file+'.js'),'utf8')+'\n'+s,ctx);
-const base={...require('./support.cjs').base,country:'AE',destination:'AE',currency:'AED',income:0,net:3000,expense:1000,capital:95000,until:20,duration:25,draw:1000,tolerance:4,reaction:2,experience:2,bond:2,housing:0,citizens:['RU']};
+const base=require('./support.cjs').legacyProfile('AE','RU');
 const cases=[],calc=extra=>build({...base,...extra});
 function test(id,label,fn){
  try{cases.push({id,label,n:fn()})}catch(e){cases.push({id,label,error:e.message.slice(0,200)})}
@@ -21,7 +21,7 @@ test('R27','Расходы в дирхамах',()=>{
  }return 3;
 });
 test('R28','Поиск ОАЭ по аббревиатуре и названию страны',()=>{
- const score=read('country','countryScore'),codes=read('content','regions');
+ const score=read('country','countryScore'),codes=read('geography','regions');
  for(const q of ['ОАЭ','АОЭ','UAE','Эмираты','Dubai','Дубай','United Arab Emirates','AE']){
   const names=new Intl.DisplayNames('ru',{type:'region'});
   const matches=codes.map(c=>[c,score({value:c,label:names.of(c)},q)]).filter(x=>x[1]>=0).sort((a,b)=>a[1]-b[1]);

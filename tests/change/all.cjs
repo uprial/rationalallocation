@@ -12,5 +12,12 @@ for(const file of scripts.slice(0,scripts.indexOf('app.js')))vm.runInContext(fs.
 // R75. Global browser scripts share a scope, unlike separate CommonJS modules.
 assert.equal(vm.runInContext("defaultRate('DE','EUR')",early),4.26);
 assert.equal(vm.runInContext('rateFor([.1,.2],[80,20])',early),.12);
-for(const file of ['international','belgium','goals','housing','audit16','stress','averaging','eligibility','ru-by','coverage','regions','regional-regressions','priority','selection','attribution','rial','alternatives','recheck','precision','access-regressions','bugs','regression','compare','accounts','exposure'])require('./'+file+'.cjs');
+const plans=require('./plans.cjs');
+for(const file of ['integrity','international','belgium','goals','housing','audit16','stress','averaging','eligibility','ru-by','coverage','regions','regional-regressions','priority','selection','attribution','rial','alternatives','recheck','precision','access-regressions','bugs','regression','compare','accounts','exposure'])plans.run(file);
+const stats=plans.report();
+assert(stats.calculated>=147209,'Lost existing distinct calculation coverage');
+// Independent repeatability control, deliberately outside the pool.
+const {profile,date}=require('./support.cjs'),{build}=require('../../dist/portfolio');
+const sample=profile('LT','RU'),first=build(sample,date);
+assert.deepEqual(first,build(structuredClone(sample),date));
 console.log('All logic checks passed');

@@ -1,9 +1,9 @@
 'use strict';
 // Reference arithmetic is intentionally different from the production implementation.
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {housing}=require('../../dist/logic.js'),{build,project}=require('../../dist/portfolio.js');
+const {housing}=require('../../dist/logic.js'),{build,project}=require('./plans.cjs');
 const now=new Date(2026,11,21),totals={depleted:0,fees:0,zero:0,plans:0,months:0};
-const base={...require('./support.cjs').base,country:'DE',living:'',citizens:['DE'],destination:'DE',currency:'EUR',income:0,net:10000,expense:2000,capital:300000,housing:3,houseCountry:'DE',price:100000,down:20,cost:1.1,rate:4,term:20,until:20,duration:25,draw:1800,tolerance:4,reaction:2,experience:2,bond:2};
+const base=require('./support.cjs').legacyProfile('DE','DE',{living:'',net:10000,expense:2000,capital:300000,housing:3,houseCountry:'DE',price:100000,down:20,cost:1.1,rate:4,term:20,draw:1800});
 const ceilRate=(price,milli)=>Number((BigInt(price)*BigInt(milli)+99999n)/100000n);
 for(const price of [1,10000,41625,50000,99999,100000,120000,300000,375000,1000000000,99999999999])
 for(const cost of [0,1,100,999,1000,1100,1101,2500,3200,6250,8300,8888,10000,55555,60000])

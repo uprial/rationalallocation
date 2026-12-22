@@ -2,7 +2,7 @@
 // Liquid unlevered portfolio. Reference weights transcribed from the slides, independent
 // of the application catalogue, risk tables and router. Amounts are read from orders.
 const assert=require('node:assert/strict');
-const {build}=require('../../dist/portfolio.js');
+const {build}=require('./plans.cjs');
 const examples=require('../../data/rial/model-portfolios.json');
 const {EU}=require('../fixtures/regions.json');
 const isin={all:'IE00BK5BQT80',eur:'IE00BDBRDM35',dax:'DE0005933931',vt:'US9220427424',

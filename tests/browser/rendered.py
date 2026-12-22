@@ -22,8 +22,10 @@ def observation(view):
  # Keep what the visitor actually saw separate from the Node reference calculation.
  fields=('stop','orders','future','mix','pdf','links')
  return {**{k:view[k] for k in fields}, 'text_sha256':sha256(view['text'].encode()).hexdigest()}
+def fill_form(pg,v):
+ return pg.evaluate(path,v)
 def check(pg,v,e):
- z=pg.evaluate(path,v)
+ z=fill_form(pg,v)
  clean(z['text'])
  assert not z['invalid'] and not z['overflow'],(z['title'],z['invalid'],z['overflow'])
  assert bool(z['stop'])==bool(e['stop']),(z['stop'],e['stop'],z['title'])

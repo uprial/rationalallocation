@@ -2,11 +2,9 @@
 from pathlib import Path
 import os,json,shutil,tempfile,traceback
 from playwright.sync_api import sync_playwright
-from rendered import profile,path,clean
-from fixture import install_fixture
-host=os.environ.get('SITE','http://127.0.0.1:3198/')
-if not os.environ.get('SITE'):os.environ['RA_FIXTURE']='1'
-else:os.environ.pop('RA_FIXTURE',None)
+from rendered import profile,fill_form,clean
+from fixture import install_fixture, target, launch, load_form
+host=target()
 out={}
 housing=profile('DE','DE','EUR',housing=3,price=100000,down=20,rate='4,125',term=25,cost='0,049',houseCountry='DE',draw=1700)
 def click(sel):pg.locator(sel).first.evaluate('x=>x.click()')
@@ -14,7 +12,7 @@ def act(name):click('[data-act="'+name+'"]')
 def edit(n):act('edit');act('goto'+str(n))
 def fill(k,n):pg.locator('[name="'+k+'"]').fill(str(n))
 def setup(v):
- z=pg.evaluate(path,v)
+ z=fill_form(pg,v)
  assert z['orders'] and not z['stop'],z['stop']
  clean(z['text'])
 def submit():click('button[type=submit]')
@@ -214,15 +212,14 @@ def alternatives():
  assert len(pg.locator('#routes .account').all())==2
 
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ b=launch(pw)
  ctx=b.new_context(viewport={'width':360,'height':800},locale='ru-RU')
  install_fixture(ctx)
  for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore)]:
   pg=ctx.new_page()
   errors=[]
-  pg.on('pageerror',lambda e:errors.append(str(e)))
   try:
-   pg.goto(host,timeout=30000)
+   load_form(pg,host,errors)
    pg.set_default_timeout(5000)
    fn()
    assert not errors,errors

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {profile,high,audit,write,sum,units,supported}=require('./support.cjs');
 const {euStates}=require('../../dist/logic');
 const {listings}=require('../../dist/catalog');
-const {build,project}=require('../../dist/portfolio');
+const {build,project}=require('./plans.cjs');
 const results={};
 function run(id,fn){
  try{fn();results[id]=true}

@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {profile,audit,date}=require('./support.cjs');
-const {build,project,accessFor,offer,rankBrokers}=require('../../dist/portfolio');
+const {build,project,accessFor,offer,rankBrokers}=require('./plans.cjs');
 const base=profile('DE','DE',{duration:30}),plain=build(base,date);
 assert.equal(build({...base,debt:45000},date).m.amount,plain.m.amount);
 // R84. Home equity belongs in net worth, never in the current or future fund orders.

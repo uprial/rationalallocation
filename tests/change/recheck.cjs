@@ -1,9 +1,9 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const {build,project}=require('../../dist/portfolio.js'),{housing}=require('../../dist/logic.js');
+const {build,project}=require('./plans.cjs'),{housing}=require('../../dist/logic.js');
 const {listings,refs}=require('../../dist/catalog.js'),{sources}=require('../fixtures/originals.json');
 const today=new Date(2026,11,21);
-const ref={...require('./support.cjs').base,country:'DE',citizens:['DE'],destination:'DE',currency:'EUR',income:0,capital:230000,expense:2000,net:4300,existing:0,housing:0,houseCountry:'DE',price:100000,down:20,cost:0,rate:5,term:25,until:20,duration:26,draw:2000,tolerance:4,reaction:2,experience:2,bond:2};
+const ref=require('./support.cjs').household({price:100000,cost:0});
 const moving={moving:true,future:'US',moveDate:'2027-12',destination:'US',currency:'USD'};
 const calc=options=>build({...ref,...options},today);
 const checks=[],failed=[];

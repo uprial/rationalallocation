@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('fs'),path=require('path'),assert=require('node:assert/strict');
 const {profile,units,write,remember,date,supported,audit,codes}=require('./support.cjs');
-const {build}=require('../../dist/portfolio'),{euStates}=require('../../dist/logic');
+const {build}=require('./plans.cjs'),{euStates}=require('../../dist/logic');
 const fixture=require('../fixtures/regions.json'),geo={...fixture.EU,GB:fixture.FVEY.GB,...fixture.otherEurope,...fixture.additional},countries=Object.keys(geo).sort();
 assert.equal(countries.length,56);
 for(const c of [...euStates,...fixture.postSoviet,'GB','AE'])assert(countries.includes(c),c);

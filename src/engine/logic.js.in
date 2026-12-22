@@ -1,6 +1,6 @@
 // All amounts use a single user-selected spending currency, with no silent FX conversion.
 const num=v=>Number(String(v||0).replace(/\s/g,'').replace(',','.'));
-const euStates='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
+const logicEU=(typeof module==='undefined'?geography:require('./geography')).euStates;
 const sensitive=['RU','BY','IR','SY','KP','CU'];
 {{housing/assumptions.js}}
 const rateSeries={{housing/rates.json}};
@@ -39,14 +39,14 @@ function paymentFactor(rate,years){
  return r?r/-Math.expm1(-12*years*Math.log1p(r)):1/(years*12);
 }
 function propertyGate(v){
- const c=v.houseCountry,ids=passports(v),native=ids.includes(c),euc=euStates.includes(c);
+ const c=v.houseCountry,ids=passports(v),native=ids.includes(c),euc=logicEU.includes(c);
  if(c==='CA'&&!native)return 'canada';
  if(c==='AU'&&!native)return 'australia';
  if(c==='AE'&&!native)return 'emirates';
  if(c==='SG'&&!native)return 'singapore';
- if(c==='PL'&&!native&&!ids.some(x=>euStates.includes(x)))return 'poland';
+ if(c==='PL'&&!native&&!ids.some(x=>logicEU.includes(x)))return 'poland';
  if(v.country==='MULTI'||ids.includes('MULTI')||[v.country,v.living,...ids].some(x=>sensitive.includes(x))&&!native)return 'check';
- if(!native&&!(euc&&ids.some(x=>euStates.includes(x))))return 'foreign';
+ if(!native&&!(euc&&ids.some(x=>logicEU.includes(x))))return 'foreign';
  if(c!==(v.living||v.country)||c!==v.country)return 'abroad';
  if(!euc&&!sourceByCountry[c])return 'check';
  return 'domestic';
@@ -163,4 +163,4 @@ function* completions(v){
   if(!tried.has(key)){tried.add(key);yield z}
  }
 }
-if(typeof module!=='undefined')module.exports={completions,riskAverage,questionnaire,allocate,cashFlow,euStates,defaultsFor,mortgageRateFor,borrowing,budget,housing,inMonths,paymentFactor,splitAmount,passports,num,sensitive};
+if(typeof module!=='undefined')module.exports={completions,riskAverage,questionnaire,allocate,cashFlow,euStates:logicEU,defaultsFor,mortgageRateFor,borrowing,budget,housing,inMonths,paymentFactor,splitAmount,passports,num,sensitive};

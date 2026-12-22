@@ -1,9 +1,9 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {build}=require('../../dist/portfolio.js');
+const {build}=require('./plans.cjs');
 const {overlaps}=require('../../dist/accounts.js');
 const save=(name,body)=>{if(process.env.QA_OUT)fs.writeFileSync(process.env.QA_OUT+'/'+name+'.json',JSON.stringify(body,null,2))};
-const ref=(country,other={})=>({...require('./support.cjs').base,country,citizens:[country],destination:country,income:0,capital:95000,expense:1000,monthly:2000,until:20,duration:25,draw:1000,tolerance:4,reaction:2,experience:2,bond:2,currency:country==='US'?'USD':'EUR',housing:0,...other});
+const ref=(country,other={})=>require('./support.cjs').legacyProfile(country,country,{monthly:2000,currency:country==='US'?'USD':'EUR',...other});
 assert(overlaps(['T212','IB']));assert(!overlaps(['SWED','IB']));
 const scenarios=[];
 for(const [country,patch] of [['DE',{}],['LT',{}],['PT',{}],['US',{}],['DE',{capital:300000}],['LT',{capital:300000}],['DE',{capital:30000}]]){

@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {riskAverage,questionnaire,allocate}=require('../../dist/logic');
-const {build}=require('../../dist/portfolio');
+const {build}=require('./plans.cjs');
 const {base,low,high,profile,date,audit}=require('./support.cjs');
 let n=0;
 for(const source of [base,low,high])for(const until of [1,2,3,5,6,10,11,15,16,30])for(const duration of [0,1,2,3,5,6,10,11,15,16,30]){

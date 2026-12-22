@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
-const {build}=require('../../dist/portfolio'),{allocate}=require('../../dist/logic');
+const {build}=require('./plans.cjs'),{allocate}=require('../../dist/logic');
 const base=require('./support.cjs').profile('LT','BY');
 delete base.futurePermit; // Legacy fixture predates the future residence question.
 const calc=patch=>build({...base,...patch});

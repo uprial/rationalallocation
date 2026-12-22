@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {base}=require('./strict.cjs');
-const {gate,build,register}=require('../../dist/portfolio');
+const {gate,build,register}=require('./plans.cjs');
 const normal={...base,citizens:['LT']};
 const us={...normal,country:'US',citizens:['US'],destination:'US',currency:'USD'};
 const run=v=>build({...normal,...v});
@@ -32,7 +32,7 @@ assert(run({...us,capital:800000}).m.accounts.some(a=>a.key==='VBS'));
 for(const c of ['GB','CA','BY','RU','KZ'])assert(run({country:c}).stop);
 assert.equal(run({country:'NZ',exclusions:['STK']}).stop,'excluded');
 console.log('Early termination, ETF priority, direct funds, licensed entities OK');
-const {possibleStop}=require('../../dist/portfolio');
+const {possibleStop}=require('./plans.cjs');
 const futureOnly={...normal,noETF:true,until:20,duration:25,moving:true,future:'US',moveDate:'2045-01'};
 assert.equal(possibleStop({...us,until:5,duration:20,noETF:true,holding:null},new Date(2026,11,22)),'bonds','R41 no short bond fund');
 assert.equal(possibleStop(futureOnly,new Date(2026,11,22)),'move-bonds','R42 block before more risk questions');

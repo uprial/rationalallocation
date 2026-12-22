@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {profile,audit,date,write}=require('./support.cjs');
-const {build,accessFor,markets}=require('../../dist/portfolio');
+const {build,accessFor,markets}=require('./plans.cjs');
 let count=0;
 for(const v of [profile('LT','BY'),profile('US','US'),profile('DE'),profile('PL','RU'),profile('CY','BY'),profile('LT','LT',{noETF:true}),profile('US','US',{noETF:true}),profile('AE','AM')]){
  const p=build(v,date);
@@ -13,10 +13,11 @@ for(const v of [profile('LT','BY'),profile('US','US'),profile('DE'),profile('PL'
    if(q.ready){
     assert.deepEqual(p.r,q.r);assert(!q.m.pieces.some(y=>y.broker===a.key&&y.id===z.id));
    }
-   assert.deepEqual(build({...w,unavailable:[]},date),p);
+
    count++;
   }
  }
+ assert.deepEqual(build({...v,unavailable:[]},date),p);
  const bad={...v,exclusions:Object.keys(markets)};audit(bad,build(bad),false);
 }
 for(const code of ['US','LT']){

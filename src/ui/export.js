@@ -18,7 +18,7 @@ function makePlan(){
  for(const [w,sty] of [['400','normal'],['800','bold']]){
  p.addFileToVFS(w+'.ttf',window.pdfFonts[w]);p.addFont(w+'.ttf','Manrope',sty);
  }
- p.setProperties({title:$('.summary h1').textContent,author:'Rational Allocation'});
+ p.setProperties({title:displayedPlan.title,author:'Rational Allocation'});
  const blue='#205aea',ink='#12294a',muted='#384e6f',pale='#edf4ff',line='#dae4f1';
  const width=511, left=42;let y,number=0;
  const set=(size,bold,color)=>p.setFont('Manrope',bold?'bold':'normal').setFontSize(size).setTextColor(color);
@@ -44,40 +44,56 @@ function makePlan(){
  if(p.getTextWidth(s)+w>width-18){para(s+'  ·  '+v,10,true,ink,6);return}
  lineText(s,left,y,10,false,muted);lineText(v,553,y,10,true,ink,'right');y+=19;
  };
- start();para($('.summary h1').textContent,22,true,ink,3);para($('.tags').textContent.replaceAll('　','  /  '),11,true,blue,16);
- const {b,h,m,r,ready,future}=resultPlan;
- title(t('Распределить ','Allocate ')+money(b.total));
- for(const [label,value] of bankRows(resultPlan))row(label,value);
- if(h.active){
-  title(homeTitle(h));
-  for(const [label,value] of homeData(h))row(label,value);
-  para($('.homePlan .fineprint').textContent,9.5);
+ start();para(displayedPlan.title,22,true,ink,3);para(displayedPlan.tags.replaceAll('　','  /  '),11,true,blue,16);
+ const links=list=>{
+  room(20);let x=left;
+  for(const [url,label] of list){
+   set(9.5,true,blue);const w=p.getTextWidth(label);
+   if(x+w>left+width){y+=15;room(20);x=left}
+   lineText(label,x,y,9.5,true,blue);p.link(x,y-10,w,13,{url});x+=w+18;
+  }
+  y+=19;
+ };
+ const view=displayedPlan;
+ title(t('Распределить ','Allocate ')+money(resultPlan.b.total));
+ for(const item of view.budget)row(...item);
+ if(view.housing){
+  const home=view.housing;
+  title(home.name);
+  if(home.status)para(home.status,10,true,blue);
+  for(const item of home.rows)row(...item);
+  for(const note of home.notes){
+   const fragment=document.createElement('template');fragment.innerHTML=note;
+   para(fragment.content.textContent,9.5);
+  }
  }
  title(t('Доли портфеля','Target holdings'));
- for(const [name,values] of scores(r))para(name+' · '+riskText(values),10,true,ink);
- para($('.cashflow').textContent,11,true,blue,8);
- for(const plan of [m,future].filter(Boolean)){
-  if(plan===future)title(moveTitle());
-  for(const acc of plan.accounts){
-   room(145);title(markets[acc.key].name+'  ·  '+percent(acc.weight)+'  ·  '+accountAmount(plan,acc));
+ for(const [name,values] of view.scores)para(name+' · '+riskText(values),10,true,ink);
+ for(const part of view.allocation)row(part.label,part.amount);
+ para(view.cashflow,11,true,blue,8);
+ for(const section of view.routes){
+  title(section.name);
+  if(section.intro)para(section.intro);
+  for(const acc of section.accounts){
+   room(145);title(acc.name+'  ·  '+acc.weight+'  ·  '+acc.amount);
    const a0=y;para(shield(acc),9.5,true,blue);p.link(left,a0-10,width,y-a0,{url:acc.protection.registry});
+   links(acc.links);
    for(const z of acc.rows){
-    room(94);const f=z.fund;
-    row(f.ticker+'   /   '+percent(z.weight),bankAmount(z.value,z.add));
-    para(f.name+'  ·  '+routeDetail(z),9.5,false,muted,3);
-    const from=y;para(t('Карточка фонда','Fund details'),9.5,true,blue);
-    p.link(left,from-10,width,y-from,{url:z.url});
+    room(105);
+    row(z.ticker+'   /   '+z.weight,z.initial+(z.monthly?' · '+z.monthly:''));
+    para(z.name+'  ·  '+z.detail,9.5,false,muted,3);
+    links(z.links);
    }
   }
-  for(const z of plan.hold)row(t('Оставить в банке','Keep in cash')+' · '+percent(z.weight),bankAmount(z.value,z.add));
-  for(const note of substitutions(plan))para(note,9.5);
+  for(const item of section.cash)row(...item);
+  for(const note of section.notes)para(note,9.5);
  }
- para($('#routes .fineprint').textContent,9.5);
+ para(view.routes[0].terms,9.5);
  if(currentChart){
   const {paths,years,spendingYears,add,draw,principal,maximum,end}=currentChart;
   const purchase=currentChart.purchase;
   room(purchase?460:392);
-  title(t('Как может измениться капитал','How your assets could change'));
+  title(chartTitle());
   para(t('Стартовый капитал ','Starting amount ')+money(principal)+'  ·  '+t('Взнос в месяц ','Monthly savings ')+money(add)+'  ·  '+t('Лет до цели ','Years to goal ')+years+'. '+(purchase?'':t('Снятие в месяц ','Monthly withdrawals ')+money(draw)+'  ·  '+t('Лет выплат ','Withdrawal years ')+spendingYears+'.'),10.5);
   if(purchase)for(const [label,value] of purchaseRows(currentChart))row(label,value);
   const x=k=>left+66+433*k/end,base=y+153,pos=v=>base-140*v/maximum;
@@ -101,10 +117,10 @@ function makePlan(){
   p.setLineWidth(.65);y=base+40;
   row(t('Годовая доходность','Annual return'),purchase?t('К покупке','At purchase'):t('К цели  /  В конце','At goal  /  Final'));
   paths.forEach((s,i)=>{
-   lineText(chartKeys()[i]+'  ·  '+rateView(s.rate)+(s.rate!==s.after?' / '+rateView(s.after):''),left,y,10,true,chartColors[i]);
+   lineText(scenarioLabel(s,i),left,y,10,true,chartColors[i]);
    lineText(purchase?money(wholeAvailable(s.points[end])):chartValue(s.points[years])+'  /  '+chartValue(s.points[end]),553,y,10,true,ink,'right');y+=19;
   });
-  for(const msg of document.querySelectorAll('#projectionNote .shortage,#projectionNote .tweak'))para(msg.textContent,10,true,ink);
+  for(const msg of currentChart.notices)para(msg,10,true,ink);
   para(chartDisclaimer(),10);
  }
  return p;

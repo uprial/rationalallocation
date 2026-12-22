@@ -1,14 +1,15 @@
 'use strict';
 // A matching route must be present in the visible model. An application for access is not approval.
 const assert=require('node:assert/strict');
-const {build,markets}=require('../../dist/portfolio.js');
+const {build,markets}=require('./plans.cjs');
 const {EU,FVEY}=require('../fixtures/regions.json');
 const {base,audit,low,high,supported,write,date,remember,codes,units}=require('./support.cjs');
 const states=[...Object.keys(EU),...Object.keys(FVEY)];
 assert.equal(new Set(states).size,32);
 const fixed=require('../fixtures/country-regressions.json');
 assert.equal(new Set(fixed).size,fixed.length);
-const failures=new Map(),seen=new Set();
+const failures=new Map(),seen=new Set(),inputs=new Set();
+const {unique}=require('./plans.cjs');
 const status={};let total=0,orders=0,funded=0;
 function run(key){
  if(seen.has(key))return;
@@ -40,6 +41,7 @@ function run(key){
  if(scenario==='high')Object.assign(v,high);
  if(['bonds','cautious'].includes(scenario))Object.assign(v,low);
  if(capital)v.permit=permit;
+ if(!unique(inputs,v,date))return;
  try{
   const p=build(v,date);
   const known=supported(v)&&(!living||living===country)&&(!v.moving||supported(v,future,v.futurePermit));
@@ -96,6 +98,6 @@ if(failures.size){
  console.error('First missed fixtures',Array.from(failures).slice(0,6));
  throw Error(failures.size+' broken combinations persisted in country-regressions.json');
 }
-const summary={jurisdictions:states.length,passports:codes.length,cases:seen.size,plans:funded,stopped:seen.size-funded,portfolios:total,orders,status,saved:fixed.length};
-assert.equal(seen.size,funded+Object.values(status).reduce((a,b)=>a+b,0));
+const summary={jurisdictions:states.length,passports:codes.length,keys:seen.size,cases:inputs.size,plans:funded,stopped:inputs.size-funded,portfolios:total,orders,status,saved:fixed.length};
+assert.equal(inputs.size,funded+Object.values(status).reduce((a,b)=>a+b,0));
 console.log('EU + FVEY',summary);write('coverage',summary);

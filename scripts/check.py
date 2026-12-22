@@ -1,11 +1,13 @@
 """Schedule each suite once. Local runs cannot accidentally target production."""
 import argparse
+import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from coverage_report import report
 from build import build, ROOT, ENTRIES
 
 if not __debug__:
@@ -32,6 +34,9 @@ else:
     env.pop('SITE', None)
 
 
+passed = set()
+
+
 def run(script, *args):
     print(f"\n== {script} {' '.join(args)} ==", flush=True)
     prefix = ['node'] if script.endswith('.cjs') else [sys.executable, '-Bu']
@@ -39,6 +44,10 @@ def run(script, *args):
     timeout = int(env.get('RA_SUITE_TIMEOUT', '900'))
     try:
         subprocess.run([*prefix, str(TESTS / script), *args], env=env, cwd=env['QA_OUT'], check=True, timeout=timeout)
+        passed.add(script)
+        if script == 'change/all.cjs':
+            suites = json.loads((out / 'shared-inputs.json').read_text())['suites']
+            passed.update('change/' + name for name in suites)
     except subprocess.TimeoutExpired as exc:
         raise SystemExit(f'{script} {args} timed out after {timeout}s. Check the browser runtime and network.') from exc
 
@@ -62,6 +71,7 @@ def engines():
 
 
 build()  # Includes the independent Tier 0 checks.
+passed.add('change/tier0.cjs')
 if live:
     run('published/verify_live.py')
 if regular or phase in ('logic', 'release'):
@@ -105,4 +115,5 @@ if phase in ('push', 'sources', 'release'):
     run('sources/mortgages.py')
 if phase == 'release':
     run('release/package.py')
+report(out, phase, passed)
 print(f'\nPassed: {phase}. Reports: {out}')

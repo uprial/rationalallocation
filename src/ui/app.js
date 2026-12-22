@@ -11,7 +11,6 @@ const percent=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(n)
 let forecast={};
 let backup, currentChart=null, resultPlan=null, previousChoice=null;
 const revisit=new Set();
-const numberText=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(n);
 const pickCountry=()=>t('Выберите страну','Select country');
 const futureMonth=()=>{const today=new Date();return new Date(Date.UTC(today.getFullYear(),today.getMonth()+1,1)).toISOString().slice(0,7)};
 const resultStep=20;
@@ -205,7 +204,7 @@ function render(focus=false,retainText=true){
  document.title='Rational Allocation — '+t('подбор пассивного портфеля','passive portfolio planner');
  $('nav').ariaLabel=t('Меню','Menu');
  $('#nav').innerHTML=`<div class="resources">
-  ${button('how',d.how,'nav-item')}${button('method',d.method,'nav-item')}
+  ${button('how',d.how,'nav-item')}
   <a class="nav-item brochure-link" href="brochure.html" target="_blank" rel="noopener noreferrer" hreflang="ru">${icon('book-open',17)}${t('Брошюра','Brochure (RU)')}</a>
  </div><div class="language">${icon('globe',18)}<select id="lang" aria-label="${t('Язык','Language')}"><option ${lang==='ru'?'selected':''}>RU</option><option ${lang==='en'?'selected':''}>EN</option></select>${icon('chevron-down',16)}</div>`;
  $('#foot').innerHTML=`<span>${icon('shield-check',16)}${t('Ответы не сохраняются после перезагрузки','Reloading clears your answers')}</span><span>${t('Не является индивидуальной инвестиционной рекомендацией','For education only. This is not individual investment advice.')}</span>`;
@@ -412,11 +411,18 @@ main.addEventListener('submit',e=>{
 function methodology(){
  // Tier 0. First paragraph protected by tests/tier0.json and AGENTS.md.
  return '<p data-tier="0">'+t('из цели, терпимости к риску и капитала - получите конкретные брокеров, фонды и их долю','Get specific brokers, funds and portfolio weights based on your goal, risk tolerance and capital.')+'</p>'+
+ '<ol class="howSteps">'+
+ '<li>'+t('Укажите страны и гражданства. Подберём доступные счета и фонды.','Enter your countries and citizenships to find eligible accounts and funds.')+'</li>'+
+ '<li>'+t('Задайте цель и бюджет. Отложим резерв, учтём жильё и рассчитаем взнос.','Set a goal and budget. We account for reserves and housing before calculating contributions.')+'</li>'+
+ '<li>'+t('Ответьте на вопросы о риске. Вы увидите, что купить у каждого брокера и на какую сумму. План можно сохранить в PDF.','Answer the risk questions to see what to buy at each broker and how much to invest. Save the plan as a PDF.')+'</li></ol>'+
+ '<details class="methodology"><summary>'+t('Методика и источники','Methodology and sources')+'</summary>'+
  '<h3>Vanguard + Charles Schwab</h3><p>'+ext(evidence.vquest,'Vanguard Investor Questionnaire')+' · '+ext(evidence.schwab,'Schwab Investor Profile Questionnaire')+'</p>'+
  '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет с равными весами. Одинаковые сроки спрашиваем один раз. При коротком горизонте Schwab завершает оценку после двух вопросов. В примере Schwab про падение на 25% мы заменили акцию на индексный фонд. Баллы за ответы сохранены.','Stocks, bonds and cash are the equal-weight average of the two questionnaires. Timing is entered once. Schwab stops after two answers for very short horizons. The 25% decline example uses a global equity index fund in place of a single stock. Its scoring is unchanged.')+'</p>'+
  '<h3>'+t('Брокеры и фонды','Brokers and funds')+'</h3><p>'+ext(accountBook.source,'IR')+' · '+ext(evidence.rial,'Rial')+' · '+ext(register.d.sipcdb,'SIPC')+' · '+ext(register.d.icf,'EU')+'</p>'+
  '<p>'+t('Страна расходов и примеры Rial определяют состав внутри класса активов. Сначала подбираем ETF, затем доступные обычные фонды. Для выбранных бумаг сначала используем приоритеты таблицы IR. Затем избегаем известных пересечений по хранению и смотрим, какую долю портфеля можно купить у брокера. Если портфель нельзя собрать полностью, подбор останавливается. Участие в системе компенсации относится к конкретному юридическому лицу. Защита действует при невозврате активов в пределах правил системы и не покрывает рыночные потери.','Spending country and Rial examples inform fund choice within a class. ETFs take priority, followed by eligible mutual funds. For eligible trades we follow the IR list, then avoid known custody overlaps and favour greater coverage of the portfolio. An incomplete portfolio stops the process. Protection applies to the named entity, subject to scheme rules on missing assets. It excludes market losses.')+'</p>'+
- '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. Жильё учитывается отдельно. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Для стресс-сценария повышаем ставку на 2 п. п., в Норвегии на 3 п. п. Минимальная расчётная ставка в Канаде 5,25%, в Эстонии и Литве 6%, в Норвегии 7%.','The reserve is 3 to 12 months of expenses. Housing is separate. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments. We raise the rate by 2 percentage points for the stress test, or 3 points in Norway. The minimum stress rate is 5.25% in Canada, 6% in Estonia and Lithuania, and 7% in Norway.')+'</p>';
+ '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. Жильё учитывается отдельно. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Для стресс-сценария повышаем ставку на 2 п. п., в Норвегии на 3 п. п. Минимальная расчётная ставка в Канаде 5,25%, в Эстонии и Литве 6%, в Норвегии 7%.','The reserve is 3 to 12 months of expenses. Housing is separate. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments. We raise the rate by 2 percentage points for the stress test, or 3 points in Norway. The minimum stress rate is 5.25% in Canada, 6% in Estonia and Lithuania, and 7% in Norway.')+'</p>'+
+ '</details><p class="fineprint">'+t('Ответы остаются в этой вкладке и исчезнут после перезагрузки.','Answers stay in this tab and disappear on reload.')+'</p>';
+
 }
 function showEdit(){modal(d.edit,flow().map((i,n)=>button('goto'+i,'<span>'+(n+1)+'. '+d.titles[i]+'</span>'+icon('pencil',17),'review')).join(''))}
 function modal(title,body){
@@ -448,9 +454,7 @@ document.addEventListener('click',e=>{
  switch(action){
  case 'more':{const drafts=countryDrafts();(a.citizens??=['']).push('');$('#citizens').innerHTML=citizensArea();setupCountries(drafts);refreshGate();$('#search-citizen'+(a.citizens.length-1)).focus();break}
  case 'auto':{const old=a.currency;a.manualCurrency=false;a.manualCountry=false;updateDefault();resetCurrency(old);render(false,false);break}
- case 'how':modal(d.how,`<h3>${t('Опишите одну цель','Choose one goal')}</h3><p>${t('Укажите накопления, доходы и расходы. Сначала выделим резерв и бюджет на квартиру, затем распределим остальное по счетам.','Enter total liquid savings, take-home pay and spending. We set aside a reserve and home budget before assigning funds to accounts.')}</p>
- <h3>${t('Сравните варианты','Compare options')}</h3><p>${t('Посмотрите доли акций, облигаций и денег и суммы покупок. Ответы можно менять. Результат можно скачать в PDF.','See an example split of stocks, bonds and cash and amounts per fund. Change answers to compare scenarios. Download your result as a PDF.')}</p><h3>${t('Без регистрации','No registration')}</h3><p>${t('Сайт считает всё в памяти этой вкладки. Ответы не отправляются на сервер и исчезнут после перезагрузки страницы.','Calculations run in this tab. The site does not send answers to a server. Reloading clears them.')}</p><p>${d.disclaimer}</p>${button('method',t('Методика и источники','Methodology and sources'),'link','book-open')}`);break;
- case 'method':modal(t('Методика и источники','Methodology and sources'),methodology());break;
+ case 'how':modal(d.how,methodology());break;
  case 'close':dialog.close();break;
  case 'back':step=flow()[flow().indexOf(step)-1];render(true);break;
  case 'undoSelection':{
@@ -472,7 +476,7 @@ document.addEventListener('click',e=>{
  case 'orders':$('#routes')?.scrollIntoView();break;
  case 'fallbackPrint':dialog.close();window.print();break;
  case 'reset':modal(t('Начать заново?','Start over?'),'<p>'+t('Текущие ответы и расчёты будут удалены.','This will clear your current answers and calculations.')+'</p><div class="actions">'+button('close',t('Отмена','Cancel'),'soft')+button('confirmReset',d.reset,'primary')+'</div>');break;
- case 'confirmReset':dialog.close();previousChoice=null;editing=false;revisit.clear();a={};forecast={};currentChart=null;backup=null;resultPlan=null;step=1;render(true);break;
+ case 'confirmReset':dialog.close();previousChoice=null;editing=false;revisit.clear();a={};forecast={};currentChart=null;displayedPlan=null;backup=null;resultPlan=null;step=1;render(true);break;
  }
 });
 render();

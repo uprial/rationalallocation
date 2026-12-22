@@ -1,9 +1,11 @@
 // Priority within each group follows IR, Recommendations, 3 February 2026.
-const accountBook = {{accounts/ir.json}};
+const brokerRegistry=typeof module==='undefined'?protectionBook:require('./registry');
+const accountBook=(typeof module==='undefined'?geography:require('./geography')).resolveSource({{accounts/ir.json}});
 // An omission is unknown. A minus is residence-specific, a long dash also covers citizenship.
 function accountOptions(tax,residence,citizens,us,base){
  const row=accountBook.priority[tax],inScope=!!row&&tax===residence;
- const aliases={FIN:'Финам',TB:'Tinkoff',SC:'Scalable Capital',ING:'ING',SWED:'Swedbank',SEB:'Seb',IB:tax==='RU'?'IB US':'IB IE',T212:'Trading212'};
+ const aliases={...brokerRegistry.aliases};
+ if(tax==='RU')aliases.IB='IB US';
  const banned=new Set(citizens.flatMap(c=>accountBook.excludeCitizen[c]||[]));
  if(us)banned.add('Scalable Capital');
  if(banned.has('Tastyworks/TastyTrade'))banned.add('Tastyworks');
@@ -30,6 +32,6 @@ function accountOptions(tax,residence,citizens,us,base){
   primary:inScope?venues.filter(fromSheet):[]};
 }
 function overlaps(keys){
- return keys.includes('T212')&&keys.includes('IB')||keys.includes('SCH')&&keys.includes('EXP');
+ return brokerRegistry.overlaps.some(pair=>pair.every(k=>keys.includes(k)));
 }
 if(typeof module!=='undefined')module.exports={accountOptions,overlaps,accountBook};

@@ -1,14 +1,14 @@
 'use strict';
 // A separate non-optional release gate, with expectations independent of the broker router.
 const assert=require('node:assert/strict'),fs=require('node:fs');
-const {build,project,markets,accessFor}=require('../../dist/portfolio.js');
+const {build,project,markets,accessFor}=require('./plans.cjs');
 const {accountOptions,overlaps}=require('../../dist/accounts.js');
 const {listings}=require('../../dist/catalog.js');
 const {euStates}=require('../../dist/logic.js');
 const out=process.env.QA_OUT,tests={},failed=[],focus=[];
 function test(name,fn){try{const n=fn();tests[name]=n;console.log(name,n)}catch(e){failed.push([name,e.message.slice(0,200)]);console.error(name,e.stack.slice(0,285))}}
 function save(name,data){if(out)fs.writeFileSync(out+'/'+name+'.json',JSON.stringify(data,null,1))}
-const profile={...require('./support.cjs').base,country:'LT',destination:'LT',currency:'EUR',citizens:['RU'],capital:95000,net:3000,expense:1000,until:20,duration:25,draw:1000,income:0,tolerance:4,reaction:2,experience:2,bond:2,housing:0};
+const profile=require('./support.cjs').legacyProfile('LT','RU');
 const calc=(patch={})=>build({...profile,...patch},new Date(2026,11,22));
 const sum=(a,k)=>a.reduce((s,z)=>s+z[k],0);
 const names=m=>m.accounts.map(a=>a.key);

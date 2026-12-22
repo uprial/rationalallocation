@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {profile,write,codes,audit,supported,date}=require('./support.cjs');
-const {accessFor,build,register}=require('../../dist/portfolio');
+const {accessFor,build,register}=require('./plans.cjs');
 const src=require('../fixtures/ir-source.json');
 const stats={pairs:0,plans:0,stops:{},byEntity:{},exclusions:0};
 const ids=Object.keys(register.entities);

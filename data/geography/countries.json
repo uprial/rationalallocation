@@ -1,0 +1,1329 @@
+{
+  "AC": {
+    "currency": "SHP"
+  },
+  "AD": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "AE": {
+    "currency": "AED",
+    "selectable": true,
+    "ib": true,
+    "schwab": "ae"
+  },
+  "AF": {
+    "currency": "AFN",
+    "selectable": true
+  },
+  "AG": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "AI": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "AL": {
+    "currency": "ALL",
+    "selectable": true,
+    "ib": true
+  },
+  "AM": {
+    "currency": "AMD",
+    "selectable": true,
+    "ib": true
+  },
+  "AO": {
+    "currency": "AOA",
+    "selectable": true,
+    "ib": true
+  },
+  "AQ": {
+    "selectable": true,
+    "ib": true
+  },
+  "AR": {
+    "currency": "ARS",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openAR"
+  },
+  "AS": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "AT": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "AU": {
+    "currency": "AUD",
+    "selectable": true,
+    "ib": true,
+    "schwab": "au",
+    "stake": true
+  },
+  "AW": {
+    "currency": "AWG",
+    "selectable": true,
+    "ib": true
+  },
+  "AX": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "AZ": {
+    "currency": "AZN",
+    "selectable": true,
+    "ib": true
+  },
+  "BA": {
+    "currency": "BAM",
+    "selectable": true,
+    "ib": true
+  },
+  "BB": {
+    "currency": "BBD",
+    "selectable": true,
+    "ib": true
+  },
+  "BD": {
+    "currency": "BDT",
+    "selectable": true,
+    "ib": true
+  },
+  "BE": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "lightyear": true
+  },
+  "BF": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "BG": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "BH": {
+    "currency": "BHD",
+    "selectable": true,
+    "ib": true
+  },
+  "BI": {
+    "currency": "BIF",
+    "selectable": true
+  },
+  "BJ": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "BL": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "BM": {
+    "currency": "BMD",
+    "selectable": true,
+    "ib": true
+  },
+  "BN": {
+    "currency": "BND",
+    "selectable": true,
+    "ib": true
+  },
+  "BO": {
+    "currency": "BOB",
+    "selectable": true,
+    "ib": true
+  },
+  "BQ": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "BR": {
+    "currency": "BRL",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openBR"
+  },
+  "BS": {
+    "currency": "BSD",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openBS"
+  },
+  "BT": {
+    "currency": "BTN",
+    "selectable": true,
+    "ib": true
+  },
+  "BV": {
+    "currency": "NOK",
+    "selectable": true
+  },
+  "BW": {
+    "currency": "BWP",
+    "selectable": true,
+    "ib": true
+  },
+  "BY": {
+    "currency": "BYN",
+    "selectable": true
+  },
+  "BZ": {
+    "currency": "BZD",
+    "selectable": true,
+    "ib": true
+  },
+  "CA": {
+    "currency": "CAD",
+    "selectable": true,
+    "ib": true
+  },
+  "CC": {
+    "currency": "AUD",
+    "selectable": true
+  },
+  "CD": {
+    "currency": "CDF",
+    "selectable": true
+  },
+  "CF": {
+    "currency": "XAF",
+    "selectable": true
+  },
+  "CG": {
+    "currency": "XAF",
+    "selectable": true
+  },
+  "CH": {
+    "currency": "CHF",
+    "selectable": true,
+    "ib": true,
+    "t212": "TDE",
+    "schwab": "sz"
+  },
+  "CI": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "CK": {
+    "currency": "NZD",
+    "selectable": true,
+    "ib": true
+  },
+  "CL": {
+    "currency": "CLP",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openCL"
+  },
+  "CM": {
+    "currency": "XAF",
+    "selectable": true,
+    "ib": true
+  },
+  "CN": {
+    "currency": "CNY",
+    "selectable": true,
+    "ib": true
+  },
+  "CO": {
+    "currency": "COP",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openCO"
+  },
+  "CR": {
+    "currency": "CRC",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openCR"
+  },
+  "CU": {
+    "currency": "CUP",
+    "selectable": true
+  },
+  "CV": {
+    "currency": "CVE",
+    "selectable": true,
+    "ib": true
+  },
+  "CW": {
+    "currency": "XCG",
+    "selectable": true,
+    "ib": true
+  },
+  "CX": {
+    "currency": "AUD",
+    "selectable": true
+  },
+  "CY": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "CZ": {
+    "currency": "CZK",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "DE": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "DG": {
+    "currency": "USD"
+  },
+  "DJ": {
+    "currency": "DJF",
+    "selectable": true,
+    "ib": true
+  },
+  "DK": {
+    "currency": "DKK",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "DM": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "DO": {
+    "currency": "DOP",
+    "selectable": true,
+    "ib": true
+  },
+  "DZ": {
+    "currency": "DZD",
+    "selectable": true,
+    "ib": true
+  },
+  "EA": {
+    "currency": "EUR"
+  },
+  "EC": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openEC"
+  },
+  "EE": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "EG": {
+    "currency": "EGP",
+    "selectable": true,
+    "ib": true
+  },
+  "EH": {
+    "currency": "MAD",
+    "selectable": true,
+    "ib": true
+  },
+  "ER": {
+    "currency": "ERN",
+    "selectable": true,
+    "ib": true
+  },
+  "ES": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "ET": {
+    "currency": "ETB",
+    "selectable": true,
+    "ib": true
+  },
+  "EU": {
+    "currency": "EUR"
+  },
+  "FI": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "FJ": {
+    "currency": "FJD",
+    "selectable": true,
+    "ib": true
+  },
+  "FK": {
+    "currency": "FKP",
+    "selectable": true,
+    "ib": true
+  },
+  "FM": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "FO": {
+    "currency": "DKK",
+    "selectable": true,
+    "ib": true
+  },
+  "FR": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "GA": {
+    "currency": "XAF",
+    "selectable": true,
+    "ib": true
+  },
+  "GB": {
+    "currency": "GBP",
+    "selectable": true,
+    "ib": true
+  },
+  "GD": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "GE": {
+    "currency": "GEL",
+    "selectable": true,
+    "ib": true
+  },
+  "GF": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "GG": {
+    "currency": "GBP",
+    "selectable": true,
+    "ib": true
+  },
+  "GH": {
+    "currency": "GHS",
+    "selectable": true,
+    "ib": true
+  },
+  "GI": {
+    "currency": "GIP",
+    "selectable": true,
+    "ib": true
+  },
+  "GL": {
+    "currency": "DKK",
+    "selectable": true,
+    "ib": true
+  },
+  "GM": {
+    "currency": "GMD",
+    "selectable": true,
+    "ib": true
+  },
+  "GN": {
+    "currency": "GNF",
+    "selectable": true,
+    "ib": true
+  },
+  "GP": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "GQ": {
+    "currency": "XAF",
+    "selectable": true,
+    "ib": true
+  },
+  "GR": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "GS": {
+    "currency": "GBP",
+    "selectable": true
+  },
+  "GT": {
+    "currency": "GTQ",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openGT"
+  },
+  "GU": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "GW": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "GY": {
+    "currency": "GYD",
+    "selectable": true,
+    "ib": true
+  },
+  "HK": {
+    "currency": "HKD",
+    "selectable": true,
+    "ib": true
+  },
+  "HM": {
+    "currency": "AUD",
+    "selectable": true
+  },
+  "HN": {
+    "currency": "HNL",
+    "selectable": true,
+    "ib": true
+  },
+  "HR": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "HT": {
+    "currency": "HTG",
+    "selectable": true,
+    "ib": true
+  },
+  "HU": {
+    "currency": "HUF",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "IC": {
+    "currency": "EUR"
+  },
+  "ID": {
+    "currency": "IDR",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openID"
+  },
+  "IE": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "IL": {
+    "currency": "ILS",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openIL"
+  },
+  "IM": {
+    "currency": "GBP",
+    "selectable": true,
+    "ib": true
+  },
+  "IN": {
+    "currency": "INR",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openIN"
+  },
+  "IO": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "IQ": {
+    "currency": "IQD",
+    "selectable": true
+  },
+  "IR": {
+    "currency": "IRR",
+    "selectable": true
+  },
+  "IS": {
+    "currency": "ISK",
+    "selectable": true,
+    "eeaOnly": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "IT": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "JE": {
+    "currency": "GBP",
+    "selectable": true,
+    "ib": true
+  },
+  "JM": {
+    "currency": "JMD",
+    "selectable": true,
+    "ib": true
+  },
+  "JO": {
+    "currency": "JOD",
+    "selectable": true,
+    "ib": true
+  },
+  "JP": {
+    "currency": "JPY",
+    "selectable": true,
+    "ib": true
+  },
+  "KE": {
+    "currency": "KES",
+    "selectable": true,
+    "ib": true
+  },
+  "KG": {
+    "currency": "KGS",
+    "selectable": true,
+    "ib": true
+  },
+  "KH": {
+    "currency": "KHR",
+    "selectable": true,
+    "ib": true
+  },
+  "KI": {
+    "currency": "AUD",
+    "selectable": true,
+    "ib": true
+  },
+  "KM": {
+    "currency": "KMF",
+    "selectable": true,
+    "ib": true
+  },
+  "KN": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "KP": {
+    "currency": "KPW",
+    "selectable": true
+  },
+  "KR": {
+    "currency": "KRW",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openKR"
+  },
+  "KW": {
+    "currency": "KWD",
+    "selectable": true,
+    "ib": true
+  },
+  "KY": {
+    "currency": "KYD",
+    "selectable": true,
+    "ib": true
+  },
+  "KZ": {
+    "currency": "KZT",
+    "selectable": true,
+    "ib": true
+  },
+  "LA": {
+    "currency": "LAK",
+    "selectable": true,
+    "ib": true
+  },
+  "LB": {
+    "currency": "LBP",
+    "selectable": true,
+    "ib": true
+  },
+  "LC": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "LI": {
+    "currency": "CHF",
+    "selectable": true,
+    "eeaOnly": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "LK": {
+    "currency": "LKR",
+    "selectable": true,
+    "ib": true
+  },
+  "LR": {
+    "currency": "LRD",
+    "selectable": true,
+    "ib": true
+  },
+  "LS": {
+    "currency": "ZAR",
+    "selectable": true,
+    "ib": true
+  },
+  "LT": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY",
+    "lightyear": true
+  },
+  "LU": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "LV": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "LY": {
+    "currency": "LYD",
+    "selectable": true
+  },
+  "MA": {
+    "currency": "MAD",
+    "selectable": true,
+    "ib": true
+  },
+  "MC": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "MD": {
+    "currency": "MDL",
+    "selectable": true,
+    "ib": true
+  },
+  "ME": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "MF": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "MG": {
+    "currency": "MGA",
+    "selectable": true,
+    "ib": true
+  },
+  "MH": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "MK": {
+    "currency": "MKD",
+    "selectable": true,
+    "ib": true
+  },
+  "ML": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "MM": {
+    "currency": "MMK",
+    "selectable": true
+  },
+  "MN": {
+    "currency": "MNT",
+    "selectable": true,
+    "ib": true
+  },
+  "MO": {
+    "currency": "MOP",
+    "selectable": true,
+    "ib": true
+  },
+  "MP": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "MQ": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "MR": {
+    "currency": "MRU",
+    "selectable": true,
+    "ib": true
+  },
+  "MS": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "MT": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "MU": {
+    "currency": "MUR",
+    "selectable": true,
+    "ib": true
+  },
+  "MV": {
+    "currency": "MVR",
+    "selectable": true,
+    "ib": true
+  },
+  "MW": {
+    "currency": "MWK",
+    "selectable": true,
+    "ib": true
+  },
+  "MX": {
+    "currency": "MXN",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openMX"
+  },
+  "MY": {
+    "currency": "MYR",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openMY"
+  },
+  "MZ": {
+    "currency": "MZN",
+    "selectable": true,
+    "ib": true
+  },
+  "NA": {
+    "currency": "NAD",
+    "selectable": true,
+    "ib": true
+  },
+  "NC": {
+    "currency": "XPF",
+    "selectable": true,
+    "ib": true
+  },
+  "NE": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "NF": {
+    "currency": "AUD",
+    "selectable": true,
+    "ib": true
+  },
+  "NG": {
+    "currency": "NGN",
+    "selectable": true
+  },
+  "NI": {
+    "currency": "NIO",
+    "selectable": true,
+    "ib": true
+  },
+  "NL": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "NO": {
+    "currency": "NOK",
+    "selectable": true,
+    "eeaOnly": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "NP": {
+    "currency": "NPR",
+    "selectable": true,
+    "ib": true
+  },
+  "NR": {
+    "currency": "AUD",
+    "selectable": true
+  },
+  "NU": {
+    "currency": "NZD",
+    "selectable": true,
+    "ib": true
+  },
+  "NZ": {
+    "currency": "NZD",
+    "selectable": true,
+    "ib": true,
+    "stake": true
+  },
+  "OM": {
+    "currency": "OMR",
+    "selectable": true,
+    "ib": true
+  },
+  "PA": {
+    "currency": "PAB",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openPA"
+  },
+  "PE": {
+    "currency": "PEN",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openPE"
+  },
+  "PF": {
+    "currency": "XPF",
+    "selectable": true,
+    "ib": true
+  },
+  "PG": {
+    "currency": "PGK",
+    "selectable": true,
+    "ib": true
+  },
+  "PH": {
+    "currency": "PHP",
+    "selectable": true,
+    "ib": true
+  },
+  "PK": {
+    "currency": "PKR",
+    "selectable": true,
+    "ib": true
+  },
+  "PL": {
+    "currency": "PLN",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "PM": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "PN": {
+    "currency": "NZD",
+    "selectable": true,
+    "ib": true
+  },
+  "PR": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "PS": {
+    "currency": "ILS",
+    "selectable": true,
+    "ib": true
+  },
+  "PT": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "PW": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "PY": {
+    "currency": "PYG",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openPY"
+  },
+  "QA": {
+    "currency": "QAR",
+    "selectable": true,
+    "ib": true,
+    "schwab": "qa"
+  },
+  "RE": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "RO": {
+    "currency": "RON",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "RS": {
+    "currency": "RSD",
+    "selectable": true,
+    "ib": true
+  },
+  "RU": {
+    "currency": "RUB",
+    "selectable": true,
+    "ib": true
+  },
+  "RW": {
+    "currency": "RWF",
+    "selectable": true,
+    "ib": true
+  },
+  "SA": {
+    "currency": "SAR",
+    "selectable": true,
+    "ib": true
+  },
+  "SB": {
+    "currency": "SBD",
+    "selectable": true,
+    "ib": true
+  },
+  "SC": {
+    "currency": "SCR",
+    "selectable": true,
+    "ib": true
+  },
+  "SD": {
+    "currency": "SDG",
+    "selectable": true
+  },
+  "SE": {
+    "currency": "SEK",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TDE"
+  },
+  "SG": {
+    "currency": "SGD",
+    "selectable": true,
+    "ib": true
+  },
+  "SH": {
+    "currency": "SHP",
+    "selectable": true,
+    "ib": true
+  },
+  "SI": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "SJ": {
+    "currency": "NOK",
+    "selectable": true,
+    "ib": true
+  },
+  "SK": {
+    "currency": "EUR",
+    "selectable": true,
+    "eu": true,
+    "ib": true,
+    "t212": "TCY"
+  },
+  "SL": {
+    "currency": "SLE",
+    "selectable": true
+  },
+  "SM": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "SN": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "SO": {
+    "currency": "SOS",
+    "selectable": true
+  },
+  "SR": {
+    "currency": "SRD",
+    "selectable": true,
+    "ib": true
+  },
+  "SS": {
+    "currency": "SSP",
+    "selectable": true
+  },
+  "ST": {
+    "currency": "STN",
+    "selectable": true,
+    "ib": true
+  },
+  "SV": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "SX": {
+    "currency": "XCG",
+    "selectable": true,
+    "ib": true
+  },
+  "SY": {
+    "currency": "SYP",
+    "selectable": true
+  },
+  "SZ": {
+    "currency": "SZL",
+    "selectable": true,
+    "ib": true
+  },
+  "TA": {
+    "currency": "GBP"
+  },
+  "TC": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "TD": {
+    "currency": "XAF",
+    "selectable": true,
+    "ib": true
+  },
+  "TF": {
+    "currency": "EUR",
+    "selectable": true
+  },
+  "TG": {
+    "currency": "XOF",
+    "selectable": true,
+    "ib": true
+  },
+  "TH": {
+    "currency": "THB",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openTH"
+  },
+  "TJ": {
+    "currency": "TJS",
+    "selectable": true,
+    "ib": true
+  },
+  "TK": {
+    "currency": "NZD",
+    "selectable": true,
+    "ib": true
+  },
+  "TL": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "TM": {
+    "currency": "TMT",
+    "selectable": true,
+    "ib": true
+  },
+  "TN": {
+    "currency": "TND",
+    "selectable": true,
+    "ib": true
+  },
+  "TO": {
+    "currency": "TOP",
+    "selectable": true,
+    "ib": true
+  },
+  "TR": {
+    "currency": "TRY",
+    "selectable": true,
+    "ib": true
+  },
+  "TT": {
+    "currency": "TTD",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openTT"
+  },
+  "TV": {
+    "currency": "AUD",
+    "selectable": true,
+    "ib": true
+  },
+  "TW": {
+    "currency": "TWD",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openTW"
+  },
+  "TZ": {
+    "currency": "TZS",
+    "selectable": true,
+    "ib": true
+  },
+  "UA": {
+    "currency": "UAH",
+    "selectable": true,
+    "ib": true
+  },
+  "UG": {
+    "currency": "UGX",
+    "selectable": true,
+    "ib": true
+  },
+  "UM": {
+    "currency": "USD",
+    "ib": true
+  },
+  "US": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "UY": {
+    "currency": "UYU",
+    "selectable": true,
+    "ib": true,
+    "schwab": "openUY"
+  },
+  "UZ": {
+    "currency": "UZS",
+    "selectable": true,
+    "ib": true
+  },
+  "VA": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "VC": {
+    "currency": "XCD",
+    "selectable": true,
+    "ib": true
+  },
+  "VE": {
+    "currency": "VES",
+    "selectable": true
+  },
+  "VG": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "VI": {
+    "currency": "USD",
+    "selectable": true,
+    "ib": true
+  },
+  "VN": {
+    "currency": "VND",
+    "selectable": true,
+    "ib": true
+  },
+  "VU": {
+    "currency": "VUV",
+    "selectable": true,
+    "ib": true
+  },
+  "WF": {
+    "currency": "XPF",
+    "selectable": true,
+    "ib": true
+  },
+  "WS": {
+    "currency": "WST",
+    "selectable": true,
+    "ib": true
+  },
+  "XK": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "YE": {
+    "currency": "YER",
+    "selectable": true
+  },
+  "YT": {
+    "currency": "EUR",
+    "selectable": true,
+    "ib": true
+  },
+  "ZA": {
+    "currency": "ZAR",
+    "selectable": true,
+    "ib": true
+  },
+  "ZM": {
+    "currency": "ZMW",
+    "selectable": true,
+    "ib": true
+  },
+  "ZW": {
+    "currency": "ZWG",
+    "selectable": true
+  }
+}

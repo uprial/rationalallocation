@@ -1,31 +1,23 @@
-from fixture import install_fixture
+from fixture import install_fixture, target, launch, language, load_form
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import time,os,json,sys,statistics,re,shutil
 from urllib.parse import urlparse
 from datetime import date
-host=os.environ.get('SITE','http://127.0.0.1:3198/')
-if not os.environ.get('SITE'):os.environ['RA_FIXTURE']='1'
-else:os.environ.pop('RA_FIXTURE',None)
+host=target()
 name=sys.argv[1]
-def launch(pw,t):
- params={}
- if t in ['chrome','edge','chromium']:params['executable_path']=os.environ.get(t.upper()) or shutil.which({'chrome':'google-chrome','edge':'microsoft-edge','chromium':'chromium'}[t])
- return getattr(pw,'chromium' if t in ['chrome','edge'] else t).launch(**params)
 def run(w,h,locale,touch,extra):
  ctx=b.new_context(viewport=dict(width=w,height=h),has_touch=touch,is_mobile=touch and name!='firefox',locale=locale)
  install_fixture(ctx)
  pg=ctx.new_page()
  pg.set_default_timeout(6200)
  error=[];requests=[]
- pg.on('pageerror',lambda e:error.append(str(e)))
  pg.on('request',lambda r:requests.append([r.method,r.url]))
- pg.goto(host,wait_until='load')
- pg.evaluate('document.fonts.ready')
+ load_form(pg,host,error)
 
  from rendered import check,profile,expected,exclude,clean
  lang=locale[:2].upper();times=[]
- pg.select_option('#lang',lang);assert pg.locator('#lang').input_value()==lang
+ language(pg,lang)
  before=pg.evaluate('()=>[localStorage.length,sessionStorage.length,document.cookie]')
  count=len(requests)
  vs=[profile(lang=lang),profile('US','US','USD',lang=lang,noETF=True),profile('KZ','RU','KZT',lang=lang),profile('LT','RU','EUR',noETF=True,lang=lang)]
@@ -45,7 +37,7 @@ def run(w,h,locale,touch,extra):
  assert not any('pdf-lib' in r[1] for r in requests)
  if extra:
   pg.reload();assert not pg.locator('.result').count() and not pg.input_value('[name=country]')
-  pg.locator('[data-act=method]:visible').first.click();clean(pg.locator('dialog').inner_text())
+  pg.locator('[data-act=how]:visible').first.click();pg.locator('details.methodology summary').click();clean(pg.locator('dialog').inner_text())
   pg.locator('[data-act=close]').first.click()
  out=dict(engine=name,version=b.version,size=[w,h],lang=locale,touch=touch,tests=len(vs),times=times,requests=len(requests),storage=after)
  print(w,h,locale,times,'ok',flush=True)

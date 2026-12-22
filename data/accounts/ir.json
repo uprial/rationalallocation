@@ -1,7 +1,7 @@
 {
   "date": "2026-02-03",
-  "source": "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908",
-  "matrixUrl": "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?usp=sharing",
+  "source": "$instruments.matrixIR",
+  "matrixUrl": "$banks.matrixUrl",
   "priority": {
     "RU": [
       [
@@ -91,151 +91,156 @@
     ]
   },
   "banks": {
-    "CY": [["Bank of Cyprus", "https://www.bankofcyprus.com/en-gb/Personal/Digital_Channels/campaign/new-customer/"]],
+    "CY": [
+      [
+        "Bank of Cyprus",
+        "$banks.CY0"
+      ]
+    ],
     "US": [
       [
         "Chase",
-        "https://www.chase.com/personal/checking"
+        "$banks.US0"
       ]
     ],
     "CA": [
       [
         "TD Canada Trust",
-        "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts"
+        "$banks.CA0"
       ]
     ],
     "AU": [
       [
         "CommBank",
-        "https://www.commbank.com.au/banking/everyday-account-smart-access.html"
+        "$banks.AU0"
       ]
     ],
     "GB": [
       [
         "Lloyds Bank",
-        "https://www.lloydsbank.com/current-accounts.html"
+        "$banks.GB0"
       ]
     ],
     "FR": [
       [
         "BNP Paribas",
-        "https://mabanque.bnpparibas/fr/ouvrir-un-compte"
+        "$banks.FR0"
       ]
     ],
     "ES": [
       [
         "Santander",
-        "https://www.bancosantander.es/particulares/cuentas-tarjetas/cuentas-corrientes/cuenta-online-sin-comisiones"
+        "$banks.ES0"
       ]
     ],
     "PT": [
       [
         "ActivoBank",
-        "https://www.activobank.pt/"
+        "$banks.PT0"
       ]
     ],
     "GE": [
       [
         "Bank of Georgia",
-        "https://bankofgeorgia.ge/en/retail"
+        "$banks.GE0"
       ]
     ],
     "KZ": [
       [
         "Halyk Bank",
-        "https://halykbank.kz/"
+        "$banks.KZ0"
       ]
     ],
     "AM": [
       [
         "Ameriabank",
-        "https://ameriabank.am/en/personal"
+        "$banks.AM0"
       ]
     ],
     "AE": [
       [
         "ADCB",
-        "https://www.adcb.com/en/personal/accounts/"
+        "$banks.AE0"
       ]
     ],
     "CH": [
       [
         "UBS",
-        "https://www.ubs.com/ch/en/services/accounts-and-cards/accounts.html"
+        "$banks.CH0"
       ]
     ],
     "NL": [
       [
         "ABN AMRO",
-        "https://www.abnamro.nl/en/personal/payments/open-an-account/index.html"
+        "$banks.NL0"
       ]
     ],
     "IE": [
       [
         "Bank of Ireland",
-        "https://personalbanking.bankofireland.com/bank/current-accounts/"
+        "$banks.IE0"
       ]
     ],
     "PL": [
       [
         "PKO Bank Polski",
-        "https://www.pkobp.pl/klient-indywidualny/konta"
+        "$banks.PL0"
       ]
     ],
     "TR": [
       [
         "İşbank",
-        "https://www.isbank.com.tr/en"
+        "$banks.TR0"
       ]
     ],
     "RS": [
       [
         "Raiffeisen banka",
-        "https://www.raiffeisenbank.rs/"
+        "$banks.RS0"
       ]
     ],
     "KG": [
       [
         "BakAi Bank",
-        "https://www.bakai.kg/en/"
+        "$banks.KG0"
       ]
     ],
     "DE": [
       [
         "Comdirect",
-        "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908"
+        "$instruments.matrixIR"
       ],
       [
         "ING",
-        "https://www.ing.de/girokonto/"
+        "$instruments.ingb"
       ]
     ],
     "LT": [
       [
         "Swedbank",
-        "https://www.swedbank.lt/private/d2d/accounts/openAccount?language=ENG"
+        "$instruments.ltb"
       ],
       [
         "Luminor",
-        "https://www.luminor.lt/en/private/become-customer"
+        "$banks.LT1"
       ]
     ],
     "BY": [
       [
         "Альфа-Банк",
-        "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908"
+        "$instruments.matrixIR"
       ]
     ],
     "RU": [
       [
         "Т-Банк",
-        "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908"
+        "$instruments.matrixIR"
       ]
     ],
     "NZ": [
       [
         "Kiwibank",
-        "https://www.kiwibank.co.nz/personal-banking/accounts/"
+        "$banks.NZ0"
       ]
     ]
   },

@@ -1,6 +1,7 @@
 """Independent invariants for the public inputs. No generated reports or private downloads."""
 from pathlib import Path
 import json
+import os
 import subprocess
 import sys
 import re
@@ -57,6 +58,10 @@ def check_rebuild_inputs():
 
 
 check_rebuild_inputs()
+from maintenance import inspect
+inventory = inspect()
+if os.environ.get('QA_OUT'):
+    (Path(os.environ['QA_OUT']) / 'inventory.json').write_text(json.dumps(inventory, indent=2))
 for section in ['comments', 'course', 'slide-links']:
     for url in unique(read('rial/' + section), 'url'):
         target = urlparse(url)
@@ -88,7 +93,8 @@ prices = read('research/housing-official')
 assert len(prices) == len({(x['source'], x['metric'], x['period'], x['location']) for x in prices}) == 365
 assert all(x['price'] > 0 for x in prices)
 assert sum(x['rows'] for x in read('research/housing-coverage')) == 1540
-listings = read('funds/listings')
+funds = read('funds/listings')
+listings = funds['listings']
 matches = read('research/matches')
 assert len(matches) == len({(x['source'], x['product_id'], x['site_id']) for x in matches}) == 179
 assert len({(x['source'], x['product_id']) for x in matches}) == 124
@@ -107,6 +113,8 @@ for row in classes:
 portfolios = read('research/portfolios')
 assert unique(portfolios, 'portfolio') == {x['portfolio'] for x in tax if x['portfolio']}
 assert len(portfolios) == 41 and all(x['portfolio'] for x in tax)
+for row in tax:
+    assert funds['classes'][listings[row['site_id']]['isin']]['fund'] == row['portfolio']
 for row in portfolios:
     assert set(row['site_ids'].split(', ')) == {t['site_id'] for t in tax if t['portfolio'] == row['portfolio']}
 for key, n, subtotal in [('VAGF', 12395, 6133882887), ('CHSPI', 200, 5230208921), ('IGLS', 19, 2930758000),
@@ -122,6 +130,8 @@ records = read('research/fund-registration')
 assert unique(records, 'site_id') == {'SBMX', 'SBRB', 'SBGB'}
 assert unique(records, 'registration') == {'3555', '3785', '3629'}
 assert all(listings[z['site_id']]['isin'] == z['isin'] for z in records)
+for row in tax:
+    assert funds['classes'][listings[row['site_id']]['isin']]['fund'] == row['portfolio']
 for row in portfolios:
     if row['portfolio'] in ('XSMI', 'CAC', 'FWRA', 'SBMX', 'SBRB', 'SBGB'):
         assert len(row['top10']) == row['rows'] == 10

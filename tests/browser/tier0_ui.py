@@ -4,15 +4,13 @@ import fitz
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
-from fixture import install_fixture
+from fixture import install_fixture, target, launch, language, load_form
 root=Path(__file__).parent
 gold=json.loads((root.parent/'fixtures'/'tier0.json').read_text())
 copy=gold['brochure']
 out=Path(os.environ['QA_OUT']) if os.environ.get('QA_OUT') else None
 if out:out.mkdir(exist_ok=True,parents=True)
-host=os.environ.get('SITE','http://127.0.0.1:3198/')
-if not os.environ.get('SITE'):os.environ['RA_FIXTURE']='1'
-else:os.environ.pop('RA_FIXTURE',None)
+host=target()
 engine=sys.argv[1] if len(sys.argv)>1 else 'chromium'
 def fit(pg,label):
  pg.evaluate("document.fonts.ready")
@@ -22,7 +20,7 @@ def capture(pg,label):
   pg.screenshot(path=out/('tier0-'+label+'.png'),full_page=True)
 def method(pg,lang,w):
  links=pg.locator('#nav [data-act=how],#nav [data-act=method],#nav a.brochure-link')
- assert links.count()==3
+ assert links.count()==2 and not pg.locator('[data-act=method]').count()
  assert links.evaluate_all('''xs=>xs.every((e,i)=>{
    const r=e.getBoundingClientRect();
    return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth+0.5 &&
@@ -33,19 +31,25 @@ def method(pg,lang,w):
  assert not pg.locator('footer .brochure-link,[data-act=menu]').count()
  pg.locator('#nav [data-act=how]').click()
  assert pg.locator('dialog[open] .modalBody').is_visible()
- pg.locator('dialog[open] [data-act=close]').click()
- pg.locator('[data-act=method]:visible').first.click()
  body=pg.locator('dialog[open] .modalBody')
  lead=body.locator(':scope > :first-child')
  assert lead.get_attribute('data-tier')=='0' and lead.is_visible()
  assert lead.inner_text()==gold['methodology'][lang]
  assert body.inner_text().startswith(gold['methodology'][lang])
- assert body.locator('h3').first.inner_text()=='Vanguard + Charles Schwab'
+ details=body.locator('details.methodology')
+ assert not details.evaluate('d=>d.open') and body.locator('.howSteps').is_visible()
+ assert body.evaluate('b=>b.parentNode.scrollTop===0')
+ assert lead.evaluate('el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().bottom<=innerHeight')
+ if w==390 and lang=='ru':capture(pg,'overview')
+ details.locator('summary').click()
+ assert details.evaluate('d=>d.open') and details.locator('h3').first.is_visible()
+ assert details.locator('h3').first.inner_text()=='Vanguard + Charles Schwab'
  assert body.locator('a').first.get_attribute('href').startswith('https://investor.vanguard.com/')
  assert 'schwab' in body.locator('a').nth(1).get_attribute('href').lower()
- assert body.evaluate('b=>b.scrollWidth<=b.clientWidth && b.parentNode.scrollTop===0')
- assert lead.evaluate('el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().bottom<=innerHeight')
+ assert body.evaluate('b=>b.scrollWidth<=b.clientWidth')
  if w==390 and lang=='ru':capture(pg,'method')
+ details.locator('summary').click()
+ assert lead.is_visible() and not details.evaluate('d=>d.open')
  pg.locator('dialog[open] [data-act=close]').click()
 def page_copy(pg):
  a=pg.locator('article[data-tier="0"]')
@@ -82,8 +86,8 @@ def scenario(w,lang):
  ctx.set_default_timeout(12000 if os.environ.get('SITE') else 4500)
  js=[]
  ctx.on('weberror',lambda e:js.append(str(e.error)))
- pg=ctx.new_page();pg.goto(host)
- pg.select_option('#lang',lang.upper())
+ pg=ctx.new_page();load_form(pg,host)
+ language(pg,lang)
  # The first question must show the full placeholder even at two-column breakpoints.
  pg.evaluate('document.fonts.ready')
  assert pg.locator('.question input[data-search]').evaluate_all('''inputs=>inputs.length>0&&inputs.every(x=>{
@@ -133,11 +137,7 @@ def scenario(w,lang):
  print(engine,lang,w,'T0.1 + T0.2 OK',flush=True)
  return [w,lang]
 with sync_playwright() as pw:
- options={}
- if engine in ['chromium','chrome','edge']:
-  options['executable_path']=os.environ.get(engine.upper()) or shutil.which('chromium')
- if engine=='firefox' and os.environ.get('QA_FIREFOX'):options['executable_path']=os.environ['QA_FIREFOX']
- b=getattr(pw,'chromium' if engine in ['edge','chrome'] else engine).launch(**options)
+ b=launch(pw,engine)
  sizes=[(1280,'ru'),(320,'en'),(320,'ru'),(390,'ru'),(521,'ru'),(768,'en'),(1440,'en')] if engine=='chromium' else [(320,'ru'),(390,'ru'),(1280,'ru'),(768,'en')]
  try:result=[scenario(w,l) for w,l in sizes]
  finally:b.close()

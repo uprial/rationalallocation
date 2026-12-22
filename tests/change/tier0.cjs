@@ -38,7 +38,7 @@ function checkMethod(html,language){
  assert.equal(within(html,'p')[0],expected);
  assert.match(html,/^<p data-tier="0">/);
  assert.equal(html.split(expected).length,2);
- assert.match(html,/<\/p><h3>Vanguard \+ Charles Schwab<\/h3>/);
+ assert.match(html,/<details class="methodology"><summary>[^<]+<\/summary><h3>Vanguard \+ Charles Schwab<\/h3>/);
  assert(html.includes('Vanguard Investor Questionnaire')&&html.includes('Schwab Investor Profile Questionnaire'));
 }
 function run(){
@@ -61,11 +61,12 @@ function run(){
   assert.throws(()=>checkMethod('<p>Before</p>'+html,lang));
   assert.throws(()=>checkMethod(html.replace(ref.methodology[lang],'[omitted]'),lang));
  });
- test('T0.3 Все три ссылки в шапке анкеты',()=>{
+ test('T0.3 Единая справка и брошюра в шапке',()=>{
   const header=app.slice(app.indexOf("$('#nav').innerHTML"),app.indexOf("$('#foot').innerHTML"));
-  for(const key of ["button('how'","button('method'",'href="brochure.html"','Брошюра'])assert(header.includes(key),key);
+  for(const key of ["button('how'",'href="brochure.html"','Брошюра'])assert(header.includes(key),key);
   assert.equal(app.split('href="brochure.html"').length,2);
-  assert.doesNotMatch(app,/button\('menu'/);
+  assert.doesNotMatch(app,/button\('(?:menu|method)'/);
+  assert.match(app,/case 'how':modal\(d.how,methodology\(\)\)/);
  });
  assert.deepEqual(failed,[],alert);
 }
