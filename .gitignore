@@ -1,0 +1,29 @@
+# Rebuildable content
+/dist/
+/node_modules/
+/.build-*/
+/.cache/
+/.venv/
+/reports/
+/screens/
+/test-output/
+*.pyc
+__pycache__/
+*.log
+*.run
+/chrome.json
+/chromium.json
+/edge.json
+/firefox.json
+/webkit.json
+/slow.json
+/pdf-tests.json
+
+# Credentials, local hosting state and user tooling
+.env
+.env.*
+.npmrc
+.openai/
+.DS_Store
+.idea/
+.vscode/
