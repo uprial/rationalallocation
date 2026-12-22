@@ -9,5 +9,8 @@ for(const file of scripts)new vm.Script(fs.readFileSync(path.join(site,file),'ut
 // A mobile viewport can resize between the deferred view script and app.js.
 const early=vm.createContext({document:{getElementById:()=>null},window:{addEventListener:(event,handler)=>{if(event==='resize')handler()}}});
 for(const file of scripts.slice(0,scripts.indexOf('app.js')))vm.runInContext(fs.readFileSync(path.join(site,file),'utf8'),early,{filename:file});
-for(const file of ['audit16','stress','averaging','eligibility','ru-by','coverage','regions','regional-regressions','priority','selection','attribution','rial','alternatives','recheck','precision','access-regressions','bugs','regression','compare','accounts','exposure'])require('./'+file+'.cjs');
+// R75. Global browser scripts share a scope, unlike separate CommonJS modules.
+assert.equal(vm.runInContext("defaultRate('DE','EUR')",early),4.26);
+assert.equal(vm.runInContext('rateFor([.1,.2],[80,20])',early),.12);
+for(const file of ['international','belgium','housing','audit16','stress','averaging','eligibility','ru-by','coverage','regions','regional-regressions','priority','selection','attribution','rial','alternatives','recheck','precision','access-regressions','bugs','regression','compare','accounts','exposure'])require('./'+file+'.cjs');
 console.log('All logic checks passed');

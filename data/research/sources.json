@@ -1582,5 +1582,501 @@
     "downloaded_utc": "2026-12-22T11:12:36Z",
     "sha256": "ca37a4df9d503f1e84b6ddbbfbaa5a416b759d8f9e58607a029df8b581fdf4b8",
     "bytes": 4490615
+  },
+  {
+    "source": "bis_spp",
+    "publisher": "data.bis.org",
+    "url": "https://data.bis.org/static/bulk/WS_SPP_csv_col.zip",
+    "downloaded_utc": "2026-12-22T17:55:47Z",
+    "sha256": "e4ceae6a843844f42605ecf2a6b747ac4be6e67089dcf08ed3bda2bc6a35780a",
+    "bytes": 135811
+  },
+  {
+    "source": "euro_new",
+    "publisher": "ec.europa.eu",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=en&unit=RCH_A&purchase=DW_NEW&sinceTimePeriod=2024-Q1",
+    "downloaded_utc": "2026-12-22T17:56:29Z",
+    "sha256": "09f72970c0b80d2c0407fa654cdcce95896c816b42dbcd251f6b0c289efc14f4",
+    "bytes": 8276
+  },
+  {
+    "source": "euro_existing",
+    "publisher": "ec.europa.eu",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=en&unit=RCH_A&purchase=DW_EXST&sinceTimePeriod=2024-Q1",
+    "downloaded_utc": "2026-12-22T17:56:30Z",
+    "sha256": "2c80da97e6e7ba299dddf410e345033f1e157b3256996ffe855d991eb4f64484",
+    "bytes": 8532
+  },
+  {
+    "source": "esrb_measures",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/national_policy/shared/pdf/esrb.measures_overview_macroprudential_measures.xlsx",
+    "downloaded_utc": "2026-12-22T17:36:49Z",
+    "sha256": "79d7d74140746cc328de84299c21fa7c149df03cd1329f23145041d4b0f88bd1",
+    "bytes": 379189
+  },
+  {
+    "source": "lv_FI",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260630_Othermacroprudentialmeasures_FI~1b35985bf1.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:56Z",
+    "sha256": "137046d3fa0fc129513bf4138424aef1527a65424de33026a45677f33838362c",
+    "bytes": 246213
+  },
+  {
+    "source": "lv_SK",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260601_Othermacroprudentialmeasures_SK~8b84af699c.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:57Z",
+    "sha256": "d580bdb7ec6dfabafbc8f0bd56da8ca562a9469b04ae290072b707505d54bb49",
+    "bytes": 300694
+  },
+  {
+    "source": "lv_SE",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260311_Othermacroprudentialmeasures_SE~f46983a0e3.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:57Z",
+    "sha256": "8c9cda24fe858a4279f2c253cc361e8e01e6c051c99b6ad0cdad4f537f28672e",
+    "bytes": 262401
+  },
+  {
+    "source": "lv_IS",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification251031_BBMs_IS~6d5d29b11e.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:57Z",
+    "sha256": "a1fbe3b1f3b826c0dd6cac8006b0f6e8acbd832fa80fc5a02ce6f1f220c7927f",
+    "bytes": 201853
+  },
+  {
+    "source": "lv_LT",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification251024_BBMs_LT~1ed213ffce.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:57Z",
+    "sha256": "f1760c142dd21bffd5943cda1345df30f3c42fe0425ed851c586569397152194",
+    "bytes": 403667
+  },
+  {
+    "source": "lv_HR",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification250319_BBMs_HR~ec64b258cc.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:57Z",
+    "sha256": "6cd2847334e4b6d2e338765f436735745a3ba20151fac86a0ec32324cf74f209",
+    "bytes": 197108
+  },
+  {
+    "source": "lv_NO",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification241204_BBMs_NO~671b20b959.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:58Z",
+    "sha256": "9b00e27c181b0bf60ee22ddb604cdd91f3712ee89d37c9b8649d88c348224516",
+    "bytes": 140011
+  },
+  {
+    "source": "lv_BG",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification240911_BBMs_BG~5780b79fca.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:58Z",
+    "sha256": "622f46a650a8625d373e44f1dea23c12e2a24240acc6a376633d15ddf8340cda",
+    "bytes": 519120
+  },
+  {
+    "source": "lv_GR",
+    "publisher": "www.esrb.europa.eu",
+    "url": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification_240315_BBMs_GR~9410e67693.en.pdf",
+    "downloaded_utc": "2026-12-22T17:36:59Z",
+    "sha256": "d7fbdcde4fb9249b6907c88adde54f085e5e8b7aa152b2bd365eec035faca1d4",
+    "bytes": 433660
+  },
+  {
+    "source": "lv_EE",
+    "publisher": "www.eestipank.ee",
+    "url": "https://www.eestipank.ee/en/financial-stability/requirements-housing-loans",
+    "downloaded_utc": "2026-12-22T17:36:23Z",
+    "sha256": "48f49c7bbe3d6737c9eb9d22fc6251b0c67c25c91bffe3cf1df93b57430bc8e8",
+    "bytes": 63302
+  },
+  {
+    "source": "lv_CA",
+    "publisher": "www.canada.ca",
+    "url": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html",
+    "downloaded_utc": "2026-12-22T17:58:01Z",
+    "sha256": "366b8541ba81916d96dc10f72bda1a154938b80715f1e6a345ab655132fbd0be",
+    "bytes": 30214
+  },
+  {
+    "source": "stress_CA",
+    "publisher": "www.canada.ca",
+    "url": "https://www.canada.ca/en/financial-consumer-agency/services/mortgages/preparing-mortgage.html",
+    "downloaded_utc": "2026-12-22T17:58:01Z",
+    "sha256": "9bf729a6fb2e79ceed3ddf98787b3d9da7ff237e7b25a36b34f8ff335b205fed",
+    "bytes": 25974
+  },
+  {
+    "source": "lv_IE",
+    "publisher": "www.centralbank.ie",
+    "url": "https://www.centralbank.ie/consumer-hub/explainers/what-are-the-mortgage-measures",
+    "downloaded_utc": "2026-12-22T17:58:01Z",
+    "sha256": "6a3ef47f881cbe12637923d2ecf9433230ce1b1c686341a2e10a3729f5aaa887",
+    "bytes": 114983
+  },
+  {
+    "source": "lv_PT",
+    "publisher": "clientebancario.bportugal.pt",
+    "url": "https://clientebancario.bportugal.pt/en/creditworthiness-assessment",
+    "downloaded_utc": "2026-12-22T17:58:02Z",
+    "sha256": "7109d43e512b8dc32e145616d08b658283a87555904ad217ee4fe25cde71658a",
+    "bytes": 156272
+  },
+  {
+    "source": "mir_ecb",
+    "publisher": "data-api.ecb.europa.eu",
+    "url": "https://data-api.ecb.europa.eu/service/data/MIR/M..B.A2C.A.R.A.2250..N?format=csvdata&startPeriod=2026-10&endPeriod=2026-10",
+    "downloaded_utc": "2026-12-22T17:37:54Z",
+    "sha256": "52dee1c3f31a8281b80e6a844b09293572c4efb9a58248281f2a67c1a0caf72b",
+    "bytes": 17829
+  },
+  {
+    "source": "rate_rba",
+    "publisher": "www.rba.gov.au",
+    "url": "https://www.rba.gov.au/statistics/interest-rates/",
+    "downloaded_utc": "2026-12-22T17:37:41Z",
+    "sha256": "2f1b89807b6e0b3482dd470b45ff58c60012e3cf12506878fb9f1fa3d5f8ea33",
+    "bytes": 29582
+  },
+  {
+    "source": "rate_boe",
+    "publisher": "www.bankofengland.co.uk",
+    "url": "https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026",
+    "downloaded_utc": "2026-12-22T17:37:44Z",
+    "sha256": "058793f2665afa026dfd5f2e9a4b5ef9f94ecd03cd3dd03b12f3f24c1e0edd67",
+    "bytes": 1180155
+  },
+  {
+    "source": "rate_rbnz",
+    "publisher": "www.rbnz.govt.nz",
+    "url": "https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/new-residential-mortgage-weighted-average-interest-rates",
+    "downloaded_utc": "2026-12-22T17:38:16Z",
+    "sha256": "cfbab8b48dfd4da0befdeb2ebb88466056834948ecb9d5b006e080d793a8c7b5",
+    "bytes": 111699
+  },
+  {
+    "source": "rate_boc",
+    "publisher": "www.bankofcanada.ca",
+    "url": "https://www.bankofcanada.ca/valet/observations/group/A4_RATES_MORTGAGES/json?start_date=2026-09-01",
+    "downloaded_utc": "2026-12-22T17:38:16Z",
+    "sha256": "b748cbe12b3625b20fac0557abfa7a47a536218c91d8404cc2db25c81922fdb3",
+    "bytes": 12222
+  },
+  {
+    "source": "rate_pmms",
+    "publisher": "www.freddiemac.com",
+    "url": "https://www.freddiemac.com/pmms",
+    "downloaded_utc": "2026-12-22T17:37:40Z",
+    "sha256": "c18eeb54781bbcd88bcd59113af23d9a673255c792846b7e60c4f3afee278b95",
+    "bytes": 100549
+  },
+  {
+    "source": "rate_fred",
+    "publisher": "fred.stlouisfed.org",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US",
+    "downloaded_utc": "2026-12-22T17:37:40Z",
+    "sha256": "765aa0c382ada4a3380f09f05ad29e98986a184686471d06969180382152367e",
+    "bytes": 47123
+  },
+  {
+    "source": "chspi_ar",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/annual-report/ishares-etf-en-ch-2026-pc-annual-report.pdf",
+    "downloaded_utc": "2026-12-22T18:01:32Z",
+    "sha256": "6e33f44aee58c7aa9273873fb6402a9df467da2bdb91abb9dfc1002d0edb396a",
+    "bytes": 348760
+  },
+  {
+    "source": "canada_xbb",
+    "publisher": "www.blackrock.com",
+    "url": "https://www.blackrock.com/ca/investors/en/products/239493/ishares-canadian-universe-bond-index-etf/1464253357814.ajax?fileType=csv&fileName=XBB_holdings&dataType=fund",
+    "downloaded_utc": "2026-12-22T17:59:13Z",
+    "sha256": "cf59f2453d24744e39e3087a482c02ca8fa5cf75d65f8f5fc296216904fef72f",
+    "bytes": 417319
+  },
+  {
+    "source": "canada_xsb",
+    "publisher": "www.blackrock.com",
+    "url": "https://www.blackrock.com/ca/investors/en/products/239491/ishares-canadian-short-term-bond-index-etf/1464253357814.ajax?fileType=csv&fileName=XSB_holdings&dataType=fund",
+    "downloaded_utc": "2026-12-22T17:59:13Z",
+    "sha256": "b8f19a522aa97e547a03416a69188f98022b9d2e4244890dd6659244598bfacd",
+    "bytes": 170850
+  },
+  {
+    "source": "australia_vge",
+    "publisher": "fund-docs.vanguard.com",
+    "url": "https://fund-docs.vanguard.com/ETF-Vanguard_FTSE_Emerging_Markets_Shares_ETF_8204_FS_VGE.pdf",
+    "downloaded_utc": "2026-12-22T17:58:51Z",
+    "sha256": "6229c1b761cda8f04f558c9d488d569d1df7f7379c350238cae44bd4e7834ce6",
+    "bytes": 175163
+  },
+  {
+    "source": "smart_TWF",
+    "publisher": "doc.smartinvest.co.nz",
+    "url": "https://doc.smartinvest.co.nz/fund-updates/etf/international-shares/2026/Q3/smart-exchange-traded-funds-fund-update-smart-total-world-etf.pdf",
+    "downloaded_utc": "2026-12-22T18:01:50Z",
+    "sha256": "e96fbcb0ff1a429daff24a58d8eb9f931413cfd275a253bdfa8b5ccefbbde746",
+    "bytes": 176249
+  },
+  {
+    "source": "smart_NZB",
+    "publisher": "doc.smartinvest.co.nz",
+    "url": "https://doc.smartinvest.co.nz/fund-updates/etf/bonds-and-cash/2026/Q3/smart-exchange-traded-funds-fund-update-smart-nz-bond-etf.pdf",
+    "downloaded_utc": "2026-12-22T18:01:50Z",
+    "sha256": "7efa94b2b92483cb177fab30fc356c5e89c9e08a4875ebff525984e505cc7298",
+    "bytes": 178702
+  },
+  {
+    "source": "smart_NZC",
+    "publisher": "doc.smartinvest.co.nz",
+    "url": "https://doc.smartinvest.co.nz/fund-updates/etf/bonds-and-cash/2026/Q3/smart-exchange-traded-funds-fund-update-smart-nz-cash-etf.pdf",
+    "downloaded_utc": "2026-12-22T18:01:49Z",
+    "sha256": "5c3b0798ee12ccde54d6588287e77a546600114728078f493e4fbf88474131d0",
+    "bytes": 174029
+  },
+  {
+    "source": "smart_FNZ",
+    "publisher": "doc.smartinvest.co.nz",
+    "url": "https://doc.smartinvest.co.nz/fund-updates/etf/nz-shares/2026/Q3/smart-exchange-traded-funds-fund-update-smart-nz-top-50-etf.pdf",
+    "downloaded_utc": "2026-12-22T18:01:49Z",
+    "sha256": "72d6dd6113c4992fffa446ec468cedafc7e3963aba654065376bfcc70a0c5443",
+    "bytes": 178541
+  },
+  {
+    "source": "ly_VAGF",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/VAGF:XETRA",
+    "downloaded_utc": "2026-12-22T17:45:44Z",
+    "sha256": "630e7c3fb8b4721f96504d3b7ff6744e4145a15f5e3cc1b746388cde2756bbba",
+    "bytes": 674166
+  },
+  {
+    "source": "ly_VWCE",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/VWCE:XETRA",
+    "downloaded_utc": "2026-12-22T17:45:42Z",
+    "sha256": "59c3ea5f7fb763abfa893c5c1f81e9c1cf135dde93f1fc41724187c488d97e0e",
+    "bytes": 725074
+  },
+  {
+    "source": "ly_VAGS",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/VAGS:LSE",
+    "downloaded_utc": "2026-12-22T17:46:30Z",
+    "sha256": "90b825b2eb5acad0c508c920e4793d630676fdb8e4a8931aeb1b753fa7fdb9f1",
+    "bytes": 688494
+  },
+  {
+    "source": "ly_VAGU",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/VAGU:LSE",
+    "downloaded_utc": "2026-12-22T17:46:30Z",
+    "sha256": "b2cbfa728ae54dbb4bb21b08275af4ea02d052c03d1790e7f03efa4adf87574a",
+    "bytes": 676117
+  },
+  {
+    "source": "ly_IBGS",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/IBGS:LSE",
+    "downloaded_utc": "2026-12-22T17:45:43Z",
+    "sha256": "5e993bc5dc8d073e1715fbd7528d77c6a76a91c4eccdc7c5180338e21ebf92b7",
+    "bytes": 690682
+  },
+  {
+    "source": "ly_SPYI",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/SPYI:XETRA",
+    "downloaded_utc": "2026-12-22T17:46:32Z",
+    "sha256": "e5e45b4cd87859598060216a54f62f649f304ce63f86d091d49fe1063ddbad66",
+    "bytes": 688500
+  },
+  {
+    "source": "ly_EXUS",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/EXUS:XETRA",
+    "downloaded_utc": "2026-12-22T17:46:33Z",
+    "sha256": "e415ac2fc4f864ab978d699c533a601077b552b24cc92c6c8787b512e1b5e572",
+    "bytes": 700926
+  },
+  {
+    "source": "ly_VUAA",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/VUAA:XETRA",
+    "downloaded_utc": "2026-12-22T17:46:33Z",
+    "sha256": "fe0692d89471295e91a41895ed543973f0f52fa1bb52dbd2f38cc135ae30af24",
+    "bytes": 794742
+  },
+  {
+    "source": "ly_VUKE",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/VUKE:LSE",
+    "downloaded_utc": "2026-12-22T17:46:32Z",
+    "sha256": "8ecccecba80efcf9c9785b8d55ff43e7c1cf67af0d3c0dc185b68bd180f0dc4e",
+    "bytes": 721891
+  },
+  {
+    "source": "ly_EXS1",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/EXS1:XETRA",
+    "downloaded_utc": "2026-12-22T17:46:32Z",
+    "sha256": "afc337f10e880e502cdfbae349f9cb83ce66017aa47eb366ad9a9e8dce544c34",
+    "bytes": 713312
+  },
+  {
+    "source": "ly_IGLS",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/IGLS:LSE",
+    "downloaded_utc": "2026-12-22T17:46:33Z",
+    "sha256": "1171acf8fb7b1334215b5edb1ff4797f3c0c42052f85f448739379814ee02336",
+    "bytes": 689173
+  },
+  {
+    "source": "ly_IB01",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/fr/etf/IB01:LSE",
+    "downloaded_utc": "2026-12-22T17:46:33Z",
+    "sha256": "194bcb7b73e72390c6c13c5c5308c30dff30d574fb3b3d72adee8e1373848556",
+    "bytes": 692233
+  },
+  {
+    "source": "ly_coverage",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/en-be/help/getting-verified/what-services-do-you-offer-and-who-is-eligible",
+    "downloaded_utc": "2026-12-22T17:43:55Z",
+    "sha256": "2746784cadd1eb7a58674e0305ca57704a50b1af9a6c3b6e6ffdd654cf20a778",
+    "bytes": 552553
+  },
+  {
+    "source": "ly_identify",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/en-be/help/getting-verified/verifying-your-identity-and-address",
+    "downloaded_utc": "2026-12-22T17:58:19Z",
+    "sha256": "5c5cd8410dd72f36f78bf14c7651478e28552e7d8d8db0cde4d6153d62068ed6",
+    "bytes": 535935
+  },
+  {
+    "source": "fir_apply",
+    "publisher": "help.firstrade.info",
+    "url": "https://help.firstrade.info/en/articles/9268315-can-i-open-an-international-account",
+    "downloaded_utc": "2026-12-22T17:31:05Z",
+    "sha256": "0dba28ec60e00141a8d2078a6ec59e2eba2932ebff6d09d5d588e695f6e69078",
+    "bytes": 87959
+  },
+  {
+    "source": "sch_stop_ca",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/redirect?country=CA",
+    "downloaded_utc": "2026-12-22T17:30:18Z",
+    "sha256": "f523993331c62f112bea0201e9bef718c3eca73bc1332b919b796a2b30cb480c",
+    "bytes": 106154
+  },
+  {
+    "source": "sch_stop_nz",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/redirect?country=NZ",
+    "downloaded_utc": "2026-12-22T17:30:18Z",
+    "sha256": "73bf4c469380691976177567dc9f1e410ac920cfc8eed96b0d2fbfb038e48533",
+    "bytes": 106154
+  },
+  {
+    "source": "sch_stop_kz",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/redirect?country=KX",
+    "downloaded_utc": "2026-12-22T17:30:20Z",
+    "sha256": "6db33aa4c68c8358671005494f67c5cf66ddfcc3b885b9be130a46f646df05bc",
+    "bytes": 106154
+  },
+  {
+    "source": "sch_sg",
+    "publisher": "www.schwab.com.sg",
+    "url": "https://www.schwab.com.sg/investment-products/etf-trading",
+    "downloaded_utc": "2026-12-22T17:30:19Z",
+    "sha256": "16d8d846fbf599004cdaafba7134d7cc006ae19d4935a61d9b0080ad2afdfb08",
+    "bytes": 166932
+  },
+  {
+    "source": "ib_uk",
+    "publisher": "www.interactivebrokers.co.uk",
+    "url": "https://www.interactivebrokers.co.uk/en/general/security-investor-protection.php",
+    "downloaded_utc": "2026-12-22T17:42:41Z",
+    "sha256": "9284b060336bfc6766b2b7bc2e4e84df8c738589bc6a25deea2812447c54d843",
+    "bytes": 109192
+  },
+  {
+    "source": "hatch_nz",
+    "publisher": "www.hatchinvest.nz",
+    "url": "https://www.hatchinvest.nz/hatch-terms",
+    "downloaded_utc": "2026-12-22T17:30:46Z",
+    "sha256": "51d89fe20f62c66d51b773ef34705f109f3e18f4530e6215e9f37a07ec8b0c03",
+    "bytes": 51925
+  },
+  {
+    "source": "ly_execution",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/en-be/execution-venues-and-brokers",
+    "downloaded_utc": "2026-12-22T17:49:47Z",
+    "sha256": "c089fa288ee0621e42644429c1aeaad21824aa315dee5d7c35b969fd69f5efff",
+    "bytes": 500360
+  },
+  {
+    "source": "ly_authority",
+    "publisher": "www.fsma.be",
+    "url": "https://www.fsma.be/en/party/lightyear-europe",
+    "downloaded_utc": "2026-12-22T17:47:11Z",
+    "sha256": "0d1bff60acaccb9532013aedadd677e82407f1557b4e1eeeda6deb3a4186115b",
+    "bytes": 158584
+  },
+  {
+    "source": "ly_licensed",
+    "publisher": "www.fi.ee",
+    "url": "https://www.fi.ee/en/investment-market/investment-firms-0/investment-market/licenced-investment-firms-estonia/lightyear-europe",
+    "downloaded_utc": "2026-12-22T17:45:18Z",
+    "sha256": "e10beb08a14cda53bb343a7c41c909b153066ba6d9b70e1b7f4b1281f2088b2a",
+    "bytes": 75594
+  },
+  {
+    "source": "ly_compensation",
+    "publisher": "www.tf.ee",
+    "url": "https://www.tf.ee/en/investor-protection/list-participants",
+    "downloaded_utc": "2026-12-22T17:43:56Z",
+    "sha256": "61da52f04e146feaa9ac86efa188cb7a174d1d6739893f75fd10eeeb3d18b5af",
+    "bytes": 58035
+  },
+  {
+    "source": "ly_protection",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/en-be/help/deposits-conversions-and-withdrawals/how-are-my-assets-protected",
+    "downloaded_utc": "2026-12-22T17:45:43Z",
+    "sha256": "8c23495f1d45b254922fe1567a2e2e6475347c693b807a2785fe2926cafe25ce",
+    "bytes": 545891
+  },
+  {
+    "source": "mic_iso",
+    "publisher": "www.iso20022.org",
+    "url": "https://www.iso20022.org/sites/default/files/ISO10383_MIC/ISO10383_MIC.csv",
+    "downloaded_utc": "2026-12-22T17:49:12Z",
+    "sha256": "1a5f43d602ffc0b5c8bdced4e83f0e8d5445a4c0b118300a50f2ab3030a4682c",
+    "bytes": 593714
+  },
+  {
+    "source": "pl_ar",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/annual-report/ishares-v-plc-annual-report-en-30-nov-25.pdf",
+    "downloaded_utc": "2026-12-22T18:05:43Z",
+    "sha256": "7d4a8706fd7f3813593feeeac6eeb2e5beec1d73c05b7883f4c4d887c8bda02e",
+    "bytes": 5770336
+  },
+  {
+    "source": "it_ar",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/annual-report/ishares-ii-plc-annual-report-2025.pdf",
+    "downloaded_utc": "2026-12-22T18:05:42Z",
+    "sha256": "35e87b267caf4597a01fbb8197a3a9318822459f0be4c1b1d48c0156b5549b7c",
+    "bytes": 6278670
   }
 ]

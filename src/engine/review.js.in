@@ -8,9 +8,18 @@ function productSource(key,fund){
 // Record shape: local listing ID → IBKR contract ID, broker symbol, exact ISIN.
 {{markets/contracts.js}}
 {{markets/venues.js}}
+// Lightyear Europe: instrument ID, ISIN, symbol, currency, primary MIC and execution MIC.
+const lightyear={{markets/lightyear.json}};
 function productEvidence(key,id,fund,residence){
  if(!key)return {proof:'none',instrumentSource:null};
  const hit=(proof,instrumentSource=null)=>({proof,instrumentSource});
+ if(key==='LY'){
+  if(residence!=='BE'||!lightyear[id])return hit('none');
+  const [instrumentId,isin,ticker,ccy,mic,executionMic]=lightyear[id];
+  const venue={XETR:'Deutsche Börse Xetra',XLON:'London Stock Exchange'}[mic];
+  if(!venue||!fund||fund.venue!==venue||fund.ticker!==ticker||fund.isin!==isin||fund.ccy!==ccy)return hit('none');
+  return {...hit('listing','ly'+id),instrumentId,executionMic};
+ }
  if(key==='IB'&&ibContracts[id]){
   const [contractId,brokerTicker,isin]=ibContracts[id];
   if(isin===fund.isin)return {...hit('contract','ibkr'+contractId),contractId,brokerTicker};
@@ -20,6 +29,10 @@ function productEvidence(key,id,fund,residence){
   if(key==='SC'){
    if(['DE','AT','ES','FR','IT','NL'].includes(residence))return hit(entry.level,'etm'+residence);
   }else return hit(entry.level,key==='SEB'&&['VWCE','EUNA'].includes(id)?'seb'+id:entry.source);
+ }
+ if(key==='STK'){
+  return ['NZ','AU'].includes(residence)&&quotePages.STK.includes(id)&&fund?.ticker===id&&fund.ccy==='USD'
+   ?hit('listing','STK'+residence+id):hit('none');
  }
  if(quotePages[key]?.includes(id))return hit(key==='HL'?'listing':'quote',key+id);
  if(key==='TD'&&['VCN','VXC'].includes(id))return hit('catalogue','tdlist');
@@ -47,4 +60,4 @@ function custodySummary(accounts,access,tUK){
  const commonWeight=accounts.filter(a=>risks.some(pair=>pair.includes(a.key))).reduce((s,a)=>s+a.weight,0);
  return {entities,risks,commonWeight,independent:null};
 }
-if(typeof module!=='undefined')module.exports={productSource,productEvidence,ibContracts,regionalOffers,quotePages,reviewedProducts,residenceDocuments,custodySummary};
+if(typeof module!=='undefined')module.exports={lightyear,productSource,productEvidence,ibContracts,regionalOffers,quotePages,reviewedProducts,residenceDocuments,custodySummary};

@@ -12,11 +12,18 @@ refs=js("require('./dist/catalog').refs")
 listings=js("require('./dist/catalog').listings")
 reviews=js("require('./dist/review').reviewedProducts")
 markets=js("require('./dist/portfolio').markets")
-refs.update({k:v for k,v in js("require('./dist/registry').d").items() if k in ('vgtrade','vgstart')})
+refs.update({k:v for k,v in js("require('./dist/registry').d").items() if k in ('vgtrade','vgstart','lyFund','lyScheme')})
 geo=read('residence')
 snap=read('instruments')
 ranks=read('ir-source')
-urls={k:refs[k] for k in {m['country'] for m in markets.values()}|{m['market'] for m in markets.values()}|{'ruact','byact','t212s','ibIreland','schcust','schprot','fws','fwraB','sebsec','sebetf'}}
+def regional(key,field):
+ prefix=markets[key][field]
+ return {prefix+c for c in ('AU','NZ')} if key=='STK' else {prefix}
+market_links=set().union(*(regional(k,f) for k in markets for f in ('country','market')))
+urls={k:refs[k] for k in market_links|{'ruact','byact','t212s','ibIreland','schcust','schprot','fws','fwraB','sebsec','sebetf'}}
+lightyear=js("require('./dist/review').lightyear")
+for k in ['lyMarkets','lyBE','lyLicence','lyEFSA','lyScheme','lyFund','vaguissuer','vagsissuer',*('ly'+t for t in lightyear)]:
+ urls[k]=refs[k]
 urls.update({v['key']:refs[v['key']] for v in reviews.values()})
 for f in listings.values():
  for field in ('proof','quote'):
@@ -63,6 +70,12 @@ assert entities==read('t212-regions')['entities'],'T212 entity or location chang
 assert set(geo['t212'])==set(read('t212-regions')['codes'])
 # Require substantive content. Redirects to marketing or sign-in pages cannot verify a listing.
 tokens={
+ 'lyEligibility':['Belgium','tax resident or citizen of the United States'],
+ 'lyTerms':['What ETFs does Lightyear offer?','exchange-traded funds'],
+ 'stakeOpenNZ':['Be a New Zealand resident','valid visa','certified copy of an overseas passport','bank account in your name'],
+ 'stakeOpenAU':['Australian residential address','Australian resident for tax purposes'],
+ 'stakeTermsNZ':['DriveWealth, LLC','US brokerage account with DriveWealth','SIPC'],
+ 'stakeTermsAU':['means DriveWealth, LLC','US brokerage account with the US Broker-Dealer','SIPC'],
  'vgstart':['Vanguard Brokerage Account'],'vgtrade':['Vanguard Brokerage Account','ETF'],'sc65':['resident in Germany, Austria, Italy, Spain','Netherlands','US person','SEPA'],'sc533':['Xetra'],
  'ltb':['Swedbank, AB','legally resides'],'swab':['Germany (Xetra)'],'sebacc':['foreign national','residence permit in Lithuania'],
  'sebprice':['Germany, XETRA'],'sebsec':['AB SEB Bankas'],'sebetf':['ETF'],'cyaccount':['Bank of Cyprus','Non EU citizens'],
@@ -73,8 +86,26 @@ tokens={
  'fidp':['Fidelity','ETF'],'schus':['Brokerage Account'],'sch':['ETF','Schwab'],'schwabetf':['ETF','Schwab'],'can':['Questrade','ETF'],
  'td':['Direct Investing','ETF'],'au':['CommSec','ETF'],'ibfee':['Interactive Brokers','Stocks'],'course':['VWRA'],'fwraB':['FWRA','IE000716YHJ7']}
 for k,t in tokens.items():check(k,t)
+# Verify the same exact listing AND execution venue; a repeated ticker is insufficient.
+for key,terms in {
+ 'lyFund':['Lightyear Europe AS'],
+ 'lyScheme':['20,000 EUR','Estonian Investor Protection Sectoral Fund'],
+ 'lyLicence':['4.1-1/31','Lightyear Europe AS'],
+ 'lyEFSA':['Lightyear Europe AS','Estonian investment firms'],
+ 'lyBE':['Lightyear Europe AS','Estonia','Execution of orders','Safekeeping'],
+ 'lyMarkets':['Lightyear Europe AS List of Execution Venues and Brokers','Tradegate Exchange','Lightyear U.K. Ltd'],
+ 'vaguissuer':['IE00BG47KJ78','USD Hedged Accumulating'],
+ 'vagsissuer':['IE00BG47K971','GBP Hedged Accumulating'],
+}.items():check(key,terms)
+for ticker,expected_route in lightyear.items():
+ page=raw['ly'+ticker].decode().replace(chr(92)+'"', '"')
+ prefix='"instrument":'
+ record=json.JSONDecoder().raw_decode(page, page.index(prefix)+len(prefix))[0]
+ assert record['issueType']=='ETF',ticker
+ assert [record[field] for field in ('id','isin','symbol','currency','mic','executionMic')]==expected_route,ticker
+ assert [listings[ticker][field] for field in ('isin','ticker','ccy')]==expected_route[1:4],ticker
 check('fws',['FTSE All-World Index','IE000716YHJ7'],raw['fws'].decode())
-assert {m[k] for m in markets.values() for k in ['country','market']}<=set(tokens)|{'matrixIR','ib','t212'}
+assert market_links<=set(tokens)|{'matrixIR','ib','t212'}
 # 9. Two checks for each T212 ETF: human-readable listing and exact record in the public product list.
 # Keep each exception attached to its own article in the cited EU consolidations.
 for law,articles in [('ruact',['5e','5f']),('byact',['1x','1y'])]:
@@ -90,7 +121,7 @@ for law,articles in [('ruact',['5e','5f']),('byact',['1x','1y'])]:
 source=raw['t212etf'].decode()
 start=source.index('[',source.index('"instruments":['))
 products=json.JSONDecoder().raw_decode(source,start)[0]
-stats={'card':0,'quote':0,'brokerISIN':0}
+stats={'lightyear':len(lightyear),'card':0,'quote':0,'brokerISIN':0}
 exchanges={'Euronext Amsterdam':[57],'SIX Swiss Exchange':[158],'Borsa Italiana':[75],'Deutsche Börse Xetra':[166],'Euronext Paris':[162],'London Stock Exchange':[70,154]}
 def listed(products,x):
  return sum(1 for r in products if r.get('isin')==x['id'] and r.get('currency')==x['ccy']
@@ -122,7 +153,7 @@ for broker,record in reviews.items():
  check(k,record['ids'],raw[k].decode())
  stats['brokerISIN']+=len(record['ids'])
 stats.update(product_checks.verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes))
-providers=list(dict.fromkeys(['T212','FID',*reviews,'IB','SEB','TD','SCH']))
+providers=list(dict.fromkeys(['T212','FID','STK','LY',*reviews,'IB','SEB','TD','SCH']))
 report={'source':'replay' if cache else 'https','utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stats':stats,
  'brokers':len(markets),'ib':len(expected),'t212':len(geo['t212']),'directProviders':providers,'comparisonProviders':['SC'],
  'withoutDirectProductProof':sorted(set(markets)-set(providers)),

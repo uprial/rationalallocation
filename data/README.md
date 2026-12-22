@@ -9,16 +9,18 @@
 | [accounts/ir.json](accounts/ir.json) | Матрица и приоритеты банков и брокеров IR от 3 февраля 2026 года для RU, LT, BY и DE. Поля source и matrixUrl ведут к таблице. Минус зависит от страны проживания, длинное тире затрагивает также гражданство. Отсутствие записи не подтверждает доступ. |
 | [accounts/markets.js](accounts/markets.js) | Ключ брокера, название, справочные источники и рынки. Само наличие в таблице не даёт разрешения на рекомендацию. |
 | [accounts/entities.js](accounts/entities.js) | Конкретные юрлица, регистрационные номера, схемы компенсации и маршруты открытия по стране. |
-| [funds/listings.json](funds/listings.json) | 50 листингов, включая резервные. Поля ticker, isin, venue и ccy определяют конкретную биржевую строку. |
+| [funds/listings.json](funds/listings.json) | 52 листинга, включая резервные. Поля ticker, isin, venue и ccy определяют конкретную биржевую строку. |
 | [funds/mutual.js](funds/mutual.js) | Обычные фонды Fidelity, Schwab и Swedbank. Вызов fund задаёт название, тикер, валюту, идентификатор, ключ ссылки, минимум и срок. |
 | [markets/lists.js](markets/lists.js) | Перечни ISIN со страниц конкретных брокеров. |
 | [markets/contracts.js](markets/contracts.js) | Идентификаторы контрактов Interactive Brokers и сопоставления с инструментами. |
+| [markets/lightyear.json](markets/lightyear.json) | 14 строк. Идентификатор инструмента, ISIN, тикер, валюта, MIC биржи листинга и MIC площадки исполнения. |
 | [markets/venues.js](markets/venues.js) | Региональные предложения и страницы котировок. Правила применения доказательств расположены в [review.js.in](../src/engine/review.js.in). |
 | [geography/currencies.json](geography/currencies.json) и [ibkr.json](geography/ibkr.json) | Валюта по коду страны и перечень мест проживания для IBKR. Этот перечень не отвечает на вопрос о гражданстве. |
 | [questionnaires/points.js](questionnaires/points.js) | Исходные баллы Vanguard и Schwab. Правила перехода к портфелю в [logic.js.in](../src/engine/logic.js.in). [Независимые ответы](../tests/fixtures/originals.json) хранятся отдельно. |
 | [portfolios/regional.js](portfolios/regional.js) | Предпочтительные группы альтернативных ETF для рынков США и UCITS. |
 | [portfolios/scenarios.js](portfolios/scenarios.js) | Годовые ставки в реальном выражении. Строки идут от слабого сценария к сильному, столбцы соответствуют акциям мира, местным акциям, облигациям и деньгам. |
-| [housing/assumptions.js](housing/assumptions.js) | Значения по умолчанию для покупки жилья. Пара чисел означает минимальный взнос и издержки сделки в процентах. |
+| [housing/assumptions.js](housing/assumptions.js) | Взнос и расходы на сделку в процентах, отдельные границы срока, взноса и стрессовой ставки. Условия и исключения есть в [архиве](research/credit-rules.json). |
+| [housing/rates.json](housing/rates.json) | 32 ставки по стране и валюте, дата и поставщик. В файле [описания серий](research/rate-sources.json) указаны виды займов. Ставка относится к рынку в указанный период. Индивидуальное предложение банка может отличаться. |
 | [sources](sources) | instruments.json — фонды и рынки, registers.json — юридические лица и защита, planning.json — жильё, бюджет и планирование. Ключи связывают записи с первоисточниками. |
 
 ### Допущения текущей реализации

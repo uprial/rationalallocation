@@ -1,14 +1,20 @@
 {
   "brokers": {
     "defaultEU": {"RU":["T212","IB"], "BY":["T212"]},
-    "BE":{"RU":["IB"], "BY":[]},
+    "BE":{"RU":["IB","LY"], "BY":["LY"]},
     "DE":{"RU":["IB","T212"], "BY":["T212"]},
     "LT":{"RU":["IB","T212"], "BY":["T212"]},
-    "AU":{"RU":["EXP"], "BY":["EXP"]},
+    "AU":{"RU":["EXP","STK"], "BY":["EXP","STK"]},
     "CA":{"RU":[], "BY":[]},
-    "NZ":{"RU":[], "BY":[]},
+    "NZ":{"RU":["STK"], "BY":["STK"]},
     "GB":{"RU":[], "BY":[]},
     "US":{"RU":["FID","SCH"], "BY":["FID","SCH"]}
+  },
+  "orders": {
+    "BE": {
+      "RU": {"IB":{"EUNA":17.5,"VWCE":31}, "LY":{"VWCE":49}},
+      "BY": {"LY":{"VWCE":80,"VAGF":17.5}}
+    }
   },
   "weights": {
     "defaultEU":{"VWCE":80,"EUNA":17.5},
@@ -16,6 +22,7 @@
     "FR":{"VWCE":64,"CAC":16,"EUNA":17.5},
     "IT":{"VWCE":64,"IMIB":16,"EUNA":17.5},
     "PL":{"VWCE":64,"SPOL":16,"EUNA":17.5},
+    "NZ":{"VT":80,"BND":17.5},
     "AU":{"VT":80,"BND":17.5},
     "US":{"VT":64,"VTI":16,"BND":17.5}
   }

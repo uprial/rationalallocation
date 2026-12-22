@@ -16,7 +16,8 @@ function remember(keys){
  const merged=[...new Set([...previous,...keys])].sort();
  fs.writeFileSync(file,JSON.stringify(merged,null,1)+'\n');
 }
-const schemes={'C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
+const international=Object.assign({},...Object.values(require('../fixtures/international.json')));
+const schemes={'4.1-1/31':'Tagatisfond','SEC 8-69161':'SIPC','C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
 const mutual={SWED:['SWGL','SWEM','SWB'],FID:['FSKAX','FTIHX','FXNAX'],SCH:['SWISX','SWTSX','SFENX','SWAGX']};
 function supported(v,c=v.country,permit=v.permit){
  const ids=v.citizens;
@@ -25,10 +26,10 @@ function supported(v,c=v.country,permit=v.permit){
  if(c in EU){
   if(ids.some(x=>['BY','RU'].includes(x))&&!ids.some(x=>x in EU)&&!['permanent','temporary'].includes(permit)&&
     (ids.includes('BY')||!ids.some(x=>['NO','LI','CH','IS'].includes(x))))return false;
-  return !(c==='BE'&&ids.includes('BY'));
+  return true;
  }
  if(['NO','IS','LI'].includes(c))return !ids.some(x=>x==='RU'||x==='BY');
- return ['US','AE','AU','QA','CH'].includes(c);
+ return c==='US'||c==='NZ'||c in international;
 }
 function audit(v,p,expected=undefined){
  if(expected!==undefined)assert.equal(p.ready,expected,JSON.stringify([v.country,v.citizens,v.permit,v.until,v.destination,v.currency,p.stop]));
@@ -59,7 +60,9 @@ function audit(v,p,expected=undefined){
    if(v.citizens.includes('BY'))assert.notEqual(key,'IB');
    if(['FID','SCH','VBS'].includes(key))assert.equal(c,'US');
    if(key==='VBS')assert(v.citizens.includes('US'));
-   if(key==='EXP')assert(['AE','AU','CH','QA'].includes(c));
+   if(key==='LY')assert.equal(c,'BE');
+   if(key==='EXP')assert(c in international);
+   if(key==='STK')assert(c==='NZ'||c==='AU');
    if(key==='SWED')assert.equal(c,'LT');
    if(key==='T212')assert(c in EU||['IS','NO','LI'].includes(c));
    if(key==='IB')assert(c in EU||['US','LI','NO','IS'].includes(c));

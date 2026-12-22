@@ -69,7 +69,7 @@ for example in examples:
 
 manifest = read('research/sources')
 sources = unique(manifest, 'source')
-assert len(unique(manifest, 'url')) == 198
+assert len(unique(manifest, 'url')) == 260
 for row in manifest:
     assert row['url'].startswith('https://') and re.fullmatch('[a-f0-9]{64}', row['sha256'])
 for path in sorted((DATA / 'research').glob('*.json')):
@@ -96,7 +96,55 @@ for row in matches:
     listing = listings[row['site_id']]
     for key, field in [('isin', 'isin'), ('symbol', 'ticker'), ('exchange', 'venue'), ('ccy', 'ccy')]:
         assert row[key] == listing[field], (row['site_id'], key)
-assert unique(read('research/fund-tax'), 'site_id') <= set(listings)
+# R79. Never drop a listing from the tax snapshot, or count hedged classes as separate portfolios.
+tax = read('research/fund-tax')
+assert unique(tax, 'site_id') == set(listings)
+classes = read('research/fund-classes')
+assert unique(classes, 'isin') == {row[1] for row in read('markets/lightyear').values()}
+for row in classes:
+    assert 0 < row['ter_pct'] < 1 and 1 <= row['priips'] <= 7
+    assert row['distribution'] in ('Accumulating', 'Distributing')
+portfolios = read('research/portfolios')
+assert unique(portfolios, 'portfolio') == {x['portfolio'] for x in tax if x['portfolio']}
+assert len(portfolios) == 35 and sum(bool(x['portfolio']) for x in tax) == 46
+for row in portfolios:
+    assert set(row['site_ids'].split(', ')) == {t['site_id'] for t in tax if t['portfolio'] == row['portfolio']}
+for key, n, subtotal in [('VAGF', 12395, 6133882887), ('CHSPI', 200, 5230208921), ('IGLS', 19, 2930758000),
+                         ('SPOL', 16, 481298000), ('IMIB', 40, 129746000)]:
+    row, = [r for r in portfolios if r['portfolio'] == key]
+    assert (row['rows'], row['reported_subtotal'], row['difference']) == (n, subtotal, 0)
+    assert round(subtotal * 100 / row['nav'], 6) == row['sum_pct']
+for t in tax:
+    if t['site_id'] in ('VAGS', 'VAGU', 'VAGF'):
+        assert (t['portfolio'], t['hmrc_history'], t['dk_2026']) == ('VAGF', 1, 0)
+# R80. Quarterly year-on-year percentages are not prices. Never fill gaps with zero.
+history = read('research/house-index')
+by_period = {(t['country'], t['segment'], t['period']): t for t in history}
+assert len(by_period) == len(history) == 1125
+for segment, n, locations in [('all', 567, 57), ('new', 274, 28), ('existing', 284, 29)]:
+    points = [t for t in history if t['segment'] == segment]
+    assert (len(points), len({t['country'] for t in points})) == (n, locations)
+    for point in points:
+        assert re.fullmatch('[A-Z]{2}', point['country']) and point['country'] not in {'XM', 'XW', 'EA', 'EU'}
+        if segment != 'all':
+            assert point['flag'] in (None, 'p', 'd')
+            continue
+        period = point['period']
+        prior = by_period.get((point['country'], segment, str(int(period[:4])-1) + period[4:]))
+        for field, growth in [('nominal_2010', 'yoy_pct'), ('real_2010', 'real_yoy_pct')]:
+            assert point[field] > 0
+            if prior:
+                assert abs((point[field]/prior[field]-1)*100 - point[growth]) < 0.001
+assert ('JP', 'all', '2026-Q1') not in by_period and ('PE', 'all', '2026-Q2') not in by_period
+assert [by_period['LT', s, '2026-Q2']['yoy_pct'] for s in ('all', 'new', 'existing')] == [14.3393, 11.6, 15.3]
+assert unique(read('research/rate-sources'), 'provider') == set(read('housing/rates'))
+rules = read('research/credit-rules')
+assert len(unique(rules, 'country')) == 25
+assert all(m.startswith(r['country'] + '.') for r in rules for m in r['measures'])
+access = read('research/broker-access')
+assert all(r['countries'] == sorted(set(r['countries'])) for r in access)
+assert {c for r in access if r['kind'] == 'unavailable' for c in r['countries']} == {'KZ','NZ','CA'}
+print(f"{len(manifest)} sources, {len(portfolios)} portfolios, {len(history)} country/quarter observations")
 # R62. Exercise the external checker's own path resolution even in the offline suite.
 subprocess.run([sys.executable, '-B', str(DATA.parent / 'tests/sources/vanguard.py'), '--fixtures-only'],
                cwd=DATA, check=True)

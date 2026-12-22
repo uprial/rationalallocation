@@ -82,6 +82,11 @@ function updateHousingDefaults(){
   if(editing&&a.housing>=1)revisit.add(4);
   [a.down,a.cost]=defaultsFor(a.houseCountry).map(String);
   a.lastHouse=a.houseCountry;
+  delete a.rate;
+ }
+ if(a.rate==null||a.rateCurrency!==a.currency){
+  a.rate=String(defaultRate(a.houseCountry,a.currency));
+  a.rateCurrency=a.currency;
  }
 }
 function numberField(name,label,hint='0',suffix=a.currency,decimal=false){
@@ -135,6 +140,7 @@ function fields(){
  (a.housing>=2?`<div class="houseInputs">${country('houseCountry',t('Где покупать квартиру','Purchase country'))}
  ${duo(cash('price',t('Цена квартиры','Apartment price'),'250 000'),numberField('cost',t('Расходы на сделку','Closing costs'),'3','%',true))}
  ${a.housing===3?duo(numberField('down',t('Взнос от','Min. deposit'),'20','%',true),numberField('rate',t('Ставка в год','Annual rate'),'5','%',true),numberField('term',t('Срок кредита','Loan term'),'25',t('лет','years'))):''}
+ ${a.housing===3?info(rateReference(a.houseCountry,a.currency)):''}
  <div id="homePreview" aria-live="polite"></div>
  ${info(t('Без цены покажем доступный бюджет. Расходы на сделку — оценка без комиссии агента. Укажите местные сборы и налоги для своего объекта.','Leave the price blank for a budget estimate. Closing costs exclude agent fees. Adjust the estimate for local fees and taxes.'))}
  </div>`:'');
@@ -258,11 +264,11 @@ document.addEventListener('change',e=>{
   if(['country','living','future'].includes(k)||k.startsWith('citizen'))delete a.futurePermit;
   if(k==='country'||k==='living'||k.startsWith('citizen')){a.unavailable=[];a.exclusions=[]}
   if(k==='destination'){a.manualCountry=true}
-  if(k==='currency')a.manualCurrency=true;
+  if(k==='currency'){a.manualCurrency=true;updateHousingDefaults()}
   if(k==='houseCountry'){a.manualHouse=true;updateHousingDefaults()}
   if(['country','future','moving','destination'].includes(k))updateDefault();
   resetCurrency(old);
-  if(k==='housing'){a.rate??='5';a.term??='25';updateHousingDefaults()}
+  if(k==='housing'){a.term??='25';updateHousingDefaults()}
   if(k==='housing'||k==='moving'||k==='future'||k==='destination'||k==='houseCountry'||k.startsWith('citizen')){
    const pos=(el.hidden?el.previousElementSibling:el).getBoundingClientRect().top;render();
    const other=$('[name="'+k+'"]'+(el.type==='radio'?':checked':''));
@@ -340,6 +346,8 @@ function validate(i){
  if(!numeric('existing',0,num(a.expense),true))return t('Платежи по кредитам не могут превышать общие расходы.','Loan payments must be included in total spending.');break;
  case 4:if(a.housing==null)return answer;
  if(a.housing>=2&&(!a.houseCountry||!numeric('price',1,99999999999,true)||!numeric('cost',0,60,false,true)))return t('Укажите страну и расходы от 0 до 60%. Цена должна быть положительной или пустой.','Choose a country, costs from 0 to 60% and a positive or blank price.');
+ const yearsLimit=borrowing[a.houseCountry]?.maxYears;
+ if(a.housing===3&&yearsLimit&&num(a.term)>yearsLimit)return t('Для этой страны расчётный срок до ','The term used for this country is up to ')+yearsLimit+t(' лет.',' years.');
  if(a.housing===3&&(!numeric('down',1,99,false,true)||!numeric('term',1,40)||!numeric('rate',0,60,false,true)))return t('Взнос от 1 до 99%, ставка от 0 до 60%, срок от 1 до 40 полных лет.','Deposit 1–99%, rate 0–60%, term 1–40 whole years.');break;
  case 5:if(!numeric('until',0,60)||!numeric('duration',0,60)||num(a.duration)>0&&!numeric('draw',1))return t('Укажите сроки от 0 до 60 полных лет и положительную сумму регулярного снятия.','Use periods of 0–60 whole years and a positive regular withdrawal.');
  break;
@@ -379,7 +387,7 @@ function methodology(){
  '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет с равными весами. Одинаковые сроки спрашиваем один раз. При коротком горизонте Schwab завершает оценку после двух вопросов.','Stocks, bonds and cash are the equal-weight average of the two questionnaires. Timing is entered once. Schwab stops after two answers for very short horizons.')+'</p>'+
  '<h3>'+t('Брокеры и фонды','Brokers and funds')+'</h3><p>'+ext(accountBook.source,'IR')+' · '+ext(evidence.rial,'Rial')+' · '+ext(register.d.sipcdb,'SIPC')+' · '+ext(register.d.icf,'EU')+'</p>'+
  '<p>'+t('Страна расходов и примеры Rial определяют состав внутри класса активов. Приоритет у ETF, затем у доступных обычных фондов. Если портфель нельзя собрать полностью, подбор останавливается. Участие в системе компенсации относится к конкретному юридическому лицу. Защита действует при невозврате активов в пределах правил системы и не покрывает рыночные потери.','Spending country and Rial examples inform fund choice within a class. ETFs take priority, followed by eligible mutual funds. An incomplete portfolio stops the process. Protection applies to the named entity, subject to scheme rules on missing assets. It excludes market losses.')+'</p>'+
- '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. Жильё учитывается отдельно. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Ставка в стресс-сценарии выше на два процентных пункта.','The reserve is 3 to 12 months of expenses. Housing is separate. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments, at a stress rate 2 points higher.')+'</p>';
+ '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. Жильё учитывается отдельно. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Для стресс-сценария повышаем ставку на 2 п. п., в Норвегии на 3 п. п. Минимальная расчётная ставка в Канаде 5,25%, в Эстонии и Литве 6%, в Норвегии 7%.','The reserve is 3 to 12 months of expenses. Housing is separate. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments. We raise the rate by 2 percentage points for the stress test, or 3 points in Norway. The minimum stress rate is 5.25% in Canada, 6% in Estonia and Lithuania, and 7% in Norway.')+'</p>';
 }
 function showEdit(){modal(d.edit,flow().map((i,n)=>button('goto'+i,'<span>'+(n+1)+'. '+d.titles[i]+'</span>'+icon('pencil',17),'review')).join(''))}
 function modal(title,body){

@@ -56,7 +56,7 @@ run('R60-PL-BY-regional',()=>{
 });
 run('country-currency-horizon',()=>{
  const stats={plans:0,stops:0,countries:0};
- for(const c of [...euStates,'US','AE','AU','CH','QA','NO','LI','IS']){
+ for(const c of [...euStates,'US','NZ',...Object.keys(Object.assign({},...Object.values(require('../fixtures/international.json')))),'NO','LI','IS']){
   stats.countries++;
   for(const id of ['BY','RU',c])for(const currency of new Set(['EUR','GBP','CHF','USD','AED','JPY',units[c]]))
    for(const until of [1,4,10,20]){

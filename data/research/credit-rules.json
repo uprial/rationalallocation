@@ -1,0 +1,216 @@
+[
+  {
+    "country": "AT",
+    "measures": [
+      "AT.LTVR.1722"
+    ],
+    "scope": "Надзорный ориентир после окончания обязательного режима KIM-V.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "BE",
+    "measures": [
+      "BE.LTVR.781"
+    ],
+    "scope": "Жильё для себя. Иные пороги для сдачи в аренду, возможны исключения.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "BG",
+    "measures": [
+      "BG.LTVR.1602",
+      "BG.LMAT.1679"
+    ],
+    "scope": "Кредит под залог жилой недвижимости, срок до 30 лет в основном режиме.",
+    "source": "esrb_measures",
+    "source2": "lv_BG"
+  },
+  {
+    "country": "CA",
+    "measures": [],
+    "scope": "Сценарий без страхования кредита. При меньшем взносе обычно нужна страховка. Для стресс-теста используется большая из двух ставок.",
+    "source": "lv_CA",
+    "source2": "stress_CA"
+  },
+  {
+    "country": "CY",
+    "measures": [
+      "CY.LTVR.915"
+    ],
+    "scope": "Основное постоянное место проживания.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "CZ",
+    "measures": [
+      "CZ.LTVR.1071"
+    ],
+    "scope": "Обычный режим для собственного проживания. Возможна более высокая доля займа для покупателей моложе 36 лет.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "DK",
+    "measures": [
+      "DK.LTVR.98"
+    ],
+    "scope": "Собственные средства покупателя, включая случай сочетания нескольких займов.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "EE",
+    "measures": [
+      "EE.LTVR.104",
+      "EE.LMAT.103"
+    ],
+    "scope": "Без гарантии KredEx. Минимальный стресс для плавающей ставки.",
+    "source": "esrb_measures",
+    "source2": "lv_EE"
+  },
+  {
+    "country": "FI",
+    "measures": [
+      "FI.LTVR.1455",
+      "FI.LMAT.1406"
+    ],
+    "scope": "С 1 июля 2026 года лимит привязан к стоимости обеспечения. В модели она равна цене. Банк может требовать дополнительный залог.",
+    "source": "esrb_measures",
+    "source2": "lv_FI"
+  },
+  {
+    "country": "GR",
+    "measures": [
+      "GR.LTVR.1520"
+    ],
+    "scope": "Обычная покупка. Для первой покупки предусмотрен более высокий предел.",
+    "source": "esrb_measures",
+    "source2": "lv_GR"
+  },
+  {
+    "country": "HR",
+    "measures": [
+      "HR.LTVR.1718",
+      "HR.LMAT.1720"
+    ],
+    "scope": "Обычная покупка с ипотекой, без портфельных исключений банка.",
+    "source": "esrb_measures",
+    "source2": "lv_HR"
+  },
+  {
+    "country": "HU",
+    "measures": [
+      "HU.LTVR.1509",
+      "HU.LTVR.1670"
+    ],
+    "scope": "Обычный кредит в форинтах. Для первой покупки и энергоэффективного жилья есть отдельные режимы.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "IE",
+    "measures": [
+      "IE.LTVR.1290"
+    ],
+    "scope": "Основное жильё. Лимит отношения к доходу зависит от истории заёмщика.",
+    "source": "esrb_measures",
+    "source2": "lv_IE"
+  },
+  {
+    "country": "IS",
+    "measures": [
+      "IS.LTVR.924"
+    ],
+    "scope": "Обычная покупка. Для первой покупки допускается большее отношение займа к цене.",
+    "source": "esrb_measures",
+    "source2": "lv_IS"
+  },
+  {
+    "country": "LT",
+    "measures": [
+      "LT.LTVR.133",
+      "LT.LMAT.192"
+    ],
+    "scope": "С 1 августа 2026 года взнос 10% возможен для первой покупки без жилья у всех созаёмщиков сейчас и за пять предыдущих лет. Обычный ориентир 15%.",
+    "source": "esrb_measures",
+    "source2": "lv_LT"
+  },
+  {
+    "country": "LU",
+    "measures": [
+      "LU.LTVR.856"
+    ],
+    "scope": "Основное жильё без специального режима для первой покупки.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "LV",
+    "measures": [
+      "LV.LTVR.125"
+    ],
+    "scope": "Обычный жилищный кредит без государственной гарантии.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "MT",
+    "measures": [
+      "MT.LTVR.651"
+    ],
+    "scope": "Первая категория заёмщиков, основное жильё.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "NO",
+    "measures": [
+      "NO.LTVR.1695"
+    ],
+    "scope": "Обычный кредит с амортизацией. Платёж при повышении ставки на 3 п. п., минимум при 7%.",
+    "source": "esrb_measures",
+    "source2": "lv_NO"
+  },
+  {
+    "country": "PL",
+    "measures": [
+      "PL.LTVR.155"
+    ],
+    "scope": "Основной вариант без дополнительного страхования или обеспечения сверх лимита.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "PT",
+    "measures": [
+      "PT.LTVR.444"
+    ],
+    "scope": "Собственное постоянное жильё. Льготные гарантии для молодых покупателей не предполагаются.",
+    "source": "esrb_measures",
+    "source2": "lv_PT"
+  },
+  {
+    "country": "RO",
+    "measures": [
+      "RO.LTVR.159"
+    ],
+    "scope": "Жильё с кредитом в леях, без отдельной программы государственных гарантий.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "SE",
+    "measures": [],
+    "scope": "Покупка с 1 апреля 2026 года. Для увеличения уже взятой ипотеки действует другой предел.",
+    "source": "lv_SE"
+  },
+  {
+    "country": "SI",
+    "measures": [
+      "SI.LTVR.1121"
+    ],
+    "scope": "Рекомендованная доля финансирования для основного жилья.",
+    "source": "esrb_measures"
+  },
+  {
+    "country": "SK",
+    "measures": [
+      "SK.LTVR.518"
+    ],
+    "scope": "Обычная покупка без льгот для молодых покупателей и без исключений банка.",
+    "source": "esrb_measures",
+    "source2": "lv_SK"
+  }
+]

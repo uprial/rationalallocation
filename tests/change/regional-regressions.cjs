@@ -10,7 +10,7 @@ function test(id,label,fn){
 
 test('R26','План без счёта не возвращает портфель',()=>{
  for(const country of ['KZ','RU','BY','GB','NZ','CA']){
-  const p=calc({country,citizens:['RU']});assert(!p.m&&!p.ready&&p.stop);
+  const p=calc({country,citizens:['RU'],exclusions:country==='NZ'?['STK']:[]});assert(!p.m&&!p.ready&&p.stop);
  }return 6;
 });
 test('R27','Расходы в дирхамах',()=>{

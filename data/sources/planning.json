@@ -25,5 +25,17 @@
   "ae": "https://u.ae/en/information-and-services/moving-to-the-uae/expatriates-buying-a-property-in-the-uae",
   "rial": "https://rationalanswer.club/post/152/",
   "pfic": "https://www.irs.gov/instructions/i8621",
-  "debt": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest-debt"
+  "debt": "https://www.investor.gov/introduction-investing/investing-basics/save-and-invest/pay-credit-cards-or-other-high-interest-debt",
+  "RBA": "https://www.rba.gov.au/statistics/interest-rates/",
+  "BoC": "https://www.bankofcanada.ca/rates/banking-and-financial-statistics/interest-rates-for-new-and-existing-lending-by-chartered-banks/?page_moved=1",
+  "BoE": "https://www.bankofengland.co.uk/statistics/money-and-credit/2026/october-2026",
+  "RBNZ": "https://www.rbnz.govt.nz/statistics/series/exchange-and-interest-rates/new-residential-mortgage-weighted-average-interest-rates",
+  "PMMS": "https://www.freddiemac.com/pmms",
+  "nzland": "https://www.linz.govt.nz/guidance/overseas-investment/buying-residential-property-live",
+  "eesti": "https://www.eestipank.ee/en/financial-stability/requirements-housing-loans",
+  "ltRLR": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification251024_BBMs_LT~1ed213ffce.en.pdf",
+  "noLTV": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification241204_BBMs_NO~671b20b959.en.pdf",
+  "fiLTC": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260630_Othermacroprudentialmeasures_FI~1b35985bf1.en.pdf",
+  "seLTV": "https://www.esrb.europa.eu/pub/pdf/other/Esrb.notification260311_Othermacroprudentialmeasures_SE~f46983a0e3.en.pdf",
+  "esrb": "https://www.esrb.europa.eu/national_policy/other/html/index.en.html"
 }

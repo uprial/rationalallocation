@@ -25,7 +25,7 @@ function verifyReason(v,stop){
  const stocks=us?has('VT')||all('VTI VXUS')||all('FSKAX FTIHX')||all('SWTSX SWISX SFENX'):any('VWCE VWCE_AS VWRA VWRP FWRA SPYI')||all('VUAA EXUS IS3N')||all('SWGL SWEM');
  const short=w.until<=5&&!(w.until===0&&w.duration>=30);
  const c=w.currency;
- const bonds=us?short?has('SGOV'):any('BND SWAGX FXNAX'):short?['USD','AED'].includes(c)?has('IB01'):c==='GBP'?has('IGLS'):any('IBCA IBGS IBGS_AS SWB'):['USD','AED'].includes(c)?has('AGGU'):c==='GBP'?has('AGBP'):any((c==='CHF'?'AGGS ':'')+'EUNA AGGH VAGF SWB');
+ const bonds=us?short?has('SGOV'):any('BND SWAGX FXNAX'):short?['USD','AED'].includes(c)?has('IB01'):c==='GBP'?has('IGLS'):any('IBCA IBGS IBGS_AS SWB'):['USD','AED'].includes(c)?any('AGGU VAGU'):c==='GBP'?any('AGBP VAGS'):any((c==='CHF'?'AGGS ':'')+'EUNA AGGH VAGF SWB');
  switch(before){
   case 'passport':assert(['LI','NO','IS'].includes(w.country)&&w.citizens.some(id=>id==='RU'||id==='BY'));break;
   case 'us':assert(w.country!=='US'&&w.citizens.includes('US'));break;

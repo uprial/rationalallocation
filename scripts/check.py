@@ -102,6 +102,7 @@ if regular or phase in ('tier0', 'browser', 'checkout', 'release', 'published'):
 if phase in ('push', 'sources', 'release'):
     run('sources/sources.py')
     run('sources/vanguard.py')
+    run('sources/mortgages.py')
 if phase == 'release':
     run('release/package.py')
 print(f'\nPassed: {phase}. Reports: {out}')

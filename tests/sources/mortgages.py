@@ -1,0 +1,80 @@
+"""Reconcile the dated mortgage inputs with central bank series and Freddie Mac."""
+from concurrent.futures import ThreadPoolExecutor
+import csv
+from datetime import datetime
+import io
+import json
+from pathlib import Path
+import subprocess
+from lxml import html
+
+root = Path(__file__).resolve().parents[2] / 'data'
+
+
+def read(name):
+    return json.loads((root / (name + '.json')).read_text())
+
+
+sources = {r['source']: r['url'] for r in read('research/sources')}
+refs = {r['provider']: r for r in read('research/rate-sources')}
+
+
+def download(item):
+    provider, group = item
+    month, markets = group['period'], group['markets']
+    # Use FRED for the historical PMMS date rather than the rolling Freddie Mac headline.
+    ref = refs[provider]
+    url = sources[ref.get('source2', ref['source'])]
+    data = subprocess.check_output(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
+                                    '--max-time', '65', '--retry', '2', '--max-filesize', '6000000', url])
+    if provider == 'ECB':
+        rows = list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'))))
+        for country, (unit, rate) in markets.items():
+            key = f'MIR.M.{country}.B.A2C.A.R.A.2250.{unit}.N'
+            values = [float(x['OBS_VALUE']) for x in rows if x['KEY'] == key and x['TIME_PERIOD'] == month]
+            assert values == [rate], (country, key, values, rate)
+        return len(markets)
+    (country, (_, rate)), = markets.items()
+    if provider == 'BoC':
+        body = json.loads(data)
+        key = 'V122667781'
+        assert body['seriesDetail'][key]['label'] == 'Residential mortgages, uninsured, Total'
+        row, = [x for x in body['observations'] if x['d'] == month + '-01']
+        actual = float(row[key]['v'])
+    elif provider == 'PMMS':
+        row, = [x for x in csv.DictReader(io.StringIO(data.decode())) if x['observation_date'] == month]
+        actual = float(row['MORTGAGE30US'])
+    else:
+        page = html.fromstring(data, parser=html.HTMLParser(encoding='UTF-8'))
+        date = datetime.strptime(month, '%Y-%m')
+        if provider == 'BoE':
+            body = ' '.join(page.text_content().split())
+            assert date.strftime('%B %Y') in body
+            assert f'newly drawn mortgages increased to {rate:.2f}% in {date:%B}' in body
+            return 1
+        tables = page.xpath('//table')
+        def cells(table):
+            return [[' '.join(c.text_content().split()) for c in r.xpath('./th|./td')] for r in table.xpath('.//tr')]
+        if provider == 'RBA':
+            table, = [t for t in tables if 'Housing and Business Rates' in t.text_content()]
+            assert date.strftime('%B %Y') in table.text_content(), 'Update monthly RBA F6 data'
+            rows = cells(table)
+            assert 'New loans' in rows[0][2]
+            index = next(i for i, row in enumerate(rows) if row and row[0] == 'Owner-occupier')
+            assert 'Principal-and-interest' in rows[index+1][0]
+            actual = float(rows[index+1][2])
+        else:
+            assert provider == 'RBNZ'
+            table, = [t for t in tables if 'New weighted average residential mortgage' in t.text_content()]
+            rows = cells(table)
+            col = rows[1].index(date.strftime('%b %Y'))
+            row, = [r for r in rows if r and r[0] == '2 years']
+            actual = float(row[col])
+    assert rate == actual, (country, rate, actual)
+    return 1
+
+
+with ThreadPoolExecutor(max_workers=6) as pool:
+    count = sum(pool.map(download, read('housing/rates').items()))
+assert count == 32
+print('Mortgage observations verified by date, series and currency:', count)

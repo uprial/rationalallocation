@@ -39,6 +39,11 @@ function check(label,slide,v){
   w[key]=(w[key]||0)+z.weight;
  }
  const de=slide===840&&!x.housing;
+ const belgianSubstitute=x.country==='BE'&&x.citizens.includes('BY');
+ if(belgianSubstitute&&r.bonds){
+  assert.equal(w.VAGF,r.bonds);
+  assert(m.blocks.some(z=>z.id==='VAGF'&&z.fund.isin==='IE00BG47KH54'&&z.fund.ccy==='EUR'));
+ }
  if(slide===846){
   assert(Math.abs(w.sp/r.stocks-.73)<.02);
   assert(Math.abs(w.dev/r.stocks-.19)<.02);
@@ -47,12 +52,12 @@ function check(label,slide,v){
  }else{
   assert.equal(w[x.country==='AU'?'vt':'all'],r.stocks-(de?Math.round(.4*r.stocks)/2:0));
   if(de)assert.equal(w.dax,Math.round(.4*r.stocks)/2);else assert(!w.dax);
-  if(r.bonds)assert.equal(w[x.country==='AU'?'bnd':'eur'],r.bonds);
+  if(r.bonds)assert.equal(w[x.country==='AU'?'bnd':belgianSubstitute?'VAGF':'eur'],r.bonds);
  }
  // Keep the literal instrument difference even where only asset classes are comparable.
  const isinGap=distance({...w,cash:r.cash},ref[slide]);
  const grouped=slide===846?{us:w.sp,ex:w.dev+w.em,bnd:w.globalUSD}
-  :x.country==='AU'?{all:w.vt,eur:w.bnd}:w;
+  :x.country==='AU'?{all:w.vt,eur:w.bnd}:belgianSubstitute?{...w,VAGF:0,eur:w.VAGF||0}:w;
  const gap=distance({...grouped,cash:r.cash},ref[slide]);
  assert(gap<=limits[label],name+' '+gap);
  seen.push({name,slide,via:true,gap,isinGap,w,cash:r.cash});
@@ -94,7 +99,7 @@ for(const p of ['RU','RU+DE','BR','BY','IN','AU','CA'])for(const housing of [0,1
 
 const summary={count:seen.length,orderCases:seen.filter(x=>x.via).length,byTest:{}};
 assert.equal(summary.count,1417);
-assert.equal(summary.orderCases,1282);
+assert.equal(summary.orderCases,1284);
 for(const x of seen){
  const k=x.name.split('/')[0],r=summary.byTest[k]??={n:0,slide:x.slide,goal:goals[x.slide],maxGap:null,maxIsinGap:null,blocked:0};
  r.n++;

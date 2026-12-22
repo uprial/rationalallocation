@@ -66,8 +66,12 @@ def run(b,touch):
  assert p.locator('.progress span').count()==4
  sub();choose(3)
  assert not p.locator('[name=existing],[name=net],[name=expense],[name=monthly]').count()
- pick('houseCountry','NZ','NZ',True);assert val('cost')=='1'
- pick('houseCountry','герм','DE');assert val('cost')=='6.5'
+ assert val('rate')=='4.26'
+ pick('houseCountry','NZ','NZ',True);assert val('cost')=='1' and val('rate')=='5'  # EUR, not NZD
+ pick('houseCountry','LT','LT');assert val('rate')=='4.37' and val('down')=='15'
+ field('rate','3.7');choose(2);choose(3);assert val('rate')=='3.7'
+ pick('houseCountry','герм','DE');assert val('cost')=='6.5' and val('rate')=='4.26'
+ field('rate','5')
  field('price',320000)
  assert '1245' in digits('#homePreview') and '1055' in digits('#homePreview')
  sub()

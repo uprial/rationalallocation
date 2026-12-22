@@ -1,0 +1,110 @@
+[
+  {
+    "isin": "IE00BG47KH54",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.08,
+    "priips": 2,
+    "launch": "2019-06-18",
+    "source": "ly_VAGF"
+  },
+  {
+    "isin": "IE00BK5BQT80",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.14,
+    "priips": 4,
+    "launch": "2019-07-23",
+    "source": "ly_VWCE"
+  },
+  {
+    "isin": "IE00BG47K971",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.08,
+    "priips": 2,
+    "launch": "2019-06-18",
+    "source": "ly_VAGS"
+  },
+  {
+    "isin": "IE00BG47KJ78",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.08,
+    "priips": 2,
+    "launch": "2019-06-18",
+    "source": "ly_VAGU"
+  },
+  {
+    "isin": "IE00B14X4Q57",
+    "domicile": "Ireland",
+    "distribution": "Distributing",
+    "ter_pct": 0.1,
+    "priips": 2,
+    "launch": "2006-06-05",
+    "source": "ly_IBGS"
+  },
+  {
+    "isin": "IE00B3YLTY66",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.17,
+    "priips": 4,
+    "launch": "2011-05-13",
+    "source": "ly_SPYI"
+  },
+  {
+    "isin": "IE0006WW1TQ4",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.15,
+    "priips": 4,
+    "launch": "2024-03-06",
+    "source": "ly_EXUS"
+  },
+  {
+    "isin": "IE00BFMXXD54",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.07,
+    "priips": 4,
+    "launch": "2019-05-14",
+    "source": "ly_VUAA"
+  },
+  {
+    "isin": "IE00B810Q511",
+    "domicile": "Ireland",
+    "distribution": "Distributing",
+    "ter_pct": 0.09,
+    "priips": 4,
+    "launch": "2012-05-22",
+    "source": "ly_VUKE"
+  },
+  {
+    "isin": "DE0005933931",
+    "domicile": "Germany",
+    "distribution": "Accumulating",
+    "ter_pct": 0.16,
+    "priips": 4,
+    "launch": "2000-12-27",
+    "source": "ly_EXS1"
+  },
+  {
+    "isin": "IE00B4WXJK79",
+    "domicile": "Ireland",
+    "distribution": "Distributing",
+    "ter_pct": 0.07,
+    "priips": 2,
+    "launch": "2009-04-17",
+    "source": "ly_IGLS"
+  },
+  {
+    "isin": "IE00BGSF1X88",
+    "domicile": "Ireland",
+    "distribution": "Accumulating",
+    "ter_pct": 0.07,
+    "priips": 1,
+    "launch": "2019-02-20",
+    "source": "ly_IB01"
+  }
+]

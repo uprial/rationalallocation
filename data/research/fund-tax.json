@@ -49,7 +49,7 @@
   },
   {
     "site_id": "IGLS",
-    "portfolio": "",
+    "portfolio": "IGLS",
     "hmrc_history": 1,
     "dk_2026": 0
   },
@@ -67,7 +67,7 @@
   },
   {
     "site_id": "SPOL",
-    "portfolio": "",
+    "portfolio": "SPOL",
     "hmrc_history": 1,
     "dk_2026": 1
   },
@@ -79,7 +79,7 @@
   },
   {
     "site_id": "IMIB",
-    "portfolio": "",
+    "portfolio": "IMIB",
     "hmrc_history": 1,
     "dk_2026": 1
   },
@@ -97,7 +97,7 @@
   },
   {
     "site_id": "CHSPI",
-    "portfolio": "",
+    "portfolio": "CHSPI",
     "hmrc_history": 1,
     "dk_2026": 0
   },
@@ -157,7 +157,7 @@
   },
   {
     "site_id": "XBB",
-    "portfolio": "",
+    "portfolio": "XBB",
     "hmrc_history": 0,
     "dk_2026": 0
   },
@@ -205,25 +205,25 @@
   },
   {
     "site_id": "TWF",
-    "portfolio": "",
+    "portfolio": "TWF",
     "hmrc_history": 0,
     "dk_2026": 0
   },
   {
     "site_id": "NZB",
-    "portfolio": "",
+    "portfolio": "NZB",
     "hmrc_history": 0,
     "dk_2026": 0
   },
   {
     "site_id": "FNZ",
-    "portfolio": "",
+    "portfolio": "FNZ",
     "hmrc_history": 0,
     "dk_2026": 0
   },
   {
     "site_id": "NZC",
-    "portfolio": "",
+    "portfolio": "NZC",
     "hmrc_history": 0,
     "dk_2026": 0
   },
@@ -235,7 +235,7 @@
   },
   {
     "site_id": "XSB",
-    "portfolio": "",
+    "portfolio": "XSB",
     "hmrc_history": 0,
     "dk_2026": 0
   },
@@ -259,7 +259,7 @@
   },
   {
     "site_id": "EXUS",
-    "portfolio": "",
+    "portfolio": "EXUS",
     "hmrc_history": 1,
     "dk_2026": 1
   },
@@ -283,19 +283,31 @@
   },
   {
     "site_id": "VAGF",
-    "portfolio": "",
+    "portfolio": "VAGF",
     "hmrc_history": 1,
     "dk_2026": 0
   },
   {
     "site_id": "VGE",
-    "portfolio": "",
+    "portfolio": "VGE",
     "hmrc_history": 0,
     "dk_2026": 0
   },
   {
     "site_id": "FWRA",
     "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VAGS",
+    "portfolio": "VAGF",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VAGU",
+    "portfolio": "VAGF",
     "hmrc_history": 1,
     "dk_2026": 0
   }

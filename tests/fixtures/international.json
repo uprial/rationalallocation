@@ -1,0 +1,15 @@
+{
+  "EO": {
+    "AE": ["AE","United Arab Emirates"], "AU": ["AS","Australia"], "CH": ["SZ","Switzerland"],
+    "ID": ["ID","Indonesia"], "IL": ["IS","Israel"], "IN": ["IN","India"],
+    "KR": ["KS","Korea, South"], "MY": ["MY","Malaysia"], "QA": ["QA","Qatar"],
+    "TH": ["TH","Thailand"], "TW": ["TW","Taiwan"]
+  },
+  "HC": {
+    "AR": ["AR","Argentina"], "BR": ["BR","Brazil"], "BS": ["BF","Bahamas"],
+    "CL": ["CI","Chile"], "CO": ["CO","Colombia"], "CR": ["CS","Costa Rica"],
+    "EC": ["EC","Ecuador"], "GT": ["GT","Guatemala"], "MX": ["MX","Mexico"],
+    "PA": ["PM","Panama"], "PE": ["PE","Peru"], "PY": ["PA","Paraguay"],
+    "TT": ["TD","Trinidad and Tobago"], "UY": ["UY","Uruguay"]
+  }
+}

@@ -498,5 +498,25 @@
   "snapshot": "9b000c9cbbc04520a9747b1c57081a6ec8ed7120a35a2b87aaef730bb6238f3b",
   "quote": null,
   "catalogue": true
+ },
+ "VAGU": {
+  "id": "IE00BG47KJ78",
+  "code": "VAGU",
+  "venue": "London Stock Exchange",
+  "ccy": "USD",
+  "source": "https://www.trading212.com/trading-instruments/invest/VAGU.GB",
+  "snapshot": "50fdbfd71dd16c1bf5ad835db4997cec95785429920b70d2395a8eb208f75fb5",
+  "quote": null,
+  "catalogue": true
+ },
+ "VAGS": {
+  "id": "IE00BG47K971",
+  "code": "VAGS",
+  "venue": "London Stock Exchange",
+  "ccy": "GBP",
+  "source": "https://www.trading212.com/trading-instruments/invest/VAGS.GB",
+  "snapshot": "a741bfc9151c7df3e19e093d341a214bc57ff7f331b25e74fd34d14671394e15",
+  "quote": null,
+  "catalogue": true
  }
 }

@@ -6,7 +6,7 @@ const src=require('../fixtures/ir-source.json');
 const stats={pairs:0,plans:0,stops:{},byEntity:{},exclusions:0};
 const ids=Object.keys(register.entities);
 assert.equal(codes.length,249);
-assert.deepEqual(ids.sort(),['FID','IBIE','IBUS','SCH','SWED','TCY','TDE','VBS']);
+assert.deepEqual(ids.sort(),['DW','FID','IBIE','IBUS','LY','SCH','SWED','TCY','TDE','VBS']);
 for(const c of codes)for(const id of codes){
  const v=profile(c,id),a=accessFor(v),ok=supported(v);
  stats.pairs++;
@@ -23,7 +23,7 @@ for(const c of codes)for(const id of codes){
  }
 }
 assert.equal(stats.pairs,62001);
-assert.equal(Object.keys(stats.byEntity).length,8);
+assert.equal(Object.keys(stats.byEntity).length,10);
 for(const [country,keys] of [['LT',['SWED','IB','T212']],['DE',['IB','T212']]])for(const id of ['BY','RU','FR','DE'])for(let mask=0;mask<2**keys.length;mask++){
  const exclusions=keys.filter((k,i)=>mask&(1<<i));
  const v=profile(country,id,{exclusions}),a=accessFor(v);
@@ -34,5 +34,7 @@ for(const [country,keys] of [['LT',['SWED','IB','T212']],['DE',['IB','T212']]])f
  assert.equal(a.book.contacts.includes('IB IE'),id!=='BY');
  const p=build(v,date);audit(v,p,!!allowed.length);stats.exclusions++;
 }
-for(const c of ['AU','QA','CH','AE'])assert.deepEqual(accessFor(profile(c,'RU')).candidates,['EXP']);
+for(const c of ['QA','CH','AE'])assert.deepEqual(accessFor(profile(c,'RU')).candidates,['EXP']);
+assert.deepEqual(accessFor(profile('NZ','RU')).candidates,['STK']);
+assert.deepEqual(accessFor(profile('AU','BY')).candidates,['EXP','STK']);
 write('accounts',stats);console.log('Account rules',stats.pairs,stats.plans,stats.exclusions);

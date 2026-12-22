@@ -17,11 +17,14 @@ cases=[
  profile('AE','BY','AED'),profile('AU','UA','AUD'),profile('LT','RU',moving=True,future='DE',moveDate=move),
  profile('US','BY','USD',until=2,duration=2),
  profile('LT','RU',housing=2,price=20000,houseCountry='LT',cost=1),
- profile('LT','BY',permit='none'),profile('KZ','BY','KZT'),profile('BE','BY'),profile('RU','RU','RUB'),
+ profile('LT','BY',permit='none'),profile('KZ','BY','KZT'),profile('BE','BY',permit='none'),profile('RU','RU','RUB'),
  profile('LT','LT',restricted=True),profile('CY','RU',noETF=True),profile('US','US','USD',noETF=True,until=5),
  profile('DE','DE',moving=True,future='KZ',moveDate=move),profile('LT','RU',future='CY',moving=True,moveDate=move,futurePermit='none'),
  profile(capital=3000,net=1000),profile(housing=2,price=190000,houseCountry='LT',cost=1),profile(capital=3001,net=1000),
- profile('DE','RU',us=True),profile('LT','BY',living='PL'),profile(noETF=True,until=4),profile('LT','LT',duration=0,until=0)]
+ profile('DE','RU',us=True),profile('LT','BY',living='PL'),profile(noETF=True,until=4),profile('LT','LT',duration=0,until=0),
+ profile('NZ','BY','NZD'),profile('NZ','RU','NZD',until=4),profile('MX','RU','MXN'),
+ profile('NZ','NZ','NZD',moving=True,future='AU',moveDate=move),
+ profile('BE','BY'),profile('BE','RU'),profile('BE','BY','GBP'),profile('BE','BY','USD')]
 summary=[];fail=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -38,7 +41,7 @@ with sync_playwright() as pw:
     z=check(pg,v,e)
     assert not js,js
     if i in (0,1,2,3,6,9,11,14,15,20,23):pg.screenshot(path=out/(code+'.png'),full_page=True)
-    if i<14:
+    if i<14 or i>=30:
      assert not z['stop'],z['stop']
      with pg.expect_download() as dl:pg.locator('[data-act=print]:visible').first.click()
      filename=out/(code+'.pdf');dl.value.save_as(filename)
@@ -55,6 +58,15 @@ with sync_playwright() as pw:
        assert str(wgt)+'%' in tidy
        for n in [initial,add]:
         if n:assert str(n) in tidy.replace('.',''),(id,n)
+      if any(o[0]=='STK' for o in e['orders']):
+       assert 'DriveWealth' in text and 'Stock Lending Settings' in ' '.join(text.split())
+       region=v['country'].lower()
+       links=pg.locator('#routes a').evaluate_all('(xs)=>xs.map(x=>x.href).filter(x=>x.includes("hellostake.com"))')
+       assert len(links)>=6 and all('hellostake.com/'+region+'/' in x for x in links),links
+      if any(o[0]=='LY' for o in e['orders']):
+       assert 'Lightyear Europe AS' in text and 'Tagatisfond' in text
+       if v['currency']=='EUR':
+        assert 'XGAT' in text and 'Tradegate' in pg.locator('#routes').inner_text()
       z['pages']=len(doc)
     else:
      assert z['stop'] and pg.is_disabled('button[type=submit]') and pg.is_visible('#stop'),e
@@ -67,4 +79,4 @@ with sync_playwright() as pw:
  b.close()
 Path('web.json').write_text(json.dumps(summary,ensure_ascii=False))
 print('Checked',len(summary),'PDFs',sum(bool(x['pages']) for x in summary),'failures',fail)
-assert not fail and len(summary)==60
+assert not fail and len(summary)==76

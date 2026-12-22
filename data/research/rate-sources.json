@@ -1,0 +1,33 @@
+[
+  {
+    "provider": "ECB",
+    "series": "MIR.M.{country}.B.A2C.A.R.A.2250.{currency}.N · новая выдача на приобретение жилья, национальная валюта",
+    "source": "mir_ecb"
+  },
+  {
+    "provider": "BoE",
+    "series": "Эффективная ставка по вновь выданной ипотеке на жильё",
+    "source": "rate_boe"
+  },
+  {
+    "provider": "RBA",
+    "series": "Собственное жильё, новые кредиты с погашением основного долга и процентов",
+    "source": "rate_rba"
+  },
+  {
+    "provider": "RBNZ",
+    "series": "B30 · новое жилищное кредитование, ставка фиксирована на два года",
+    "source": "rate_rbnz"
+  },
+  {
+    "provider": "BoC",
+    "series": "V122667781 · выданные средства по незастрахованным ипотекам на жильё",
+    "source": "rate_boc"
+  },
+  {
+    "provider": "PMMS",
+    "series": "MORTGAGE30US · недельная средняя фиксированная ставка на 30 лет",
+    "source": "rate_pmms",
+    "source2": "rate_fred"
+  }
+]

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {build}=require('../../dist/portfolio.js');
 const {euStates}=require('../../dist/logic.js');
 const {EU,FVEY}=require('../fixtures/regions.json');
-const {brokers,weights}=require('../fixtures/ru-by.json');
+const {brokers,weights,orders:orderBook}=require('../fixtures/ru-by.json');
 const countries={...EU,...FVEY};
 assert.equal(Object.keys(EU).length,27);
 assert.deepEqual(Object.keys(EU).sort(),[...euStates].sort());
@@ -27,6 +27,11 @@ function verifyBaseline(country,pass,accounts,stop){
  const context=country+'/'+pass, expected=(brokers[country]??brokers.defaultEU)[pass];
  assert.deepEqual((accounts||[]).map(a=>a.key),expected,context+' brokers');
  if(!expected.length){assert.equal(accounts,null,context+' stop');assert.equal(stop,'country',context);return}
+ const specific=orderBook[country]?.[pass];
+ if(specific){
+  assert.deepEqual(Object.fromEntries(accounts.map(a=>[a.key,Object.fromEntries(a.rows.map(z=>[z.id,z.weight]))])),specific,context);
+  return;
+ }
  const mix=weights[country]??weights.defaultEU;
  for(const [i,account] of accounts.entries()){
   const actual=Object.fromEntries(account.rows.map(row=>[row.id,row.weight]));
@@ -73,6 +78,6 @@ const baseline=results.filter(x=>x.pass.length===2);
 const rows=baseline.flatMap(x=>(x.accounts||[]).flatMap(a=>a.rows));
 const summary={cases,success,stopped:cases-success,orders,baseline:baseline.length,complete:baseline.filter(x=>x.accounts).length,rows:rows.length};
 console.log('RU + BY',summary);
-assert.equal(cases,10620);assert.equal(baseline.length,64);assert.equal(summary.complete,57);
+assert.equal(cases,10620);assert.equal(baseline.length,64);assert.equal(summary.complete,60);
 assert(rows.length>0&&rows.every(x=>x.url&&!['market','enquiry','quote','comparison'].includes(x.proof)));
 write('ru-by',{summary,results,problems});

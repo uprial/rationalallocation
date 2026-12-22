@@ -6,7 +6,14 @@ def add_requests(urls,refs,contracts,quotes):
  for key in ('aepeg','tdlist','dkbsavings','ingfunds','seblist','sebVWCE','sebEUNA'):
   urls[key]=refs[key]
  for c in ('DE','AT','FR','ES','NL','IT'):urls['etm'+c]=refs['etm'+c]
+ for k in ('stakeIdAU','stakeLendNZ','stakeLendAU'):urls[k]=refs[k]
  for broker,ids in quotes.items():
+  if broker=='STK':
+   for region in ('AU','NZ'):
+    for code in ids:
+     key=broker+region+code
+     urls[key]=refs[key]
+   continue
   for code in ids:
    key=broker+code
    urls[key]=refs[key]
@@ -76,6 +83,16 @@ def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes):
   f=listings[code]
   assert record['internetTradable'] is True and record['exchange']['iso_code']=='LSE',code
   assert (record['epicCode'],record['isin'],record['currency'])==(f['ticker'],f['isin'],f['ccy']),code
+ check('stakeIdAU',['Passport (Australian or international)'])
+ check('stakeLendNZ',['Risk associated with loss of SIPC protection','Turn off Stock Lending'])
+ check('stakeLendAU',['Stock Lending settings','opt out'])
+ for region in ('NZ','AU'):
+  for code in quotes['STK']:
+   key='STK'+region+code
+   url='https://hellostake.com/'+region.lower()+'/invest/wall-st/stocks/'+code.lower()
+   assert urls[key]==url and tree(key).xpath('//link[@rel="canonical"]/@href')==[url]
+   assert listings[code]['ticker']==code and listings[code]['ccy']=='USD' and code in quotes['SCH']
+   check(key,[code+' Stock Price Today','allows you to buy '+code+' shares'])
  for code in quotes['SCH']:
   key='SCH'+code
   assert urls['wall'+key] in [u.split('#',1)[0] for u in tree(key).xpath('//iframe/@src')],code
@@ -84,4 +101,4 @@ def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes):
   'Vanguard FTSE Canada All Cap Index ETF VCN CAN Vanguard','Vanguard FTSE Global All Cap ex Canada Index ETF VXC CAN Vanguard'])
  return {'ibkrListings':len(contracts),'ibkrContracts':len(rows),'scalableCountryISINs':len(providers)*len(offers['SC']['ids']),
          'ing':len(offers['ING']['ids']),'dkbSavings':len(offers['DKB']['ids']),'sebXetra':len(offers['SEB']['ids']),
-         'schwabQuotes':len(quotes['SCH']),'hlListings':len(quotes['HL']),'td':2}
+         'stakeOffers':2*len(quotes['STK']),'schwabQuotes':len(quotes['SCH']),'hlListings':len(quotes['HL']),'td':2}

@@ -45,7 +45,8 @@ test('R20','Продажа паёв и депозитарий при второ�
   for(const citizens of [pair('BY'),[...pair('RU'),'BY']]){
    const w={...v,citizens};assert.equal(build(w).stop,'permit');
    const p=calc({...w,permit:'temporary'});
-   if(country==='BE')assert(!p.ready);else assert(!p.m.access.candidates.includes('IB'));
+   assert(p.ready&&!p.m.access.candidates.includes('IB'));
+   if(country==='BE')assert.deepEqual(p.m.access.candidates,['LY']);
   }
   assert(!calc({...v,restricted:true}).m);n++;
  }

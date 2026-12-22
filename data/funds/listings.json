@@ -456,5 +456,23 @@
     "proof": "fwram",
     "isin": "IE000716YHJ7",
     "ticker": "FWRA"
+  },
+  "VAGU": {
+    "name": "Vanguard Global Aggregate Bond UCITS · USD Hedged · Acc",
+    "venue": "London Stock Exchange",
+    "ccy": "USD",
+    "src": "vaguissuer",
+    "proof": "tvagu",
+    "isin": "IE00BG47KJ78",
+    "ticker": "VAGU"
+  },
+  "VAGS": {
+    "name": "Vanguard Global Aggregate Bond UCITS · GBP Hedged · Acc",
+    "venue": "London Stock Exchange",
+    "ccy": "GBP",
+    "src": "vagsissuer",
+    "proof": "tvags",
+    "isin": "IE00BG47K971",
+    "ticker": "VAGS"
   }
 }

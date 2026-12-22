@@ -18,7 +18,12 @@ def distinct(pairs):
 
 def rows(name):
     data = json.loads((ARCHIVE / (name + '.json')).read_text(), object_pairs_hook=distinct)
-    if name == 'housing-official':
+    if name == 'house-index':
+        for series in data:
+            fields = ('nominal_2010', 'yoy_pct', 'real_2010', 'real_yoy_pct') if series['segment'] == 'all' else ('yoy_pct', 'flag')
+            for period, point in series.pop('quarters').items():
+                yield dict(series, period=period, **dict(zip(fields, point, strict=True)))
+    elif name == 'housing-official':
         for series in data:
             prices = series.pop('prices')
             for location, price in prices.items():

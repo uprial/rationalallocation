@@ -5,6 +5,7 @@ const regionalOffers={
  DKB:{level:'savings',source:'dkbsavings',ids:["IE00BK5BQT80","IE00BDBRDM35","IE00B3YLTY66"]}
 };
 const quotePages={
+ STK:'VT VTI BND EWG EWU VXUS SGOV'.split(' '),
  HL:["VUKE","AGBP","AGGU","IBGS","IGLS","IB01","SPOL","VWRP"],
  SCH:["VT","VTI","BND","EWG","EWU","VXUS","SGOV"]
 };

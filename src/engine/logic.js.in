@@ -3,7 +3,16 @@ const num=v=>Number(String(v||0).replace(/\s/g,'').replace(',','.'));
 const euStates='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
 const sensitive=['RU','BY','IR','SY','KP','CU'];
 {{housing/assumptions.js}}
-const defaultsFor=c=>ownRules[c]||[20,3];
+const rateSeries={{housing/rates.json}};
+const defaultsFor=c=>[borrowing[c]?.down??20,closingCosts[c]??3];
+function mortgageRateFor(c,currency){
+ for(const [provider,{period,markets}] of Object.entries(rateSeries)){
+  const r=markets[c];
+  if(r&&r[0]===currency)return {provider,period,value:r[1]};
+ }
+ return null;
+}
+const defaultRate=(c,currency)=>mortgageRateFor(c,currency)?.value??5;
 const inMonths=(month,date=new Date())=>{const [yr,mo]=String(month).split('-').map(Number);return (yr-date.getFullYear())*12+mo-date.getMonth()-1};
 const passports=v=>[...new Set((v.citizens||[]).filter(Boolean))];
 function splitAmount(amount,weights,total=100){
@@ -54,16 +63,19 @@ function housing(v,b=budget(v)){
  const zero={equityShare:null,allocated:0,liquid:b.free,monthly:b.surplus,payment:0,loan:0,term:0,localHome:v.housing===1,active:false};
  if(!(v.housing>=2)||b.missing)return zero;
  const c=v.houseCountry,gate=propertyGate(v),loanMode=v.housing===3;
- const cost=num(v.cost)/100,price=num(v.price),years=loanMode?num(v.term):0,rate=loanMode?num(v.rate):0;
+ const rule=borrowing[c]||{};
+ const cost=num(v.cost)/100,price=num(v.price);
+ const years=loanMode?Math.min(num(v.term),rule.maxYears??40):0;
+ const rate=loanMode?num(v.rate??defaultRate(c,v.currency)):0;
  const downPct=loanMode?num(v.down):100;
  const factor=loanMode?paymentFactor(rate,years):0;
- const stress=loanMode?Math.max(rate+2,c==='CA'?5.25:0):0;
+ const stress=loanMode?Math.max(rate+(rule.stressAdd??2),rule.stressMin??0):0;
  const stressFactor=loanMode?paymentFactor(stress,years):0;
  const net=num(v.net),existing=num(v.existing);
  const payByIncome=Math.max(0,Math.floor(net*35/100)-existing);
  const cap=loanMode?Math.min(Math.floor(b.surplus*.8),payByIncome):0;
  const limit=loanMode?Math.min(Math.floor(cap/stressFactor),c==='IE'?Math.floor(42*net):Infinity):0;
- const effective=loanMode?Math.max(downPct,({CA:20,IE:10,PT:10,LT:15})[c]||0):100;
+ const effective=loanMode?Math.max(downPct,rule.floor??0):100;
  const maxLoan=p=>Math.max(0,Math.min(limit,p-pricePortion(p,effective)));
  const required=p=>p+pricePortion(p,num(v.cost))-maxLoan(p);
  function ceiling(cash,mortgage){
@@ -147,4 +159,4 @@ function* completions(v){
   if(!tried.has(key)){tried.add(key);yield z}
  }
 }
-if(typeof module!=='undefined')module.exports={completions,riskAverage,questionnaire,allocate,cashFlow,euStates,defaultsFor,budget,housing,inMonths,paymentFactor,splitAmount,passports,num,sensitive};
+if(typeof module!=='undefined')module.exports={completions,riskAverage,questionnaire,allocate,cashFlow,euStates,defaultsFor,mortgageRateFor,borrowing,budget,housing,inMonths,paymentFactor,splitAmount,passports,num,sensitive};

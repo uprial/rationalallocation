@@ -26,8 +26,12 @@ function accessFor(v){
   if(residence==='LT')pool.push('SWED');
   if(register.entity('T212',residence))pool.push('T212');
   if(universe.ibCountries.includes(residence))pool.push('IB');
+  if(register.entity('LY',residence))pool.push('LY');
   if(!eu&&ids.some(k=>k==='RU'||k==='BY'))reason='passport';
- }else if(register.intl[residence])pool=['EXP'];
+ }else{
+  if(register.intl[residence])pool.push('EXP');
+  if(register.entity('STK',residence))pool.push('STK');
+ }
  const book=directory.accountOptions(tax,residence,ids,us,pool);
  const venuePool=reason?[]:book.venues.filter(k=>register.entity(k,residence)?.scheme);
  const candidates=venuePool.filter(k=>!v.exclusions?.includes(k));
@@ -57,6 +61,14 @@ function offer(v,x,k,id){
  const found=(url,proof,extra={})=>url?{fund:f,url,proof,...extra}:null;
  if(k==='T212')return found(refs[f.proof],'card');
  if(!markets[k].venues.includes(f.venue))return null;
+ if(k==='LY'){
+  const e=review.productEvidence(k,id,f,x.residence);
+  return e.proof==='listing'?found(refs[e.instrumentSource],'listed',{terms:refs.lyMarkets,executionMic:e.executionMic}):null;
+ }
+ if(k==='STK'){
+  const e=review.productEvidence(k,id,f,x.residence),terms=refs[markets[k].market+x.residence];
+  return e.proof==='listing'&&terms?found(refs[e.instrumentSource],'listed',{terms}):null;
+ }
  if(k==='IB'){
   const e=review.productEvidence(k,id,f,x.residence);
   return e.proof==='contract'?found(refs[e.instrumentSource],'contract',{contractId:e.contractId}):null;
@@ -70,7 +82,7 @@ function offer(v,x,k,id){
 }
 {{portfolios/regional.js}}
 function anyProduct(v,x){
- for(const k of x.candidates)for(const id of ['VWCE','EUNA','VT','BND','IBGS_AS','IBCA','FSKAX','SWTSX','FXNAX','SWAGX','SWGL','SWB','SGOV','VWRA','VTI','SPYI','AGGU','VAGF','FWRA','VWRP','IB01','VWCE_AS','AGGH','IBGS','AGBP','IGLS','AGGS']){
+ for(const k of x.candidates)for(const id of ['VWCE','EUNA','VT','BND','IBGS_AS','IBCA','FSKAX','SWTSX','FXNAX','SWAGX','SWGL','SWB','SGOV','VWRA','VTI','SPYI','AGGU','VAGF','FWRA','VWRP','IB01','VWCE_AS','AGGH','IBGS','AGBP','IGLS','AGGS','VAGU','VAGS']){
   if(offer(v,x,k,id))return true;
  }
  // A complete set of regional ETFs also works when there is no all-world listing.
@@ -172,7 +184,7 @@ function model(v,r,amount,add,access,allowTilt=true){
   const usd=curr==='USD'||curr==='AED';
   const options=us?short?['SGOV']:['BND','FXNAX','SWAGX']:
    short?usd?['IB01']:curr==='GBP'?['IGLS']:['IBCA','IBGS_AS','IBGS','SWB']:
-   usd?['AGGU']:curr==='GBP'?['AGBP']:curr==='CHF'?['AGGS','EUNA','AGGH','VAGF']:['EUNA','AGGH','VAGF','SWB'];
+   usd?['AGGU','VAGU']:curr==='GBP'?['AGBP','VAGS']:curr==='CHF'?['AGGS','EUNA','AGGH','VAGF']:['EUNA','AGGH','VAGF','SWB'];
   const b=block('bonds',r.bonds,options);
   if(!b)return {stop:'bonds'};
   blocks.push(b);

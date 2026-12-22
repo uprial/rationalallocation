@@ -1,0 +1,16 @@
+{
+  "EXS1": ["1edb2311-1ff6-6c8d-8923-ad904e77bd1a", "DE0005933931", "EXS1", "EUR", "XETR", "XGAT"],
+  "EXUS": ["1ef669d5-871f-60c2-9d43-eb48e3c470cb", "IE0006WW1TQ4", "EXUS", "EUR", "XETR", "XGAT"],
+  "IB01": ["1ef63a2b-35d4-637e-9f2b-953372b5144b", "IE00BGSF1X88", "IB01", "USD", "XLON", "XLON"],
+  "IBGS": ["1f1b38ab-44cc-63c1-a51d-d9aa0c1b29bf", "IE00B14X4Q57", "IBGS", "GBP", "XLON", "XLON"],
+  "IGLS": ["1ed423fa-565b-6f7b-850f-fd11459add0f", "IE00B4WXJK79", "IGLS", "GBP", "XLON", "XLON"],
+  "SPYI": ["1ef66aa4-5a18-65d9-ab3f-c9f7567377e0", "IE00B3YLTY66", "SPYI", "EUR", "XETR", "XGAT"],
+  "VAGF": ["1f142cb6-7d27-6a6b-957b-470d6a50acc0", "IE00BG47KH54", "VAGF", "EUR", "XETR", "XGAT"],
+  "VAGS": ["1ef64706-7db1-667d-9c29-6b44ff2d0ac0", "IE00BG47K971", "VAGS", "GBP", "XLON", "XLON"],
+  "VAGU": ["1ef027b2-7106-6c22-bafd-df173eeed79e", "IE00BG47KJ78", "VAGU", "USD", "XLON", "XLON"],
+  "VUAA": ["1eda4008-c9e6-6bde-b60a-654bcfbd8ac3", "IE00BFMXXD54", "VUAA", "EUR", "XETR", "XGAT"],
+  "VUKE": ["1ed423fa-5589-6ff3-850f-fd11459add0f", "IE00B810Q511", "VUKE", "GBP", "XLON", "XLON"],
+  "VWCE": ["1eda0a07-10b3-63e0-b568-6deedaa217e7", "IE00BK5BQT80", "VWCE", "EUR", "XETR", "XGAT"],
+  "VWRA": ["1ed423fa-57b1-6c69-850f-fd11459add0f", "IE00BK5BQT80", "VWRA", "USD", "XLON", "XLON"],
+  "VWRP": ["1ef8a1ff-b5d4-62f8-a915-1975670b76e6", "IE00BK5BQT80", "VWRP", "GBP", "XLON", "XLON"]
+}

@@ -25,7 +25,8 @@ function modelExplanation(){
 function routeDetail(p){
  const f=p.fund;
  const place=f.type==='mutual'?t('Обычный фонд · прямая покупка','Mutual fund · direct purchase'):'ETF · '+f.venue;
- return place+' · '+f.ccy+' · '+(f.isin?'ISIN '+f.isin:'CUSIP '+f.identifier);
+ const execution=p.executionMic==='XGAT'?t(' · исполнение через Tradegate (XGAT)',' · routed via Tradegate (XGAT)'):'';
+ return place+execution+' · '+f.ccy+' · '+(f.isin?'ISIN '+f.isin:'CUSIP '+f.identifier);
 }
 function shield(acc){
  const p=acc.protection;
@@ -33,6 +34,10 @@ function shield(acc){
 }
 function substitutions(m){
  const list=[];
+ if(m.accounts.some(a=>a.key==='STK')){
+  if(m.access.residence==='NZ')list.push(t('Для Stake нужны местный банковский счёт на своё имя и гражданство Новой Зеландии или действующая виза. Для иностранного паспорта нужна заверенная копия.','Stake requires a local bank account in your name and New Zealand citizenship or a valid visa. Use a certified copy of an overseas passport.'));
+  list.push(t('В Stake отключите передачу бумаг взаймы в Wall St → Settings → Trade Settings → Stock Lending Settings. На переданные взаймы бумаги защита SIPC может не распространяться.','In Stake turn off stock lending under Wall St → Settings → Trade Settings → Stock Lending Settings. SIPC protection may not apply to securities on loan.'));
+ }
  if(m.shared)list.push(t('У Trading 212 и IBKR возможен общий хранитель.','Trading 212 and IBKR may share a custodian.'));
  if(m.pieces.some(z=>z.fund?.type==='mutual'))list.push(t('Для долей без доступного ETF выбраны обычные фонды. Покупка у брокера по сумме, без биржевой заявки.','Mutual funds cover allocations without an available ETF. Use a direct amount-based fund purchase.'));
  if(m.pieces.some(z=>z.id==='SWB'))list.push(t('В облигационной части — корпоративные бумаги Европы с кредитным риском.','The bond allocation holds European corporate debt with credit risk.'));
@@ -56,13 +61,13 @@ function routingView(m,later=false){
  ${later?'<p>'+t('Целевые суммы на дату переезда по базовому прогнозу.','Targets at the move date under the base projection.')+'</p>':''}
  ${m.accounts.map(acc=>{
   const p=acc.protection;
-  const open=acc.key==='EXP'?register.d[register.intl[m.access.residence]]:acc.key==='VBS'?register.d.vgstart:acc.key==='T212'?register.d.tgeo:acc.key==='SWED'?register.d.sw:refs[markets[acc.key].country];
+  const open=acc.key==='STK'?refs[markets.STK.country+m.access.residence]:acc.key==='EXP'?register.d[register.intl[m.access.residence]]:acc.key==='VBS'?register.d.vgstart:acc.key==='T212'?register.d.tgeo:acc.key==='SWED'?register.d.sw:refs[markets[acc.key].country];
   return `<div class="account"><div class="sectionLine"><h3>${markets[acc.key].name}</h3><b>${percent(acc.weight)} · ${accountAmount(m,acc)}</b></div>
   <p class="firm">${p.name} · ${ext(p.registry,p.scheme)} · ${p.code}</p>
   ${acc.rows.map(z=>`<div class="order" data-instrument="${z.id}" data-company="${acc.key}"><div><b>${dot(z.kind)}${z.fund.ticker}</b><small>${percent(z.weight)} · ${blockName(z,m)}</small></div>
   <div><strong>${z.fund.name}</strong><small>${routeDetail(z)}</small><small>${ext(z.url,t('Карточка фонда','Fund details'))}${z.terms?' · '+ext(z.terms,t('Условия торгов','Trading terms')):''}</small></div>
   <div><b>${mainAmount(m,z)}</b><small>${m.add&&!monthlyOnly(m)?'+'+money(z.add)+perMo():''}</small></div></div>`).join('')}
-  <p class="firm">${ext(open,t('Условия счёта','Account information'))} · ${ext(p.source,t('Защита активов','Investor protection'))}</p></div>`;
+  <p class="firm">${ext(open,t('Условия счёта','Account information'))} · ${ext(p.source,t('Защита активов','Investor protection'))}${acc.key==='STK'?' · '+ext(refs['stakeLend'+m.access.residence],'Stock Lending'):acc.key==='LY'?' · '+ext(refs.lyBE,'FSMA'):''}</p></div>`;
  }).join('')}
  ${m.hold.map(z=>`<div class="reserve"><b>${t('Оставить в банке','Keep in cash')} · ${percent(z.weight)}</b><p>${bankAmount(z.value,z.add)}</p></div>`).join('')}
  ${substitutions(m).map(x=>'<p class="task">'+x+'</p>').join('')}
@@ -98,6 +103,16 @@ function bankRows(plan){
  if(plan.ready&&h.liquid)rows.push([t('На финансовый портфель','Financial portfolio'),money(h.liquid)]);
  return rows;
 }
+function rateReference(c,unit){
+ const r=mortgageRateFor(c,unit);
+ const labels={ECB:t('ЕЦБ','ECB'),BoE:'Bank of England',BoC:'Bank of Canada',RBA:'RBA',
+  RBNZ:t('RBNZ, фиксация на 2 года','RBNZ, 2-year fixed'),PMMS:t('Freddie Mac, 30 лет','Freddie Mac, 30-year fixed')};
+ const url=r?.provider==='ECB'?'https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.'+c+'.B.A2C.A.R.A.2250.'+unit+'.N':evidence[r?.provider];
+ const reference=r?t('Ориентир по ставке ','Reference rate ')+rateView(r.value/100)+' · '+ext(url,labels[r.provider])+' · '+r.period:
+  t('Для этой страны и валюты взят пример со ставкой 5%.','This country and currency use a 5% example rate.');
+ const note=c==='LT'?t('Взнос 10% возможен для первого жилья, если у заёмщиков не было жилья последние пять лет.','A 10% deposit may apply to first-home buyers who have not owned a home in the last five years.'):'';
+ return reference+(note?' · '+note:'');
+}
 function homeData(h){
  const rows=[[t('Предел цены без кредита','Cash price ceiling'),money(h.cashMax)]];
  if(h.loanMode&&h.cap)rows.push([t('Предел цены с ипотекой','Mortgage price ceiling'),money(h.max)]);
@@ -126,11 +141,12 @@ function homeData(h){
 }
 function homePanel(h){
  if(!h.active)return '';
- const src=[sourceByCountry[h.c],euStates.includes(h.c)?'eu':'',euStates.includes(h.c)?'mort':'',h.c==='DE'?'de4':'',h.c==='CA'?'ca3':'',h.c==='AU'?'aurestr':''].filter(Boolean);
- const labels={sg:'SLA',ru1:t('Банк России · ПДН','Bank of Russia'),kz2:'Отбасы банк',de4:'Sparkasse · '+t('Расходы','Fees'),de5:'Sparkasse',lt5:'Swedbank',uk:'MoneyHelper',ie:'Central Bank of Ireland',es2:'Banco de España',pt:'Banco de Portugal',us:'CFPB',au3:'MoneySmart',ca2:'FCAC',ca3:'CMHC',pl:'gov.pl',ae:'UAE',aurestr:'Foreign Investment',eu:t('Право покупки в ЕС','EU purchase rights'),mort:t('Ипотека в ЕС','EU mortgages')};
+ const src=[sourceByCountry[h.c],h.loanMode&&borrowing[h.c]?.source,euStates.includes(h.c)?'eu':'',euStates.includes(h.c)?'mort':'',h.c==='DE'?'de4':'',h.c==='CA'?'ca3':'',h.c==='AU'?'aurestr':''].filter(Boolean);
+ const labels={nzland:'LINZ',eesti:'Eesti Pank',ltRLR:'Lietuvos bankas',fiLTC:'FIN-FSA',noLTV:'Finansdepartementet',seLTV:'Finansdepartementet',sg:'SLA',ru1:t('Банк России · ПДН','Bank of Russia'),kz2:'Отбасы банк',de4:'Sparkasse · '+t('Расходы','Fees'),de5:'Sparkasse',lt5:'Swedbank',uk:'MoneyHelper',ie:'Central Bank of Ireland',es2:'Banco de España',pt:'Banco de Portugal',us:'CFPB',au3:'MoneySmart',ca2:'FCAC',ca3:'CMHC',pl:'gov.pl',ae:'UAE',aurestr:'Foreign Investment',eu:t('Право покупки в ЕС','EU purchase rights'),mort:t('Ипотека в ЕС','EU mortgages')};
  const status=h.gap?t('Сначала накопить','Save first'):h.gate!=='domestic'?t('Бюджет покупки','Purchase budget'):!h.price?t('Бюджет поиска','Search budget'):h.loan?t('Платёж в пределах бюджета','Payment within budget'):t('Хватает своих денег','Cash covers the cost');
  return `<section class="panel homePlan"><div class="sectionLine"><h2>${t('Квартира','Apartment')} · ${countryName(h.c)}</h2><b>${status}</b></div>
  <div class="metrics">${lines(homeData(h))}</div>
+ ${h.loanMode?'<p class="fineprint">'+rateReference(h.c,a.currency)+'</p>':''}
  <p class="fineprint">${t('Расчёт бюджета по заданным условиям. Бюджет не гарантирует право покупки или выдачу кредита.','Budget scenario only. Purchase rights and loan approval are unverified.')} ${src.map(k=>ext(evidence[k],labels[k])).join(' · ')}</p></section>`;
 }
 function moveTitle(){return new Intl.DateTimeFormat(lang,{month:'long',year:'numeric'}).format(new Date(a.moveDate+'-01T12:00:00'))+' · '+countryName(a.future)}

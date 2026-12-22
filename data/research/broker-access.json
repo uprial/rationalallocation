@@ -1,0 +1,156 @@
+[
+  {
+    "broker": "Lightyear",
+    "countries": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "NO",
+      "PT",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "kind": "residence",
+    "scope": "Физические лица. Гражданство США или налоговое резидентство США исключено. Британский договор отличается от европейского. Документы для удостоверения личности и адреса различаются.",
+    "source": "ly_coverage",
+    "source2": "ly_identify"
+  },
+  {
+    "broker": "Lightyear Europe AS",
+    "countries": [
+      "BE"
+    ],
+    "kind": "service",
+    "scope": "Регистрация FSMA на исполнение поручений и хранение активов, надзор в Эстонии.",
+    "source": "ly_authority",
+    "source2": "ly_licensed"
+  },
+  {
+    "broker": "Lightyear Europe AS",
+    "countries": [
+      "BE"
+    ],
+    "kind": "scheme",
+    "scope": "Участник эстонского фонда защиты инвесторов. Максимум 20 000 евро при невозможности вернуть активы, без покрытия падения котировок.",
+    "source": "ly_compensation",
+    "source2": "ly_protection"
+  },
+  {
+    "broker": "Lightyear Europe AS",
+    "countries": [
+      "BE"
+    ],
+    "kind": "execution",
+    "scope": "Первичный листинг Xetra может исполняться на сегменте Tradegate XGAT. Контрагент исполнения может совпадать у разных брокеров.",
+    "source": "ly_execution",
+    "source2": "mic_iso"
+  },
+  {
+    "broker": "Firstrade",
+    "countries": [
+      "AT",
+      "BE",
+      "CN",
+      "CZ",
+      "DE",
+      "DK",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IE",
+      "IL",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "MO",
+      "MX",
+      "MY",
+      "NO",
+      "NZ",
+      "PL",
+      "PT",
+      "SE",
+      "SG",
+      "TW"
+    ],
+    "kind": "residence",
+    "scope": "Международный индивидуальный счёт для лиц без гражданства и статуса постоянного жителя США, SSN и американского налогового номера. Список стран сам по себе не подтверждает конкретные инструменты.",
+    "source": "fir_apply"
+  },
+  {
+    "broker": "Schwab International",
+    "countries": [
+      "CA"
+    ],
+    "kind": "unavailable",
+    "scope": "При выборе этой страны форма Schwab International не принимает новую заявку. Вывод ограничен данным каналом открытия.",
+    "source": "sch_stop_ca"
+  },
+  {
+    "broker": "Schwab International",
+    "countries": [
+      "NZ"
+    ],
+    "kind": "unavailable",
+    "scope": "При выборе этой страны форма Schwab International не принимает новую заявку. Вывод ограничен данным каналом открытия.",
+    "source": "sch_stop_nz"
+  },
+  {
+    "broker": "Schwab International",
+    "countries": [
+      "KZ"
+    ],
+    "kind": "unavailable",
+    "scope": "При выборе этой страны форма Schwab International не принимает новую заявку. Вывод ограничен данным каналом открытия.",
+    "source": "sch_stop_kz"
+  },
+  {
+    "broker": "Charles Schwab Singapore",
+    "countries": [
+      "SG"
+    ],
+    "kind": "conditional",
+    "scope": "Для аккредитованных инвесторов. Стандартный розничный профиль не достаточен.",
+    "source": "sch_sg"
+  },
+  {
+    "broker": "Interactive Brokers UK",
+    "countries": [
+      "GB"
+    ],
+    "kind": "conditional",
+    "scope": "Только часть активов хранится у американской компании группы. Режим SIPC для всего британского счёта не подтверждён.",
+    "source": "ib_uk"
+  },
+  {
+    "broker": "Hatch",
+    "countries": [
+      "NZ"
+    ],
+    "kind": "residence",
+    "scope": "Нужны проживание и налоговое резидентство Новой Зеландии. Условия открытия не подтверждают договор по каждому тикеру.",
+    "source": "hatch_nz"
+  }
+]

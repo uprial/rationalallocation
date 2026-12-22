@@ -1,4 +1,6 @@
 const markets={
+ LY:{name:'Lightyear',country:'lyEligibility',market:'lyTerms',venues:['Deutsche Börse Xetra','London Stock Exchange']},
+ STK:{name:'Stake Wall St',country:'stakeOpen',market:'stakeTerms',venues:['NYSE Arca','NYSE','Nasdaq']},
  EXP:{name:'Schwab International',country:'schwabintl',market:'schwabetf',venues:['NYSE Arca','NYSE','Nasdaq']},
  NZ:{name:'Sharesies NZ',country:'sh',market:'shnz',venues:['NZX']},
  BOL:{name:'Bolero (KBC)',country:'bolero',market:'bolmarket',venues:['Deutsche Börse Xetra','Euronext Amsterdam','Euronext Paris','Borsa Italiana','Toronto Stock Exchange','NYSE','Nasdaq','London Stock Exchange']},
