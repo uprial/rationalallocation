@@ -69,7 +69,7 @@ for example in examples:
 
 manifest = read('research/sources')
 sources = unique(manifest, 'source')
-assert len(unique(manifest, 'url')) == 260
+assert len(unique(manifest, 'url')) == 270
 for row in manifest:
     assert row['url'].startswith('https://') and re.fullmatch('[a-f0-9]{64}', row['sha256'])
 for path in sorted((DATA / 'research').glob('*.json')):
@@ -144,6 +144,14 @@ assert all(m.startswith(r['country'] + '.') for r in rules for m in r['measures'
 access = read('research/broker-access')
 assert all(r['countries'] == sorted(set(r['countries'])) for r in access)
 assert {c for r in access if r['kind'] == 'unavailable' for c in r['countries']} == {'KZ','NZ','CA'}
+# R81. Distinguish the contracting entity, product class and an executable instrument.
+uk = [r for r in access if r['broker'] == 'Schwab UK']
+assert {r['product'] for r in uk} == {'UCITS ETF', 'offshore mutual fund'}
+assert all(r['kind'] == 'product_class' and 'isin' not in r for r in uk)
+etf, = [r for r in uk if r['product'] == 'UCITS ETF']
+assert etf['channel'] == 'phone' and etf['fee_usd'] == 50
+assert {r.get('entity') for r in access if r.get('scheme') == 'FSCS'} == {'Lightyear UK Ltd', 'Trading 212 UK Ltd'}
+assert len(unique([r for r in access if r.get('scheme') == 'CIPF'], 'entity')) == 5
 print(f"{len(manifest)} sources, {len(portfolios)} portfolios, {len(history)} country/quarter observations")
 # R62. Exercise the external checker's own path resolution even in the offline suite.
 subprocess.run([sys.executable, '-B', str(DATA.parent / 'tests/sources/vanguard.py'), '--fixtures-only'],

@@ -2078,5 +2078,85 @@
     "downloaded_utc": "2026-12-22T18:05:42Z",
     "sha256": "35e87b267caf4597a01fbb8197a3a9318822459f0be4c1b1d48c0156b5549b7c",
     "bytes": 6278670
+  },
+  {
+    "source": "uk_schwab_sipc",
+    "publisher": "www.schwab.co.uk",
+    "url": "https://www.schwab.co.uk/account-protection",
+    "downloaded_utc": "2026-12-22T18:12:56Z",
+    "sha256": "003a2931b3646d77f6fdc747feac704390def659ca7ec8b9ced38123b18c3e8a",
+    "bytes": 125853
+  },
+  {
+    "source": "uk_schwab_etf",
+    "publisher": "www.schwab.co.uk",
+    "url": "https://www.schwab.co.uk/investment-products/etf-trading",
+    "downloaded_utc": "2026-12-22T18:11:17Z",
+    "sha256": "e6712803e2907492cec872f90afea0b96aebb06584ba16da491ae5b5a26fdfb5",
+    "bytes": 147607
+  },
+  {
+    "source": "uk_schwab_mutual",
+    "publisher": "www.schwab.co.uk",
+    "url": "https://www.schwab.co.uk/investment-products/offshore-mutual-funds",
+    "downloaded_utc": "2026-12-22T18:11:19Z",
+    "sha256": "0637eeab4e829c4045c5e1f5df4e907162e529d415afdc122ae08e3c196cd0b4",
+    "bytes": 132813
+  },
+  {
+    "source": "uk_ly",
+    "publisher": "lightyear.com",
+    "url": "https://lightyear.com/en-gb/help/deposits-conversions-and-withdrawals/how-are-my-assets-protected",
+    "downloaded_utc": "2026-12-22T18:12:56Z",
+    "sha256": "6013b67f9f5b6b79512d6529be3e91c2f46105e08550e03f2b365a66eda5e3ce",
+    "bytes": 567030
+  },
+  {
+    "source": "uk_212",
+    "publisher": "helpcentre.trading212.com",
+    "url": "https://helpcentre.trading212.com/hc/en-us/articles/360007315158-How-is-my-money-protected",
+    "downloaded_utc": "2026-12-22T18:11:20Z",
+    "sha256": "2131251cde88322abfef403a44d76bd42f394d5112708f265384c574104884e0",
+    "bytes": 30738
+  },
+  {
+    "source": "uk_fscs",
+    "publisher": "www.fscs.org.uk",
+    "url": "https://www.fscs.org.uk/what-we-cover/investments/",
+    "downloaded_utc": "2026-12-22T18:12:57Z",
+    "sha256": "341bdcd3349cc98148e1b24aab9b5a79d16906271c64cf629cb56b3d4f134a68",
+    "bytes": 154354
+  },
+  {
+    "source": "ca_ibkr",
+    "publisher": "www.interactivebrokers.ca",
+    "url": "https://www.interactivebrokers.ca/en/general/security-investor-protection.php",
+    "downloaded_utc": "2026-12-22T18:11:18Z",
+    "sha256": "10fbdeff91a2175446fe9bed73a57b33daa589935881cde328c51c248a942d81",
+    "bytes": 111284
+  },
+  {
+    "source": "ca_investors",
+    "publisher": "www.cipf.ca",
+    "url": "https://www.cipf.ca/member-directory/current-cipf-members",
+    "downloaded_utc": "2026-12-22T18:11:18Z",
+    "sha256": "a24678e5356f92db89c5b5f0022a8ff431b4a54c1b477df6e86583600d248f7e",
+    "bytes": 57128
+  },
+  {
+    "source": "ca_wealth",
+    "publisher": "help.wealthsimple.com",
+    "url": "https://help.wealthsimple.com/hc/en-ca/articles/360056590614-How-we-keep-your-money-safe",
+    "downloaded_utc": "2026-12-22T18:12:56Z",
+    "sha256": "8b0db802aed4bf316b024bc2a54acda28acc50106680e06424eee7cb65a278a2",
+    "bytes": 51825
+  },
+  {
+    "source": "ca_scope",
+    "publisher": "www.cipf.ca",
+    "url": "https://www.cipf.ca/cipf-coverage/about-cipf-coverage",
+    "downloaded_utc": "2026-12-22T18:12:57Z",
+    "sha256": "ad22fa02ddd58198cd3ed0ba15719e25de9199f4553ba11f9d85c9abc2c9d32f",
+    "bytes": 34985
   }
 ]

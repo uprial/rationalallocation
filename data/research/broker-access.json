@@ -152,5 +152,115 @@
     "kind": "residence",
     "scope": "Нужны проживание и налоговое резидентство Новой Зеландии. Условия открытия не подтверждают договор по каждому тикеру.",
     "source": "hatch_nz"
+  },
+  {
+    "countries": [
+      "GB"
+    ],
+    "broker": "Schwab UK",
+    "entity": "Charles Schwab & Co., Inc.",
+    "kind": "product_class",
+    "scope": "Хранитель состоит в SIPC. Британским розничным клиентам недоступна новая покупка американских ETF. Сделки с разрешёнными UCITS ETF идут через специалиста по телефону. В открытом документе нет списка ISIN с площадками.",
+    "source": "uk_schwab_etf",
+    "source2": "uk_schwab_sipc",
+    "fee_usd": 50,
+    "channel": "phone",
+    "product": "UCITS ETF"
+  },
+  {
+    "countries": [
+      "GB"
+    ],
+    "broker": "Schwab UK",
+    "entity": "Charles Schwab & Co., Inc.",
+    "kind": "product_class",
+    "scope": "Для покупки offshore mutual funds требуется форма APOIS, есть исключения по гражданству США, резидентству и физическому нахождению в США. Нет подтверждённых классов и минимумов для выбранного портфеля.",
+    "source": "uk_schwab_mutual",
+    "source2": "uk_schwab_sipc",
+    "product": "offshore mutual fund"
+  },
+  {
+    "countries": [
+      "GB"
+    ],
+    "broker": "Lightyear",
+    "entity": "Lightyear UK Ltd",
+    "kind": "scheme",
+    "scope": "Британская схема FSCS. Членство аффилированного европейского лица в своей схеме к этому договору не переносится.",
+    "source": "uk_ly",
+    "source2": "uk_fscs",
+    "scheme": "FSCS"
+  },
+  {
+    "countries": [
+      "GB"
+    ],
+    "broker": "Trading 212",
+    "entity": "Trading 212 UK Ltd",
+    "kind": "scheme",
+    "scope": "Британская схема FSCS. Членство аффилированного европейского лица в своей схеме к этому договору не переносится.",
+    "source": "uk_212",
+    "source2": "uk_fscs",
+    "scheme": "FSCS"
+  },
+  {
+    "countries": [
+      "CA"
+    ],
+    "broker": "IBKR",
+    "entity": "Interactive Brokers Canada Inc.",
+    "kind": "scheme",
+    "scope": "Юрлицо есть в канадском реестре CIPF. По членству в CIPF нельзя присвоить договору американскую защиту SIPC.",
+    "source": "ca_investors",
+    "source2": "ca_ibkr",
+    "scheme": "CIPF"
+  },
+  {
+    "countries": [
+      "CA"
+    ],
+    "broker": "Wealthsimple",
+    "entity": "Wealthsimple Investments Inc.",
+    "kind": "scheme",
+    "scope": "Юрлицо есть в канадском реестре CIPF. По членству в CIPF нельзя присвоить договору американскую защиту SIPC.",
+    "source": "ca_investors",
+    "source2": "ca_wealth",
+    "scheme": "CIPF"
+  },
+  {
+    "countries": [
+      "CA"
+    ],
+    "broker": "Questrade",
+    "entity": "Questrade, Inc.",
+    "kind": "scheme",
+    "scope": "Юрлицо есть в канадском реестре CIPF. По членству в CIPF нельзя присвоить договору американскую защиту SIPC.",
+    "source": "ca_investors",
+    "source2": "ca_scope",
+    "scheme": "CIPF"
+  },
+  {
+    "countries": [
+      "CA"
+    ],
+    "broker": "TD",
+    "entity": "TD Waterhouse Canada Inc.",
+    "kind": "scheme",
+    "scope": "Юрлицо есть в канадском реестре CIPF. По членству в CIPF нельзя присвоить договору американскую защиту SIPC.",
+    "source": "ca_investors",
+    "source2": "ca_scope",
+    "scheme": "CIPF"
+  },
+  {
+    "countries": [
+      "CA"
+    ],
+    "broker": "Fidelity",
+    "entity": "Fidelity Clearing Canada ULC",
+    "kind": "scheme",
+    "scope": "Юрлицо есть в канадском реестре CIPF. По членству в CIPF нельзя присвоить договору американскую защиту SIPC.",
+    "source": "ca_investors",
+    "source2": "ca_scope",
+    "scheme": "CIPF"
   }
 ]
