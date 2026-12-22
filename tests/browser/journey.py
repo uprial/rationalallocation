@@ -110,6 +110,14 @@ def run(b,touch):
   p.locator(selector+'>summary').click()
   assert p.locator(selector+' tbody tr').count()>=2
   assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
+ # A chart update or a viewport resize must not close the investor's open tables.
+ for trigger in ('year','resize'):
+  if trigger=='year':
+   p.locator('#point').press('Home')
+  else:
+   p.evaluate("window.dispatchEvent(new Event('resize'))")
+  assert p.locator('#costs tbody tr').first.is_visible(),trigger
+  assert p.locator('#rebalance tbody tr').first.is_visible(),trigger
  assert p.locator('#costs tbody tr').count()==5
  assert int(digits('#costs tbody tr:last-child td:last-child'))>int(digits('#costs tbody tr:last-child td:first-of-type'))>0
  # R13: rerouting must restore keyboard focus without a script error.

@@ -321,7 +321,8 @@ function drawChart(){
  const at=Math.min(end,Number(forecast.point??end));
  const maximum=Math.max(1,...sim.paths.flatMap(o=>o.points))*1.07;
  currentChart={...sim,maximum,end};
- renderNetPlan(sim);
+ // Only a new result replaces the tables. Chart scrubbing and resize keep their open state.
+ if(!$('#netPlan').childElementCount)renderNetPlan(sim);
  $('#point').max=end;$('#point').value=at;$('#yearNumber').textContent=at;
  const small=innerWidth<600,W=small?360:940,H=small?250:312,R=W-13,T=29,B=H-34;
  const labels=Array.from({length:5},(_,i)=>shortValue(maximum*i/4));
