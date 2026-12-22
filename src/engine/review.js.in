@@ -1,0 +1,50 @@
+// Public evidence is attached to the broker making the offer, never to all brokers on the venue.
+{{markets/lists.js}}
+function productSource(key,fund){
+ const match=reviewedProducts[key];
+ return match?.ids.includes(fund?.isin)?match.key:null;
+}
+// Only these public contracts have both an ISIN match and an exchange in the broker's route list.
+// Record shape: local listing ID → IBKR contract ID, broker symbol, exact ISIN.
+{{markets/contracts.js}}
+{{markets/venues.js}}
+function productEvidence(key,id,fund,residence){
+ if(!key)return {proof:'none',instrumentSource:null};
+ const hit=(proof,instrumentSource=null)=>({proof,instrumentSource});
+ if(key==='IB'&&ibContracts[id]){
+  const [contractId,brokerTicker,isin]=ibContracts[id];
+  if(isin===fund.isin)return {...hit('contract','ibkr'+contractId),contractId,brokerTicker};
+ }
+ const entry=regionalOffers[key];
+ if(entry&&fund.venue==='Deutsche Börse Xetra'&&entry.ids.includes(fund.isin)){
+  if(key==='SC'){
+   if(['DE','AT','ES','FR','IT','NL'].includes(residence))return hit(entry.level,'etm'+residence);
+  }else return hit(entry.level,key==='SEB'&&['VWCE','EUNA'].includes(id)?'seb'+id:entry.source);
+ }
+ if(quotePages[key]?.includes(id))return hit(key==='HL'?'listing':'quote',key+id);
+ if(key==='TD'&&['VCN','VXC'].includes(id))return hit('catalogue','tdlist');
+ const source=productSource(key,fund);
+ if(source)return hit('instrument',source);
+ return hit(key==='T212'?'card':key==='FID'?'quote':key==='EXP'?'enquiry':['FIN','TB'].includes(key)?'model':'market');
+}
+function residenceDocuments(citizens,residence,eu,permit){
+ if(!eu.includes(residence)||!citizens.some(k=>k==='RU'||k==='BY'))return 'outside';
+ if(citizens.some(k=>eu.includes(k)))return 'citizen';
+ // Reg. 833/2014, Art. 5e/5f covers EEA and Swiss nationals. The CSD
+ // exemption in Reg. 765/2006, Art. 1x is narrower than its sale exemption.
+ if(!citizens.includes('BY')&&citizens.some(k=>['NO','IS','LI','CH'].includes(k)))return 'eea';
+ return ['permanent','temporary','none'].includes(permit)?permit:'unknown';
+}
+// A group can have more than one brand, and custody partners may overlap.
+// Unknown sub-custodians are not evidence of independence.
+function custodySummary(accounts,access,tUK){
+ const region=access.residence;
+ const tEntity=region==='AU'?'Trading 212 AU PTY Ltd.':tUK.includes(region)?'Trading 212 UK Ltd.':
+ 'BG LT HR MT CZ PL EE CY GR RO HU SK IT SI LV'.split(' ').includes(region)?'Trading 212 Markets Ltd.':'Trading 212 EU GmbH';
+ const ids={IB:'IBKR',T212:tEntity,SWED:'Swedbank, AB',SEB:'AB SEB bankas',SCH:'Charles Schwab & Co., Inc.',EXP:'Charles Schwab & Co., Inc.'};
+ const entities=Object.fromEntries(accounts.map(a=>[a.key,a.protection?.name||ids[a.key]||null]));
+ const risks=[['IB','T212'],['SCH','EXP']].filter(pair=>pair.every(k=>k in entities));
+ const commonWeight=accounts.filter(a=>risks.some(pair=>pair.includes(a.key))).reduce((s,a)=>s+a.weight,0);
+ return {entities,risks,commonWeight,independent:null};
+}
+if(typeof module!=='undefined')module.exports={productSource,productEvidence,ibContracts,regionalOffers,quotePages,reviewedProducts,residenceDocuments,custodySummary};

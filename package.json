@@ -1,0 +1,25 @@
+{
+  "name": "rationalallocation",
+  "version": "16.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "start": "npm run build && python3 -m http.server 8080 --bind 127.0.0.1 --directory dist",
+    "setup": "npm test && git config --local core.hooksPath .githooks",
+    "test": "python3 scripts/check.py change",
+    "test:logic": "python3 scripts/check.py logic",
+    "test:browser": "python3 scripts/check.py browser",
+    "test:checkout": "python3 scripts/check.py checkout",
+    "test:sources": "python3 scripts/check.py sources",
+    "test:tier0": "python3 scripts/check.py tier0",
+    "test:release": "python3 scripts/check.py release",
+    "test:published": "python3 scripts/check.py published"
+  },
+  "devDependencies": {
+    "jspdf": "4.2.1",
+    "lucide-static": "0.468.0"
+  }
+}

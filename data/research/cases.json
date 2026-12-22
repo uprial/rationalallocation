@@ -1,0 +1,292 @@
+[
+  {
+    "broker": "Interactive Brokers",
+    "citizenship": "BY",
+    "residence": "HK",
+    "account": "Инвестиционный",
+    "event": "Отказ",
+    "published": "2026-09-02",
+    "summary": "Клиент описывает запрос о паспорте Беларуси, перевод средств и последующий отказ.",
+    "source": "trustiba"
+  },
+  {
+    "broker": "Interactive Brokers",
+    "citizenship": "GB",
+    "residence": "GB",
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2025-01-21",
+    "summary": "В 2024 году куплены британские гособлигации. Позднее клиент сообщил о проверке вывода средств.",
+    "source": "trustibb"
+  },
+  {
+    "broker": "Revolut",
+    "citizenship": "BY",
+    "residence": "PL",
+    "account": "Инвестиционный",
+    "event": "Покупки ограничены",
+    "published": "2023-10-14",
+    "summary": "Клиент сообщает о блокировке покупок в ожидании пластиковой карты ВНЖ. До этого уже держал бумаги.",
+    "source": "trustrec"
+  },
+  {
+    "broker": "Scalable Capital",
+    "citizenship": "RU",
+    "residence": "DE",
+    "account": "Инвестиционный",
+    "event": "Закрытие",
+    "published": "2026-08-04",
+    "summary": "По словам клиента с ПМЖ в Германии, брокер закрывал существующий счёт. Мотив независимо не проверен.",
+    "source": "trustscb"
+  },
+  {
+    "broker": "Scalable Capital",
+    "citizenship": "RU",
+    "residence": "DE",
+    "account": "Инвестиционный",
+    "event": "Отказ",
+    "published": "2026-03-19",
+    "summary": "Указан ПМЖ в Германии. Клиент пишет о получении отказа без объяснения причин.",
+    "source": "trustscb"
+  },
+  {
+    "broker": "Trading 212",
+    "citizenship": "RU",
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Отказ со слов супруга",
+    "published": "2025-05-26",
+    "summary": "Супруг сообщил об отказе. В ответе Trading 212 описана проверка проживания и подтверждение адреса. Страна заявителя не установлена.",
+    "source": "trustt2b"
+  },
+  {
+    "broker": "Trading 212",
+    "citizenship": "BY",
+    "residence": "PL",
+    "account": "Инвестиционный",
+    "event": "Проверка адреса",
+    "published": "2024-12-05",
+    "summary": "Указан ПМЖ в Польше. По отзыву, договор аренды и банковские выписки не приняли. Итог заявки неизвестен.",
+    "source": "trustt2b"
+  },
+  {
+    "broker": "eToro",
+    "citizenship": "UA",
+    "residence": "GR",
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-08-21",
+    "summary": "Пройдена верификация основного счёта. Отдельный счёт в EUR, по отзыву, был недоступен.",
+    "source": "trustzeta"
+  },
+  {
+    "broker": "Revolut",
+    "citizenship": "RU",
+    "residence": null,
+    "account": "Банковский",
+    "event": "Открыт",
+    "published": "2026-04-10",
+    "summary": "По отзыву, клиент с 2016 года использовал паспорт РФ. В 2022 счёт закрыли, к тому времени уже было гражданство Великобритании.",
+    "source": "trustreb"
+  },
+  {
+    "broker": "XTB",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Не пройдена проверка",
+    "published": "2026-07-12",
+    "summary": "Автор пишет, что он из России и живёт в ЕС. Точная страна и документ не указаны.",
+    "source": "trustzxb"
+  },
+  {
+    "broker": "XTB",
+    "citizenship": null,
+    "residence": "PT",
+    "account": "Инвестиционный",
+    "event": "Проверка адреса",
+    "published": "2025-05-19",
+    "summary": "Автор из Португалии описывает проблему проверки адреса. Окончательный статус неизвестен.",
+    "source": "trustzxa"
+  },
+  {
+    "broker": "Freedom24",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-04-11",
+    "summary": "Клиент сообщил о покупках ETF после открытия. Тикеры не указаны.",
+    "source": "trustfda"
+  },
+  {
+    "broker": "Freedom24",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2023-05-04",
+    "summary": "Сообщается об открытии инвестиционного счёта. Страна не указана.",
+    "source": "trustfda"
+  },
+  {
+    "broker": "Hargreaves Lansdown",
+    "citizenship": null,
+    "residence": null,
+    "account": "Пенсионный SIPP",
+    "event": "Открыт",
+    "published": "2026-11-18",
+    "summary": "Сообщается об открытии пенсионного счёта для консолидации накоплений.",
+    "source": "trusthla"
+  },
+  {
+    "broker": "Interactive Brokers",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-12-04",
+    "summary": "Заявитель сообщил об одобрении и пополнении, затем о трудностях с доступом к торгам.",
+    "source": "trustiba"
+  },
+  {
+    "broker": "Interactive Brokers",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-07-08",
+    "summary": "Автор описывает использование брокерского счёта около полугода.",
+    "source": "trustiba"
+  },
+  {
+    "broker": "Interactive Brokers",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-11-21",
+    "summary": "Подключены платные рыночные данные.",
+    "source": "trustiba"
+  },
+  {
+    "broker": "Questrade",
+    "citizenship": null,
+    "residence": null,
+    "account": "TFSA",
+    "event": "Открыт",
+    "published": "2026-06-23",
+    "summary": "Автор описывает открытие TFSA и проблему при пополнении.",
+    "source": "trustqta"
+  },
+  {
+    "broker": "Questrade",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2025-10-16",
+    "summary": "Автор сообщил об открытии и попытке предоставить супругу доступ к торгам.",
+    "source": "trustqta"
+  },
+  {
+    "broker": "Scalable Capital",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-08-13",
+    "summary": "Автор сообщает о проверке, инвестициях и последующем закрытии через полтора года.",
+    "source": "trustsca"
+  },
+  {
+    "broker": "Scalable Capital",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2022-12-15",
+    "summary": "Клиент описывает действующий счёт. Юридическое резидентство не подтверждено.",
+    "source": "trustsca"
+  },
+  {
+    "broker": "Charles Schwab",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-08-24",
+    "summary": "Счёт пополнен. По отзыву, отдельное разрешение на сделки с SPY не получено.",
+    "source": "trustzscha"
+  },
+  {
+    "broker": "Charles Schwab",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2025-03-04",
+    "summary": "Счёт открыт, затем запрошены дополнительные разрешения на опционы и маржинальную торговлю.",
+    "source": "trustzscha"
+  },
+  {
+    "broker": "XTB",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2025-08-27",
+    "summary": "После первого пополнения клиент получил уведомление о закрытии.",
+    "source": "trustzxa"
+  },
+  {
+    "broker": "Trade Republic",
+    "citizenship": null,
+    "residence": null,
+    "account": "Инвестиционный",
+    "event": "Открыт",
+    "published": "2026-10-05",
+    "summary": "Сообщается о последующем закрытии без объяснения.",
+    "source": "trustztrada"
+  },
+  {
+    "broker": "ING Deutschland",
+    "citizenship": null,
+    "residence": "DE",
+    "account": "Банковский",
+    "event": "Открыт",
+    "published": "2024-12-29",
+    "summary": "Открыт при переезде в Германию, впоследствии закрыт клиентом.",
+    "source": "trustzinga"
+  },
+  {
+    "broker": "ING Deutschland",
+    "citizenship": null,
+    "residence": "DE",
+    "account": "Банковский",
+    "event": "Открыт",
+    "published": "2023-10-02",
+    "summary": "Автор сообщает об открытии при переезде в Германию и сохранении счёта после отъезда.",
+    "source": "trustzinga"
+  },
+  {
+    "broker": "Trading 212",
+    "citizenship": null,
+    "residence": null,
+    "account": "Cash ISA",
+    "event": "Открыт",
+    "published": "2026-11-19",
+    "summary": "Описано открытие денежного счёта. Торговля ETF не проверялась.",
+    "source": "trustt2a"
+  },
+  {
+    "broker": "Saxo Bank",
+    "citizenship": null,
+    "residence": "TH",
+    "account": "Инвестиционный",
+    "event": "Заявка отозвана",
+    "published": "2025-12-10",
+    "summary": "Резидент Таиланда прекратил процесс по собственной инициативе.",
+    "source": "trustzsaxoa"
+  }
+]

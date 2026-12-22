@@ -1,0 +1,127 @@
+"""Critical interactions with the actual page. Uses the tested snapshot without opening a listening port."""
+import re, shutil, pathlib, os, json
+from playwright.sync_api import sync_playwright
+from fixture import install_fixture
+site='http://127.0.0.1:3198/'
+if not os.environ.get('SITE'):os.environ['RA_FIXTURE']='1'
+def run(b,touch):
+ p=b.new_page(viewport=dict(width=360 if touch else 1280,height=820),has_touch=touch,is_mobile=touch)
+ install_fixture(p.context)
+ p.set_default_timeout(5300)
+ errs=[]
+ p.on('pageerror',lambda e:errs.append(e.stack))
+ p.goto(os.environ.get('SITE',site))
+ def val(n):return p.input_value('[name='+n+']')
+ def field(n,v):p.fill('[name='+n+']',str(v))
+ def choose(i):p.locator('.choice').nth(i).click()
+ def act(k):p.locator('[data-act='+k+']:visible').first.click()
+ def digits(sel):return re.sub(r'\D','',p.inner_text(sel))
+ def sub(bad=False):
+  p.click('button[type=submit]')
+  assert not errs,errs
+  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  fail=p.locator('#error').count() and bool(p.inner_text('#error'))
+  assert bool(fail)==bad,p.inner_text('body')[:400]
+ def pick(k,q,c,mouse=False):
+  f=p.locator('#search-'+k)
+  f.click()
+  p.keyboard.type(q)
+  if mouse:
+   row=p.locator('.countryList [role=option]').filter(has=p.locator('small',has_text=re.compile('^'+c+'$')))
+   row.tap() if touch else row.click()
+  else:f.press('Enter')
+  assert val(k)==c,(q,val(k))
+ assert p.locator('.progress span').count()==4
+ assert 'trakai.jpg' in p.eval_on_selector('.art','el=>getComputedStyle(el).backgroundImage')
+
+ p.select_option('#lang','EN')
+ pick('country','UK','GB');pick('country','Ukraine','UA')
+ p.fill('#search-country',' UK ');p.press('#search-country','Tab');assert val('country')=='GB'
+ p.select_option('#lang','RU')
+ pick('country','deutsch','DE',True)
+ pick('living','фра','FR',True)
+ p.fill('#search-living','');p.press('#search-living','Tab');assert not val('living')
+ pick('citizen0','литв','LT')
+ p.fill('#search-country','zzzzzz');sub(True);p.press('#search-country','Escape')
+ assert val('country')=='DE'
+ # R12: an invalid replacement must survive a redraw of a neighbouring field.
+ p.fill('#search-country','zzzzzz')
+ act('more');pick('citizen1','рф','RU',True)
+ assert p.input_value('#search-country')=='zzzzzz',p.input_value('#search-country')
+ sub(True);p.press('#search-country','Escape')
+ assert val('country')=='DE'
+ act('more');f=p.locator('#search-citizen2');f.fill('литва')
+ assert not p.locator('.countryList [role=option] small',has_text='LT').count()
+ f.press('Escape');act('omit2')
+ sub();assert val('currency')=='EUR'
+ p.check('[name=moving]');pick('future','Canad','CA')
+ assert p.is_disabled('button[type=submit]') and p.is_visible('#stop')
+ assert val('destination')=='CA' and val('currency')=='CAD'
+ p.uncheck('[name=moving]');pick('destination','испан','ES')
+ assert val('destination')=='ES'
+ act('auto');sub();choose(0);sub()
+ field('capital',230000);field('expense',2000);field('net',1700)
+ assert digits('#savingPreview b').startswith('300') and 'Не хватает' in p.inner_text('#savingPreview')
+ field('net',4300);assert digits('#savingPreview b')=='2300'
+ assert p.locator('.progress span').count()==4
+ sub();choose(3)
+ assert not p.locator('[name=existing],[name=net],[name=expense],[name=monthly]').count()
+ pick('houseCountry','NZ','NZ',True);assert val('cost')=='1'
+ pick('houseCountry','герм','DE');assert val('cost')=='6.5'
+ field('price',320000)
+ assert '1245' in digits('#homePreview') and '1055' in digits('#homePreview')
+ sub()
+ field('until',20);field('duration',26);field('draw',2000);sub()
+
+ from rendered import base,clean,check,profile,expected
+ for fields in [('holding','experience'),('bond','reaction'),('flight','tip','smooth'),('range',),('knowledge','appetite','owned'),('stock25','band')]:
+  for key in fields:
+   el=p.locator('[name='+key+']')
+   if el.first.get_attribute('type')=='radio':el.nth(base[key]).check()
+   else:el.select_option(str(base[key]))
+  sub()
+ body=p.inner_text('.result');clean(body)
+ assert '1055' in digits('.cashflow') and '96137' in digits('.dashboard')
+ assert 'VWCE' in body and 'EUNA' in body and p.locator('.account').count()==1
+ assert p.locator('#scores tbody tr').count()==3
+ # R13: rerouting must restore keyboard focus without a script error.
+ p.locator('#alternatives>summary').click()
+ broker=p.locator('[data-broker=IB]')
+ broker.uncheck()
+ assert not errs,errs
+ assert broker.evaluate('x=>document.activeElement===x') and 'Interactive Brokers' not in p.locator('.account h3').all_text_contents()
+ broker.check()
+ assert not errs and broker.evaluate('x=>document.activeElement===x')
+ assert p.locator('#routes .reserve').count()
+ act('edit');act('goto2')
+ p.select_option('[name=currency]','USD');sub()
+ assert not val('capital') and not val('net') and not val('expense') and not val('existing')
+ act('cancelEdit');assert '96137' in digits('.dashboard')
+ act('edit');act('goto3');field('net',4500);sub()
+ assert '1055' not in digits('.cashflow') and '96137' not in digits('.dashboard')
+
+ v=profile('DE','DE',moving=True,future='US',moveDate=str(p.evaluate('new Date().getFullYear()+1'))+'-12',capital=230000)
+ check(p,v,expected([v])[0])
+ assert p.locator('#future .order').count() and p.locator('#plot svg').count()
+ p.locator('#alternatives>summary').click()
+ for item in ['IB','T212']:p.locator('[data-broker='+item+']').click()
+ assert p.is_visible('.halted') and not p.locator('.order,[data-act=print]').count()
+ act('restore')
+ assert p.is_visible('#routes')
+ act('reset');act('confirmReset')
+ pick('country','KZ','KZ')
+ assert p.is_disabled('button[type=submit]') and p.is_visible('#stop')
+ pick('country','LT','LT');pick('citizen0','BY','BY')
+ p.select_option('[name=permit]','none')
+ assert p.is_disabled('button[type=submit]')
+ p.select_option('[name=permit]','temporary')
+ assert p.is_enabled('button[type=submit]')
+ assert not errs
+ p.close()
+ return 'touch' if touch else 'keyboard'
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ result=[run(b,x) for x in (False,True)]
+ b.close()
+ print('UI regression',result)
+ if os.environ.get('QA_OUT'): (pathlib.Path(os.environ['QA_OUT'])/'journey.json').write_text(json.dumps(result))

@@ -1,0 +1,1586 @@
+[
+  {
+    "source": "annualfundEUNA",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/annual-report/ishares-iii-plc-en-annual-report-2026.pdf",
+    "downloaded_utc": "2026-12-22T11:17:00Z",
+    "sha256": "d889ccc681148e656300fdf3aa849abe9ca0be5c2d9c70ee7fd0c42fc3977051",
+    "bytes": 9369791
+  },
+  {
+    "source": "annualfundEXS1",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/annual-report/ishares-core-dax-ucits-etf-de-jahresbericht-2026.pdf",
+    "downloaded_utc": "2026-12-22T11:17:00Z",
+    "sha256": "a3c8624a3b3fbcdf741f36579ed73364791cf7159fcb7e15cdc578ae8fcab2d5",
+    "bytes": 326106
+  },
+  {
+    "source": "annualfundIBGS",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/annual-report/ishares-plc-en-emea-annual-2026.pdf",
+    "downloaded_utc": "2026-12-22T11:17:01Z",
+    "sha256": "406a39686dc0e092e585ffaa245d61813b3b0c164e699ffa124b8609bb3a4e90",
+    "bytes": 3351478
+  },
+  {
+    "source": "assetA2000",
+    "publisher": "www.betashares.com.au",
+    "url": "https://www.betashares.com.au/wp-admin/admin-ajax.php?action=fund_holdings_csv&ticker=A200",
+    "downloaded_utc": "2026-12-22T11:14:35Z",
+    "sha256": "e213c06e19bba5d2167f99313878dc4dd9959ae95baee1cac760c9bbd413b592",
+    "bytes": 22177
+  },
+  {
+    "source": "assetAAA0",
+    "publisher": "www.betashares.com.au",
+    "url": "https://www.betashares.com.au/files/csv/AAA_Portfolio_Holdings.csv",
+    "downloaded_utc": "2026-12-22T11:14:34Z",
+    "sha256": "019b96b30a0dbf462fe6879126e01f6d3691640bdea1fd695fde4447b70bbea1",
+    "bytes": 826
+  },
+  {
+    "source": "assetBGBL0",
+    "publisher": "www.betashares.com.au",
+    "url": "https://www.betashares.com.au/wp-admin/admin-ajax.php?action=fund_holdings_csv&ticker=BGBL",
+    "downloaded_utc": "2026-12-22T11:14:35Z",
+    "sha256": "7ab1bc6e388550f464e869fcede89695c75855ccfd900ba53a868f8464f481a3",
+    "bytes": 108578
+  },
+  {
+    "source": "assetOZBD0",
+    "publisher": "www.betashares.com.au",
+    "url": "https://www.betashares.com.au/wp-admin/admin-ajax.php?action=fund_holdings_csv&ticker=OZBD",
+    "downloaded_utc": "2026-12-22T11:14:35Z",
+    "sha256": "add98f1030b95a7a52b44f2beb6136093fd03e0645f41a65cceb45c6b900bd46",
+    "bytes": 120670
+  },
+  {
+    "source": "auhome",
+    "publisher": "www.abs.gov.au",
+    "url": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/sep-quarter-2026/643202.xlsx",
+    "downloaded_utc": "2026-12-22T11:14:24Z",
+    "sha256": "fba51bb6b126fecf71fe747ea64e31ed924ce2432ac26e28e3bb078c258de5ae",
+    "bytes": 104082
+  },
+  {
+    "source": "aulink",
+    "publisher": "www.opensanctions.org",
+    "url": "https://www.opensanctions.org/datasets/au_dfat_sanctions/",
+    "downloaded_utc": "2026-12-22T11:24:30Z",
+    "sha256": "a5ba0632de3de7870845bb0fb60d5c936771e7a9589f33409bcb445e568f2080",
+    "bytes": 165963
+  },
+  {
+    "source": "auos",
+    "publisher": "data.opensanctions.org",
+    "url": "https://data.opensanctions.org/datasets/latest/au_dfat_sanctions/targets.simple.csv",
+    "downloaded_utc": "2026-12-22T11:24:31Z",
+    "sha256": "d94a39dd60119f276c7bf3673eacfe4900989ae918940c3d2f398f24d266a429",
+    "bytes": 1204285
+  },
+  {
+    "source": "bolcat",
+    "publisher": "www.bolero.be",
+    "url": "https://www.bolero.be/fr/campagnes/le-monde-des-etf/investir-mais-dans-quoi/playlist-etf/playlist-etf-complete",
+    "downloaded_utc": "2026-12-22T11:12:51Z",
+    "sha256": "e030f411bb2d576fa43bcd09896ed068d2693952828658e0db5f0534919f6e21",
+    "bytes": 40598
+  },
+  {
+    "source": "byact",
+    "publisher": "publications.europa.eu",
+    "url": "https://publications.europa.eu/resource/cellar/a4d9e35e-ce34-11f1-9458-01aa75ed71a1.0001.03/DOC_1",
+    "downloaded_utc": "2026-12-22T11:32:01Z",
+    "sha256": "5279caf82efc6696041a10af6c0bbee379904a7c56a16532a662ada67f5f539a",
+    "bytes": 9769815
+  },
+  {
+    "source": "calink",
+    "publisher": "www.opensanctions.org",
+    "url": "https://www.opensanctions.org/datasets/ca_dfatd_sema_sanctions/",
+    "downloaded_utc": "2026-12-22T11:24:30Z",
+    "sha256": "0ce3c6116755c457da0d2ff6cbdc4d7abd6f685ef81998321733288c42ee7c80",
+    "bytes": 151242
+  },
+  {
+    "source": "caos",
+    "publisher": "data.opensanctions.org",
+    "url": "https://data.opensanctions.org/datasets/latest/ca_dfatd_sema_sanctions/targets.simple.csv",
+    "downloaded_utc": "2026-12-22T11:24:31Z",
+    "sha256": "2767755f7def740ff2d29370b7881ed37eae53d71e443606fa6870c57a31c85a",
+    "bytes": 1703872
+  },
+  {
+    "source": "cityAmsterdam",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Amsterdam",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "b0350f2047cab35c489f1f0c0ff4e9f67341ffb5f37f1babe021e9afacead420",
+    "bytes": 43813
+  },
+  {
+    "source": "cityAthens",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Athens",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "7dc8931622a42b55ecb5e556e6870917bb79b888c2bf36f41bcb491e08f3e3e6",
+    "bytes": 42095
+  },
+  {
+    "source": "cityAuckland",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Auckland",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "61655895edcb61196e55849e2fd3e5a9838e2acbee09fdc7768c58b44adf216d",
+    "bytes": 43056
+  },
+  {
+    "source": "cityBarcelona",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Barcelona",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "3ace97ff97066d8984d3bef088d51cf6209bbeb0826c76c6c92b1e31c6c90d09",
+    "bytes": 41566
+  },
+  {
+    "source": "cityBerlin",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Berlin",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "cfe713b7eb990c5957cc525e802636a809a09dbc6188e155a0557e65bed1b582",
+    "bytes": 42069
+  },
+  {
+    "source": "cityBoston",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Boston",
+    "downloaded_utc": "2026-12-22T11:27:29Z",
+    "sha256": "1e2ea990c2577f4d2606cabd33ec4acd93956f7f7f9ac1ed9bf2c0df36b4a4d1",
+    "bytes": 41690
+  },
+  {
+    "source": "cityBratislava",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Bratislava",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "409758845a9c6bc673b713ed466eb2cf1d59103cdc20fcf1b85789daeac9f577",
+    "bytes": 41606
+  },
+  {
+    "source": "cityBrussels",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Brussels",
+    "downloaded_utc": "2026-12-22T11:27:26Z",
+    "sha256": "3dfd93bb02977f0bb6385267740bd61474075f1726a0ca05ff641d3ae31bbe81",
+    "bytes": 41596
+  },
+  {
+    "source": "cityBucharest",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Bucharest",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "ec9c18445c1840cefa77793a3280be396d75f4c905d05e9c0c3e821633d195e0",
+    "bytes": 42323
+  },
+  {
+    "source": "cityBudapest",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Budapest",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "e4218fb3787255f9a08839c59b4b86649025fd188f0d3dda474f46ef23ac2be0",
+    "bytes": 41557
+  },
+  {
+    "source": "cityChicago",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Chicago",
+    "downloaded_utc": "2026-12-22T11:27:29Z",
+    "sha256": "bf2d56238991d1b62d7c9b297550148a305c5f01d7fa074accf873d9365d3e65",
+    "bytes": 42200
+  },
+  {
+    "source": "cityCopenhagen",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Copenhagen",
+    "downloaded_utc": "2026-12-22T11:27:26Z",
+    "sha256": "9736a8a6548e3682ba76fec596fa33ce8a9741de71a189f79a658e8a8a895df8",
+    "bytes": 43090
+  },
+  {
+    "source": "cityDublin",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Dublin",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "188b996506eeafb1948ecd33bcc7b260ed4297689d55e4dc8c8518be03076612",
+    "bytes": 41800
+  },
+  {
+    "source": "cityFrankfurt",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Frankfurt",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "1f93ecda00912845d89e57fe5ff3443e735d0721499c5e69c70db7fe32fc3a15",
+    "bytes": 42601
+  },
+  {
+    "source": "cityGdansk",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Gdansk",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "427e38fb1f8383883d67cdcef6a1767f0edb11d03d1856c32278e7cd6707982a",
+    "bytes": 41488
+  },
+  {
+    "source": "cityHamburg",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Hamburg",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "c20bf37626754df5ee7b5f1abd4ce0a44b80b31634c8c0d591a0edb1ee7dc927",
+    "bytes": 41572
+  },
+  {
+    "source": "cityHelsinki",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Helsinki",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "2b72babac77bf53a83a163311927409240e1f2776e12061095f4af6bc8bcb9fb",
+    "bytes": 41160
+  },
+  {
+    "source": "cityKaunas",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Kaunas",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "cfe5df16553048496b980e16368ff3248923568e8c8a3c64d700237413c2bf4d",
+    "bytes": 41617
+  },
+  {
+    "source": "cityKlaipeda",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Klaipeda",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "e1903b4afa944c8b9ca23f1ba0023c78969e7a737778bb9884396aa4e70d070a",
+    "bytes": 41462
+  },
+  {
+    "source": "cityKrakowPL",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Krakow-Cracow",
+    "downloaded_utc": "2026-12-22T11:28:00Z",
+    "sha256": "81690ff7a71a96af2aba9f02e0ef275fbb5eac9715ba8cd088477d738be13c3b",
+    "bytes": 42290
+  },
+  {
+    "source": "cityLarnaca",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Larnaca",
+    "downloaded_utc": "2026-12-22T11:27:26Z",
+    "sha256": "021802dfbee1742f297a3d9660a5e7d0004d31195747e74d861cca1f1f8f29e9",
+    "bytes": 41078
+  },
+  {
+    "source": "cityLimassol",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Limassol",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "33a7173239cc159beee8547a2cfef936673c657d09d802e55a1c5b4f46528929",
+    "bytes": 40605
+  },
+  {
+    "source": "cityLisbon",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Lisbon",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "928b0fc5bab098feff996339618fb509c61da30a22553cf0f8a2f843b0a81acf",
+    "bytes": 42869
+  },
+  {
+    "source": "cityLjubljana",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Ljubljana",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "ebcb3dd067b5570a531bd98e145c2b70673d36d112e209d077d42775565c7fa3",
+    "bytes": 41512
+  },
+  {
+    "source": "cityLodz",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Lodz",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "222885b30d898c763655ce2bd0cefc9711f8e094c20077e6aef8bc3e7b6aad6a",
+    "bytes": 41981
+  },
+  {
+    "source": "cityLondon",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/London",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "f191e22320332a3964e3e26974d6937b5d354817fb5c66b2142eb68a8e3643bd",
+    "bytes": 42556
+  },
+  {
+    "source": "cityLosAngeles",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Los-Angeles",
+    "downloaded_utc": "2026-12-22T11:28:01Z",
+    "sha256": "9418610247b60bf965bd4fa1fef158130c8e591261a8364b28fb97c8a857cf76",
+    "bytes": 41847
+  },
+  {
+    "source": "cityLuxembourg",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Luxembourg",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "b98c62184e6f5206413f1b6a6f196e09412d94ce405a9bc2df06ec8245954708",
+    "bytes": 40255
+  },
+  {
+    "source": "cityMadrid",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Madrid",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "a13a09cb8104970d39e208bc41266acead5320de0215256c53da537915790bc6",
+    "bytes": 41414
+  },
+  {
+    "source": "cityManchester",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Manchester",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "cf5137c50bc3f8790a7ab2a0ca047bd426609e9d9c0f236d4a03dd1735164cb5",
+    "bytes": 41569
+  },
+  {
+    "source": "cityMelbourne",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Melbourne",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "e2e0fb3ab203775fd7305caf08a52f96c91c6fddb156806d3e349ccc1cfea50d",
+    "bytes": 41509
+  },
+  {
+    "source": "cityMiami",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Miami",
+    "downloaded_utc": "2026-12-22T11:27:29Z",
+    "sha256": "85736dab5ee26acefc7129edccff2c5bd56fe3dbe4037d0ca7458948d7579d70",
+    "bytes": 41618
+  },
+  {
+    "source": "cityMilan",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Milan",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "bf8ecce54914cb714e7bfa66942dcd8428c11fb20e00cdd3e01454f409ecf409",
+    "bytes": 41248
+  },
+  {
+    "source": "cityMontreal",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Montreal",
+    "downloaded_utc": "2026-12-22T11:27:29Z",
+    "sha256": "13aafd6af6545e7d214b08016f26a53902c4294edcf6ffeee5b5729ee9c4e145",
+    "bytes": 41606
+  },
+  {
+    "source": "cityMunich",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Munich",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "88e61ff49a7bbb3484cae76b3e08acaa4a1ef991c7b26c3fa7183aa876f55921",
+    "bytes": 42720
+  },
+  {
+    "source": "cityNewYork",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/New-York",
+    "downloaded_utc": "2026-12-22T11:28:00Z",
+    "sha256": "074b3d834b4211e047fe12c9bb881511200654c9a406b0af5c4805c44cfada18",
+    "bytes": 42696
+  },
+  {
+    "source": "cityNicosia",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Nicosia",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "d7d572668316384ce61b07d04554539f698dd015342912d89bb568f300f544e9",
+    "bytes": 41076
+  },
+  {
+    "source": "cityPaphos",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Paphos",
+    "downloaded_utc": "2026-12-22T11:27:26Z",
+    "sha256": "7674e34766d6692f1ddab43a30ab5587412a2f39f63bc2ed77de77dd4e65e9d2",
+    "bytes": 41905
+  },
+  {
+    "source": "cityParis",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Paris",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "2453ad8d7a6c4c7ca884ee17fa8f4ce3036d58ccd605629cbb371140ca7d6526",
+    "bytes": 43332
+  },
+  {
+    "source": "cityPorto",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Porto",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "f6cc468f1022ae079ceb3a4f5a069fd471dcb6a83ae8b46bcf9b5e391e24fe92",
+    "bytes": 41458
+  },
+  {
+    "source": "cityPoznan",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Poznan",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "172de23a1ac1346654f7a2cd117010d18f2ec1ae511532c39fc8c25456b8c479",
+    "bytes": 41491
+  },
+  {
+    "source": "cityPrague",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Prague",
+    "downloaded_utc": "2026-12-22T11:27:26Z",
+    "sha256": "3389be61ac30210d1172d9aa6d4197d20da2b32ad571dea644b7868c68cb157b",
+    "bytes": 41882
+  },
+  {
+    "source": "cityRiga",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Riga",
+    "downloaded_utc": "2026-12-22T11:27:01Z",
+    "sha256": "9dcf15ef1435003767e34f01b09b2a8d82f1105d9445d25bad88730e438b2a20",
+    "bytes": 40593
+  },
+  {
+    "source": "cityRome",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Rome",
+    "downloaded_utc": "2026-12-22T11:27:27Z",
+    "sha256": "339085457dcfdfa52688128c14b013b487b817c912aea90059126dafcaeb23f9",
+    "bytes": 41671
+  },
+  {
+    "source": "citySeattle",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Seattle",
+    "downloaded_utc": "2026-12-22T11:27:29Z",
+    "sha256": "006046afb8f6c176e0258d030bfc82adc9ca9c9acc7c6353670176a6a41391f2",
+    "bytes": 40214
+  },
+  {
+    "source": "citySofia",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Sofia",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "86c8f7b709835f6a52e254ad310ad92371140bd89214000a1818759d1651074a",
+    "bytes": 41056
+  },
+  {
+    "source": "cityStockholm",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Stockholm",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "03e2496e8d826ef12d8bb307e62a969996507ee4cf22ee15d4fc3d7fe027da68",
+    "bytes": 41799
+  },
+  {
+    "source": "citySydney",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Sydney",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "f34037ef1541c2921221af9f1cc23a169d43616fbdd295800871c6d93e644aca",
+    "bytes": 41193
+  },
+  {
+    "source": "cityTallinn",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Tallinn",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "f39ec512719f197aed9ca81622f89f98be50c21663d636f339370bf2748610a6",
+    "bytes": 40057
+  },
+  {
+    "source": "cityToronto",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Toronto",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "e5c81779bdc70ba51ae5e3f7974f732ccb77f6a3a91e7613ae1c53b9b86b361d",
+    "bytes": 54299
+  },
+  {
+    "source": "cityValencia",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Valencia",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "f5863bd6a4471f157308354cd4bb0574a0a6aaaa494fc7ae9a1462e75692f789",
+    "bytes": 42707
+  },
+  {
+    "source": "cityValletta",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Valletta",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "ffe21e53591e98c447fec2e1868e346535a97dc72e8d7ee32bfdd508bff0afde",
+    "bytes": 41364
+  },
+  {
+    "source": "cityVancouver",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Vancouver",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "c526031df53857ec6329f54690719c2d662e954a346f688d3038b203daeb5ee3",
+    "bytes": 41672
+  },
+  {
+    "source": "cityVienna",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Vienna",
+    "downloaded_utc": "2026-12-22T11:27:26Z",
+    "sha256": "c3827b59ee0c55a10eedd5ff5ab9ed2c08ecea82f15fe62ddbe9602c0cac6a7b",
+    "bytes": 41118
+  },
+  {
+    "source": "cityVilnius",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Vilnius",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "a8efd8465830601b21b90c9dfd11af749daf21aa8f24d0f144369c172e4883e0",
+    "bytes": 41424
+  },
+  {
+    "source": "cityWarsaw",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Warsaw",
+    "downloaded_utc": "2026-12-22T11:27:02Z",
+    "sha256": "ec456240dc29a6d1d67e287e07412595db710b3130fb76d26fedb24d5e9c52e2",
+    "bytes": 43484
+  },
+  {
+    "source": "cityWellington",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Wellington",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "dfe1963bbe26f8a4c4f20c5a6e793fc6344b6f523fd5c564bf51b02a7068f070",
+    "bytes": 42382
+  },
+  {
+    "source": "cityWroclaw",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Wroclaw",
+    "downloaded_utc": "2026-12-22T11:27:28Z",
+    "sha256": "8a042795cd9821f8ccf005bada7e08c541abf4fb6f17bc10401c7ccfb453e104",
+    "bytes": 41837
+  },
+  {
+    "source": "cityZagreb",
+    "publisher": "www.numbeo.com",
+    "url": "https://www.numbeo.com/property-investment/in/Zagreb",
+    "downloaded_utc": "2026-12-22T11:27:26Z",
+    "sha256": "c45ba7246321556a1ff5e504aa6718f81eabd3128101175dd52f26694b429a0a",
+    "bytes": 41909
+  },
+  {
+    "source": "cityca1",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/toronto-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:00Z",
+    "sha256": "edd2ab7091ff658fdc7f0775ff130a1144740848a99ff8a571eb639396f4ba53",
+    "bytes": 1126292
+  },
+  {
+    "source": "cityca10",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/brampton-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:01Z",
+    "sha256": "d97f959afb7ed834d43d0f5c497be873abe099147bb427be36a9220446fc0f4f",
+    "bytes": 656994
+  },
+  {
+    "source": "cityca3",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/vancouver-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:00Z",
+    "sha256": "e8d3f76f6cefe37c3140926bdfb47edcb7209726feb1f67d7b70c1207b6f6736",
+    "bytes": 652068
+  },
+  {
+    "source": "cityca4",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/ottawa-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:00Z",
+    "sha256": "86d5bbe3a42404d6a0b47b00e1299aa5ed8cb2b498cdee07bcf98c0c7eaface2",
+    "bytes": 586784
+  },
+  {
+    "source": "cityca5",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/calgary-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:00Z",
+    "sha256": "8175f0bf5d9962486c200d4f13ef638b9fae3e70de1e2693d4712786f54fd0fe",
+    "bytes": 661841
+  },
+  {
+    "source": "cityca6",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/edmonton-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:00Z",
+    "sha256": "3349d22b755fdbba1f21b4ab2c701a3a5175a989ffea5c1a1476fe87033b2cfc",
+    "bytes": 612609
+  },
+  {
+    "source": "cityca7",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/winnipeg-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:00Z",
+    "sha256": "66246de5b70da5648be223b0d0d813b374f637849ebb249ee09296be814c15f6",
+    "bytes": 234397
+  },
+  {
+    "source": "cityca8",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/hamilton-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:01Z",
+    "sha256": "28694c57fdabacb8614ed0d7dac9f2baf73c396fad58d62e707255d90818fac7",
+    "bytes": 599574
+  },
+  {
+    "source": "cityca9",
+    "publisher": "wowa.ca",
+    "url": "https://wowa.ca/mississauga-housing-market",
+    "downloaded_utc": "2026-12-22T11:27:01Z",
+    "sha256": "6d7f52134d4ae44f0e42265c71cd5bb6e3899ccaed6498b151752be476118272",
+    "bytes": 657265
+  },
+  {
+    "source": "csvEWG",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/us/products/239650/ishares-msci-germany-etf/latest-holdings.csv",
+    "downloaded_utc": "2026-12-22T11:12:53Z",
+    "sha256": "7892f29c10d6aa12f68017142a99a501d0869d93084dc04607474666bee757b7",
+    "bytes": 13452
+  },
+  {
+    "source": "csvEWU",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/us/products/239690/ishares-msci-united-kingdom-etf/latest-holdings.csv",
+    "downloaded_utc": "2026-12-22T11:12:54Z",
+    "sha256": "11128a543edfd896085d63f53d056efce867e0e9b2dda5fb839340c24b108de2",
+    "bytes": 17457
+  },
+  {
+    "source": "csvSGOV",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf/latest-holdings.csv",
+    "downloaded_utc": "2026-12-22T11:12:53Z",
+    "sha256": "12b9fd01e33a697d4ac47f4281a44a7b8b772d1b5875e81e62bc1066ebfbac5d",
+    "bytes": 11786
+  },
+  {
+    "source": "cyflat",
+    "publisher": "www.bazaraki.com",
+    "url": "https://www.bazaraki.com/real-estate-for-sale/apartments-flats/lefkosia-district-nicosia/",
+    "downloaded_utc": "2026-12-22T11:15:43Z",
+    "sha256": "18ce9619bc7e1dc0676569dcda0b61857da8cb15a332eafc92349624aa3c7663",
+    "bytes": 1209556
+  },
+  {
+    "source": "cyflat2",
+    "publisher": "www.bazaraki.com",
+    "url": "https://www.bazaraki.com/real-estate-for-sale/apartments-flats/lemesos-district-limassol/",
+    "downloaded_utc": "2026-12-22T11:15:43Z",
+    "sha256": "a33ee586c810ecd840f17f5ccfdb55faf78f1fb5c2155ac4a195c3643189351b",
+    "bytes": 1228166
+  },
+  {
+    "source": "cyflat4",
+    "publisher": "www.bazaraki.com",
+    "url": "https://www.bazaraki.com/real-estate-for-sale/apartments-flats/pafos-district-paphos/",
+    "downloaded_utc": "2026-12-22T11:15:42Z",
+    "sha256": "678c9745ebb61dc9f1bdc92288c567b4f6e8207683a1fd64e8d425208a58886d",
+    "bytes": 1213169
+  },
+  {
+    "source": "cyflat5",
+    "publisher": "www.bazaraki.com",
+    "url": "https://www.bazaraki.com/real-estate-for-sale/apartments-flats/ammochostos-district/",
+    "downloaded_utc": "2026-12-22T11:15:43Z",
+    "sha256": "d6616ff688c1dd696dec7555b241aad4ceed4663f5ca6cc8e3088943a785c868",
+    "bytes": 1266283
+  },
+  {
+    "source": "cyflatL",
+    "publisher": "www.bazaraki.com",
+    "url": "https://www.bazaraki.com/real-estate-for-sale/apartments-flats/larnaka-district-larnaca/",
+    "downloaded_utc": "2026-12-22T11:29:08Z",
+    "sha256": "4159a6849d33ec7741d3f1e5717f2513c036b4c0bfa49773a80805f4e54b4110",
+    "bytes": 1235039
+  },
+  {
+    "source": "defund",
+    "publisher": "www.gesetze-im-internet.de",
+    "url": "https://www.gesetze-im-internet.de/invstg_2018/__20.html",
+    "downloaded_utc": "2026-12-22T11:14:29Z",
+    "sha256": "7959133d1308cfcd1763695bfd43fc73590a185a3fb8b9d16607fb40fb5be28f",
+    "bytes": 8647
+  },
+  {
+    "source": "defund2",
+    "publisher": "www.gesetze-im-internet.de",
+    "url": "https://www.gesetze-im-internet.de/invstg_2018/__18.html",
+    "downloaded_utc": "2026-12-22T11:14:29Z",
+    "sha256": "6460797f0ff546a68e797a8c164fe9cefb5c70d676b56a0f82532390fbf748dd",
+    "bytes": 5004
+  },
+  {
+    "source": "delpdf",
+    "publisher": "www.deloitte.com",
+    "url": "https://www.deloitte.com/content/dam/assets-zone2/cz-sk/cs/docs/industries/real-estate/property-index/2026_ADV_Property-index_Brochure_small.pdf",
+    "downloaded_utc": "2026-12-22T11:12:36Z",
+    "sha256": "aab11bd7adf2eae8504f655284dbd576927f22882cd65a21dee7e394c92340ca",
+    "bytes": 16108858
+  },
+  {
+    "source": "dkb",
+    "publisher": "www.dkb.de",
+    "url": "https://www.dkb.de/privatkunden/investieren/etf-sparplan",
+    "downloaded_utc": "2026-12-22T11:18:47Z",
+    "sha256": "81495ba4837a9af384241a3f085efb25cfc431daf98c246c30d4a1d49dad6dcd",
+    "bytes": 245283
+  },
+  {
+    "source": "dkbcat",
+    "publisher": "dok.dkb.de",
+    "url": "https://dok.dkb.de/pdf/uebersicht_etf_sparplaene.pdf",
+    "downloaded_utc": "2026-12-22T11:12:51Z",
+    "sha256": "34d118a7a3412c8a8066668225a15356b75bd5e7918807c269805031f4b01ec4",
+    "bytes": 386637
+  },
+  {
+    "source": "dkfund",
+    "publisher": "skat.dk",
+    "url": "https://skat.dk/erhverv/ekapital/vaerdipapirer/beviser-og-aktier-i-investeringsforeninger-og-selskaber-ifpa",
+    "downloaded_utc": "2026-12-22T11:21:22Z",
+    "sha256": "3ad40b5330444bf5a04bddc7f0e4c1da7686f8f42c5807cda8398c7f6a343ea5",
+    "bytes": 116098
+  },
+  {
+    "source": "dklist",
+    "publisher": "skat.dk",
+    "url": "https://skat.dk/media/xyjpsppz/kopi-af-abis-liste-22-27.xlsx",
+    "downloaded_utc": "2026-12-22T11:23:40Z",
+    "sha256": "2902f261ff369939097bee851fd7876c3676a2f154212e1258566293bb43544c",
+    "bytes": 1690352
+  },
+  {
+    "source": "eeinv",
+    "publisher": "www.emta.ee",
+    "url": "https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/securities-and-investment-account",
+    "downloaded_utc": "2026-12-22T11:21:21Z",
+    "sha256": "cc7309c60a4fd617a9a3f2df9d47381d27e4cbd0659f1604c5f9e883e5349dfe",
+    "bytes": 247749
+  },
+  {
+    "source": "euby",
+    "publisher": "www.consilium.europa.eu",
+    "url": "https://www.consilium.europa.eu/en/policies/sanctions-against-belarus/",
+    "downloaded_utc": "2026-12-22T11:11:33Z",
+    "sha256": "52e2938f90981d20dc1cbe0f5eebfe594a4e71900ca3ab704262138a80b21a4c",
+    "bytes": 113973
+  },
+  {
+    "source": "eucon",
+    "publisher": "finance.ec.europa.eu",
+    "url": "https://finance.ec.europa.eu/document/download/66e8fd7d-8057-4b9b-96c2-5e54bf573cd1_en?filename=faqs-sanctions-russia-consolidated_en.pdf",
+    "downloaded_utc": "2026-12-22T11:12:36Z",
+    "sha256": "ac81f5724992af3a77bb5625a472c01cee16e330176a561f5cc381a9f3e79bed",
+    "bytes": 3284559
+  },
+  {
+    "source": "euext",
+    "publisher": "data.europa.eu",
+    "url": "https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions?locale=en",
+    "downloaded_utc": "2026-12-22T11:17:25Z",
+    "sha256": "9bfbcd507bfbcd1ead9f2a7dd92c6f35091b85c1c4ed7f17bd772623e6cbae78",
+    "bytes": 27625897
+  },
+  {
+    "source": "fidbnd",
+    "publisher": "digital.fidelity.com",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=BND",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "fde4cd774e76d2cdde4df1fe6f750e28352aa47634ff3559854affdf32583c93",
+    "bytes": 199212
+  },
+  {
+    "source": "fidewg",
+    "publisher": "digital.fidelity.com",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=EWG",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "1cce1ecb0face448414944fea81b16eb6118f1a46ed0c317f1ba9395642793cf",
+    "bytes": 199219
+  },
+  {
+    "source": "fidewu",
+    "publisher": "digital.fidelity.com",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=EWU",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "be9c16be51fb8a7e64d307efa2396b30169cdb8987647679a2463939b93159b1",
+    "bytes": 199282
+  },
+  {
+    "source": "fidsgov",
+    "publisher": "digital.fidelity.com",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=SGOV",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "3cfaabd801a64cea85d4ec38f7b5405fb90096f51d4434d900ddf234af327e23",
+    "bytes": 199208
+  },
+  {
+    "source": "fidvt",
+    "publisher": "digital.fidelity.com",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=VT",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "ea70500a6526ae371e6d2844e4d9b59a16c08e5bc921b759f90d6b080d77d5ac",
+    "bytes": 199202
+  },
+  {
+    "source": "fidvti",
+    "publisher": "digital.fidelity.com",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=VTI",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "fdfb8f3b4412fc8fc58256628e034deadff182703dcdce1c2a7bb7a9388210c7",
+    "bytes": 199303
+  },
+  {
+    "source": "fidvxus",
+    "publisher": "digital.fidelity.com",
+    "url": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=VXUS",
+    "downloaded_utc": "2026-12-22T11:20:05Z",
+    "sha256": "38970e05fc3b3a769fe9bc5447cb287300abe881485ad657c799c42d86e85971",
+    "bytes": 199278
+  },
+  {
+    "source": "fif",
+    "publisher": "www.ird.govt.nz",
+    "url": "https://www.ird.govt.nz/foreign-investment-funds",
+    "downloaded_utc": "2026-12-22T11:21:21Z",
+    "sha256": "681df7b4e047f50ec31fbf7f50b68aba65ecfede90a1826c5b4fbb9df9b43594",
+    "bytes": 112494
+  },
+  {
+    "source": "fundVCN",
+    "publisher": "www.vanguard.ca",
+    "url": "https://www.vanguard.ca/en/product/etf/equity/9561/vanguard-ftse-canada-all-cap-index-etf",
+    "downloaded_utc": "2026-12-22T11:12:55Z",
+    "sha256": "134d94efee3b39692190c94ca709206bd95b6a91c81331bf01faea945bb7bd0b",
+    "bytes": 345160
+  },
+  {
+    "source": "fundVXC",
+    "publisher": "www.vanguard.ca",
+    "url": "https://www.vanguard.ca/en/product/etf/equity/9548/vanguard-ftse-global-all-cap-ex-canada-index-etf",
+    "downloaded_utc": "2026-12-22T11:12:57Z",
+    "sha256": "4d0f5710caadf81d26753f02a44c6d9d59b9a00e17ef1e30760ef83aa3728f02",
+    "bytes": 352159
+  },
+  {
+    "source": "hlvwrp",
+    "publisher": "www.hl.co.uk",
+    "url": "https://www.hl.co.uk/shares/shares-search-results/v/vanguard-ftse-all-world-ucits-etf-usd-acc",
+    "downloaded_utc": "2026-12-22T11:12:52Z",
+    "sha256": "9d14873f1ae8aa53d3598b51f082d79d6c669230678475e0500c3758c5faffbe",
+    "bytes": 197143
+  },
+  {
+    "source": "ib",
+    "publisher": "www.interactivebrokers.com",
+    "url": "https://www.interactivebrokers.com/en/accounts/open-account-country-list.php",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "c60d824eba869f2eaf57f3c5fa02ac7e9608db6b50065cc583552ea189beed64",
+    "bytes": 187875
+  },
+  {
+    "source": "ieetf",
+    "publisher": "www.revenue.ie",
+    "url": "https://www.revenue.ie/en/tax-professionals/ebrief/2026/no-0162026.aspx",
+    "downloaded_utc": "2026-12-22T11:14:28Z",
+    "sha256": "f821099f3ae60080ab92eef6a64535308bea266756041a6f085dbfc1c678fd49",
+    "bytes": 61707
+  },
+  {
+    "source": "iegov",
+    "publisher": "www.revenue.ie",
+    "url": "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-27/27-01a-03.pdf",
+    "downloaded_utc": "2026-12-22T11:15:41Z",
+    "sha256": "7678bc80cde39cfbd1394269f04dfc50a4e9f72731ce8e42daa4306b6999e036",
+    "bytes": 440586
+  },
+  {
+    "source": "ingcat",
+    "publisher": "www.ing.de",
+    "url": "https://www.ing.de/wertpapiere/etf/sparplan/",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "0e330141c3c9f1dd79e176279834adf566a17657f7d00c9321cfa6924e14e17b",
+    "bytes": 91580
+  },
+  {
+    "source": "ltinv1",
+    "publisher": "www.vmi.lt",
+    "url": "https://www.vmi.lt/evmi/i-kokius-finansinius-produktus-galiu-investuoti-per-investicine-saskaita-",
+    "downloaded_utc": "2026-12-22T11:31:47Z",
+    "sha256": "88d66176d2e600aad6cf87a980502dc314ece0e984ab216ae5f4bd8928ee48cf",
+    "bytes": 79053
+  },
+  {
+    "source": "ltinv2",
+    "publisher": "www.vmi.lt",
+    "url": "https://www.vmi.lt/evmi/kaip-apskaiciuojamas-pajamu-mokestis-ismokejus-lesas-is-investicines-saskaitos-ir-koks-pajamu-mokescio-tarifas-taikomas-",
+    "downloaded_utc": "2026-12-22T11:31:47Z",
+    "sha256": "4eec34efead14712d9d8928e378fccfdaacfa438aef9b2ee7a1eff9ce7f43cb3",
+    "bytes": 82521
+  },
+  {
+    "source": "ltprice",
+    "publisher": "www.ober-haus.lt",
+    "url": "https://www.ober-haus.lt/en/higher-housing-prices-are-dampening-market-activity/",
+    "downloaded_utc": "2026-12-22T11:14:27Z",
+    "sha256": "071b94f16fb238b57ed9cf860db51a57c560a33d37fe0b86845ec5796b6f90fd",
+    "bytes": 97096
+  },
+  {
+    "source": "nzfile",
+    "publisher": "www.mfat.govt.nz",
+    "url": "https://www.mfat.govt.nz/assets/Countries-and-Regions/Europe/Ukraine/Russia-Sanctions-Register.xlsx",
+    "downloaded_utc": "2026-12-22T11:14:31Z",
+    "sha256": "aa8fac8e1783665884bc47e45848eb3bff2a724b6876346ac3a9ab78c6f738f0",
+    "bytes": 21645738
+  },
+  {
+    "source": "nzprice",
+    "publisher": "www.qv.co.nz",
+    "url": "https://www.qv.co.nz/price-index/",
+    "downloaded_utc": "2026-12-22T11:12:42Z",
+    "sha256": "8eb34c9a8e2f71de2ecaf5b003340b133771c7b92c1809d2cef007becc93ed25",
+    "bytes": 125704
+  },
+  {
+    "source": "nzreg",
+    "publisher": "www.mfat.govt.nz",
+    "url": "https://www.mfat.govt.nz/en/countries-and-regions/europe/ukraine/russian-invasion-of-ukraine/sanctions/russia-sanctions-register",
+    "downloaded_utc": "2026-12-22T11:12:37Z",
+    "sha256": "02bb5cacd43d651e75622f91f5d074e1182a79f5141268934b1c5b544583d7b8",
+    "bytes": 71986
+  },
+  {
+    "source": "ofaclib",
+    "publisher": "sanctionslistservice.ofac.treas.gov",
+    "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+    "downloaded_utc": "2026-12-22T11:11:34Z",
+    "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8",
+    "bytes": 5873521
+  },
+  {
+    "source": "ofacr",
+    "publisher": "ofac.treasury.gov",
+    "url": "https://ofac.treasury.gov/faqs/1054",
+    "downloaded_utc": "2026-12-22T11:15:43Z",
+    "sha256": "86d3f9705d7cde6e1a5636bdf29065df1dc5f166e7f36d0821f7151d222987c1",
+    "bytes": 28698
+  },
+  {
+    "source": "ofacr2",
+    "publisher": "ofac.treasury.gov",
+    "url": "https://ofac.treasury.gov/faqs/1055",
+    "downloaded_utc": "2026-12-22T11:15:44Z",
+    "sha256": "64678afd52d4baa904b9e93fa28e17372441c0b894a08fe7a45482322fa28300",
+    "bytes": 30939
+  },
+  {
+    "source": "ofacsdn",
+    "publisher": "ofac.treasury.gov",
+    "url": "https://ofac.treasury.gov/sanctions-list-service",
+    "downloaded_utc": "2026-12-22T11:15:43Z",
+    "sha256": "efc4bb49626d17888a113cb632996555c0e430787dd955a1c487155b60799b89",
+    "bytes": 32357
+  },
+  {
+    "source": "pldoc",
+    "publisher": "www.xtb.com",
+    "url": "https://www.xtb.com/pl/specyfikacja-instrumentow/dokumenty",
+    "downloaded_utc": "2026-12-22T11:34:45Z",
+    "sha256": "e73e76c3b3e0c57e445a63382829e4ec9e8c738b68f86d8c2f38da621da950c8",
+    "bytes": 260557
+  },
+  {
+    "source": "plgov",
+    "publisher": "www.podatki.gov.pl",
+    "url": "https://www.podatki.gov.pl/pit/rozliczenie-ze-sprzedazy-akcji/",
+    "downloaded_utc": "2026-12-22T11:14:30Z",
+    "sha256": "e9ae94f02e13928168affff6cea6f996aea9661d9bd2ff9244fd7efde4fd5360",
+    "bytes": 91914
+  },
+  {
+    "source": "ruact",
+    "publisher": "publications.europa.eu",
+    "url": "https://publications.europa.eu/resource/cellar/7218f8a8-f40c-11f1-a9c0-01aa75ed71a1.0001.02/DOC_1",
+    "downloaded_utc": "2026-12-22T11:31:56Z",
+    "sha256": "1e6c820f7cbb3b554c8fdd276a111abdcf54f4133713f32adc1c8d4b3dce1c4c",
+    "bytes": 10369726
+  },
+  {
+    "source": "sdnalt",
+    "publisher": "sanctionslistservice.ofac.treas.gov",
+    "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV",
+    "downloaded_utc": "2026-12-22T11:37:36Z",
+    "sha256": "311110463230496d876ea15dab1030d7aae84e05d73ae9a08938389cbfffc59d",
+    "bytes": 1066567
+  },
+  {
+    "source": "sec",
+    "publisher": "www.sec.gov",
+    "url": "https://www.sec.gov/data-research/sec-markets-data/form-n-port-data-sets",
+    "downloaded_utc": "2026-12-22T11:12:43Z",
+    "sha256": "e6e245c89dcdee41a71ac4813185f4f28527f9314937fc6f5de0658a90a5166c",
+    "bytes": 87308
+  },
+  {
+    "source": "sec3",
+    "publisher": "www.sec.gov",
+    "url": "https://www.sec.gov/files/dera/data/form-n-port-data-sets/2026q3_nport.zip",
+    "downloaded_utc": "2026-12-22T11:26:03Z",
+    "sha256": "2f5ee059234d2e28f16d0451d9fcb405aab3dad5d92cded74c8ea9ffc4b66c38",
+    "bytes": 462371568
+  },
+  {
+    "source": "spyi2",
+    "publisher": "www.ssga.com",
+    "url": "https://www.ssga.com/library-content/products/fund-data/etfs/emea/holdings-daily-emea-en-spyi-gy.xlsx",
+    "downloaded_utc": "2026-12-22T11:12:44Z",
+    "sha256": "b7c49054cd31de33a4106bcdbb0892895aa0569dfc043c6f1e8347018278a87e",
+    "bytes": 488738
+  },
+  {
+    "source": "t212",
+    "publisher": "helpcentre.trading212.com",
+    "url": "https://helpcentre.trading212.com/hc/en-us/articles/12933782261917-What-are-the-supported-countries",
+    "downloaded_utc": "2026-12-22T11:18:46Z",
+    "sha256": "8c81e2c180052b8a67633bf49c3123f251ff273cd6035ce8da3f7aede81300bf",
+    "bytes": 34338
+  },
+  {
+    "source": "taxat",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/austria/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:47Z",
+    "sha256": "74efb78a701ef7087aabb0f8495811535974c115f05714a3243a541099336bba",
+    "bytes": 199894
+  },
+  {
+    "source": "taxau",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/australia/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "8f08544689ba130d11ef32098ac3db6b2e2a6d8e916e7d514dd74eaafb5d51a9",
+    "bytes": 214531
+  },
+  {
+    "source": "taxbe",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/belgium/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:47Z",
+    "sha256": "067d0c7a481ccced4e6c4f92c395603ef610021137c29b5da9d340141162945b",
+    "bytes": 202335
+  },
+  {
+    "source": "taxbg",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/bulgaria/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:47Z",
+    "sha256": "1293ff2474277089eba9335fbe3b1d0a62e586e671337b4fdd66484acb419a58",
+    "bytes": 193531
+  },
+  {
+    "source": "taxca",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/canada/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "b8978e4f1f21581dadbc3de9d60c2bccb74e2c53c4cdd3cc8d79e8c396f8e803",
+    "bytes": 209434
+  },
+  {
+    "source": "taxcy",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/cyprus/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:11:39Z",
+    "sha256": "e5ff3b0913a19b35fe8128faed32d92b68d8d51d2f5526f9a0619ad639286e75",
+    "bytes": 203322
+  },
+  {
+    "source": "taxcz",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/czech-republic/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:47Z",
+    "sha256": "572eb2bdfb87eaece182fd4d2382ae6c1ffe74862977da61242e835cde57566b",
+    "bytes": 194336
+  },
+  {
+    "source": "taxde",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/germany/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:48Z",
+    "sha256": "06648a479bc294cfeed204946b61913222d1346611fd3909e8fa9eeee315a527",
+    "bytes": 192919
+  },
+  {
+    "source": "taxdk",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/denmark/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:48Z",
+    "sha256": "9a34c38adf107da0e8694001f678c81f9123d7c0a7e7fe665ad2fbfe4a03f26a",
+    "bytes": 196607
+  },
+  {
+    "source": "taxee",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/estonia/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:48Z",
+    "sha256": "f43c4b7a4eb16a4b5939343eb854c4ca3a7b4f1d10471fd630e5c57bbf0008f0",
+    "bytes": 189845
+  },
+  {
+    "source": "taxes",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/spain/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "a410ab9de6fa9af4369e9d800dbaad8b39c70168e3d9e23c435cf47019a7b5d6",
+    "bytes": 202776
+  },
+  {
+    "source": "taxfi",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/finland/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:48Z",
+    "sha256": "949afe3d35e423e76370e5fc00a00865de675e6e8ebfd765d1904fbc952c194e",
+    "bytes": 190235
+  },
+  {
+    "source": "taxfr",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/france/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:48Z",
+    "sha256": "1c9d8af75faa009b207f63c014ded2bc0644e696fc1925ea5262ad2f3092e00e",
+    "bytes": 198861
+  },
+  {
+    "source": "taxgb",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/united-kingdom/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "535280b3ec38f7ec1099dc4de2acce4b378a86b68c04ee861491c88bc7528db8",
+    "bytes": 202880
+  },
+  {
+    "source": "taxgr",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/greece/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "bc0302d6f256ed63b03327a7c3fcbaafd477626d60651d1ef3ecb17c40ebd5fd",
+    "bytes": 191367
+  },
+  {
+    "source": "taxhr",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/croatia/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:47Z",
+    "sha256": "6fecd761972e058e0098db76989d2285ff58ef113d3eff2ce5c0ce3d707ec41e",
+    "bytes": 203705
+  },
+  {
+    "source": "taxhu",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/hungary/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "3dfccb6bcb0ed60b0ea37bd9fcb259fcc82840845d2c1847536b0d8ecce34210",
+    "bytes": 201636
+  },
+  {
+    "source": "taxie",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/ireland/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "4d506daf73b73e8ee13afcd63d807e07f99846d433ad75f7b7b6880b7e96c4c0",
+    "bytes": 195216
+  },
+  {
+    "source": "taxit",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/italy/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "0ce76350f056016056ffbd4903b731f5d1d45bc0a8d64ed50599b195d682f016",
+    "bytes": 192965
+  },
+  {
+    "source": "taxlt",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/lithuania/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:11:39Z",
+    "sha256": "22c2a8e4f08dee072604ed3524493b6ba9643ee9622f0659f9d483fae90bdff1",
+    "bytes": 194952
+  },
+  {
+    "source": "taxlu",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/luxembourg/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "ae4482d3d0db2692adf21f217d4476a02ed77a57619c063541d65bd202cdc91c",
+    "bytes": 194294
+  },
+  {
+    "source": "taxlv",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/latvia/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "d5b86ea99a82b62e6a65700125db9176659f6d392efcac0e3420cd3404617083",
+    "bytes": 191703
+  },
+  {
+    "source": "taxmt",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/malta/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "9d63ecf6bba5c6511a963caa0c4bbbb833d7be1598038f166e7a7a6ccd44cf98",
+    "bytes": 197738
+  },
+  {
+    "source": "taxnl",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/netherlands/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "eaa595f848c9312e9bac679db98e1cae25fb9529474a7a2d378a34e48d5d17b4",
+    "bytes": 195742
+  },
+  {
+    "source": "taxnz",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/new-zealand/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "e460e87dfd6a9853728f311d58ebda4aeac97063e93b8c1e01600190a9b9d843",
+    "bytes": 203929
+  },
+  {
+    "source": "taxpl",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/poland/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:11:39Z",
+    "sha256": "e335a6270dde0d29fc601978c786bdf1c3691c2b116dc36ad72e913aa694000f",
+    "bytes": 195762
+  },
+  {
+    "source": "taxpt",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/portugal/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "55243fa7e0101caa1b5745eb9e7c8b928af1e103f4f01c701047eb122acaa6d1",
+    "bytes": 200411
+  },
+  {
+    "source": "taxro",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/romania/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "c71a9ae56deaa3f2a522340b326360dfd98227537e31cebfbc2d8a25b8495b8b",
+    "bytes": 212841
+  },
+  {
+    "source": "taxse",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/sweden/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "76ca25b4ead88e4f67051e4865e6f8e5a56de24e011a8a8f45e786cbca3ab6bb",
+    "bytes": 189196
+  },
+  {
+    "source": "taxsi",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/slovenia/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "394e90d06d3cd299db6e39f353c5714d71c5af65a3a68596fff631e0d42dc811",
+    "bytes": 186506
+  },
+  {
+    "source": "taxsk",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/slovak-republic/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:49Z",
+    "sha256": "c85027296bf7580db69a8f8f9b6bd31d17e2e111e96a6c2bd8b557956bbadd84",
+    "bytes": 188803
+  },
+  {
+    "source": "taxus",
+    "publisher": "taxsummaries.pwc.com",
+    "url": "https://taxsummaries.pwc.com/united-states/individual/income-determination",
+    "downloaded_utc": "2026-12-22T11:12:50Z",
+    "sha256": "63fe0f4a591a8013c6e75f2e528ca7497639916c7b8287d9fe89a35bd4325c9d",
+    "bytes": 205290
+  },
+  {
+    "source": "trading",
+    "publisher": "www.trading212.com",
+    "url": "https://www.trading212.com/trading-instruments/invest",
+    "downloaded_utc": "2026-12-22T11:11:33Z",
+    "sha256": "217f3beccbcc5d467989825fd042e853ef6bbab59bc8f09ef7db7503c0f3b9ba",
+    "bytes": 9194915
+  },
+  {
+    "source": "trustfda",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/freedom24.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:15:47Z",
+    "sha256": "8f38f9fcc56ea112d471be67f9a98ed72ef7a8d7ee263207c33d03d63f561d34",
+    "bytes": 584386
+  },
+  {
+    "source": "trusthla",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/hl.co.uk?search=opened",
+    "downloaded_utc": "2026-12-22T11:15:49Z",
+    "sha256": "4b55070a0c6bcbab1d5c4a06e90e847fffe28506819086ce8b844432d8df3883",
+    "bytes": 835490
+  },
+  {
+    "source": "trustiba",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/interactivebrokers.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:15:45Z",
+    "sha256": "ff8a8c8fd476cc18ae2e26416a822505cac9381bde617844ee425ceb1c14e42c",
+    "bytes": 831886
+  },
+  {
+    "source": "trustibb",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/interactivebrokers.com?search=russian",
+    "downloaded_utc": "2026-12-22T11:15:45Z",
+    "sha256": "0442175638bd9b8593cd3dd2718a6a1897bf04e1335a1df7d498db15e91ff22f",
+    "bytes": 697743
+  },
+  {
+    "source": "trustqta",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/questrade.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:15:51Z",
+    "sha256": "916a291828b7532e1cf917cfc5dbc0973915dd7df41cb64fb72954f5f2a8ec4f",
+    "bytes": 780532
+  },
+  {
+    "source": "trustreb",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/revolut.com?search=russian",
+    "downloaded_utc": "2026-12-22T11:15:47Z",
+    "sha256": "25267c594967bca4bd5ebbd3128848b5ca6b725ada0103c01e2a84c0e8478deb",
+    "bytes": 791105
+  },
+  {
+    "source": "trustrec",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/revolut.com?search=belarus",
+    "downloaded_utc": "2026-12-22T11:15:47Z",
+    "sha256": "a04c06d4daf5ec19d751bb9ed31fac626a7ee037fb8f45ef69569b72bb882d1d",
+    "bytes": 743276
+  },
+  {
+    "source": "trustsca",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/scalable.capital?search=opened",
+    "downloaded_utc": "2026-12-22T11:15:46Z",
+    "sha256": "110f28a3e4ad201a1b5a92187a0039a325da7bef0d094d485004c0ab8318bc22",
+    "bytes": 680268
+  },
+  {
+    "source": "trustscb",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/scalable.capital?search=russian",
+    "downloaded_utc": "2026-12-22T11:15:48Z",
+    "sha256": "02d1a9f06fa5ca644d77205f1a09bd61aaa37fa6bb1fb562a61395fd447b8d1c",
+    "bytes": 581032
+  },
+  {
+    "source": "trustt2a",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/trading212.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:15:46Z",
+    "sha256": "7f2dfc9b4ca1a5588393d3cf64020c7b22fec8c1a41209c2d84e23acb780a316",
+    "bytes": 769212
+  },
+  {
+    "source": "trustt2b",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/trading212.com?search=russian",
+    "downloaded_utc": "2026-12-22T11:15:46Z",
+    "sha256": "7cc2e187821443b75533abf8796918581af3577df6a51eda006761f27531eabc",
+    "bytes": 629044
+  },
+  {
+    "source": "trustzeta",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/etoro.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:17:07Z",
+    "sha256": "d106991f6125d208c8fc8468988ed0cb12dc1e37ecd753e5ca8b48993c149b01",
+    "bytes": 824900
+  },
+  {
+    "source": "trustzinga",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/ing.de?search=opened",
+    "downloaded_utc": "2026-12-22T11:17:05Z",
+    "sha256": "43e3f7b2d8d249368f07cc0ae44a467e57f969ccd146bbc5b58ed065349ebdcd",
+    "bytes": 751488
+  },
+  {
+    "source": "trustzsaxoa",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/saxobank.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:17:06Z",
+    "sha256": "5d511e858ef875c620c242322dd9a598104bc640d3da2ba4c47116570f36f958",
+    "bytes": 867000
+  },
+  {
+    "source": "trustzscha",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/schwab.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:17:10Z",
+    "sha256": "90d92d2a761e950422b0455c825f1750477dc959f5ad61eb1c17ca712d870095",
+    "bytes": 780405
+  },
+  {
+    "source": "trustztrada",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/traderepublic.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:17:08Z",
+    "sha256": "2ac882aeb01b8518f41a9ddb88e941fa70bea9dd96c6ecca5bfc44b6a3008017",
+    "bytes": 660150
+  },
+  {
+    "source": "trustzxa",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/xtb.com?search=opened",
+    "downloaded_utc": "2026-12-22T11:17:11Z",
+    "sha256": "fc5596aa44d862aa41f7568c35588216de729bc7584c74c079e34fbf1b0cb02e",
+    "bytes": 832740
+  },
+  {
+    "source": "trustzxb",
+    "publisher": "www.trustpilot.com",
+    "url": "https://www.trustpilot.com/review/xtb.com?search=russian",
+    "downloaded_utc": "2026-12-22T11:17:10Z",
+    "sha256": "5bb7160c876d767f643e3ae258c069a3c4daad3c65a5fcbb30f9027423cc0094",
+    "bytes": 609592
+  },
+  {
+    "source": "ukcsv",
+    "publisher": "sanctionslist.fcdo.gov.uk",
+    "url": "https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv",
+    "downloaded_utc": "2026-12-22T11:11:37Z",
+    "sha256": "9ea7e787eef17136f1b4fe04a8ec6297301ab4e0e50047c69e44d7881727ba62",
+    "bytes": 50664934
+  },
+  {
+    "source": "ukdoc1",
+    "publisher": "www.xtb.com",
+    "url": "https://www.xtb.com/uk/instrument-specification/documents",
+    "downloaded_utc": "2026-12-22T11:34:45Z",
+    "sha256": "54792615f8ff2a17bbb635bfabef856799601ddc98dfc705001daa58d0fb7bba",
+    "bytes": 239988
+  },
+  {
+    "source": "ukflats",
+    "publisher": "publicdata.landregistry.gov.uk",
+    "url": "https://publicdata.landregistry.gov.uk/market-trend-data/house-price-index-data/Average-prices-Property-Type-2026-10.csv",
+    "downloaded_utc": "2026-12-22T11:14:26Z",
+    "sha256": "a07865fe59fda241c0b1f2ca8d22702b864823d2aceaff912caf440916641cef",
+    "bytes": 16541856
+  },
+  {
+    "source": "ukfund",
+    "publisher": "www.gov.uk",
+    "url": "https://www.gov.uk/government/publications/offshore-funds-list-of-reporting-funds",
+    "downloaded_utc": "2026-12-22T11:14:28Z",
+    "sha256": "c3f16c00ded425a536b8ce08b18ff2fd9d40120c33cca87969933f15da827869",
+    "bytes": 128148
+  },
+  {
+    "source": "ukmaster",
+    "publisher": "assets.publishing.service.gov.uk",
+    "url": "https://assets.publishing.service.gov.uk/media/6b168836b04836b2d1123fe5/20261204_Master-Weblist.ods",
+    "downloaded_utc": "2026-12-22T11:15:42Z",
+    "sha256": "8cab697e812e2dee1148e43b0883940206f5ef8daebbf5c5b27dbfa2298f420f",
+    "bytes": 4778178
+  },
+  {
+    "source": "ukrules",
+    "publisher": "www.gov.uk",
+    "url": "https://www.gov.uk/guidance/offshore-funds-distributing-and-reporting-funds",
+    "downloaded_utc": "2026-12-22T11:15:41Z",
+    "sha256": "fee603df3c5deee2f0a3905016b3d45ae13ce8f61a1c94a86f8b9bbb76f403be",
+    "bytes": 74416
+  },
+  {
+    "source": "uksr",
+    "publisher": "www.gov.uk",
+    "url": "https://www.gov.uk/government/publications/russia-sanctions-guidance/russia-sanctions-guidance",
+    "downloaded_utc": "2026-12-22T11:15:45Z",
+    "sha256": "9fead45c7e53c22b78777f2eb2f2ba790b7fb66ef114c123b97cc786b57d4aa0",
+    "bytes": 356348
+  },
+  {
+    "source": "usby",
+    "publisher": "ofac.treasury.gov",
+    "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information/belarus-sanctions",
+    "downloaded_utc": "2026-12-22T11:16:56Z",
+    "sha256": "c4a44091c1e830ca38f905a09d733081b9f682b8e4844f51e69f4d2d255e04f7",
+    "bytes": 41156
+  },
+  {
+    "source": "usfund",
+    "publisher": "www.irs.gov",
+    "url": "https://www.irs.gov/forms-pubs/about-form-8621",
+    "downloaded_utc": "2026-12-22T11:14:27Z",
+    "sha256": "c083f54412bbca81b583d0df95df90492f6b48f74ce0b815bcac1eca9841d414",
+    "bytes": 101697
+  },
+  {
+    "source": "vtreport",
+    "publisher": "fund-docs.vanguard.com",
+    "url": "https://fund-docs.vanguard.com/etf-annual-report.pdf",
+    "downloaded_utc": "2026-12-22T11:12:43Z",
+    "sha256": "2ffee1975e4fab3ba488826c5d429be7d4386f9df9d0eae41754601be09f1ad3",
+    "bytes": 10262771
+  },
+  {
+    "source": "xtbplcat",
+    "publisher": "xas-new-cdn.xtb.com",
+    "url": "https://xas-new-cdn.xtb.com/file/0104/98/9839457f-f357-419d-9813-010fbdf3c715/05-omi-specification-tables-pl-1.pdf",
+    "downloaded_utc": "2026-12-22T11:34:56Z",
+    "sha256": "6dd58832fbb83bf4a0d929d2bae1ee6a51022d5d111405a7d26539976c7ee00e",
+    "bytes": 12220442
+  },
+  {
+    "source": "xtbukcat",
+    "publisher": "xas-new-cdn.xtb.com",
+    "url": "https://xas-new-cdn.xtb.com/file/0103/32/d2d66245-3ffb-4d77-9c6a-c753665135a8/omi-specification-tables-19-02-2024.pdf",
+    "downloaded_utc": "2026-12-22T11:34:54Z",
+    "sha256": "0c9be7682f1cca956085de6c146691008a01ef6a2d4304c1c5e9294629bc0396",
+    "bytes": 1663598
+  },
+  {
+    "source": "zhvi",
+    "publisher": "files.zillowstatic.com",
+    "url": "https://files.zillowstatic.com/research/public_csvs/zhvi/Metro_zhvi_uc_sfrcondo_tier_0.33_0.67_sm_sa_month.csv",
+    "downloaded_utc": "2026-12-22T11:12:36Z",
+    "sha256": "ca37a4df9d503f1e84b6ddbbfbaa5a416b759d8f9e58607a029df8b581fdf4b8",
+    "bytes": 4490615
+  }
+]

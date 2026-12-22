@@ -1,0 +1,6 @@
+const reviewedProducts={
+ HL:{key:'hlvwrp',ids:['IE00BK5BQT80']},
+ ING:{key:'ingcat',ids:['IE00BK5BQT80','IE00BKM4GZ66']},
+ DKB:{key:'dkb',ids:['IE00BK5BQT80']},
+ BOL:{key:'bolcat',ids:['IE00BK5BQT80','DE0005933931','IE00B4M7GH52','IE00BFMXXD54','IE0006WW1TQ4','IE00BKM4GZ66','IE00B3YLTY66','IE000716YHJ7']}
+};

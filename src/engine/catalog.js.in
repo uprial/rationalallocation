@@ -1,0 +1,7 @@
+// Public sources reviewed 2026-12-22. Instruments are listings, never execution guarantees.
+const listings = {{funds/listings.json}};
+const refs = {{sources/instruments.json}};
+// Links are built from the same public contract IDs used in the product checks.
+for(const id of [2586603,11183823,11625311,12340041,39992901,42896489,43645828,50916151,52197301,54233539,68490081,74580619,74580639,83007903,83512168,89384965,103792503,107968713,132666194,138992412,150029461,153454120,208714070,253190561,297482844,297482848,297482853,310621402,317029374,354802220,371588179,375855565,375855577,375858281,399364021,424099317,542980981,630376936,639599574,691146957])refs['ibkr'+id]=refs.ibsearchui+id+'/ETF';
+const ibCountries = {{geography/ibkr.json}};
+if(typeof module!=="undefined")module.exports={listings,refs,ibCountries};

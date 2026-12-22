@@ -1,0 +1,32 @@
+"""Contract-specific registers, fund and distribution evidence."""
+import os,sys,subprocess,json,concurrent.futures,hashlib
+from pathlib import Path
+from lxml import html
+base=Path(__file__).parent
+live='--replay' not in sys.argv
+cache=None if live else Path(sys.argv[2])
+def node(expr):
+ return json.loads(subprocess.check_output(['node','-e','console.log(JSON.stringify('+expr+'))'],cwd=base.parents[1]))
+def registry(area):
+ args=[] if live else ['--replay',str(cache/area)]
+ subprocess.run([sys.executable,'-B',str(base/('registry_'+area+'.py')),*args],check=True)
+d=node("require('./dist/registry').d")
+def get(k):
+ url=d[k]
+ b=subprocess.check_output(['curl','-fsSL','--max-time','35','--retry','2','--proto','=https','--proto-redir','=https',url]) if live else (cache/'evidence'/(k+'.web')).read_bytes()
+ tree=html.fromstring(b,parser=html.HTMLParser(encoding='UTF-8'))
+ s=' '.join(tree.text_content().split())
+ for label in terms[k]:assert label.lower() in s.lower(),(k,label)
+ if k=='schwabint':
+  for code,name in [('AE','United Arab Emirates'),('AS','Australia'),('SZ','Switzerland'),('QA','Qatar')]:
+   assert name in [r.text_content().strip() for r in tree.xpath('//option[contains(@value,"/open-account?country='+code+'&branchCode=EO")]')],code
+ return k,dict(url=url,sha256=hashlib.sha256(b).hexdigest())
+terms={'vgt':['VT-Vanguard','Total World Stock ETF'],'vgb':['BND-Vanguard','Total Bond Market ETF'],'vgi':['VTI-Vanguard','Total Stock Market ETF'],'vgx':['VXUS-Vanguard','Total International Stock ETF'],
+ 'schwabint':['Open an Account'],'schwabint1':['All listed ETFs traded on U.S. exchanges','U.S. ETF investments'],'sg':['SIPC','500,000'],'icf':['Investor compensation schemes']}
+for k in ['ae','au','qa','sz']:terms[k]=['Open a Schwab account','There is no minimum to open']
+with concurrent.futures.ThreadPoolExecutor(5) as pool:
+ jobs=[pool.submit(registry,r) for r in ['us','eu','lt']]
+ result=dict(pool.map(get,terms))
+ for j in jobs:j.result()
+if os.environ.get('QA_OUT'):(Path(os.environ['QA_OUT'])/'intl.json').write_text(json.dumps(result,indent=2))
+print('Checked',len(result),'fund, account and scheme references')

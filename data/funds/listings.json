@@ -1,0 +1,460 @@
+{
+  "VWCE": {
+    "name": "Vanguard FTSE All-World UCITS · Acc",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "vftse",
+    "proof": "t212vw",
+    "isin": "IE00BK5BQT80",
+    "ticker": "VWCE"
+  },
+  "VWRA": {
+    "name": "Vanguard FTSE All-World UCITS · Acc",
+    "venue": "London Stock Exchange",
+    "ccy": "USD",
+    "src": "vftse",
+    "proof": "ts",
+    "isin": "IE00BK5BQT80",
+    "ticker": "VWRA"
+  },
+  "VWRP": {
+    "name": "Vanguard FTSE All-World UCITS · Acc",
+    "venue": "London Stock Exchange",
+    "ccy": "GBP",
+    "src": "vftse",
+    "proof": "t212uk",
+    "isin": "IE00BK5BQT80",
+    "ticker": "VWRP"
+  },
+  "EUNA": {
+    "name": "iShares Core Global Aggregate Bond · EUR Hedged",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "aggh",
+    "proof": "t212e",
+    "isin": "IE00BDBRDM35",
+    "ticker": "EUNA"
+  },
+  "AGGU": {
+    "name": "iShares Core Global Aggregate Bond · USD Hedged",
+    "venue": "London Stock Exchange",
+    "ccy": "USD",
+    "src": "aggu",
+    "proof": "t212a",
+    "isin": "IE00BZ043R46",
+    "ticker": "AGGU"
+  },
+  "AGBP": {
+    "name": "iShares Core Global Aggregate Bond · GBP Hedged",
+    "venue": "London Stock Exchange",
+    "ccy": "GBP",
+    "src": "ukagg",
+    "proof": "t212b",
+    "isin": "IE00BF540Y54",
+    "ticker": "AGBP"
+  },
+  "IBGS": {
+    "name": "iShares € Govt Bond 1–3yr",
+    "venue": "London Stock Exchange",
+    "ccy": "GBP",
+    "src": "ibgov",
+    "proof": "ets",
+    "isin": "IE00B14X4Q57",
+    "ticker": "IBGS"
+  },
+  "IB01": {
+    "name": "iShares $ Treasury Bond 0–1yr",
+    "venue": "London Stock Exchange",
+    "ccy": "USD",
+    "src": "",
+    "proof": "tsb",
+    "isin": "IE00BGSF1X88",
+    "ticker": "IB01"
+  },
+  "IGLS": {
+    "name": "iShares UK Gilts 0–5yr",
+    "venue": "London Stock Exchange",
+    "ccy": "GBP",
+    "src": "",
+    "proof": "igte",
+    "isin": "IE00B4WXJK79",
+    "ticker": "IGLS"
+  },
+  "EXS1": {
+    "name": "iShares Core DAX (DE)",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "dax",
+    "proof": "t212d",
+    "isin": "DE0005933931",
+    "ticker": "EXS1"
+  },
+  "CAC": {
+    "name": "Amundi CAC 40",
+    "venue": "Euronext Paris",
+    "ccy": "EUR",
+    "src": "",
+    "proof": "tfr",
+    "isin": "FR0007052782",
+    "ticker": "CAC"
+  },
+  "SPOL": {
+    "name": "iShares MSCI Poland",
+    "venue": "London Stock Exchange",
+    "ccy": "GBX",
+    "src": "",
+    "proof": "tepl",
+    "isin": "IE00B4M7GH52",
+    "ticker": "SPOL"
+  },
+  "VUKE": {
+    "name": "Vanguard FTSE 100",
+    "venue": "London Stock Exchange",
+    "ccy": "GBP",
+    "src": "",
+    "proof": "tuk",
+    "isin": "IE00B810Q511",
+    "ticker": "VUKE"
+  },
+  "IMIB": {
+    "name": "iShares FTSE MIB",
+    "venue": "Borsa Italiana",
+    "ccy": "EUR",
+    "src": "",
+    "proof": "itly",
+    "isin": "IE00B1XNH568",
+    "ticker": "IMIB"
+  },
+  "VUAA": {
+    "name": "Vanguard S&P 500",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "",
+    "proof": "t212vuaa",
+    "isin": "IE00BFMXXD54",
+    "ticker": "VUAA"
+  },
+  "XSMI": {
+    "name": "Xtrackers Swiss Large Cap UCITS ETF 1D",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "",
+    "proof": "xsm",
+    "isin": "LU0274221281",
+    "ticker": "XSMI"
+  },
+  "CHSPI": {
+    "name": "iShares Core SPI (CH)",
+    "venue": "SIX Swiss Exchange",
+    "ccy": "CHF",
+    "src": "chre",
+    "proof": "chspich",
+    "isin": "CH0237935652",
+    "ticker": "CHSPI"
+  },
+  "VT": {
+    "name": "Vanguard Total World Stock",
+    "venue": "NYSE Arca",
+    "ccy": "USD",
+    "src": "vtip",
+    "proof": "",
+    "isin": "US9220427424",
+    "ticker": "VT",
+    "quote": "fidvt"
+  },
+  "VTI": {
+    "name": "Vanguard Total Stock Market",
+    "venue": "NYSE Arca",
+    "ccy": "USD",
+    "src": "vtip3",
+    "proof": "",
+    "isin": "US9229087690",
+    "ticker": "VTI",
+    "quote": "fidvti"
+  },
+  "BND": {
+    "name": "Vanguard Total Bond Market",
+    "venue": "Nasdaq",
+    "ccy": "USD",
+    "src": "bndp",
+    "proof": "",
+    "isin": "US9219378356",
+    "ticker": "BND",
+    "quote": "fidbnd"
+  },
+  "SGOV": {
+    "name": "iShares 0–3 Month Treasury Bond",
+    "venue": "NYSE",
+    "ccy": "USD",
+    "src": "vb",
+    "proof": "",
+    "isin": "US46436E7186",
+    "ticker": "SGOV",
+    "quote": "fidsgov"
+  },
+  "EWG": {
+    "name": "iShares MSCI Germany",
+    "venue": "NYSE Arca",
+    "ccy": "USD",
+    "src": "iwusa",
+    "proof": "",
+    "isin": "US4642868065",
+    "ticker": "EWG",
+    "quote": "fidewg"
+  },
+  "EWU": {
+    "name": "iShares MSCI United Kingdom",
+    "venue": "NYSE Arca",
+    "ccy": "USD",
+    "src": "iwuk",
+    "proof": "",
+    "isin": "US46435G3341",
+    "ticker": "EWU",
+    "quote": "fidewu"
+  },
+  "AGGS": {
+    "name": "iShares Core Global Aggregate Bond · CHF Hedged",
+    "venue": "SIX Swiss Exchange",
+    "ccy": "CHF",
+    "src": "just",
+    "proof": "",
+    "isin": "IE00BD1JRY91",
+    "ticker": "AGGS",
+    "issuer": "chdoc"
+  },
+  "VXC": {
+    "name": "Vanguard FTSE Global All Cap ex Canada",
+    "venue": "Toronto Stock Exchange",
+    "ccy": "CAD",
+    "src": "vxc",
+    "proof": "",
+    "isin": "CA92206Q1019",
+    "ticker": "VXC"
+  },
+  "VCN": {
+    "name": "Vanguard FTSE Canada All Cap",
+    "venue": "Toronto Stock Exchange",
+    "ccy": "CAD",
+    "src": "vcn",
+    "proof": "",
+    "isin": "CA92205P1045",
+    "ticker": "VCN"
+  },
+  "XBB": {
+    "name": "iShares Core Canadian Universe Bond",
+    "venue": "Toronto Stock Exchange",
+    "ccy": "CAD",
+    "src": "xab",
+    "proof": "",
+    "isin": "CA46430T1093",
+    "ticker": "XBB"
+  },
+  "BGBL": {
+    "name": "Betashares Global Shares",
+    "venue": "ASX",
+    "ccy": "AUD",
+    "src": "aus1",
+    "proof": "",
+    "isin": "AU0000269995",
+    "ticker": "BGBL"
+  },
+  "A200": {
+    "name": "Betashares Australia 200",
+    "venue": "ASX",
+    "ccy": "AUD",
+    "src": "aus2",
+    "proof": "",
+    "isin": "AU00000A2000",
+    "ticker": "A200"
+  },
+  "OZBD": {
+    "name": "Betashares Australian Composite Bond",
+    "venue": "ASX",
+    "ccy": "AUD",
+    "src": "aus3",
+    "proof": "",
+    "isin": "AU0000202756",
+    "ticker": "OZBD"
+  },
+  "IBCA": {
+    "name": "iShares € Govt Bond 1–3yr",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "ibgov",
+    "proof": "",
+    "isin": "IE00B14X4Q57",
+    "ticker": "IBCA"
+  },
+  "VWCE_AS": {
+    "name": "Vanguard FTSE All-World UCITS · Acc",
+    "venue": "Euronext Amsterdam",
+    "ccy": "EUR",
+    "src": "vftse",
+    "proof": "",
+    "isin": "IE00BK5BQT80",
+    "ticker": "VWCE"
+  },
+  "AGGH": {
+    "name": "iShares Core Global Aggregate Bond · EUR Hedged",
+    "venue": "Euronext Amsterdam",
+    "ccy": "EUR",
+    "src": "aggh",
+    "proof": "",
+    "isin": "IE00BDBRDM35",
+    "ticker": "AGGH"
+  },
+  "IBGS_AS": {
+    "name": "iShares € Govt Bond 1–3yr",
+    "venue": "Euronext Amsterdam",
+    "ccy": "EUR",
+    "src": "ibgov",
+    "proof": "ibgsnl",
+    "isin": "IE00B14X4Q57",
+    "ticker": "IBGS"
+  },
+  "TWF": {
+    "name": "Smart Total World ETF",
+    "venue": "NZX",
+    "ccy": "NZD",
+    "src": "nzxt",
+    "proof": "",
+    "isin": "NZTWFE0001S8",
+    "ticker": "TWF"
+  },
+  "NZB": {
+    "name": "Smart NZ Bond ETF",
+    "venue": "NZX",
+    "ccy": "NZD",
+    "src": "nzxb",
+    "proof": "",
+    "isin": "NZNZBE0001S3",
+    "ticker": "NZB"
+  },
+  "FNZ": {
+    "name": "Smart NZ Top 50 ETF",
+    "venue": "NZX",
+    "ccy": "NZD",
+    "src": "nz50",
+    "proof": "",
+    "isin": "NZFNZE0002S2",
+    "ticker": "FNZ"
+  },
+  "NZC": {
+    "name": "Smart NZ Cash ETF",
+    "venue": "NZX",
+    "ccy": "NZD",
+    "src": "nzc",
+    "proof": "",
+    "isin": "NZNZCE0001S1",
+    "ticker": "NZC"
+  },
+  "AAA": {
+    "name": "Betashares High Interest Cash ETF",
+    "venue": "ASX",
+    "ccy": "AUD",
+    "src": "bill",
+    "proof": "",
+    "isin": "AU000000AAA3",
+    "ticker": "AAA"
+  },
+  "XSB": {
+    "name": "iShares Core Canadian Short Term Bond",
+    "venue": "Toronto Stock Exchange",
+    "ccy": "CAD",
+    "src": "xsb",
+    "proof": "",
+    "isin": "CA46431A1093",
+    "ticker": "XSB"
+  },
+  "SBMX": {
+    "name": "MOEX Russia Index",
+    "venue": "MOEX",
+    "ccy": "RUB",
+    "src": "sbgb1",
+    "proof": "",
+    "isin": "RU000A0ZZH92",
+    "ticker": "SBMX"
+  },
+  "SBRB": {
+    "name": "Первая · Корпоративные облигации",
+    "venue": "MOEX",
+    "ccy": "RUB",
+    "src": "sbrb",
+    "isin": "RU000A100P44",
+    "ticker": "SBRB"
+  },
+  "SBGB": {
+    "name": "MOEX Government Bond Index",
+    "venue": "MOEX",
+    "ccy": "RUB",
+    "src": "sbgb10",
+    "proof": "",
+    "isin": "RU000A1000F9",
+    "ticker": "SBGB"
+  },
+  "EXUS": {
+    "name": "Xtrackers MSCI World ex USA · Acc",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "",
+    "proof": "exus",
+    "isin": "IE0006WW1TQ4",
+    "ticker": "EXUS"
+  },
+  "IS3N": {
+    "name": "iShares Core MSCI EM IMI · Acc",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "",
+    "proof": "emim",
+    "isin": "IE00BKM4GZ66",
+    "ticker": "IS3N"
+  },
+  "VXUS": {
+    "name": "Vanguard Total International Stock ETF",
+    "venue": "Nasdaq",
+    "ccy": "USD",
+    "src": "vxus5",
+    "proof": "",
+    "isin": "US9219097683",
+    "ticker": "VXUS",
+    "quote": "ftvx"
+  },
+  "SPYI": {
+    "name": "State Street SPDR MSCI ACWI IMI UCITS · Acc",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "",
+    "proof": "spyi",
+    "isin": "IE00B3YLTY66",
+    "ticker": "SPYI"
+  },
+  "VAGF": {
+    "name": "Vanguard Global Aggregate Bond UCITS · EUR Hedged",
+    "venue": "Deutsche Börse Xetra",
+    "ccy": "EUR",
+    "src": "vagfissuer",
+    "proof": "vagf",
+    "isin": "IE00BG47KH54",
+    "ticker": "VAGF"
+  },
+  "VGE": {
+    "name": "Vanguard FTSE Emerging Markets Shares",
+    "venue": "ASX",
+    "ccy": "AUD",
+    "src": "vge3",
+    "proof": "",
+    "isin": "AU000000VGE8",
+    "ticker": "VGE"
+  },
+  "FWRA": {
+    "name": "Invesco FTSE All-World UCITS · Acc",
+    "venue": "Borsa Italiana",
+    "ccy": "EUR",
+    "src": "fwraB",
+    "issuer": "fws",
+    "proof": "fwram",
+    "isin": "IE000716YHJ7",
+    "ticker": "FWRA"
+  }
+}

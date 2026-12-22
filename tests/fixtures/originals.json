@@ -1,0 +1,334 @@
+{
+ "sources": {
+  "vg": [
+   "https://investor.vanguard.com/tools-calculators/investor-questionnaire/questions",
+   "999f8b2e8299e804f2ea4aa23f667edc1784febcd857180b7fc35ae4f12cd432"
+  ],
+  "vresult": [
+   "https://investor.vanguard.com/tools-calculators/investor-questionnaire/your-results",
+   "0357ef5229ede6b4f6bb14695083efe828d946ba71b58fd75fb6f4d23665c0dd"
+  ],
+  "vjs7": [
+   "https://investor.vanguard.com/etc.clientlibs/tools-site/clientlibs/clientlib-site.min.ACSHASH14a9286d5a413829c261e321b0874be7.js",
+   "63436b030def34a7734480340a9da3e566a0ee8c2c33e9c0cadf66da877d42a2"
+  ],
+  "schwabPDF": [
+   "https://bynder.schwab.com/asset/b64152bd-bc32-4dfe-ba19-a4570f38a5c4/",
+   "9b0daf490a8e9dbe3cb38c9e4cec39822dd7c4617ddc5de6a7a79d3e6c1d0410"
+  ],
+  "recommend": [
+   "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908",
+   "c5c4da2c35736f30128a94b3f9cc9f011504f3815aca243a9298e2935d9a0c70"
+  ],
+  "shtml": [
+   "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?usp=sharing",
+   "4ec34ff08316638b236512ed4d2e622b9a7c75749ac1cba566be268c867c7925"
+  ],
+  "ib": [
+   "https://www.interactivebrokers.com/en/accounts/open-account-country-list.php",
+   "d6e991d879771313386576c5058a2ab56393ff7ce076b3ce04156751ff2dd25b"
+  ],
+  "t212": [
+   "https://helpcentre.trading212.com/hc/en-us/articles/12933782261917-What-are-the-supported-countries",
+   "8c81e2c180052b8a67633bf49c3123f251ff273cd6035ce8da3f7aede81300bf"
+  ],
+  "t212s": [
+   "https://www.trading212.com/money-protection",
+   "5fcc5b3dc5abd4f3e2ade8437ff9c4c36ae5f33682a6b432aa9dca18b2298829"
+  ],
+  "ibie": [
+   "https://www.interactivebrokers.ie/en/general/security-investor-protection.php",
+   "992c4b34f7da3c31298f293539b1db78fd11f2ae2685ee454071d1e1e4cf0898"
+  ],
+  "sc533": [
+   "https://help.scalable.capital/en/trading-1541d52f/which-stock-exchanges-are-available-c829b9a4",
+   "d295e8bb34edc3a0e79cd89a93a791bd843302ee8efb5a481b89f4051cb5ed01"
+  ],
+  "sc65": [
+   "https://help.scalable.capital/en/account-opening-09f032ac/what-are-the-requirements-to-sign-up-for-scalable-capita-01f87bbc",
+   "fa03466925b1282b81a5c07cc32a77fa88aa3429f421c0fd82b69dc81a9ee12d"
+  ],
+  "ingx": [
+   "https://www.ing.de/wertpapiere/direkt-depot/konditionen/",
+   "a2072715a54e111ed0fb3d0640c7db80b98656d495f13ac49e6dee6b3c82b5d2"
+  ],
+  "sebprice": [
+   "https://www.seb.lt/sites/default/files/price_list/EN_VP-operaciju-ikainiai.pdf",
+   "d5ab77c0da327edb77f4f871145206d726bb6c4e821eda08a20a94daad47c358"
+  ],
+  "asxls": [
+   "https://www.asx.com.au/content/dam/asx/issuers/asx-investment-products-reports/2026/excel/asx-investment-products-nov-2026-abs.xlsx",
+   "f7c8b2b24a5b14d19df839df0012d4b9a32ea27a4a814966036b126f3034caae"
+  ],
+  "vtf": [
+   "https://institutional.vanguard.com/iippdf/pdfs/FS3141R.pdf",
+   "e3d4e8e5577971634e1733e3712ef32f61f9cfb90b3b8cb8d578f2aa3a1a9dd4"
+  ],
+  "vtif": [
+   "https://institutional.vanguard.com/iippdf/pdfs/FS0970R.pdf",
+   "0023c21e81aae5578890497e997e1f1c4bc3362b308567cac56c217c82bfa1f0"
+  ],
+  "vte": [
+   "https://fund-docs.vanguard.com/FTSE_All-World_UCITS_ETF_USD_Accumulating_9679_EU_INT_EN.pdf",
+   "1880be592fed19d024c508f9840464d164f55e2ea72765c0f11392937d1476d0"
+  ],
+  "daxpdf": [
+   "https://www.ishares.com/gls-download/literature/fact-sheet/daxex-ishares-core-dax-ucits-etf-de-fund-fact-sheet-de-de.pdf",
+   "90d04b82cb317cb2979ef18edbe4c6f5b5b8de92e2a569aaf4c92071c6e7a561"
+  ]
+ },
+ "profiles": [
+  {
+   "title": "Покупка через год",
+   "answers": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "vg": "11115115515",
+   "sc": "1111111",
+   "vanguard": [
+    0,
+    100,
+    0
+   ],
+   "originalScore": 11,
+   "schwabStocks": 0
+  },
+  {
+   "title": "Разовый расход через 4 года",
+   "answers": [
+    4,
+    1,
+    0,
+    2,
+    2,
+    1,
+    2
+   ],
+   "vg": "12335322233",
+   "sc": "2132233",
+   "vanguard": [
+    40,
+    60,
+    0
+   ],
+   "originalScore": 37,
+   "schwabStocks": 40
+  },
+  {
+   "title": "Пять лет до цели",
+   "answers": [
+    5,
+    4,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "vg": "23334224224",
+   "sc": "2222222",
+   "vanguard": [
+    30,
+    70,
+    0
+   ],
+   "originalScore": 31,
+   "schwabStocks": 20
+  },
+  {
+   "title": "Восемь лет до цели",
+   "answers": [
+    8,
+    7,
+    0,
+    3,
+    2,
+    1,
+    2
+   ],
+   "vg": "34445322133",
+   "sc": "3332234",
+   "vanguard": [
+    60,
+    40,
+    0
+   ],
+   "originalScore": 49,
+   "schwabStocks": 60
+  },
+  {
+   "title": "До пенсии 12 лет",
+   "answers": [
+    12,
+    25,
+    0,
+    4,
+    2,
+    2,
+    2
+   ],
+   "vg": "55455332132",
+   "sc": "4433435",
+   "vanguard": [
+    80,
+    20,
+    0
+   ],
+   "originalScore": 65,
+   "schwabStocks": 95
+  },
+  {
+   "title": "Накопления на 25 лет",
+   "answers": [
+    25,
+    25,
+    0,
+    5,
+    3,
+    2,
+    2
+   ],
+   "vg": "55565431141",
+   "sc": "4443445",
+   "vanguard": [
+    100,
+    0,
+    0
+   ],
+   "originalScore": 75,
+   "schwabStocks": 95
+  },
+  {
+   "title": "Опытный, продаст всё",
+   "answers": [
+    25,
+    25,
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   "vg": "55565115115",
+   "sc": "4441411",
+   "vanguard": [
+    60,
+    40,
+    0
+   ],
+   "originalScore": 51,
+   "schwabStocks": 40
+  },
+  {
+   "title": "Новичок, готов покупать",
+   "answers": [
+    25,
+    25,
+    0,
+    5,
+    3,
+    0,
+    2
+   ],
+   "vg": "55165431141",
+   "sc": "4413145",
+   "vanguard": [
+    100,
+    0,
+    0
+   ],
+   "originalScore": 71,
+   "schwabStocks": 80
+  },
+  {
+   "title": "Уже живёт на портфель",
+   "answers": [
+    0,
+    30,
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   "vg": "55413322133",
+   "sc": "1442434",
+   "vanguard": [
+    50,
+    50,
+    0
+   ],
+   "originalScore": 47,
+   "schwabStocks": 80
+  },
+  {
+   "title": "Доход нестабилен",
+   "answers": [
+    12,
+    25,
+    2,
+    4,
+    2,
+    2,
+    2
+   ],
+   "vg": "55452332132",
+   "sc": "4433435",
+   "vanguard": [
+    80,
+    20,
+    0
+   ],
+   "originalScore": 62,
+   "schwabStocks": 95
+  },
+  {
+   "title": "Потери неприемлемы",
+   "answers": [
+    20,
+    12,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "vg": "45164115115",
+   "sc": "4411111",
+   "vanguard": [
+    50,
+    50,
+    0
+   ],
+   "originalScore": 43,
+   "schwabStocks": 20
+  },
+  {
+   "title": "Короткий срок, высокий риск",
+   "answers": [
+    2,
+    1,
+    0,
+    5,
+    3,
+    2,
+    2
+   ],
+   "vg": "11525431141",
+   "sc": "1143445",
+   "vanguard": [
+    50,
+    50,
+    0
+   ],
+   "originalScore": 44,
+   "schwabStocks": 0
+  }
+ ]
+}

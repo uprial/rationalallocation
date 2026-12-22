@@ -1,0 +1,35 @@
+// Priority within each group follows IR, Recommendations, 3 February 2026.
+const accountBook = {{accounts/ir.json}};
+// An omission is unknown. A minus is residence-specific, a long dash also covers citizenship.
+function accountOptions(tax,residence,citizens,us,base){
+ const row=accountBook.priority[tax],inScope=!!row&&tax===residence;
+ const aliases={FIN:'Финам',TB:'Tinkoff',SC:'Scalable Capital',ING:'ING',SWED:'Swedbank',SEB:'Seb',IB:tax==='RU'?'IB US':'IB IE',T212:'Trading212'};
+ const banned=new Set(citizens.flatMap(c=>accountBook.excludeCitizen[c]||[]));
+ if(us)banned.add('Scalable Capital');
+ if(banned.has('Tastyworks/TastyTrade'))banned.add('Tastyworks');
+ const priorities=row?row.map(col=>col.filter(n=>!banned.has(n))):[];
+ const prefs=priorities.slice(0,3).flat();
+ const tableIndex=['RU','LT','BY','DE'].indexOf(tax);
+ const fromSheet=key=>prefs.includes(aliases[key]);
+ const canList=key=>{
+  if(key==='SC'&&us)return false;
+  if(key==='IB'&&banned.has('IB US'))return false;
+  if(banned.has(aliases[key]))return false;
+  if(!inScope)return true;
+  if(!prefs.length)return false;
+  const r=accountBook.brokerRows[aliases[key]];
+  return !r||r[tableIndex]==='+';
+ };
+ // Take the first local and first international match before a second local account.
+ const order=[priorities[0]?.[0],priorities[1]?.[0],...prefs];
+ const rank=key=>fromSheet(key)?order.indexOf(aliases[key]):100;
+ const venues=base.filter(canList);
+ if(inScope)venues.sort((a,b)=>rank(a)-rank(b));
+ return {venues,aliases,banks:accountBook.banks[residence]||[],priorities,inScope,
+  origin:inScope?'IR':'extension',contacts:inScope?prefs:[],excludedByPassport:[...banned],
+  primary:inScope?venues.filter(fromSheet):[]};
+}
+function overlaps(keys){
+ return keys.includes('T212')&&keys.includes('IB')||keys.includes('SCH')&&keys.includes('EXP');
+}
+if(typeof module!=='undefined')module.exports={accountOptions,overlaps,accountBook};

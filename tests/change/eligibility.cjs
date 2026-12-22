@@ -1,0 +1,38 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {base}=require('./strict.cjs');
+const {gate,build,register}=require('../../dist/portfolio');
+const normal={...base,citizens:['LT']};
+const us={...normal,country:'US',citizens:['US'],destination:'US',currency:'USD'};
+const run=v=>build({...normal,...v});
+assert(gate({...normal,noETF:true,until:4},5),'R39 stock minimum horizon');
+assert(gate({...us,noETF:true,until:2,duration:0},5),'R40 short bond unavailable');
+assert(!gate({...normal,noETF:true,until:6},5));
+assert(!gate({...normal,until:4},5));
+assert(gate({...base,permit:'none'},1));
+assert(gate({...base,moving:true,future:'US',futurePermit:'',country:'DE',living:'FR'},1));
+assert.equal(gate({...base,moving:true,future:'DE',futurePermit:'none'},2),'move-permit');
+assert(!run({...us,exclusions:['FID','SCH','IB']}).m.pieces.some(p=>p.broker&&p.broker!=='VBS'));
+assert(run({...us,exclusions:['FID','SCH','IB']}).m.accounts[0].protection===register.entities.VBS);
+const fallback=run({...us,unavailable:['FID-BND','SCH-BND','IB-BND','VBS-BND']});
+assert.deepEqual(fallback.m.blocks.filter(z=>z.kind==='bonds').map(p=>p.id),['FXNAX']);
+assert(fallback.m.blocks.some(b=>b.id==='VT'));
+for(const [v,ids] of [[{...us,noETF:true},['FSKAX','FTIHX','FXNAX']],[{...us,noETF:true,exclusions:['FID']},['SWTSX','SWISX','SFENX','SWAGX']],[{noETF:true},['SWGL','SWEM','SWB']]]){
+ const q=run(v);assert.deepEqual(q.m.blocks.filter(b=>b.fund).map(b=>b.id),ids);
+ assert(q.m.pieces.filter(z=>z.broker).every(z=>z.fund.type==='mutual'&&!z.fund.venue&&z.url.startsWith('https:')));
+}
+assert.equal(run({country:'AE',currency:'AED',noETF:true}).stop,'product');
+assert.equal(run({...us,noETF:true,exclusions:['FID','SCH']}).stop,'product');
+assert.equal(run({country:'DE',noETF:true}).stop,'product');
+assert(run({...normal,unavailable:['T212-VWCE','IB-VWCE']}).m.blocks.some(b=>b.id==='VWCE_AS'));
+assert(run({...normal,noETF:true,unavailable:['SWED-SWB']}).stop);
+assert(run({...us,country:'LT',us:true}).stop);
+assert(run({noETF:true,capital:3001,net:1000}).stop);
+assert(run({...us,capital:800000}).m.accounts.some(a=>a.key==='VBS'));
+for(const c of ['GB','CA','NZ','BY','RU','KZ'])assert(run({country:c}).stop);
+console.log('Early termination, ETF priority, direct funds, licensed entities OK');
+const {possibleStop}=require('../../dist/portfolio');
+const futureOnly={...normal,noETF:true,until:20,duration:25,moving:true,future:'US',moveDate:'2045-01'};
+assert.equal(possibleStop({...us,until:5,duration:20,noETF:true,holding:null},new Date(2026,11,22)),'bonds','R41 no short bond fund');
+assert.equal(possibleStop(futureOnly,new Date(2026,11,22)),'move-bonds','R42 block before more risk questions');
+assert.equal(possibleStop({...normal,capital:3001,net:1000,holding:null},new Date(2026,11,22)),'amount','R43 below minimum');

@@ -1,0 +1,150 @@
+// All amounts use a single user-selected spending currency, with no silent FX conversion.
+const num=v=>Number(String(v||0).replace(/\s/g,'').replace(',','.'));
+const euStates='AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE'.split(' ');
+const sensitive=['RU','BY','IR','SY','KP','CU'];
+{{housing/assumptions.js}}
+const defaultsFor=c=>ownRules[c]||[20,3];
+const inMonths=(month,date=new Date())=>{const [yr,mo]=String(month).split('-').map(Number);return (yr-date.getFullYear())*12+mo-date.getMonth()-1};
+const passports=v=>[...new Set((v.citizens||[]).filter(Boolean))];
+function splitAmount(amount,weights,total=100){
+ const parts=weights.map(w=>Math.floor(amount*w/total));
+ let n=amount-parts.reduce((a,b)=>a+b,0);
+ const order=weights.map((w,i)=>({i,rest:amount*w%total})).sort((a,b)=>b.rest-a.rest);
+ for(let i=0;i<n;i++)parts[order[i].i]++;
+ return parts;
+}
+function cashFlow(v){
+ const net=num(v.net),expense=num(v.expense);
+ // Old imported cases have a separate, explicitly declared savings amount.
+ const balance=v.monthly==null?net-expense:num(v.monthly);
+ return {net,expense,balance,surplus:Math.max(0,balance),deficit:Math.max(0,-balance)};
+}
+function budget(v){
+ const total=num(v.capital),debt=num(v.debt),expense=num(v.expense),months=[3,3,6,9,12][v.income]||3;
+ const target=expense*months;
+ // Retain a month of essentials before repaying expensive debt.
+ const paid=Math.min(debt,Math.max(0,total-expense)),reserve=Math.min(target,total-paid);
+ const missing=target-reserve+debt-paid,{surplus,deficit}=cashFlow(v);
+ return {total,expense,months,paid,debt,reserve,target,missing,surplus,deficit,free:total-paid-reserve};
+}
+function paymentFactor(rate,years){
+ const r=rate/1200;
+ return r?r/-Math.expm1(-12*years*Math.log1p(r)):1/(years*12);
+}
+function propertyGate(v){
+ const c=v.houseCountry,ids=passports(v),native=ids.includes(c),euc=euStates.includes(c);
+ if(c==='CA'&&!native)return 'canada';
+ if(c==='AU'&&!native)return 'australia';
+ if(c==='AE'&&!native)return 'emirates';
+ if(c==='SG'&&!native)return 'singapore';
+ if(c==='PL'&&!native&&!ids.some(x=>euStates.includes(x)))return 'poland';
+ if(v.country==='MULTI'||ids.includes('MULTI')||[v.country,v.living,...ids].some(x=>sensitive.includes(x))&&!native)return 'check';
+ if(!native&&!(euc&&ids.some(x=>euStates.includes(x))))return 'foreign';
+ if(c!==(v.living||v.country)||c!==v.country)return 'abroad';
+ if(!euc&&!sourceByCountry[c])return 'check';
+ return 'domestic';
+}
+// The form accepts percentages to three decimal places. Split the product
+// to keep both pieces within Number.MAX_SAFE_INTEGER even at the price ceiling.
+function pricePortion(amount,percent){
+ const n=Math.round(percent*1000),unit=100000;
+ return Math.floor(amount/unit)*n+Math.ceil((amount%unit)*n/unit);
+}
+function housing(v,b=budget(v)){
+ const zero={equityShare:null,allocated:0,liquid:b.free,monthly:b.surplus,payment:0,loan:0,term:0,localHome:v.housing===1,active:false};
+ if(!(v.housing>=2)||b.missing)return zero;
+ const c=v.houseCountry,gate=propertyGate(v),loanMode=v.housing===3;
+ const cost=num(v.cost)/100,price=num(v.price),years=loanMode?num(v.term):0,rate=loanMode?num(v.rate):0;
+ const downPct=loanMode?num(v.down):100;
+ const factor=loanMode?paymentFactor(rate,years):0;
+ const stress=loanMode?Math.max(rate+2,c==='CA'?5.25:0):0;
+ const stressFactor=loanMode?paymentFactor(stress,years):0;
+ const net=num(v.net),existing=num(v.existing);
+ const payByIncome=Math.max(0,Math.floor(net*35/100)-existing);
+ const cap=loanMode?Math.min(Math.floor(b.surplus*.8),payByIncome):0;
+ const limit=loanMode?Math.min(Math.floor(cap/stressFactor),c==='IE'?Math.floor(42*net):Infinity):0;
+ const effective=loanMode?Math.max(downPct,({CA:20,IE:10,PT:10,LT:15})[c]||0):100;
+ const maxLoan=p=>Math.max(0,Math.min(limit,p-pricePortion(p,effective)));
+ const required=p=>p+pricePortion(p,num(v.cost))-maxLoan(p);
+ function ceiling(cash,mortgage){
+  let lo=0,hi=Math.floor(cash+(mortgage?Math.min(limit,99*cash):0));
+  if(!Number.isSafeInteger(hi))return 0;
+  while(lo<hi){const mid=Math.ceil((lo+hi)/2);
+   if(mid+pricePortion(mid,num(v.cost))-(mortgage?maxLoan(mid):0)<=cash)lo=mid;else hi=mid-1;
+  }
+  return lo;
+ }
+ const loan=maxLoan(price),down=price-loan,fees=pricePortion(price,num(v.cost));
+ const need=required(price),allocated=Math.min(need,b.free),gap=need-allocated;
+ const payment=loan&&!rate?Math.ceil(loan/(years*12)):Math.ceil(loan*factor),stressPay=Math.ceil(loan*stressFactor);
+ const months=gap&&b.surplus?Math.ceil(gap/b.surplus):0;
+ // Even conditional purchases are earmarked, never counted twice as ETF money.
+ const queued=!!price&&(!!gap||gate!=='domestic');
+ const carrying=price&&!queued?payment:0;
+ const monthly=gap?0:b.surplus-(price?payment:0);
+ // Net equity after closing. Fees are spent, the reserve remains an asset.
+ const equity=price&&!gap?price-loan:null;
+ const netAssets=equity===null?null:equity+(b.free-allocated)+b.reserve;
+ const equityShare=netAssets>0?100*equity/netAssets:null;
+ return {active:true,equity,netAssets,equityShare,c,gate,payByIncome,price,fees,cost,rate,cap,stress,stressPay,years,effective,loanMode,loan,down,need,allocated,gap,months,payment,term:years,
+  cashMax:ceiling(b.free,false),max:ceiling(b.free,loanMode),liquid:b.free-allocated,queued,carrying,monthly,
+  localHome:!!price&&c===v.destination,planned:!!price};
+}
+// Vanguard Investor Questionnaire (11 answers) and Schwab 0326-R6ZM (7).
+// Keep scores independent. Options here are one-based as in originals.json.
+{{questionnaires/points.js}}
+function riskAverage(vg,sc){
+ const score=(answers,table)=>{
+  if(answers.length!==table.length)throw Error('Missing answers');
+  return table.map((line,i)=>{
+   const n=line[Number(answers[i])-1];
+   if(n==null)throw Error('Invalid choice '+i);
+   return n;
+  }).reduce((a,b)=>a+b,0);
+ };
+ const vScore=score(vg,vPoints);
+ // Vanguard takes the first matching interval. 69 and 70 are in both final ranges.
+ const eq=[0,20,30,40,50,60,70,80,100][[22,28,35,41,48,54,61,70,1000].findIndex(x=>vScore<=x)];
+ const vanguard=[eq,100-eq,0];
+ const horizon=score(sc.slice(0,2),sPoints.slice(0,2));
+ let sScore=null,schwab=[0,40,60];
+ if(horizon>=3){
+  sScore=score(sc.slice(2),sPoints.slice(2));
+  const thresholds=horizon<=4?[18,31,40]:horizon===5?[15,24,35,40]:horizon<=9?[12,20,28,37,40]:horizon<=12?[11,18,26,34,40]:[10,17,24,31,40];
+  schwab=[[20,50,30],[40,50,10],[60,35,5],[80,15,5],[95,0,5]][thresholds.findIndex(n=>sScore<=n)];
+ }
+ const [stocks,bonds,cash]=vanguard.map((n,i)=>(n+schwab[i])/2);
+ return {stocks,bonds,cash,vanguard,schwab,vScore,sScore,horizon,type:'mix'};
+}
+function questionnaire(v){
+ const bin=(x,edges)=>1+edges.findIndex(n=>num(x)<=n);
+ const vg=[bin(v.duration,[2,5,10,15,Infinity]),v.holding+1,v.experience+1,bin(v.until,[1,2,5,10,15,Infinity]),5-v.income,v.bond+1,v.range+1,v.flight+1,v.tip+1,v.reaction+1,v.smooth+1];
+ const sc=[bin(v.until,[2,5,10,Infinity]),bin(v.duration,[1,5,10,Infinity]),v.knowledge+1,v.appetite+1,v.owned+1,v.stock25+1,v.band+1];
+ return {vg,sc};
+}
+function allocate(v){
+ const {vg,sc}=questionnaire(v);
+ return {...riskAverage(vg,sc),short:num(v.until)<=5};
+}
+// One answer sequence for each attainable questionnaire score, keeping known answers fixed.
+function* completions(v){
+ const paths=(fields,table)=>{
+  let seen=new Map([[0,{}]]);
+  fields.forEach((key,i)=>{
+   if(!key||v[key]!=null&&v[key]!=='')return;
+   const next=new Map();
+   for(const [score,a] of seen)for(const [choice,points] of table[i].entries())
+    if(!next.has(score+points))next.set(score+points,{...a,[key]:choice});
+   seen=next;
+  });
+  return [...seen.values()];
+ };
+ const vs=paths([null,'holding','experience',null,null,'bond','range','flight','tip','reaction','smooth'],vPoints);
+ const ss=num(v.until)<3&&num(v.duration)<6?[{}]:paths([null,null,'knowledge','appetite','owned','stock25','band'],sPoints);
+ const tried=new Set();
+ for(const x of vs)for(const y of ss){
+  const z={...v,...x,...y},r=allocate(z),key=r.stocks+'/'+r.bonds;
+  if(!tried.has(key)){tried.add(key);yield z}
+ }
+}
+if(typeof module!=='undefined')module.exports={completions,riskAverage,questionnaire,allocate,cashFlow,euStates,defaultsFor,budget,housing,inMonths,paymentFactor,splitAmount,passports,num,sensitive};

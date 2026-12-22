@@ -1,0 +1,18 @@
+// Exact contracting firms. No parent-brand inheritance of coverage.
+const documents14={{sources/registers.json}};
+const protectionBook=(()=>{
+ const d=documents14;
+ const eu=(name,code,scheme,registry,source)=>({name,code,scheme,registry:d[registry],source:d[source]});
+ const sipc=(name,code,source)=>eu(name,'SEC 8-'+code,'SIPC','sipcdb',source);
+{{accounts/entities.js}}
+ function entity(k,c){
+  if(k==='T212')return cy.includes(c)?entities.TCY:de.includes(c)?entities.TDE:null;
+  if(k==='IB')return c==='US'?entities.IBUS:entities.IBIE;
+  if(k==='EXP')return intl[c]?entities.SCH:null;
+  return entities[k];
+ }
+ const fund=(name,ticker,ccy,identifier,link,min,years)=>({name,ticker,ccy,identifier,isin:ccy==='EUR'?identifier:null,type:'mutual',url:d[link],min,years});
+{{funds/mutual.js}}
+ return {d,entities,intl,entity,mutual};
+})();
+if(typeof module!=='undefined')module.exports=protectionBook;

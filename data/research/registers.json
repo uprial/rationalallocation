@@ -1,0 +1,56 @@
+[
+  {
+    "jurisdiction": "EU",
+    "source": "euext",
+    "edition": "2026-12-16",
+    "via": "официальный",
+    "register": "ЕС · финансовые санкции",
+    "fetched": "2026-12-22",
+    "organizations": 2673
+  },
+  {
+    "jurisdiction": "GB",
+    "source": "ukcsv",
+    "edition": "2026-12-22",
+    "via": "официальный",
+    "register": "UK Sanctions List",
+    "fetched": "2026-12-22",
+    "organizations": 1701
+  },
+  {
+    "jurisdiction": "US",
+    "source": "ofaclib",
+    "edition": null,
+    "via": "официальный",
+    "register": "OFAC SDN · без списков non-SDN",
+    "fetched": "2026-12-22",
+    "organizations": 10133
+  },
+  {
+    "jurisdiction": "NZ",
+    "source": "nzfile",
+    "edition": "2026-12-10",
+    "via": "официальный",
+    "register": "Только Russia Sanctions Register",
+    "fetched": "2026-12-22",
+    "organizations": 529
+  },
+  {
+    "jurisdiction": "AU",
+    "source": "auos",
+    "edition": null,
+    "via": "OpenSanctions",
+    "register": "Australian Sanctions Consolidated List",
+    "fetched": "2026-12-22",
+    "organizations": 1003
+  },
+  {
+    "jurisdiction": "CA",
+    "source": "caos",
+    "edition": null,
+    "via": "OpenSanctions",
+    "register": "Canadian Consolidated Autonomous Sanctions List",
+    "fetched": "2026-12-22",
+    "organizations": 1480
+  }
+]

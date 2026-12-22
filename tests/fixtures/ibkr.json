@@ -1,0 +1,346 @@
+{
+ "VWCE": {
+  "conid": 375858281,
+  "symbol": "VWCE",
+  "isin": "IE00BK5BQT80",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "VWRA": {
+  "conid": 375855577,
+  "symbol": "VWRA",
+  "isin": "IE00BK5BQT80",
+  "currency": "USD",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "VWRP": {
+  "conid": 375855565,
+  "symbol": "VWRP",
+  "isin": "IE00BK5BQT80",
+  "currency": "GBP",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "EUNA": {
+  "conid": 297482853,
+  "symbol": "EUNA",
+  "isin": "IE00BDBRDM35",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "AGGU": {
+  "conid": 297482848,
+  "symbol": "AGGU",
+  "isin": "IE00BZ043R46",
+  "currency": "USD",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "AGBP": {
+  "conid": 297482844,
+  "symbol": "AGBP",
+  "isin": "IE00BF540Y54",
+  "currency": "GBP",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "IBGS": {
+  "conid": 54233539,
+  "symbol": "IBGS",
+  "isin": "IE00B14X4Q57",
+  "currency": "GBP",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "IB01": {
+  "conid": 354802220,
+  "symbol": "IB01",
+  "isin": "IE00BGSF1X88",
+  "currency": "USD",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "IGLS": {
+  "conid": 68490081,
+  "symbol": "IGLS",
+  "isin": "IE00B4WXJK79",
+  "currency": "GBP",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "EXS1": {
+  "conid": 11625311,
+  "symbol": "EXS1",
+  "isin": "DE0005933931",
+  "currency": "EUR",
+  "exchange": "IBIS",
+  "primary": "IBIS"
+ },
+ "CAC": {
+  "conid": 11183823,
+  "symbol": "CAC",
+  "isin": "FR0007052782",
+  "currency": "EUR",
+  "exchange": "SBF",
+  "primary": "SBF"
+ },
+ "SPOL": {
+  "conid": 83007903,
+  "symbol": "SPOL",
+  "isin": "IE00B4M7GH52",
+  "currency": "GBP",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "VUKE": {
+  "conid": 107968713,
+  "symbol": "VUKE",
+  "isin": "IE00B810Q511",
+  "currency": "GBP",
+  "exchange": "LSEETF",
+  "primary": "LSEETF"
+ },
+ "IMIB": {
+  "conid": 50916151,
+  "symbol": "IMIB",
+  "isin": "IE00B1XNH568",
+  "currency": "EUR",
+  "exchange": "BVME.ETF",
+  "primary": "BVME.ETF"
+ },
+ "VUAA": {
+  "conid": 399364021,
+  "symbol": "VUAA",
+  "isin": "IE00BFMXXD54",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "BVME.ETF"
+ },
+ "XSMI": {
+  "conid": 42896489,
+  "symbol": "XSMI",
+  "isin": "LU0274221281",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "CHSPI": {
+  "conid": 150029461,
+  "symbol": "CHSPI",
+  "isin": "CH0237935652",
+  "currency": "CHF",
+  "exchange": "EBS",
+  "primary": "EBS"
+ },
+ "VT": {
+  "conid": 52197301,
+  "symbol": "VT",
+  "isin": "US9220427424",
+  "currency": "USD",
+  "exchange": "ARCA",
+  "primary": "ARCA"
+ },
+ "VTI": {
+  "conid": 12340041,
+  "symbol": "VTI",
+  "isin": "US9229087690",
+  "currency": "USD",
+  "exchange": "ARCA",
+  "primary": "ARCA"
+ },
+ "BND": {
+  "conid": 43645828,
+  "symbol": "BND",
+  "isin": "US9219378356",
+  "currency": "USD",
+  "exchange": "NASDAQ",
+  "primary": "NASDAQ"
+ },
+ "SGOV": {
+  "conid": 424099317,
+  "symbol": "SGOV",
+  "isin": "US46436E7186",
+  "currency": "USD",
+  "exchange": "NYSE",
+  "primary": "NYSE"
+ },
+ "EWG": {
+  "conid": 2586603,
+  "symbol": "EWG",
+  "isin": "US4642868065",
+  "currency": "USD",
+  "exchange": "ARCA",
+  "primary": "ARCA"
+ },
+ "EWU": {
+  "conid": 253190561,
+  "symbol": "EWU",
+  "isin": "US46435G3341",
+  "currency": "USD",
+  "exchange": "ARCA",
+  "primary": "ARCA"
+ },
+ "AGGS": {
+  "conid": 310621402,
+  "symbol": "AGGS",
+  "isin": "IE00BD1JRY91",
+  "currency": "CHF",
+  "exchange": "EBS",
+  "primary": "EBS"
+ },
+ "VXC": {
+  "conid": 208714070,
+  "symbol": "VXC",
+  "isin": "CA92206Q1019",
+  "currency": "CAD",
+  "exchange": "TSE",
+  "primary": "TSE"
+ },
+ "VCN": {
+  "conid": 132666194,
+  "symbol": "VCN",
+  "isin": "CA92205P1045",
+  "currency": "CAD",
+  "exchange": "TSE",
+  "primary": "TSE"
+ },
+ "XBB": {
+  "conid": 74580639,
+  "symbol": "XBB",
+  "isin": "CA46430T1093",
+  "currency": "CAD",
+  "exchange": "TSE",
+  "primary": "TSE"
+ },
+ "BGBL": {
+  "conid": 630376936,
+  "symbol": "BGBL",
+  "isin": "AU0000269995",
+  "currency": "AUD",
+  "exchange": "ASX",
+  "primary": "ASX"
+ },
+ "A200": {
+  "conid": 317029374,
+  "symbol": "A200",
+  "isin": "AU00000A2000",
+  "currency": "AUD",
+  "exchange": "ASX",
+  "primary": "ASX"
+ },
+ "OZBD": {
+  "conid": 542980981,
+  "symbol": "OZBD",
+  "isin": "AU0000202756",
+  "currency": "AUD",
+  "exchange": "ASX",
+  "primary": "ASX"
+ },
+ "IBCA": {
+  "conid": 39992901,
+  "symbol": "IBGS",
+  "isin": "IE00B14X4Q57",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "AEB"
+ },
+ "VWCE_AS": {
+  "conid": 375858281,
+  "symbol": "VWCE",
+  "isin": "IE00BK5BQT80",
+  "currency": "EUR",
+  "exchange": "AEB",
+  "primary": "IBIS2"
+ },
+ "AGGH": {
+  "conid": 297482853,
+  "symbol": "EUNA",
+  "isin": "IE00BDBRDM35",
+  "currency": "EUR",
+  "exchange": "AEB",
+  "primary": "IBIS2"
+ },
+ "IBGS_AS": {
+  "conid": 39992901,
+  "symbol": "IBGS",
+  "isin": "IE00B14X4Q57",
+  "currency": "EUR",
+  "exchange": "AEB",
+  "primary": "AEB"
+ },
+ "AAA": {
+  "conid": 103792503,
+  "symbol": "AAA",
+  "isin": "AU000000AAA3",
+  "currency": "AUD",
+  "exchange": "ASX",
+  "primary": "ASX"
+ },
+ "XSB": {
+  "conid": 74580619,
+  "symbol": "XSB",
+  "isin": "CA46431A1093",
+  "currency": "CAD",
+  "exchange": "TSE",
+  "primary": "TSE"
+ },
+ "EXUS": {
+  "conid": 691146957,
+  "symbol": "EXUS",
+  "isin": "IE0006WW1TQ4",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "IS3N": {
+  "conid": 153454120,
+  "symbol": "EMIM",
+  "isin": "IE00BKM4GZ66",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "AEB"
+ },
+ "VXUS": {
+  "conid": 83512168,
+  "symbol": "VXUS",
+  "isin": "US9219097683",
+  "currency": "USD",
+  "exchange": "NASDAQ",
+  "primary": "NASDAQ"
+ },
+ "SPYI": {
+  "conid": 89384965,
+  "symbol": "SPYI",
+  "isin": "IE00B3YLTY66",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "VAGF": {
+  "conid": 371588179,
+  "symbol": "VAGF",
+  "isin": "IE00BG47KH54",
+  "currency": "EUR",
+  "exchange": "IBIS2",
+  "primary": "IBIS2"
+ },
+ "VGE": {
+  "conid": 138992412,
+  "symbol": "VGE",
+  "isin": "AU000000VGE8",
+  "currency": "AUD",
+  "exchange": "ASX",
+  "primary": "ASX"
+ },
+ "FWRA": {
+  "conid": 639599574,
+  "symbol": "FWRA",
+  "isin": "IE000716YHJ7",
+  "currency": "EUR",
+  "exchange": "BVME.ETF",
+  "primary": "BVME.ETF"
+ }
+}

@@ -1,0 +1,305 @@
+// Instrument coverage reflects public evidence, not account permissions.
+const review=typeof module==='undefined'?{productEvidence,residenceDocuments,custodySummary}:require('./review.js');
+const directory=typeof module==='undefined'?{accountOptions,overlaps}:require('./accounts.js');
+{{accounts/markets.js}}
+const core=typeof module==='undefined'?{completions,passports,euStates,budget,housing,allocate,inMonths,num,sensitive,splitAmount}:require('./logic.js');
+const universe=typeof module==='undefined'?{listings,refs,ibCountries}:require('./catalog.js');
+const register=typeof module==='undefined'?protectionBook:require('./registry');
+const eea14=[...core.euStates,'IS','LI','NO'];
+const barredPassport=ids=>ids.some(k=>['IR','SY','KP','CU'].includes(k));
+function accessFor(v){
+ const residence=v.living||v.country,tax=v.country,ids=core.passports(v);
+ const us=Boolean(v.us||tax==='US'||ids.includes('US'));
+ const eu=core.euStates.includes(residence),eea=eea14.includes(residence);
+ const docs=review.residenceDocuments(ids,residence,core.euStates,v.permit);
+ let reason='',pool=[];
+ if(v.restricted)reason='restricted';
+ else if(!ids.length||tax==='MULTI'||v.multiTax||ids.includes('MULTI'))reason='tax';
+ else if(tax!==residence)reason='cross';
+ else if(barredPassport(ids))reason='passport';
+ else if(us&&residence!=='US')reason='us';
+ else if(['unknown','none'].includes(docs))reason='permit';
+ else if(residence==='US'){
+  pool=['FID','SCH','IB'];
+  if(ids.includes('US'))pool.push('VBS');
+ }else if(eea){
+  if(residence==='LT')pool.push('SWED');
+  if(register.entity('T212',residence))pool.push('T212');
+  if(universe.ibCountries.includes(residence))pool.push('IB');
+  if(!eu&&ids.some(k=>k==='RU'||k==='BY'))reason='passport';
+ }else if(register.intl[residence])pool=['EXP'];
+ const book=directory.accountOptions(tax,residence,ids,us,pool);
+ const venuePool=reason?[]:book.venues.filter(k=>register.entity(k,residence)?.scheme);
+ const candidates=venuePool.filter(k=>!v.exclusions?.includes(k));
+ if(!reason&&!candidates.length)reason=venuePool.length?'excluded':'country';
+ const access={residence,tax,us,docs,book,venuePool,candidates,family:eea?'UCITS':'US',reason};
+ if(!reason&&!anyProduct(v,access))access.reason='product';
+ return access;
+}
+function nextResidence(v){
+ return {...v,country:v.future,living:v.future,permit:v.futurePermit};
+}
+function offer(v,x,k,id){
+ if(!x.candidates.includes(k)||v.unavailable?.includes(k+'-'+id))return null;
+ const {d,mutual}=register;
+ const mf=mutual[id];
+ if(mf){
+  if(!({SWED:['SWGL','SWEM','SWB'],FID:['FSKAX','FTIHX','FXNAX'],SCH:['SWTSX','SWISX','SFENX','SWAGX']})[k]?.includes(id))return null;
+  if(k==='SWED'&&v.until!=null&&v.until!==''&&core.num(v.until)<mf.years)return null;
+  if(v.currency&&mf.ccy!==v.currency&&k==='SWED')return null;
+  return {fund:mf,url:mf.url,proof:'fund'};
+ }
+ if(v.noETF)return null;
+ const f=universe.listings[id];
+ if(!f||!f.isin||!f.ticker||!f.venue)return null;
+ if(x.family==='US'?!f.isin.startsWith('US'):!['DE','IE','LU','FR','IT'].includes(f.isin.slice(0,2)))return null;
+ const refs=universe.refs;
+ const found=(url,proof,extra={})=>url?{fund:f,url,proof,...extra}:null;
+ if(k==='T212')return found(refs[f.proof],'card');
+ if(!markets[k].venues.includes(f.venue))return null;
+ if(k==='IB'){
+  const e=review.productEvidence(k,id,f,x.residence);
+  return e.proof==='contract'?found(refs[e.instrumentSource],'contract',{contractId:e.contractId}):null;
+ }
+ if(k==='VBS')return found(d[({VT:'vgt',BND:'vgb',VTI:'vgi',VXUS:'vgx'})[id]],'vanguard');
+ // The product reference AND the broker's published US ETF trading offer are both required.
+ if(k==='FID'&&f.quote)return found(refs[f.quote],'listed',{terms:d.fprice});
+ if((k==='SCH'||k==='EXP')&&review.productEvidence('SCH',id,f,x.residence).proof==='quote')
+  return found(refs['SCH'+id],'listed',{terms:d.schwabint1});
+ return null;
+}
+{{portfolios/regional.js}}
+function anyProduct(v,x){
+ for(const k of x.candidates)for(const id of ['VWCE','EUNA','VT','BND','IBGS_AS','IBCA','FSKAX','SWTSX','FXNAX','SWAGX','SWGL','SWB','SGOV','VWRA','VTI','SPYI','AGGU','VAGF','FWRA','VWRP','IB01','VWCE_AS','AGGH','IBGS','AGBP','IGLS','AGGS']){
+  if(offer(v,x,k,id))return true;
+ }
+ // A complete set of regional ETFs also works when there is no all-world listing.
+ return regionalEquity[x.family].every(([id])=>x.candidates.some(k=>offer(v,x,k,id)));
+}
+// Even the least risky Schwab row needs stocks outside its two-question exit.
+// Check feasibility as soon as the time horizon makes a class mandatory.
+function shortBonds(v){return core.num(v.until)<=5&&!(core.num(v.until)===0&&core.num(v.duration)>=30)}
+function feasibility(v,x){
+ if(v.until==null||v.duration==null)return '';
+ if(x.reason)return x.reason;
+ const has=ids=>ids.some(id=>x.candidates.some(k=>offer(v,x,k,id)));
+ const short=shortBonds(v),us=x.family==='US';
+ const low=core.num(v.until)<3&&core.num(v.duration)<6;
+ if(!low&&!has(us?['VT','VTI','FSKAX','SWTSX']:['VWCE','VWCE_AS','VWRA','VWRP','FWRA','SPYI','VUAA','SWGL']))return 'equity';
+ const mandatoryDebt=short;
+ if(mandatoryDebt&&short&&!has(us?['SGOV']:['IB01','IBCA','IBGS','IBGS_AS','IGLS','SWB']))return 'bonds';
+ return '';
+}
+function gate(v,phase=5){
+ const x=accessFor({...v,until:phase>=5?v.until:null,currency:phase>=2?v.currency:null});
+ if(x.reason)return x.reason;
+ if(phase>=2&&v.moving&&v.future){
+  const after={...nextResidence(v),until:null};
+  const next=accessFor(after);
+  if(next.reason)return 'move-'+next.reason;
+ }
+ if(phase>=3){
+  const b=core.budget(v);
+  if(b.missing||!b.free&&!b.surplus)return 'budget';
+  if(phase>=4){
+   const h=core.housing(v,b);
+   if(h.gap||(!h.liquid&&!h.monthly))return 'housing';
+   if(phase>=5&&feasibility(v,x))return feasibility(v,x);
+   if(phase>=5&&(!core.num(v.until)&&!h.liquid||!core.num(v.until)&&!core.num(v.duration)))return 'time';
+  }
+ }
+ return '';
+}
+function strategy(v,r,amount,expense){
+ const years=amount&&expense?amount/(expense*12):null;
+ const noSecurities=r.type!=='mix'||r.cash===100;
+ const areas=['US','CA','GB','DE','FR','IT','ES','NL','LT','IE','PL','BE','AT','PT','LV','EE','FI','LU','SE','DK','BG','CZ','SK','GR','RO','HU','SI','HR','MT','CY'];
+ const target=noSecurities?0:years===null?1:years>=25?(areas.includes(v.destination)?4:v.destination==='MULTI'?4:6):years>=12?3:years>=5?2:1;
+ return {years,target};
+}
+// Rial only sets the composition WITHIN an asset class. It never sets class weights.
+function model(v,r,amount,add,access,allowTilt=true){
+ const {candidates,reason}=access;
+ if(reason)return {stop:reason};
+ const {target,years}=strategy(v,r,amount,core.num(v.expense));
+ const blocks=[],us=access.family==='US',curr=v.currency,short=shortBonds(v);
+ const block=(kind,weight,ids)=>{
+  if(!weight)return null;
+  for(const id of ids){
+   const offers={};
+   for(const k of candidates){
+    const p=offer(v,access,k,id);
+    if(p)offers[k]=p;
+   }
+   const options=Object.keys(offers);
+   if(options.length)return {kind,weight,id,fund:offers[options[0]].fund,options,offers};
+  }
+  return null;
+ };
+ function group(weight,group){
+  const shares=core.splitAmount(weight*2,group.map(row=>row[1]));
+  const list=group.map(([id],i)=>block('world',shares[i]/2,[id])).filter(Boolean);
+  return list.reduce((s,b)=>s+b.weight,0)===weight?list:null;
+ }
+ if(r.stocks){
+  const livingOff=core.num(v.until)===0&&core.num(v.duration)>=30;
+  const domestic={DE:'EXS1',FR:'CAC',IT:'IMIB',PL:'SPOL',GB:'VUKE',US:'VUAA',CH:'XSMI'};
+  const localCode=us?({DE:'EWG',GB:'EWU',US:'VTI'})[v.destination]:domestic[v.destination];
+  const tilt=allowTilt&&localCode&&!v.home&&!livingOff&&(core.num(v.until)>5||core.num(v.duration)>10);
+  const local=tilt?block('local',Math.round(r.stocks*.4)/2,[localCode]):null;
+  const w=r.stocks-(local?.weight||0);
+  const world=us?['VT']:Array.from(new Set([curr==='USD'?'VWRA':curr==='GBP'?'VWRP':'VWCE','VWCE','VWCE_AS','VWRA','VWRP','FWRA','SPYI']));
+  const broad=block('world',w,world);
+  const grouped=()=>group(w,regionalEquity[access.family]);
+  const equity=(livingOff&&grouped())||(broad&&[broad])||grouped();
+  if(equity){
+   // A regional substitute can already be the local ETF. Allocate it once per account.
+   const same=local&&equity.find(b=>b.id===local.id);
+   if(same){same.localWeight=local.weight;same.weight+=local.weight}
+   blocks.push(...equity);
+   if(local&&!same)blocks.push(local);
+  }
+  else{
+   // A global mutual-fund portfolio is possible only when every required slice is available.
+   const mutual=us?group(r.stocks,[['FSKAX',63],['FTIHX',37]])||
+    group(r.stocks,[['SWTSX',63],['SWISX',27],['SFENX',10]]):
+    group(r.stocks,[['SWGL',90],['SWEM',10]]);
+   if(!mutual)return {stop:'equity'};
+   blocks.push(...mutual);
+  }
+ }
+ if(r.bonds){
+  const usd=curr==='USD'||curr==='AED';
+  const options=us?short?['SGOV']:['BND','FXNAX','SWAGX']:
+   short?usd?['IB01']:curr==='GBP'?['IGLS']:['IBCA','IBGS_AS','IBGS','SWB']:
+   usd?['AGGU']:curr==='GBP'?['AGBP']:curr==='CHF'?['AGGS','EUNA','AGGH','VAGF']:['EUNA','AGGH','VAGF','SWB'];
+  const b=block('bonds',r.bonds,options);
+  if(!b)return {stop:'bonds'};
+  blocks.push(b);
+ }
+ if(r.cash)blocks.push({kind:'cash',weight:r.cash,id:'',options:[],offers:{}});
+ const available=candidates.filter(k=>blocks.some(b=>b.options.includes(k)));
+ if(!available.length)return {stop:'product'};
+ const selected=[],pieces=[];
+ while(selected.length<available.length){
+  const missing=blocks.filter(b=>b.options.length&&!selected.some(k=>b.options.includes(k)));
+  if(selected.length>=target&&!missing.length)break;
+  const score=k=>missing.reduce((s,b)=>s+(b.options.includes(k)?b.weight:0),0);
+  const overlap=k=>Number(directory.overlaps([...selected,k])&&!directory.overlaps(selected));
+  selected.push(available.filter(k=>!selected.includes(k)).sort((a,b)=>score(b)-score(a)||overlap(a)-overlap(b))[0]);
+ }
+ const totals=Object.fromEntries(selected.map(k=>[k,0]));
+ for(const b of blocks.slice().sort((a,b)=>a.options.length-b.options.length||a.weight-b.weight)){
+  if(b.kind==='cash'){pieces.push({...b,broker:null});continue}
+  const keys=selected.filter(k=>b.options.includes(k));
+  if(!keys.length)return {stop:'product'};
+  const rows={};
+  for(let n=0;n<2*b.weight;n++){
+   keys.sort((a,b)=>totals[a]-totals[b]);
+   const k=keys[0];
+   totals[k]+=.5;
+   rows[k]??={kind:b.kind,id:b.id,broker:k,weight:0,...b.offers[k]};
+   rows[k].weight+=.5;
+  }
+  pieces.push(...Object.values(rows));
+ }
+ for(const [key,total] of [['value',amount],['add',add]]){
+  const perAsset=core.splitAmount(total,blocks.map(b=>b.weight));
+  blocks.forEach((b,i)=>{
+   b[key]=perAsset[i];
+   const rows=pieces.filter(p=>p.kind===b.kind&&p.id===b.id);
+   const amounts=core.splitAmount(b[key],rows.map(p=>p.weight),b.weight);
+   rows.forEach((row,j)=>row[key]=amounts[j]);
+  });
+ }
+ if(pieces.some(z=>z.broker&&Math.max(z.value,z.add)<(z.fund.min||1))){
+  // Only the optional tilt may be folded back into global equities. Recheck all minima.
+  if(allowTilt&&blocks.some(b=>b.kind==='local'))return model(v,r,amount,add,access,false);
+  return {stop:'amount'};
+ }
+ const accounts=selected.filter(k=>totals[k]>0).map(k=>({key:k,weight:totals[k],protection:register.entity(k,access.residence),rows:pieces.filter(p=>p.broker===k)}));
+ const custody=review.custodySummary(accounts,access,[]);
+ const local=blocks.reduce((n,b)=>n+(b.kind==='local'?b.weight:b.localWeight||0),0);
+ return {amount,add,access,accounts,blocks,pieces,hold:pieces.filter(z=>!z.broker),years,local,world:r.stocks-local,short,custody,shared:!!custody.risks.length,target,available};
+}
+function possibleStop(v,now=new Date()){
+ const reason=gate(v);
+ if(reason)return reason;
+ let blocked='';
+ for(const answer of core.completions(v)){
+  const plan=build(answer,now);
+  if(plan.ready)return '';
+  blocked=plan.stop;
+ }
+ return blocked;
+}
+function build(v,now=new Date()){
+ const stop=gate(v);
+ const fail=reason=>({stop:reason,ready:false,m:null,future:null});
+ if(stop)return fail(stop);
+ const b=core.budget(v),h=core.housing(v,b),today=accessFor(v);
+ const p={...v,capital:h.liquid,home:h.localHome},r=core.allocate(p);
+ const until=core.num(v.until),duration=core.num(v.duration);
+ const move=v.moving?core.inMonths(v.moveDate,now):null;
+ if(v.moving&&(!Number.isInteger(move)||move<1))return fail('move-time');
+ const m=model(p,r,h.liquid,until?h.monthly:0,today);
+ if(m.stop)return fail(m.stop);
+ let future=null;
+ if(move>0&&move<(until+duration)*12){
+  const k=monthlyGrowth(scenarioRates[1],appliedWeights(m));
+  let balance=m.amount;
+  for(let i=1;i<=move;i++)balance=Math.max(0,balance*k+netFlow(v,b,h,i));
+  const remaining=Math.max(0,until-move/12);
+  const next={...nextResidence(p),until:remaining,duration:Math.min(duration,(until*12+duration*12-move)/12),capital:Math.round(balance)};
+  const nextAdd=remaining>0?b.surplus-(move<h.term*12?h.payment:0):0;
+  future=model(next,r,next.capital,nextAdd,accessFor(next));
+  if(future.stop)return fail('move-'+future.stop);
+ }
+ return {b,h,r,ready:true,move,today,m,future};
+}
+{{portfolios/scenarios.js}}
+const kindIndex={world:0,local:1,bonds:2,cash:3};
+function appliedWeights(m){
+ // Stock exposure is independent of whether the two sleeves share an order.
+ const w=[m.world,m.local,0,0];
+ for(const p of m.pieces)if(p.kind==='bonds'||p.kind==='cash')w[kindIndex[p.kind]]+=p.weight;
+ return w;
+}
+function rateFor(row,w){return row.reduce((s,z,i)=>s+w[i]*z/100,0)}
+function monthlyGrowth(row,w){return (1+rateFor(row,w))**(1/12)}
+function netFlow(v,b,h,i){
+ const cash=i<=core.num(v.until)*12?b.surplus-b.deficit:-core.num(v.draw);
+ return cash-(i<=h.term*12?h.payment:0);
+}
+function project(v,plan){
+ const {m,h,future,move,b}=plan,years=core.num(v.until),spendingYears=core.num(v.duration);
+ const draw=spendingYears?core.num(v.draw):0,principal=m.amount;
+ const initial=appliedWeights(m),later=future?appliedWeights(future):initial;
+ let extra=0,maxDraw=null;
+ const paths=scenarioRates.map((row,index)=>{
+  const rate=rateFor(row,initial),after=rateFor(row,later),points=[principal];
+  const k=monthlyGrowth(row,initial),k2=monthlyGrowth(row,later);
+  let value=principal,missing=0,empty=0,discount=1,pv=principal,pvAdds=0,pvDraws=0,atMove=null;
+  for(let i=1;i<=(years+spendingYears)*12;i++){
+   const debtService=i<=h.term*12?h.payment:0;
+   const growth=future&&i>move?k2:k;
+   const next=value*growth+netFlow(v,b,h,i);
+   if(index===1){
+    discount/=growth;
+    pv+=((i<=years*12?b.surplus-b.deficit:0)-debtService)*discount;
+    if(i<=years*12)pvAdds+=discount;else pvDraws+=discount;
+   }
+   if(future&&i===move)atMove=Math.max(0,next);
+   if(next<0){missing-=next;if(!empty)empty=i}
+   value=Math.max(0,next);
+   if(i%12===0)points.push(value);
+  }
+  if(index===1&&pvDraws){
+   maxDraw=Math.max(0,Math.floor(pv/pvDraws+1e-8));
+   if(pvAdds)extra=Math.max(0,Math.ceil((draw*pvDraws-pv)/pvAdds-1e-8));
+  }
+  return {rate,after,points,missing,empty,atMove};
+ });
+ return {paths,extra,maxDraw,years,spendingYears,add:m.add,draw,principal,initial,later,weightsAt:month=>future&&month>=move?later:initial};
+}
+if(typeof module!=='undefined')module.exports={possibleStop,accessFor,strategy,model,project,build,markets,scenarioRates,kindIndex,gate,offer,register};

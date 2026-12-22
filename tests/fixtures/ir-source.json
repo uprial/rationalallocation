@@ -1,0 +1,416 @@
+{
+ "priority": {
+  "RU": [
+   [
+    "Финам",
+    "Tinkoff"
+   ],
+   [],
+   [
+    "IB US"
+   ],
+   [
+    "Tinkoff"
+   ],
+   []
+  ],
+  "DE": [
+   [
+    "Scalable Capital",
+    "SmartBroker",
+    "Trade Republic",
+    "Comdirect",
+    "ING"
+   ],
+   [
+    "IB IE",
+    "Revolut",
+    "Saxo",
+    "Degiro",
+    "Exante",
+    "SwissQuote"
+   ],
+   [
+    "Schwab",
+    "Firstrade",
+    "Citibank N.A.",
+    "Fidelity",
+    "TradeStation",
+    "Lime (Score Priority)",
+    "Tastyworks",
+    "LightSpeed"
+   ],
+   [
+    "Comdirect",
+    "ING"
+   ],
+   [
+    "Vivid",
+    "Revolut"
+   ]
+  ],
+  "LT": [
+   [
+    "Swedbank",
+    "Seb",
+    "Luminor"
+   ],
+   [
+    "IB IE",
+    "Revolut",
+    "Saxo",
+    "Exante",
+    "SwissQuote"
+   ],
+   [
+    "Citibank N.A.",
+    "TradeStation",
+    "Lime (Score Priority)",
+    "LightSpeed"
+   ],
+   [
+    "Swedbank",
+    "Luminor"
+   ],
+   [
+    "Vivid",
+    "Revolut"
+   ]
+  ],
+  "BY": [
+   [],
+   [],
+   [],
+   [
+    "Alfabank"
+   ],
+   []
+  ]
+ },
+ "exclude": {
+  "RU": [
+   "ChoiceTrade",
+   "Citibank N.A.",
+   "Citibank UK",
+   "Lime (Score Priority)",
+   "Tastyworks/TastyTrade",
+   "Tiger Brokers SG"
+  ],
+  "LT": [],
+  "BY": [
+   "ChoiceTrade",
+   "Citibank N.A.",
+   "Citibank UK",
+   "Firstrade",
+   "IB US",
+   "IB IE",
+   "IB CE",
+   "IB UK",
+   "LightSpeed",
+   "Lynx",
+   "Lime (Score Priority)",
+   "Tastyworks/TastyTrade"
+  ],
+  "DE": []
+ },
+ "rows": {
+  "Captrader": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "ChoiceTrade": [
+   "—",
+   "+",
+   "—",
+   "+"
+  ],
+  "Citibank N.A.": [
+   "—",
+   "+",
+   "—",
+   "+"
+  ],
+  "Citibank UK": [
+   "—",
+   "+",
+   "—",
+   "+"
+  ],
+  "Comdirect": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "Degiro": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "Exante": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Fidelity International": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "Firstrade": [
+   "-",
+   "-",
+   "—",
+   "+"
+  ],
+  "FFin AM": [
+   "+",
+   "-",
+   "+",
+   "-"
+  ],
+  "FFin EU": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "FFin KZ": [
+   "+",
+   "-",
+   "+",
+   "-"
+  ],
+  "Galt & Taggart": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Halyk Finance": [
+   "+",
+   "+",
+   "+",
+   "+"
+  ],
+  "ING": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "IB US": [
+   "+",
+   "-",
+   "—",
+   "-"
+  ],
+  "IB IE": [
+   "-",
+   "+",
+   "—",
+   "+"
+  ],
+  "IB CE": [
+   "-",
+   "+",
+   "—",
+   "-"
+  ],
+  "IB UK": [
+   "-",
+   "-",
+   "—",
+   "-"
+  ],
+  "Just2trade": [
+   "+",
+   "+",
+   "+",
+   "+"
+  ],
+  "LightSpeed": [
+   "-",
+   "+",
+   "—",
+   "+"
+  ],
+  "Luminor": [
+   "-",
+   "+",
+   "-",
+   "-"
+  ],
+  "Lynx": [
+   "-",
+   "+",
+   "—",
+   "+"
+  ],
+  "PlaceTrade": [
+   "+",
+   "+",
+   "-",
+   "+"
+  ],
+  "Saxo": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Scalable Capital": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "Schwab International": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "Lime (Score Priority)": [
+   "—",
+   "+",
+   "—",
+   "+"
+  ],
+  "Revolut": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Seb": [
+   "-",
+   "+",
+   "-",
+   "-"
+  ],
+  "SmartBroker": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "Swedbank": [
+   "-",
+   "+",
+   "-",
+   "-"
+  ],
+  "SwissQuote": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Tastyworks/TastyTrade": [
+   "—",
+   "-",
+   "—",
+   "+"
+  ],
+  "TD Ameritrade": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "Tiger Brokers SG": [
+   "—",
+   "+",
+   "-",
+   "+"
+  ],
+  "Tiger Brokers US": [
+   "-",
+   "-",
+   "-",
+   "-"
+  ],
+  "Trade Republic": [
+   "-",
+   "-",
+   "-",
+   "+"
+  ],
+  "TradeStation": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Trading212": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Tinkoff": [
+   "+",
+   "-",
+   "-",
+   "-"
+  ],
+  "XTB": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Zerich Securities": [
+   "+",
+   "+",
+   "+",
+   "+"
+  ],
+  "Финам": [
+   "+",
+   "-",
+   "+",
+   "-"
+  ],
+  "FFin RU": [
+   "+",
+   "-",
+   "-",
+   "-"
+  ],
+  "Otkritie Broker LTD": [
+   "-",
+   "+",
+   "-",
+   "+"
+  ],
+  "Открытие": [
+   "+",
+   "+",
+   "-",
+   "+"
+  ]
+ },
+ "banks": {
+  "RU": [
+   "Т-Банк"
+  ],
+  "DE": [
+   "Comdirect",
+   "ING"
+  ],
+  "LT": [
+   "Swedbank",
+   "Luminor"
+  ],
+  "BY": [
+   "Альфа-Банк"
+  ]
+ }
+}

@@ -1,0 +1,126 @@
+[
+  {
+    "source": "trading",
+    "broker": "Trading 212",
+    "listings": 20575,
+    "distinct_isin": 16394,
+    "currency": [
+      "CAD",
+      "CHF",
+      "EUR",
+      "GBP",
+      "GBX",
+      "USD"
+    ]
+  },
+  {
+    "source": "bolcat",
+    "broker": "Bolero",
+    "listings": 100,
+    "distinct_isin": 100,
+    "currency": []
+  },
+  {
+    "source": "ingcat",
+    "broker": "ING Deutschland",
+    "listings": 25,
+    "distinct_isin": 25,
+    "currency": []
+  },
+  {
+    "source": "dkb",
+    "broker": "DKB",
+    "listings": 3,
+    "distinct_isin": 3,
+    "currency": []
+  },
+  {
+    "source": "hlvwrp",
+    "broker": "Hargreaves Lansdown",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "dkbcat",
+    "broker": "DKB",
+    "listings": 517,
+    "distinct_isin": 0,
+    "currency": []
+  },
+  {
+    "source": "fidvt",
+    "broker": "Fidelity",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "fidvti",
+    "broker": "Fidelity",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "fidvxus",
+    "broker": "Fidelity",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "fidbnd",
+    "broker": "Fidelity",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "fidewg",
+    "broker": "Fidelity",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "fidewu",
+    "broker": "Fidelity",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "fidsgov",
+    "broker": "Fidelity",
+    "listings": 1,
+    "distinct_isin": 1,
+    "currency": []
+  },
+  {
+    "source": "xtbukcat",
+    "broker": "XTB",
+    "listings": 2215,
+    "distinct_isin": 1880,
+    "currency": [
+      "EUR",
+      "GBP",
+      "PLN",
+      "SEK",
+      "USD"
+    ]
+  },
+  {
+    "source": "xtbplcat",
+    "broker": "XTB",
+    "listings": 2307,
+    "distinct_isin": 1963,
+    "currency": [
+      "EUR",
+      "GBP",
+      "PLN",
+      "SEK",
+      "USD"
+    ]
+  }
+]

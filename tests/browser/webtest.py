@@ -1,0 +1,69 @@
+from fixture import install_fixture
+from playwright.sync_api import sync_playwright
+from rendered import check,profile,expected,high,clean
+from pathlib import Path
+import fitz,sys,shutil,json,re,os
+from datetime import date
+host=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3198/'
+if host.startswith('http://127.'):os.environ['RA_FIXTURE']='1'
+out=Path('screens');out.mkdir(exist_ok=True)
+move=str(date.today().year+1)+'-08'
+cases=[
+ profile(),profile(noETF=True),profile('US','US','USD',noETF=True),profile('US','US','USD',capital=980000),
+ profile('LT','LT',until=0,duration=60,currency='USD',capital=432000,net=0),
+ profile('DE','DE',capital=3000),profile('DE','RU+DE',housing=3,price=320000,capital=230000,houseCountry='DE',down=20,net=4300,expense=2000,cost=6.5,rate=5,term=25),
+ profile('CY','RU',until=1,duration=0),profile('PL','BY','PLN',**high),
+ profile('AE','BY','AED'),profile('AU','UA','AUD'),profile('LT','RU',moving=True,future='DE',moveDate=move),
+ profile('US','BY','USD',until=2,duration=2),
+ profile('LT','RU',housing=2,price=20000,houseCountry='LT',cost=1),
+ profile('LT','BY',permit='none'),profile('KZ','BY','KZT'),profile('BE','BY'),profile('RU','RU','RUB'),
+ profile('LT','LT',restricted=True),profile('CY','RU',noETF=True),profile('US','US','USD',noETF=True,until=5),
+ profile('DE','DE',moving=True,future='KZ',moveDate=move),profile('LT','RU',future='CY',moving=True,moveDate=move,futurePermit='none'),
+ profile(capital=3000,net=1000),profile(housing=2,price=190000,houseCountry='LT',cost=1),profile(capital=3001,net=1000),
+ profile('DE','RU',us=True),profile('LT','BY',living='PL'),profile(noETF=True,until=4),profile('LT','LT',duration=0,until=0)]
+summary=[];fail=[]
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+ plans=expected(cases)
+ for lang in ['RU','EN']:
+  pg=b.new_page();install_fixture(pg.context)
+  js=[];pg.on('pageerror',lambda e:js.append(str(e)))
+  pg.set_default_timeout(12000);pg.goto(host)
+  for i,(v,e) in enumerate(zip(cases,plans)):
+   v={**v,'lang':lang};w=[320,360,390,430,768,1024,1280,1440][(i+(4 if lang=='EN' else 0))%8]
+   pg.set_viewport_size(dict(width=w,height=880))
+   code=lang+str(i)
+   try:
+    z=check(pg,v,e)
+    assert not js,js
+    if i in (0,1,2,3,6,9,11,14,15,20,23):pg.screenshot(path=out/(code+'.png'),full_page=True)
+    if i<14:
+     assert not z['stop'],z['stop']
+     with pg.expect_download() as dl:pg.locator('[data-act=print]:visible').first.click()
+     filename=out/(code+'.pdf');dl.value.save_as(filename)
+     with fitz.open(filename) as doc:
+      assert 1<=len(doc)<=6
+      text='\n'.join(page.get_text() for page in doc);clean(text)
+      assert 'Vanguard' in text and 'Schwab' in text
+      for page in doc:
+       assert page.get_text().strip()
+       for x,y,x1,y1,*_ in page.get_text('words'):assert x>=0 and y>=0 and x1<=page.rect.width+.5 and y1<=page.rect.height+.5
+      tidy=''.join(text.split()).replace(',','.')
+      for key,id,ticker,wgt,initial,add,reg,url in e['orders']+e['future']:
+       assert ticker in text and reg in text,(ticker,reg)
+       assert str(wgt)+'%' in tidy
+       for n in [initial,add]:
+        if n:assert str(n) in tidy.replace('.',''),(id,n)
+      z['pages']=len(doc)
+    else:
+     assert z['stop'] and pg.is_disabled('button[type=submit]') and pg.is_visible('#stop'),e
+    summary.append(dict(lang=lang,index=i,w=w,pages=z.get('pages',0),stop=e['stop']))
+   except Exception as exc:
+    print(code,repr(exc)[:320],flush=True);fail.append(code)
+    pg.reload()
+   if len(fail)>5:break
+  pg.close()
+ b.close()
+Path('web.json').write_text(json.dumps(summary,ensure_ascii=False))
+print('Checked',len(summary),'PDFs',sum(bool(x['pages']) for x in summary),'failures',fail)
+assert not fail and len(summary)==60

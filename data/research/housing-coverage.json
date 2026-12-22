@@ -1,0 +1,1115 @@
+[
+  {
+    "source": "delpdf",
+    "rows": 71,
+    "countries": [
+      "AL",
+      "AT",
+      "BE",
+      "CZ",
+      "DE",
+      "DK",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LU",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "RS",
+      "SK",
+      "TR"
+    ],
+    "periods": [
+      "2025"
+    ],
+    "metrics": [
+      "Средняя цена предложения · все дома",
+      "Средняя цена предложения · новостройки",
+      "Средняя цена сделок · все дома",
+      "Средняя цена сделок · новостройки"
+    ]
+  },
+  {
+    "source": "ltprice",
+    "rows": 5,
+    "countries": [
+      "LT"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "Ober-Haus · средняя цена квартир"
+    ]
+  },
+  {
+    "source": "cityVienna",
+    "rows": 2,
+    "countries": [
+      "AT"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityBrussels",
+    "rows": 2,
+    "countries": [
+      "BE"
+    ],
+    "periods": [
+      "2026-12-18"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "citySofia",
+    "rows": 2,
+    "countries": [
+      "BG"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityZagreb",
+    "rows": 2,
+    "countries": [
+      "HR"
+    ],
+    "periods": [
+      "2026-12-17"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityNicosia",
+    "rows": 2,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLimassol",
+    "rows": 2,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLarnaca",
+    "rows": 2,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityPaphos",
+    "rows": 2,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityPrague",
+    "rows": 2,
+    "countries": [
+      "CZ"
+    ],
+    "periods": [
+      "2026-12-19"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityCopenhagen",
+    "rows": 2,
+    "countries": [
+      "DK"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityTallinn",
+    "rows": 2,
+    "countries": [
+      "EE"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityHelsinki",
+    "rows": 2,
+    "countries": [
+      "FI"
+    ],
+    "periods": [
+      "2026-12-20"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityParis",
+    "rows": 2,
+    "countries": [
+      "FR"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityBerlin",
+    "rows": 2,
+    "countries": [
+      "DE"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityMunich",
+    "rows": 2,
+    "countries": [
+      "DE"
+    ],
+    "periods": [
+      "2026-12-16"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityFrankfurt",
+    "rows": 2,
+    "countries": [
+      "DE"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityHamburg",
+    "rows": 2,
+    "countries": [
+      "DE"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityAthens",
+    "rows": 2,
+    "countries": [
+      "GR"
+    ],
+    "periods": [
+      "2026-12-20"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityBudapest",
+    "rows": 2,
+    "countries": [
+      "HU"
+    ],
+    "periods": [
+      "2026-12-17"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityDublin",
+    "rows": 2,
+    "countries": [
+      "IE"
+    ],
+    "periods": [
+      "2026-12-20"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityRome",
+    "rows": 2,
+    "countries": [
+      "IT"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityMilan",
+    "rows": 2,
+    "countries": [
+      "IT"
+    ],
+    "periods": [
+      "2026-12-19"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityRiga",
+    "rows": 2,
+    "countries": [
+      "LV"
+    ],
+    "periods": [
+      "2026-12-19"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityVilnius",
+    "rows": 2,
+    "countries": [
+      "LT"
+    ],
+    "periods": [
+      "2026-12-20"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityKaunas",
+    "rows": 2,
+    "countries": [
+      "LT"
+    ],
+    "periods": [
+      "2026-12-16"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityKlaipeda",
+    "rows": 2,
+    "countries": [
+      "LT"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLuxembourg",
+    "rows": 2,
+    "countries": [
+      "LU"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityValletta",
+    "rows": 2,
+    "countries": [
+      "MT"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityAmsterdam",
+    "rows": 2,
+    "countries": [
+      "NL"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityWarsaw",
+    "rows": 2,
+    "countries": [
+      "PL"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityKrakowPL",
+    "rows": 2,
+    "countries": [
+      "PL"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityGdansk",
+    "rows": 2,
+    "countries": [
+      "PL"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityWroclaw",
+    "rows": 2,
+    "countries": [
+      "PL"
+    ],
+    "periods": [
+      "2026-12-15"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityPoznan",
+    "rows": 2,
+    "countries": [
+      "PL"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLodz",
+    "rows": 2,
+    "countries": [
+      "PL"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLisbon",
+    "rows": 2,
+    "countries": [
+      "PT"
+    ],
+    "periods": [
+      "2026-12-17"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityPorto",
+    "rows": 2,
+    "countries": [
+      "PT"
+    ],
+    "periods": [
+      "2026-12-18"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityBucharest",
+    "rows": 2,
+    "countries": [
+      "RO"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityBratislava",
+    "rows": 2,
+    "countries": [
+      "SK"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLjubljana",
+    "rows": 2,
+    "countries": [
+      "SI"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityMadrid",
+    "rows": 2,
+    "countries": [
+      "ES"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityBarcelona",
+    "rows": 2,
+    "countries": [
+      "ES"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityValencia",
+    "rows": 2,
+    "countries": [
+      "ES"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityStockholm",
+    "rows": 2,
+    "countries": [
+      "SE"
+    ],
+    "periods": [
+      "2026-12-16"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLondon",
+    "rows": 2,
+    "countries": [
+      "GB"
+    ],
+    "periods": [
+      "2026-12-18"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityManchester",
+    "rows": 2,
+    "countries": [
+      "GB"
+    ],
+    "periods": [
+      "2026-12-19"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityAuckland",
+    "rows": 2,
+    "countries": [
+      "NZ"
+    ],
+    "periods": [
+      "2026-12-16"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityWellington",
+    "rows": 2,
+    "countries": [
+      "NZ"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityMelbourne",
+    "rows": 2,
+    "countries": [
+      "AU"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "citySydney",
+    "rows": 2,
+    "countries": [
+      "AU"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityToronto",
+    "rows": 2,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityVancouver",
+    "rows": 2,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-12-20"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityMontreal",
+    "rows": 2,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-12-16"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityNewYork",
+    "rows": 2,
+    "countries": [
+      "US"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityLosAngeles",
+    "rows": 2,
+    "countries": [
+      "US"
+    ],
+    "periods": [
+      "2026-12-15"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityChicago",
+    "rows": 2,
+    "countries": [
+      "US"
+    ],
+    "periods": [
+      "2026-12-20"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityBoston",
+    "rows": 2,
+    "countries": [
+      "US"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "citySeattle",
+    "rows": 2,
+    "countries": [
+      "US"
+    ],
+    "periods": [
+      "2026-12-21"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cityMiami",
+    "rows": 2,
+    "countries": [
+      "US"
+    ],
+    "periods": [
+      "2026-12-14"
+    ],
+    "metrics": [
+      "Numbeo · опрос, квартира в центре",
+      "Numbeo · опрос, квартира вне центра"
+    ]
+  },
+  {
+    "source": "cyflat",
+    "rows": 1,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Bazaraki · медиана предложения, первая страница"
+    ]
+  },
+  {
+    "source": "cyflat2",
+    "rows": 1,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Bazaraki · медиана предложения, первая страница"
+    ]
+  },
+  {
+    "source": "cyflatL",
+    "rows": 1,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Bazaraki · медиана предложения, первая страница"
+    ]
+  },
+  {
+    "source": "cyflat4",
+    "rows": 1,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Bazaraki · медиана предложения, первая страница"
+    ]
+  },
+  {
+    "source": "cyflat5",
+    "rows": 1,
+    "countries": [
+      "CY"
+    ],
+    "periods": [
+      "2026-12-22"
+    ],
+    "metrics": [
+      "Bazaraki · медиана предложения, первая страница"
+    ]
+  },
+  {
+    "source": "ukflats",
+    "rows": 349,
+    "countries": [
+      "GB"
+    ],
+    "periods": [
+      "2026-10"
+    ],
+    "metrics": [
+      "UK HPI · средняя цена квартиры"
+    ]
+  },
+  {
+    "source": "zhvi",
+    "rows": 894,
+    "countries": [
+      "US"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "Zillow ZHVI · типичная стоимость жилья"
+    ]
+  },
+  {
+    "source": "auhome",
+    "rows": 16,
+    "countries": [
+      "AU"
+    ],
+    "periods": [
+      "2026-Q3"
+    ],
+    "metrics": [
+      "ABS · медиана сделок, дом на вторичном рынке",
+      "ABS · медиана сделок, квартиры и сблокированные дома"
+    ]
+  },
+  {
+    "source": "nzprice",
+    "rows": 73,
+    "countries": [
+      "NZ"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "QV · средняя оценка жилья"
+    ]
+  },
+  {
+    "source": "cityca1",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca3",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca4",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca5",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca6",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca7",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca8",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca9",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  },
+  {
+    "source": "cityca10",
+    "rows": 1,
+    "countries": [
+      "CA"
+    ],
+    "periods": [
+      "2026-11"
+    ],
+    "metrics": [
+      "WOWA · средняя цена продаж, все типы"
+    ]
+  }
+]

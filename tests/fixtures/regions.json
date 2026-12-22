@@ -1,0 +1,6 @@
+{
+ "europe": {"AD":"EUR","AL":"ALL","AM":"AMD","AT":"EUR","AZ":"AZN","BA":"BAM","BE":"EUR","BG":"EUR","BY":"BYN","CH":"CHF","CY":"EUR","CZ":"CZK","DE":"EUR","DK":"DKK","EE":"EUR","ES":"EUR","FI":"EUR","FR":"EUR","GB":"GBP","GE":"GEL","GR":"EUR","HR":"EUR","HU":"HUF","IE":"EUR","IS":"ISK","IT":"EUR","KZ":"KZT","LI":"CHF","LT":"EUR","LU":"EUR","LV":"EUR","MC":"EUR","MD":"MDL","ME":"EUR","MK":"MKD","MT":"EUR","NL":"EUR","NO":"NOK","PL":"PLN","PT":"EUR","RO":"RON","RS":"RSD","RU":"RUB","SE":"SEK","SI":"EUR","SK":"EUR","SM":"EUR","TR":"TRY","UA":"UAH","VA":"EUR","XK":"EUR"},
+ "additional":{"AE":"AED","KG":"KGS","TJ":"TJS","TM":"TMT","UZ":"UZS"},
+ "postSoviet":["AM","AZ","BY","EE","GE","KZ","KG","LT","LV","MD","RU","TJ","TM","UA","UZ"],
+ "noCandidateBY":["AD","AL","AM","AZ","BA","GE","KZ","KG","MC","ME","SM","TJ","TM","TR","UA","UZ","VA","XK"]
+}

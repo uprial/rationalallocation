@@ -1,0 +1,302 @@
+[
+  {
+    "site_id": "VWCE",
+    "portfolio": "VWCE",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VWRA",
+    "portfolio": "VWCE",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VWRP",
+    "portfolio": "VWCE",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "EUNA",
+    "portfolio": "EUNA",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "AGGU",
+    "portfolio": "EUNA",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "AGBP",
+    "portfolio": "EUNA",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IBGS",
+    "portfolio": "IBGS",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IB01",
+    "portfolio": "IB01",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IGLS",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "EXS1",
+    "portfolio": "EXS1",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "CAC",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "SPOL",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "VUKE",
+    "portfolio": "VUKE",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IMIB",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "VUAA",
+    "portfolio": "VUAA",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "XSMI",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "CHSPI",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VT",
+    "portfolio": "VT",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VTI",
+    "portfolio": "VTI",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "BND",
+    "portfolio": "BND",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "SGOV",
+    "portfolio": "SGOV",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "EWG",
+    "portfolio": "EWG",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "EWU",
+    "portfolio": "EWU",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "AGGS",
+    "portfolio": "EUNA",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VXC",
+    "portfolio": "VXC",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VCN",
+    "portfolio": "VCN",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "XBB",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "BGBL",
+    "portfolio": "BGBL",
+    "hmrc_history": null,
+    "dk_2026": null
+  },
+  {
+    "site_id": "A200",
+    "portfolio": "A200",
+    "hmrc_history": null,
+    "dk_2026": null
+  },
+  {
+    "site_id": "OZBD",
+    "portfolio": "OZBD",
+    "hmrc_history": null,
+    "dk_2026": null
+  },
+  {
+    "site_id": "IBCA",
+    "portfolio": "IBGS",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VWCE_AS",
+    "portfolio": "VWCE",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "AGGH",
+    "portfolio": "EUNA",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IBGS_AS",
+    "portfolio": "IBGS",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "TWF",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "NZB",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "FNZ",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "NZC",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "AAA",
+    "portfolio": "AAA",
+    "hmrc_history": null,
+    "dk_2026": null
+  },
+  {
+    "site_id": "XSB",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "SBMX",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "SBRB",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "SBGB",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "EXUS",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "IS3N",
+    "portfolio": "IS3N",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "VXUS",
+    "portfolio": "VXUS",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "SPYI",
+    "portfolio": "SPYI",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "VAGF",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VGE",
+    "portfolio": "",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "FWRA",
+    "portfolio": "",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  }
+]

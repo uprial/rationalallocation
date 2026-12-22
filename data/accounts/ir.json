@@ -1,0 +1,324 @@
+{
+  "date": "2026-02-03",
+  "source": "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908",
+  "matrixUrl": "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?usp=sharing",
+  "priority": {
+    "RU": [
+      [
+        "Финам",
+        "Tinkoff"
+      ],
+      [],
+      [
+        "IB US"
+      ],
+      [
+        "Tinkoff"
+      ],
+      []
+    ],
+    "DE": [
+      [
+        "Scalable Capital",
+        "SmartBroker",
+        "Trade Republic",
+        "Comdirect",
+        "ING"
+      ],
+      [
+        "IB IE",
+        "Revolut",
+        "Saxo",
+        "Degiro",
+        "Exante",
+        "SwissQuote"
+      ],
+      [
+        "Schwab",
+        "Firstrade",
+        "Citibank N.A.",
+        "Fidelity",
+        "TradeStation",
+        "Lime (Score Priority)",
+        "Tastyworks",
+        "LightSpeed"
+      ],
+      [
+        "Comdirect",
+        "ING"
+      ],
+      [
+        "Vivid",
+        "Revolut"
+      ]
+    ],
+    "LT": [
+      [
+        "Swedbank",
+        "Seb",
+        "Luminor"
+      ],
+      [
+        "IB IE",
+        "Revolut",
+        "Saxo",
+        "Exante",
+        "SwissQuote"
+      ],
+      [
+        "Citibank N.A.",
+        "TradeStation",
+        "Lime (Score Priority)",
+        "LightSpeed"
+      ],
+      [
+        "Swedbank",
+        "Luminor"
+      ],
+      [
+        "Vivid",
+        "Revolut"
+      ]
+    ],
+    "BY": [
+      [],
+      [],
+      [],
+      [
+        "Alfabank"
+      ],
+      []
+    ]
+  },
+  "banks": {
+    "CY": [["Bank of Cyprus", "https://www.bankofcyprus.com/en-gb/Personal/Digital_Channels/campaign/new-customer/"]],
+    "US": [
+      [
+        "Chase",
+        "https://www.chase.com/personal/checking"
+      ]
+    ],
+    "CA": [
+      [
+        "TD Canada Trust",
+        "https://www.td.com/ca/en/personal-banking/products/bank-accounts/chequing-accounts"
+      ]
+    ],
+    "AU": [
+      [
+        "CommBank",
+        "https://www.commbank.com.au/banking/everyday-account-smart-access.html"
+      ]
+    ],
+    "GB": [
+      [
+        "Lloyds Bank",
+        "https://www.lloydsbank.com/current-accounts.html"
+      ]
+    ],
+    "FR": [
+      [
+        "BNP Paribas",
+        "https://mabanque.bnpparibas/fr/ouvrir-un-compte"
+      ]
+    ],
+    "ES": [
+      [
+        "Santander",
+        "https://www.bancosantander.es/particulares/cuentas-tarjetas/cuentas-corrientes/cuenta-online-sin-comisiones"
+      ]
+    ],
+    "PT": [
+      [
+        "ActivoBank",
+        "https://www.activobank.pt/"
+      ]
+    ],
+    "GE": [
+      [
+        "Bank of Georgia",
+        "https://bankofgeorgia.ge/en/retail"
+      ]
+    ],
+    "KZ": [
+      [
+        "Halyk Bank",
+        "https://halykbank.kz/"
+      ]
+    ],
+    "AM": [
+      [
+        "Ameriabank",
+        "https://ameriabank.am/en/personal"
+      ]
+    ],
+    "AE": [
+      [
+        "ADCB",
+        "https://www.adcb.com/en/personal/accounts/"
+      ]
+    ],
+    "CH": [
+      [
+        "UBS",
+        "https://www.ubs.com/ch/en/services/accounts-and-cards/accounts.html"
+      ]
+    ],
+    "NL": [
+      [
+        "ABN AMRO",
+        "https://www.abnamro.nl/en/personal/payments/open-an-account/index.html"
+      ]
+    ],
+    "IE": [
+      [
+        "Bank of Ireland",
+        "https://personalbanking.bankofireland.com/bank/current-accounts/"
+      ]
+    ],
+    "PL": [
+      [
+        "PKO Bank Polski",
+        "https://www.pkobp.pl/klient-indywidualny/konta"
+      ]
+    ],
+    "TR": [
+      [
+        "İşbank",
+        "https://www.isbank.com.tr/en"
+      ]
+    ],
+    "RS": [
+      [
+        "Raiffeisen banka",
+        "https://www.raiffeisenbank.rs/"
+      ]
+    ],
+    "KG": [
+      [
+        "BakAi Bank",
+        "https://www.bakai.kg/en/"
+      ]
+    ],
+    "DE": [
+      [
+        "Comdirect",
+        "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908"
+      ],
+      [
+        "ING",
+        "https://www.ing.de/girokonto/"
+      ]
+    ],
+    "LT": [
+      [
+        "Swedbank",
+        "https://www.swedbank.lt/private/d2d/accounts/openAccount?language=ENG"
+      ],
+      [
+        "Luminor",
+        "https://www.luminor.lt/en/private/become-customer"
+      ]
+    ],
+    "BY": [
+      [
+        "Альфа-Банк",
+        "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908"
+      ]
+    ],
+    "RU": [
+      [
+        "Т-Банк",
+        "https://docs.google.com/spreadsheets/d/1BZ4fKCgej5goEfAlalmHEE6sdic5_S5zlJK-L30kKLM/edit?gid=1264199908"
+      ]
+    ],
+    "NZ": [
+      [
+        "Kiwibank",
+        "https://www.kiwibank.co.nz/personal-banking/accounts/"
+      ]
+    ]
+  },
+  "brokerRows": {
+    "Scalable Capital": [
+      "-",
+      "-",
+      "-",
+      "+"
+    ],
+    "Swedbank": [
+      "-",
+      "+",
+      "-",
+      "-"
+    ],
+    "Seb": [
+      "-",
+      "+",
+      "-",
+      "-"
+    ],
+    "ING": [
+      "-",
+      "-",
+      "-",
+      "+"
+    ],
+    "Trading212": [
+      "-",
+      "+",
+      "-",
+      "+"
+    ],
+    "IB IE": [
+      "-",
+      "+",
+      "—",
+      "+"
+    ],
+    "IB US": [
+      "+",
+      "-",
+      "—",
+      "-"
+    ],
+    "Финам": [
+      "+",
+      "-",
+      "+",
+      "-"
+    ],
+    "Tinkoff": [
+      "+",
+      "-",
+      "-",
+      "-"
+    ]
+  },
+  "excludeCitizen": {
+    "RU": [
+      "ChoiceTrade",
+      "Citibank N.A.",
+      "Citibank UK",
+      "Lime (Score Priority)",
+      "Tastyworks/TastyTrade",
+      "Tiger Brokers SG"
+    ],
+    "LT": [],
+    "BY": [
+      "ChoiceTrade",
+      "Citibank N.A.",
+      "Citibank UK",
+      "Firstrade",
+      "IB US",
+      "IB IE",
+      "IB CE",
+      "IB UK",
+      "LightSpeed",
+      "Lynx",
+      "Lime (Score Priority)",
+      "Tastyworks/TastyTrade"
+    ],
+    "DE": []
+  }
+}

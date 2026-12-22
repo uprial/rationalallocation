@@ -1,0 +1,502 @@
+{
+ "VWCE": {
+  "id": "IE00BK5BQT80",
+  "code": "VWCE",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/VWCE.DE",
+  "snapshot": "558e59f8bc34cc47204a516b56841bc67ff2b45b576b9c1bb46223f64b4f45da",
+  "quote": null,
+  "catalogue": true
+ },
+ "VWRA": {
+  "id": "IE00BK5BQT80",
+  "code": "VWRA",
+  "venue": "London Stock Exchange",
+  "ccy": "USD",
+  "source": "https://www.trading212.com/trading-instruments/invest/VWRA.GB",
+  "snapshot": "aab6bb4ace8c824e0ee7a34bf0d686df4b85590c72d92973cc41fa532e541b32",
+  "quote": null,
+  "catalogue": true
+ },
+ "VWRP": {
+  "id": "IE00BK5BQT80",
+  "code": "VWRP",
+  "venue": "London Stock Exchange",
+  "ccy": "GBP",
+  "source": "https://www.trading212.com/trading-instruments/invest/VWRP.GB",
+  "snapshot": "39875c3fb72a1d08625ce0425a641b59f6d755459d9c11eec1ec46efc5e7dba8",
+  "quote": null,
+  "catalogue": true
+ },
+ "EUNA": {
+  "id": "IE00BDBRDM35",
+  "code": "EUNA",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/EUNA.DE",
+  "snapshot": "290e1a0b43fff17373c5bf21c95add1519527b5794adbf7e6413c8c4814d154e",
+  "quote": null,
+  "catalogue": true
+ },
+ "AGGU": {
+  "id": "IE00BZ043R46",
+  "code": "AGGU",
+  "venue": "London Stock Exchange",
+  "ccy": "USD",
+  "source": "https://www.trading212.com/trading-instruments/invest/AGGU.GB",
+  "snapshot": "3b0c4b1d74471fcc9f08d2db656a5ef6fa9ecfdd4ed83f1c44872bfc2c287010",
+  "quote": null,
+  "catalogue": true
+ },
+ "AGBP": {
+  "id": "IE00BF540Y54",
+  "code": "AGBP",
+  "venue": "London Stock Exchange",
+  "ccy": "GBP",
+  "source": "https://www.trading212.com/trading-instruments/invest/AGBP.GB",
+  "snapshot": "f78b4ca06444ba661219a32daee6cbeda85488a7c7d8eef9dbc80dd7c3bb3225",
+  "quote": null,
+  "catalogue": true
+ },
+ "IBGS": {
+  "id": "IE00B14X4Q57",
+  "code": "IBGS",
+  "venue": "London Stock Exchange",
+  "ccy": "GBP",
+  "source": "https://www.trading212.com/trading-instruments/invest/IBGS.GB",
+  "snapshot": "f6079b7735afc23b8e27c8adcfaf77a3eee0bc2170253ca23641442c988169dc",
+  "quote": null,
+  "catalogue": true
+ },
+ "IB01": {
+  "id": "IE00BGSF1X88",
+  "code": "IB01",
+  "venue": "London Stock Exchange",
+  "ccy": "USD",
+  "source": "https://www.trading212.com/trading-instruments/invest/IB01.GB",
+  "snapshot": "7b16a4a432708b9e619c096a5a512f43b7a1bf7c966f4c9a1afe84275a812b55",
+  "quote": null,
+  "catalogue": true
+ },
+ "IGLS": {
+  "id": "IE00B4WXJK79",
+  "code": "IGLS",
+  "venue": "London Stock Exchange",
+  "ccy": "GBP",
+  "source": "https://www.trading212.com/trading-instruments/invest/IGLS.GB",
+  "snapshot": "7a42b05ce81de8a61d84bc0b3cb3b48e08a51ab07e0d6669951e8e6429360f43",
+  "quote": null,
+  "catalogue": true
+ },
+ "EXS1": {
+  "id": "DE0005933931",
+  "code": "EXS1",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/EXS1.DE",
+  "snapshot": "05f3be99eb81012d39e80e2ec0f44b1ceb3454d16dd3cfc220f02ae9cb53d1e2",
+  "quote": null,
+  "catalogue": true
+ },
+ "CAC": {
+  "id": "FR0007052782",
+  "code": "CAC",
+  "venue": "Euronext Paris",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/CAC.FR",
+  "snapshot": "afd759fd9167ce04cd1edc187dbbc915bf5814bbdb63a51e13a40e71e1f2ed51",
+  "quote": null,
+  "catalogue": true
+ },
+ "SPOL": {
+  "id": "IE00B4M7GH52",
+  "code": "SPOL",
+  "venue": "London Stock Exchange",
+  "ccy": "GBX",
+  "source": "https://www.trading212.com/trading-instruments/invest/SPOL.GB",
+  "snapshot": "dbfae280449e28f1fc8531363b22a14db32bcca609c1da9fbef0db886053c383",
+  "quote": null,
+  "catalogue": true
+ },
+ "VUKE": {
+  "id": "IE00B810Q511",
+  "code": "VUKE",
+  "venue": "London Stock Exchange",
+  "ccy": "GBP",
+  "source": "https://www.trading212.com/trading-instruments/invest/VUKE.GB",
+  "snapshot": "f6e5b02e0143fabb3fcc2efed2801c950a7393fd75d73155a8d9634752c368ee",
+  "quote": null,
+  "catalogue": true
+ },
+ "IMIB": {
+  "id": "IE00B1XNH568",
+  "code": "IMIB",
+  "venue": "Borsa Italiana",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IMIB.IT",
+  "snapshot": "efb988cacec9fd37f12310b3058a29e2d313e55b16bc1edf2423b1860842ab4b",
+  "quote": null,
+  "catalogue": true
+ },
+ "VUAA": {
+  "id": "IE00BFMXXD54",
+  "code": "VUAA",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/VUAA.DE",
+  "snapshot": "b16f2ea0f05e01459fb2c1b8c2dd1d7f28e6ef402b6b7343b4bf8b2a3141c291",
+  "quote": null,
+  "catalogue": true
+ },
+ "CHSPI": {
+  "id": "CH0237935652",
+  "code": "CHSPI",
+  "venue": "SIX Swiss Exchange",
+  "ccy": "CHF",
+  "source": "https://www.trading212.com/trading-instruments/invest/CHSPI.CH",
+  "snapshot": "1eda7090865b9349e4b266700e1e82b4eaf7250e8bebe19d37ef30bfc321a064",
+  "quote": null,
+  "catalogue": true
+ },
+ "VT": {
+  "id": "922042742",
+  "code": "VT",
+  "venue": "NYSE Arca",
+  "ccy": "USD",
+  "source": "https://fund-docs.vanguard.com/F3141.pdf",
+  "snapshot": "e3d4e8e5577971634e1733e3712ef32f61f9cfb90b3b8cb8d578f2aa3a1a9dd4",
+  "quote": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=VT",
+  "catalogue": false
+ },
+ "VTI": {
+  "id": "922908769",
+  "code": "VTI",
+  "venue": "NYSE Arca",
+  "ccy": "USD",
+  "source": "https://fund-docs.vanguard.com/F0970.pdf",
+  "snapshot": "0023c21e81aae5578890497e997e1f1c4bc3362b308567cac56c217c82bfa1f0",
+  "quote": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=VTI",
+  "catalogue": false
+ },
+ "BND": {
+  "id": "921937835",
+  "code": "BND",
+  "venue": "Nasdaq",
+  "ccy": "USD",
+  "source": "https://fund-docs.vanguard.com/F0928.pdf",
+  "snapshot": "7fea784f253c207d878750da4ebdfe004ff50a9756853180406f0bfcd0d8e030",
+  "quote": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=BND",
+  "catalogue": false
+ },
+ "SGOV": {
+  "id": "46436E718",
+  "code": "SGOV",
+  "venue": "NYSE",
+  "ccy": "USD",
+  "source": "https://www.ishares.com/us/products/314116/ishares-0-3-month-treasury-bond-etf",
+  "snapshot": "8be5895eb0781e8e500d92ab667ce18cb3afa65dbda31f7e90faca4a2c6713f5",
+  "quote": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=SGOV",
+  "catalogue": false
+ },
+ "EWG": {
+  "id": "464286806",
+  "code": "EWG",
+  "venue": "NYSE Arca",
+  "ccy": "USD",
+  "source": "https://www.ishares.com/us/products/239650/ishares-msci-germany-etf",
+  "snapshot": "f68033897874c011be54c9d0c391f873e46275b5de329c9cfde07aa4001949b6",
+  "quote": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=EWG",
+  "catalogue": false
+ },
+ "EWU": {
+  "id": "46435G334",
+  "code": "EWU",
+  "venue": "NYSE Arca",
+  "ccy": "USD",
+  "source": "https://www.ishares.com/us/products/239690/ishares-msci-united-kingdom-etf",
+  "snapshot": "c71b068e53d03602359673e42670f95e35b3e84a5e846548c7ed5128208f27f6",
+  "quote": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=EWU",
+  "catalogue": false
+ },
+ "AGGS": {
+  "id": "IE00BD1JRY91",
+  "code": "AGGS",
+  "venue": "SIX Swiss Exchange",
+  "ccy": "CHF",
+  "source": "https://www.justetf.com/en/etf-profile.html?isin=IE00BD1JRY91",
+  "snapshot": "a555764933f549ae6343397151869d70968a00dc692845c8e0a2eaf1593ecfde",
+  "quote": null,
+  "catalogue": false
+ },
+ "VXC": {
+  "id": "CA92206Q1019",
+  "code": "VXC",
+  "venue": "Toronto Stock Exchange",
+  "ccy": "CAD",
+  "source": "https://www.vanguard.ca/en/product/etf/equity/9548/vanguard-ftse-global-all-cap-ex-canada-index-etf",
+  "snapshot": "d9f4d0caf031d14b9e6c8afd49435ae1d37ea1990f9ca396e4cba17556e64285",
+  "quote": null,
+  "catalogue": false
+ },
+ "VCN": {
+  "id": "CA92205P1045",
+  "code": "VCN",
+  "venue": "Toronto Stock Exchange",
+  "ccy": "CAD",
+  "source": "https://www.vanguard.ca/en/product/etf/equity/9561/vanguard-ftse-canada-all-cap-index-etf",
+  "snapshot": "2c4e22784fd140328c421ecb7a738190321a554fe6e6eca67bd4efd517222ea6",
+  "quote": null,
+  "catalogue": false
+ },
+ "XBB": {
+  "id": "46430T109",
+  "code": "XBB",
+  "venue": "Toronto Stock Exchange",
+  "ccy": "CAD",
+  "source": "https://www.blackrock.com/ca/investors/en/products/239493/ishares-canadian-universe-bond-index-etf",
+  "snapshot": "998f986c8cd9064dd40733f0015571dba6af4eebc39479f5df531e3c620a322a",
+  "quote": null,
+  "catalogue": false
+ },
+ "BGBL": {
+  "id": "AU0000269995",
+  "code": "BGBL",
+  "venue": "ASX",
+  "ccy": "AUD",
+  "source": "https://www.betashares.com.au/fund/global-shares-etf/",
+  "snapshot": "f2aeb0d5110d4c15eca4379e94341126c674f40d6b1a8b3f0361b40d445b1058",
+  "quote": null,
+  "catalogue": false
+ },
+ "A200": {
+  "id": "AU00000A2000",
+  "code": "A200",
+  "venue": "ASX",
+  "ccy": "AUD",
+  "source": "https://www.betashares.com.au/fund/australia-200-etf/",
+  "snapshot": "a35856567b7cd30d73cf3dc7951cddcd60e8cbe992c6c780207f970f27d5d170",
+  "quote": null,
+  "catalogue": false
+ },
+ "OZBD": {
+  "id": "AU0000202756",
+  "code": "OZBD",
+  "venue": "ASX",
+  "ccy": "AUD",
+  "source": "https://www.betashares.com.au/fund/australian-composite-bond-etf/",
+  "snapshot": "a2db68557fd9110dd40dfe5ba32471c210ebcdfec001cfb11239da46218ce360",
+  "quote": null,
+  "catalogue": false
+ },
+ "IBCA": {
+  "id": "IE00B14X4Q57",
+  "code": "IBCA",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.ishares.com/uk/individual/en/products/251733/ishares-euro-government-bond-13yr-ucits-etf",
+  "snapshot": "76ae8a537f16e4d582aad62592470c2f61841db46f8aca9090d4c9012e7d1380",
+  "quote": null,
+  "catalogue": false
+ },
+ "VWCE_AS": {
+  "id": "IE00BK5BQT80",
+  "code": "VWCE",
+  "venue": "Euronext Amsterdam",
+  "ccy": "EUR",
+  "source": "https://www.vanguard.co.uk/professional/product/etf/equity/9679/ftse-all-world-ucits-etf-usd-accumulating",
+  "snapshot": "2bfe2bd3d3409e3f27a3340ac2d35c9808b54c132b63c93de59d2eecf297490c",
+  "quote": null,
+  "catalogue": false
+ },
+ "AGGH": {
+  "id": "IE00BDBRDM35",
+  "code": "AGGH",
+  "venue": "Euronext Amsterdam",
+  "ccy": "EUR",
+  "source": "https://www.ishares.com/uk/individual/en/products/291770/ishares-core-global-aggregate-bond-ucits-etf",
+  "snapshot": "279c80222f793de5d98a3805bff0132db4cc73c9e9a8b1731b8d6fbd124627f5",
+  "quote": null,
+  "catalogue": false
+ },
+ "IBGS_AS": {
+  "id": "IE00B14X4Q57",
+  "code": "IBGS",
+  "venue": "Euronext Amsterdam",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IBGS.NL",
+  "snapshot": "11fe6492b567093ed446dcf57896dd99d83b0888f08358885bc84d0eb7a12ad9",
+  "quote": null,
+  "catalogue": true
+ },
+ "TWF": {
+  "id": "NZTWFE0001S8",
+  "code": "TWF",
+  "venue": "NZX",
+  "ccy": "NZD",
+  "source": "https://www.nzx.com/instruments/TWF",
+  "snapshot": "08e49a93ba890a0099f637b8cc905058d03255772c43faead8f644179edc86bc",
+  "quote": null,
+  "catalogue": false
+ },
+ "NZB": {
+  "id": "NZNZBE0001S3",
+  "code": "NZB",
+  "venue": "NZX",
+  "ccy": "NZD",
+  "source": "https://www.nzx.com/instruments/NZB",
+  "snapshot": "4a193f08c094cd79d635d7d2e9c82b8c497f983cecd80e5895555eda823ace1a",
+  "quote": null,
+  "catalogue": false
+ },
+ "FNZ": {
+  "id": "NZFNZE0002S2",
+  "code": "FNZ",
+  "venue": "NZX",
+  "ccy": "NZD",
+  "source": "https://www.nzx.com/instruments/FNZ",
+  "snapshot": "31366dffac81e165939e6bf7b6ad115bcedf82bbe70ea307797a9fa650ab90fa",
+  "quote": null,
+  "catalogue": false
+ },
+ "NZC": {
+  "id": "NZNZCE0001S1",
+  "code": "NZC",
+  "venue": "NZX",
+  "ccy": "NZD",
+  "source": "https://www.nzx.com/instruments/NZC",
+  "snapshot": "ee315b72aa9827ee7698f27718f397f13a7e460cc732303f7a8decd1634799f6",
+  "quote": null,
+  "catalogue": false
+ },
+ "AAA": {
+  "id": "AU000000AAA3",
+  "code": "AAA",
+  "venue": "ASX",
+  "ccy": "AUD",
+  "source": "https://www.betashares.com.au/fund/high-interest-cash-etf/",
+  "snapshot": "d813f8b608ce8c6759e5c38b682ff215422f690ba11a79540c36bbf6cd32642b",
+  "quote": null,
+  "catalogue": false
+ },
+ "XSB": {
+  "id": "46431A109",
+  "code": "XSB",
+  "venue": "Toronto Stock Exchange",
+  "ccy": "CAD",
+  "source": "https://www.blackrock.com/ca/investors/en/products/239491/ishares-canadian-short-term-bond-index-etf",
+  "snapshot": "f01d76db838a5ee371677ca99b869ebcebacbfdb11fcb74e31f80e62ce40caf9",
+  "quote": null,
+  "catalogue": false
+ },
+ "SBMX": {
+  "id": "RU000A0ZZH92",
+  "code": "SBMX",
+  "venue": "MOEX",
+  "ccy": "RUB",
+  "source": "https://www.investing.com/etfs/sberbank-moex-russia-total-return",
+  "snapshot": "2b23d3cbbc19eabc8214a82f83dd212500c93c530a2ff0ca73e7ed13de9f56af",
+  "quote": null,
+  "catalogue": false
+ },
+ "SBGB": {
+  "id": "RU000A1000F9",
+  "code": "SBGB",
+  "venue": "MOEX",
+  "ccy": "RUB",
+  "source": "https://www.tradingview.com/symbols/MOEX-SBGB/",
+  "snapshot": "bea3b12a2604be104a9ee4113e36561bc39b620667b3c5f448ea0e7bab6c50fd",
+  "quote": null,
+  "catalogue": false
+ },
+ "EXUS": {
+  "id": "IE0006WW1TQ4",
+  "code": "EXUS",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/EXUS.DE",
+  "snapshot": "3f31e17ca13faba771f833f368c67179493ad842344e5af9b2b2bebd6bd31177",
+  "quote": null,
+  "catalogue": true
+ },
+ "IS3N": {
+  "id": "IE00BKM4GZ66",
+  "code": "IS3N",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/IS3N.DE",
+  "snapshot": "520eb457d8f7ebc4709f6a7c99724cd419cf8bc3f34e8c51304b6ea8451e1f2c",
+  "quote": null,
+  "catalogue": true
+ },
+ "VXUS": {
+  "id": "921909768",
+  "code": "VXUS",
+  "venue": "Nasdaq",
+  "ccy": "USD",
+  "source": "https://fund-docs.vanguard.com/F3369.pdf",
+  "snapshot": "5df5cd9586c0139bfcb1368c4be4f0eab2b246f8166204faf4bd55b793d30c2b",
+  "quote": "https://digital.fidelity.com/prgw/digital/research/quote/dashboard/summary?symbol=VXUS",
+  "catalogue": false
+ },
+ "SBRB": {
+  "id": "RU000A100P44",
+  "code": "SBRB",
+  "venue": "MOEX",
+  "ccy": "RUB",
+  "source": "https://www.tradingview.com/symbols/MOEX-SBRB/",
+  "snapshot": "33b0a4d70a5168f819e1af3786813f1fc4ce2f2d40e0741eb95cfa8425c2abba",
+  "quote": null,
+  "catalogue": false
+ },
+ "XSMI": {
+  "id": "LU0274221281",
+  "code": "XSMI",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/XSMI.DE",
+  "snapshot": "ba2f24fde237421d2b068cce720036618e68a6380e2210e5799b810f1ef903db",
+  "quote": null,
+  "catalogue": true
+ },
+ "SPYI": {
+  "id": "IE00B3YLTY66",
+  "code": "SPYI",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/SPYI.DE",
+  "snapshot": "44e78effc46edf5a226a5206d8da400ae2c0193dd405a9c740e2a4541046f31d",
+  "quote": null,
+  "catalogue": true
+ },
+ "VAGF": {
+  "id": "IE00BG47KH54",
+  "code": "VAGF",
+  "venue": "Deutsche Börse Xetra",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/VAGF.DE",
+  "snapshot": "654e29060e01dce8ed2fcd939065e9133979b3fe60bfd84c47c1ea239c21e861",
+  "quote": null,
+  "catalogue": true
+ },
+ "VGE": {
+  "id": "AU000000VGE8",
+  "code": "VGE",
+  "venue": "ASX",
+  "ccy": "AUD",
+  "source": "https://fund-docs.vanguard.com/ETF-Vanguard_FTSE_Emerging_Markets_Shares_ETF_8204_FS_VGE.pdf",
+  "snapshot": "6229c1b761cda8f04f558c9d488d569d1df7f7379c350238cae44bd4e7834ce6",
+  "quote": null,
+  "catalogue": false
+ },
+ "FWRA": {
+  "id": "IE000716YHJ7",
+  "code": "FWRA",
+  "venue": "Borsa Italiana",
+  "ccy": "EUR",
+  "source": "https://www.trading212.com/trading-instruments/invest/FWRA.IT",
+  "snapshot": "9b000c9cbbc04520a9747b1c57081a6ec8ed7120a35a2b87aaef730bb6238f3b",
+  "quote": null,
+  "catalogue": true
+ }
+}

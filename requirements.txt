@@ -1,0 +1,6 @@
+# For building the two PDF font weights
+fonttools==4.61.1
+# Browser checks and source comparisons
+playwright==1.62.0
+PyMuPDF==1.26.6
+lxml==6.1.1
