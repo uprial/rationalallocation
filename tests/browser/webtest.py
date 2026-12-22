@@ -15,16 +15,16 @@ cases=[
  profile('DE','DE',capital=3000),profile('DE','RU+DE',housing=3,price=320000,capital=230000,houseCountry='DE',down=20,net=4300,expense=2000,cost=6.5,rate=5,term=25),
  profile('CY','RU',until=1,duration=0),profile('PL','BY','PLN',**high),
  profile('AE','BY','AED'),profile('AU','UA','AUD'),profile('LT','RU',moving=True,future='DE',moveDate=move),
- profile('US','BY','USD',until=2,duration=2),
+ profile('US','BY','USD',until=2,duration=0,purchase=10000),
  profile('LT','RU',housing=2,price=20000,houseCountry='LT',cost=1),
  profile('LT','BY',permit='none'),profile('KZ','BY','KZT'),profile('BE','BY',permit='none'),profile('RU','RU','RUB'),
- profile('LT','LT',restricted=True),profile('CY','RU',noETF=True),profile('US','US','USD',noETF=True,until=5),
+ profile('LT','LT',restricted=True),profile('CY','RU',permit='none'),profile('US','US','USD',until=5,living='FR'),
  profile('DE','DE',moving=True,future='KZ',moveDate=move),profile('LT','RU',future='CY',moving=True,moveDate=move,futurePermit='none'),
  profile(capital=3000,net=1000),profile(housing=2,price=190000,houseCountry='LT',cost=1),profile(capital=3001,net=1000),
- profile('DE','RU',us=True),profile('LT','BY',living='PL'),profile(noETF=True,until=4),profile('LT','LT',duration=0,until=0),
+ profile('DE','RU',us=True),profile('LT','BY',living='PL'),profile('LT','BY',until=4,us=True),profile('LT','LT',duration=0,until=0),
  profile('NZ','BY','NZD'),profile('NZ','RU','NZD',until=4),profile('MX','RU','MXN'),
  profile('NZ','NZ','NZD',moving=True,future='AU',moveDate=move),
- profile('BE','BY'),profile('BE','RU'),profile('BE','BY','GBP'),profile('BE','BY','USD')]
+ profile('BE','BY'),profile('BE','RU',housing=1,homeValue=215000,outstanding=52000),profile('BE','BY','GBP',duration=45),profile('BE','BY','USD')]
 summary=[];fail=[]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
@@ -53,6 +53,15 @@ with sync_playwright() as pw:
        assert page.get_text().strip()
        for x,y,x1,y1,*_ in page.get_text('words'):assert x>=0 and y>=0 and x1<=page.rect.width+.5 and y1<=page.rect.height+.5
       tidy=''.join(text.split()).replace(',','.')
+      if v['housing']==1:
+       for n in (215000,52000,163000,258000):assert str(n) in tidy.replace('.','')
+      if v['duration']==0:
+       assert ('Стоимость покупки' if lang=='RU' else 'Purchase price') in text
+       assert ('Снятие в месяц' if lang=='RU' else 'Monthly withdrawals') not in text
+       assert str(v['purchase']) in tidy.replace('.','')
+       assert pg.locator('#chartFigures b').nth(1).inner_text()==pg.locator('#purchasePlan b').nth(1).inner_text()
+       for val in pg.locator('#purchasePlan b').all_inner_texts():
+        assert ''.join(val.split()).replace(',','.') in tidy,val
       for key,id,ticker,wgt,initial,add,reg,url in e['orders']+e['future']:
        assert ticker in text and reg in text,(ticker,reg)
        assert str(wgt)+'%' in tidy

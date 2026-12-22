@@ -22,7 +22,7 @@ def regional(key,field):
 market_links=set().union(*(regional(k,f) for k in markets for f in ('country','market')))
 urls={k:refs[k] for k in market_links|{'ruact','byact','t212s','ibIreland','schcust','schprot','fws','fwraB','sebsec','sebetf'}}
 lightyear=js("require('./dist/review').lightyear")
-for k in ['lyMarkets','lyBE','lyLicence','lyEFSA','lyScheme','lyFund','vaguissuer','vagsissuer',*('ly'+t for t in lightyear)]:
+for k in ['lyMarkets','lyBE','lyLT','lyLTEligibility','lyLTTerms',*('lyLT'+t for t in lightyear),'lyLicence','lyEFSA','lyScheme','lyFund','vaguissuer','vagsissuer',*('ly'+t for t in lightyear)]:
  urls[k]=refs[k]
 urls.update({v['key']:refs[v['key']] for v in reviews.values()})
 for f in listings.values():
@@ -92,18 +92,27 @@ for key,terms in {
  'lyScheme':['20,000 EUR','Estonian Investor Protection Sectoral Fund'],
  'lyLicence':['4.1-1/31','Lightyear Europe AS'],
  'lyEFSA':['Lightyear Europe AS','Estonian investment firms'],
+ 'lyLT':['Lightyear Europe AS','Estonia','providing services in the Republic of Lithuania without a branch'],
+ 'lyLTEligibility':['Lietuva','JAV mokesčių rezidentas ar pilietis','Lightyear Europe AS'],
+ 'lyLTTerms':['ETF','Lightyear Europe AS'],
  'lyBE':['Lightyear Europe AS','Estonia','Execution of orders','Safekeeping'],
  'lyMarkets':['Lightyear Europe AS List of Execution Venues and Brokers','Tradegate Exchange','Lightyear U.K. Ltd'],
  'vaguissuer':['IE00BG47KJ78','USD Hedged Accumulating'],
  'vagsissuer':['IE00BG47K971','GBP Hedged Accumulating'],
 }.items():check(key,terms)
-for ticker,expected_route in lightyear.items():
- page=raw['ly'+ticker].decode().replace(chr(92)+'"', '"')
- prefix='"instrument":'
- record=json.JSONDecoder().raw_decode(page, page.index(prefix)+len(prefix))[0]
- assert record['issueType']=='ETF',ticker
- assert [record[field] for field in ('id','isin','symbol','currency','mic','executionMic')]==expected_route,ticker
- assert [listings[ticker][field] for field in ('isin','ticker','ccy')]==expected_route[1:4],ticker
+# The national register must include order execution (A2) and custody (B1).
+authority=tree('lyLT')
+for instrument in ('C1','C3'):
+ for col in (2,10):
+  assert authority.xpath(f'//tr[th/a[text()="{instrument}"]]/td[{col}]//em[contains(@class,"fa-check")]'),(instrument,col)
+for prefix_key in ['ly','lyLT']:
+ for ticker,expected_route in lightyear.items():
+  page=raw[prefix_key+ticker].decode().replace(chr(92)+'"', '"')
+  prefix='"instrument":'
+  record=json.JSONDecoder().raw_decode(page, page.index(prefix)+len(prefix))[0]
+  assert record['issueType']=='ETF',ticker
+  assert [record[field] for field in ('id','isin','symbol','currency','mic','executionMic')]==expected_route,ticker
+  assert [listings[ticker][field] for field in ('isin','ticker','ccy')]==expected_route[1:4],ticker
 check('fws',['FTSE All-World Index','IE000716YHJ7'],raw['fws'].decode())
 assert market_links<=set(tokens)|{'matrixIR','ib','t212'}
 # 9. Two checks for each T212 ETF: human-readable listing and exact record in the public product list.

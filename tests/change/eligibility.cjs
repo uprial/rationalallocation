@@ -24,7 +24,7 @@ for(const [v,ids] of [[{...us,noETF:true},['FSKAX','FTIHX','FXNAX']],[{...us,noE
 assert.equal(run({country:'AE',currency:'AED',noETF:true}).stop,'product');
 assert.equal(run({...us,noETF:true,exclusions:['FID','SCH']}).stop,'product');
 assert.equal(run({country:'DE',noETF:true}).stop,'product');
-assert(run({...normal,unavailable:['T212-VWCE','IB-VWCE']}).m.blocks.some(b=>b.id==='VWCE_AS'));
+assert(run({...normal,unavailable:['T212-VWCE','IB-VWCE','LY-VWCE']}).m.blocks.some(b=>b.id==='VWCE_AS'));
 assert(run({...normal,noETF:true,unavailable:['SWED-SWB']}).stop);
 assert(run({...us,country:'LT',us:true}).stop);
 assert(run({noETF:true,capital:3001,net:1000}).stop);

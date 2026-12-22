@@ -3,7 +3,7 @@
     "defaultEU": {"RU":["T212","IB"], "BY":["T212"]},
     "BE":{"RU":["IB","LY"], "BY":["LY"]},
     "DE":{"RU":["IB","T212"], "BY":["T212"]},
-    "LT":{"RU":["IB","T212"], "BY":["T212"]},
+    "LT":{"RU":["IB","LY"], "BY":["T212","LY"]},
     "AU":{"RU":["EXP","STK"], "BY":["EXP","STK"]},
     "CA":{"RU":[], "BY":[]},
     "NZ":{"RU":["STK"], "BY":["STK"]},
@@ -11,6 +11,10 @@
     "US":{"RU":["FID","SCH"], "BY":["FID","SCH"]}
   },
   "orders": {
+    "LT": {
+      "RU": {"IB":{"EUNA":17.5,"VWCE":31}, "LY":{"VWCE":49}},
+      "BY": {"T212":{"EUNA":17.5,"VWCE":31}, "LY":{"VWCE":49}}
+    },
     "BE": {
       "RU": {"IB":{"EUNA":17.5,"VWCE":31}, "LY":{"VWCE":49}},
       "BY": {"LY":{"VWCE":80,"VAGF":17.5}}

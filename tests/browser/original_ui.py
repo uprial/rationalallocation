@@ -16,18 +16,31 @@ def answer(p):
  return [vg,sc,[(x+y)/2 for x,y in zip(vg,sc)]]
 site=os.environ.get('SITE','http://127.0.0.1:3198/')
 if 'SITE' not in os.environ:os.environ['RA_FIXTURE']='1'
-vs=list(map(fixture,raw))
+# Preserve each source case exactly in the in-browser scoring test. The visible
+# form deliberately offers only one-off purchases and 30/45/60-year incomes.
+originals=list(map(fixture,raw))
+vs=[]
+for original in originals:
+ v={**original,'duration':0 if original['duration']<=5 else 30}
+ if v['duration']==0:v['purchase']=150000
+ vs.append(v)
+# The 4, 7 and 12-year durations change score bands in the revised form.
+# Reference rows for the corresponding one-off, 30 and 30-year choices.
+presets={4:[[30,70,0],[20,50,30],[25,60,15]],7:[[60,40,0],[60,35,5],[60,37.5,2.5]],12:[[50,50,0],[20,50,30],[35,50,15]]}
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
  pg=b.new_page();install_fixture(pg.context)
  pg.goto(site)
  rows=[]
- for p,v,e in zip(raw,vs,expected(vs)):
+ for p,original,v,e in zip(raw,originals,vs,expected(vs)):
+  exact=pg.evaluate('v=>scores(allocate(v)).map(row=>row[1])',original)
+  assert exact==answer(p),(p['title'],exact,answer(p))
+  target=presets.get(original['duration'],answer(p))
   z=check(pg,v,e)
-  assert z['orders'] and z['mix']==answer(p)[-1],p
+  assert z['orders'] and z['mix']==target[-1],p
   table=pg.locator('#scores tbody tr').evaluate_all("""rows=>rows.map(tr=>[...tr.querySelectorAll('td')].map(t=>parseFloat(t.textContent.replace(',','.'))))""")
-  assert table==answer(p),(p['title'],table,answer(p))
-  rows.append(dict(title=p['title'],weights=table))
+  assert table==target,(p['title'],table,target)
+  rows.append(dict(title=p['title'],weights=exact,visible=table,years=v['duration']))
  assert len(rows)==12
  b.close()
  if os.environ.get('QA_OUT'):(Path(os.environ['QA_OUT'])/'reference-ui.json').write_text(json.dumps(rows,ensure_ascii=False))

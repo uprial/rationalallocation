@@ -36,7 +36,7 @@ function audit(v,p,expected=undefined){
  if(!p.ready){assert(p.stop&&!p.m&&!p.future);return}
  assert(!p.stop&&p.m);
  const {b,h,r}=p;
- assert.equal(b.total,b.paid+b.reserve+h.allocated+h.liquid);
+ assert.equal(b.total,b.reserve+h.allocated+h.liquid);
  const exact=allocate(v);
  for(const m of [p.m,p.future].filter(Boolean)){
   const c=m.access.residence;
@@ -60,7 +60,7 @@ function audit(v,p,expected=undefined){
    if(v.citizens.includes('BY'))assert.notEqual(key,'IB');
    if(['FID','SCH','VBS'].includes(key))assert.equal(c,'US');
    if(key==='VBS')assert(v.citizens.includes('US'));
-   if(key==='LY')assert.equal(c,'BE');
+   if(key==='LY')assert(['BE','LT'].includes(c));
    if(key==='EXP')assert(c in international);
    if(key==='STK')assert(c==='NZ'||c==='AU');
    if(key==='SWED')assert.equal(c,'LT');

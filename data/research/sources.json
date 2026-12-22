@@ -2024,6 +2024,14 @@
     "bytes": 500360
   },
   {
+    "source": "ly_lithuania",
+    "publisher": "www.lb.lt",
+    "url": "https://www.lb.lt/en/sfi-financial-market-participants/lightyear-europe-as",
+    "downloaded_utc": "2026-12-22T18:56:32Z",
+    "sha256": "86e44bfe37c6a1ab93d689a9635a6d789f1a91ff77a8322528f297d0a8eebd0a",
+    "bytes": 183289
+  },
+  {
     "source": "ly_authority",
     "publisher": "www.fsma.be",
     "url": "https://www.fsma.be/en/party/lightyear-europe",

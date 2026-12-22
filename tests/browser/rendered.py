@@ -5,10 +5,13 @@ from pathlib import Path
 src=Path(__file__).resolve().parent
 path=(src/'path.js').read_text()
 samples=json.loads((src.parent/'fixtures'/'profiles.json').read_text())
-base=dict(samples['base'],lang='RU')
+base=dict(samples['base'],lang='RU',duration=30)
 high=samples['high']
 def profile(c='LT',p='BY',currency='EUR',**kwargs):
- return {**base,'country':c,'citizens':p.split('+'),'destination':c,'currency':currency,**kwargs}
+ v={**base,'country':c,'citizens':p.split('+'),'destination':c,'currency':currency,**kwargs}
+ if v['housing']==1:v.setdefault('homeValue',180000)
+ if not v['duration']:v.setdefault('purchase',300000)
+ return v
 def expected(v):
  return json.loads(subprocess.check_output(['node',str(src.parent/'change'/'expected.cjs')],input=json.dumps(v).encode()))
 bad=(src.parent/'fixtures'/'no-delegation.txt').read_text().strip()
@@ -43,6 +46,6 @@ def exclude(pg,z):
  pg.locator('[data-pair="'+key+'"]').first.evaluate('(x)=>x.click()')
  assert key not in pg.locator('#routes .order').evaluate_all('(xs)=>xs.map(x=>x.dataset.company+"-"+x.dataset.instrument)')
  clean(pg.locator('main').text_content())
- if pg.locator('.halted').count():pg.locator('[data-act=restore]').evaluate('(x)=>x.click()')
+ if pg.locator('.halted').count():pg.locator('[data-act=undoSelection]').evaluate('(x)=>x.click()')
  else:pg.locator('[data-pair="'+key+'"]').first.evaluate('(x)=>x.click()')
  assert [r[:2] for r in z['orders']]==pg.locator('#routes .order').evaluate_all('(xs)=>xs.map(x=>[x.dataset.company,x.dataset.instrument])')

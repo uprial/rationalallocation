@@ -28,6 +28,7 @@ function run(key){
  if(scenario==='bonds')Object.assign(v,{until:5,duration:2,tolerance:1,reaction:0,experience:0,bond:2});
  if(scenario==='move'||scenario==='near')Object.assign(v,{future,moving:true,moveDate:'2027-07'});
  if(scenario==='near')Object.assign(v,{until:4,duration:0});
+ if(scenario==='purchase')Object.assign(v,{until:5,duration:0,purchase:300000,housing:1,homeValue:210000,outstanding:72000});
  if(scenario==='check')v.us=true;
  if(scenario==='fi')Object.assign(v,{until:0,duration:60,capital:420000,monthly:0,draw:1000,net:0,income:3});
  if(scenario==='altEUR'||scenario==='altAll'||scenario==='altIndex'){

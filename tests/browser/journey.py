@@ -65,7 +65,8 @@ def run(b,touch):
  field('net',4300);assert digits('#savingPreview b')=='2300'
  assert p.locator('.progress span').count()==4
  sub();choose(3)
- assert not p.locator('[name=existing],[name=net],[name=expense],[name=monthly]').count()
+ assert not p.locator('[name=net],[name=expense],[name=monthly],[name=debt]').count()
+ assert p.locator('[name=existing]').count()==1
  assert val('rate')=='4.26'
  pick('houseCountry','NZ','NZ',True);assert val('cost')=='1' and val('rate')=='5'  # EUR, not NZD
  pick('houseCountry','LT','LT');assert val('rate')=='4.37' and val('down')=='15'
@@ -75,7 +76,8 @@ def run(b,touch):
  field('price',320000)
  assert '1245' in digits('#homePreview') and '1055' in digits('#homePreview')
  sub()
- field('until',20);field('duration',26);field('draw',2000);sub()
+ p.check('[name=goal][value="0"]');field('until',20)
+ p.check('[name=duration][value="30"]');field('draw',2000);sub()
 
  from rendered import base,clean,check,profile,expected
  for fields in [('holding','experience'),('bond','reaction'),('flight','tip','smooth'),('range',),('knowledge','appetite','owned'),('stock25','band')]:
@@ -99,7 +101,7 @@ def run(b,touch):
  assert p.locator('#routes .reserve').count()
  act('edit');act('goto2')
  p.select_option('[name=currency]','USD');sub()
- assert not val('capital') and not val('net') and not val('expense') and not val('existing')
+ assert not val('capital') and not val('net') and not val('expense') and not p.locator('[name=existing]').count()
  act('cancelEdit');assert '96137' in digits('.dashboard')
  act('edit');act('goto3');field('net',4500);sub()
  assert '1055' not in digits('.cashflow') and '96137' not in digits('.dashboard')

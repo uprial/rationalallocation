@@ -69,7 +69,7 @@ for example in examples:
 
 manifest = read('research/sources')
 sources = unique(manifest, 'source')
-assert len(unique(manifest, 'url')) == 279
+assert len(unique(manifest, 'url')) == 280
 for row in manifest:
     assert row['url'].startswith('https://') and re.fullmatch('[a-f0-9]{64}', row['sha256'])
 for path in sorted((DATA / 'research').glob('*.json')):
@@ -161,6 +161,7 @@ access = read('research/broker-access')
 assert all(r['countries'] == sorted(set(r['countries'])) for r in access)
 assert {c for r in access if r['kind'] == 'unavailable' for c in r['countries']} == {'KZ','NZ','CA'}
 # R81. Distinguish the contracting entity, product class and an executable instrument.
+assert {c for r in access if r['broker']=='Lightyear Europe AS' and r['kind']=='service' for c in r['countries']}=={'BE','LT'}
 uk = [r for r in access if r['broker'] == 'Schwab UK']
 assert {r['product'] for r in uk} == {'UCITS ETF', 'offshore mutual fund'}
 assert all(r['kind'] == 'product_class' and 'isin' not in r for r in uk)

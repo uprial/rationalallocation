@@ -14,11 +14,11 @@ function productEvidence(key,id,fund,residence){
  if(!key)return {proof:'none',instrumentSource:null};
  const hit=(proof,instrumentSource=null)=>({proof,instrumentSource});
  if(key==='LY'){
-  if(residence!=='BE'||!lightyear[id])return hit('none');
+  if(!['BE','LT'].includes(residence)||!lightyear[id])return hit('none');
   const [instrumentId,isin,ticker,ccy,mic,executionMic]=lightyear[id];
   const venue={XETR:'Deutsche Börse Xetra',XLON:'London Stock Exchange'}[mic];
   if(!venue||!fund||fund.venue!==venue||fund.ticker!==ticker||fund.isin!==isin||fund.ccy!==ccy)return hit('none');
-  return {...hit('listing','ly'+id),instrumentId,executionMic};
+  return {...hit('listing',(residence==='LT'?'lyLT':'ly')+id),instrumentId,executionMic};
  }
  if(key==='IB'&&ibContracts[id]){
   const [contractId,brokerTicker,isin]=ibContracts[id];

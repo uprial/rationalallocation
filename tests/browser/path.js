@@ -5,7 +5,7 @@
  function set(k,value){
   let x=field(k);
   if(!x)throw Error('Missing '+k+' / '+get('#heading')?.textContent);
-  if(x.type==='radio')all('[name="'+k+'"]')[value].click();
+  if(x.type==='radio')get('[name="'+k+'"][value="'+value+'"]').click();
   else if(x.type==='checkbox'){if(Boolean(x.checked)!==Boolean(value))x.click()}
   else{x.value=String(value);if(x.value!==String(value))throw Error(k+' = '+value);fire(x,x.tagName==='SELECT'?'change':'input')}
  }
@@ -34,7 +34,8 @@
  pick('country',v.country);if(v.living)pick('living',v.living);
  v.citizens.forEach((c,i)=>{if(i)act('more');pick('citizen'+i,c)});
  if(field('permit')&&v.permit)set('permit',v.permit);
- for(const k of ['us','restricted','noETF'])if(v[k])set(k,true);
+ if(field('noETF'))throw Error('R84: availability must come from the broker');
+ for(const k of ['us','restricted'])if(v[k])set(k,true);
  const next=()=>{
   const btn=get('button[type=submit]');
   if(btn.disabled){
@@ -53,21 +54,34 @@
  if(v.currency&&field('currency').value!==v.currency)set('currency',v.currency);
  if(!next())return view();
  set('income',v.income);next();
- for(const k of ['capital','net','expense','existing','debt'])if(v[k]!=null)set(k,v[k]);
+ if(field('debt')||field('existing'))throw Error('R84: debt entered twice');
+ for(const k of ['capital','net','expense'])if(v[k]!=null)set(k,v[k]);
  if(!next())return view();
  set('housing',v.housing);
+ if(v.housing===1){set('homeValue',v.homeValue);if(v.outstanding)set('outstanding',v.outstanding)}
  if(v.housing>=2){
   if(v.houseCountry)pick('houseCountry',v.houseCountry);
-  for(const k of ['price','cost','down','rate','term'])if(v[k]!=null)set(k,v[k]);
+  for(const k of ['price','cost','down','rate','term','existing'])if(v[k]!=null)set(k,v[k]);
  }
  if(!next())return view();
- set('until',v.until);set('duration',v.duration);
- if(v.duration)set('draw',v.draw);
+ set('goal',v.duration?0:1);set('until',v.until);
+ if(v.duration){set('duration',v.duration);set('draw',v.draw)}
+ else set('purchase',v.purchase);
  if(!next())return view();
  for(const fields of [['holding','experience'],['bond','reaction'],['flight','tip','smooth'],['range'],['knowledge','appetite','owned'],['stock25','band']]){
   if(get('.result,.halted'))break;
   for(const k of fields)set(k,v[k]);
   if(!next())return view();
+ }
+ // Reproduce a mutual-only account with the actual result controls. No test hooks in the site.
+ if(v.noETF&&get('#routes')){
+  const k=v.country==='US'?'FID':'SWED';
+  get('[data-only="'+k+'"]').click();
+  for(let i=0;i<20;i++){
+   const btn=all('[data-pair]:checked').find(b=>!['SWEM','SWGL','SWB','FSKAX','FTIHX','FXNAX'].includes(b.dataset.pair.split('-')[1]));
+   if(!btn)break;
+   btn.click();
+  }
  }
  return view();
 }

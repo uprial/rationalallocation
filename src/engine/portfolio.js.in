@@ -129,6 +129,23 @@ function strategy(v,r,amount,expense){
  const target=noSecurities?0:years===null?1:years>=25?(areas.includes(v.destination)?4:v.destination==='MULTI'?4:6):years>=12?3:years>=5?2:1;
  return {years,target};
 }
+// Compare the owner's eligible accounts first. Unknown custody is not proof of
+// independence, so penalise only documented intersections with an earlier pick.
+function rankBrokers(access,chosen,weights){
+ const ir=access.book.primary;
+ const position=k=>ir.includes(k)?ir.indexOf(k):Infinity;
+ const overlap=k=>Number(chosen.some(other=>directory.overlaps([k,other])));
+ return access.venuePool.filter(k=>k in weights&&!chosen.includes(k)).sort((a,b)=>
+  position(a)-position(b)||overlap(a)-overlap(b)||weights[b]-weights[a]);
+}
+function brokerOrder(access,blocks,keys){
+ const chosen=[];
+ while(chosen.length<keys.length){
+  const weights=Object.fromEntries(keys.map(k=>[k,blocks.reduce((n,b)=>n+(b.options.includes(k)?b.weight:0),0)]));
+  chosen.push(rankBrokers(access,chosen,weights)[0]);
+ }
+ return chosen;
+}
 // Rial only sets the composition WITHIN an asset class. It never sets class weights.
 function model(v,r,amount,add,access,allowTilt=true){
  const {candidates,reason}=access;
@@ -196,9 +213,9 @@ function model(v,r,amount,add,access,allowTilt=true){
  while(selected.length<available.length){
   const missing=blocks.filter(b=>b.options.length&&!selected.some(k=>b.options.includes(k)));
   if(selected.length>=target&&!missing.length)break;
-  const score=k=>missing.reduce((s,b)=>s+(b.options.includes(k)?b.weight:0),0);
-  const overlap=k=>Number(directory.overlaps([...selected,k])&&!directory.overlaps(selected));
-  selected.push(available.filter(k=>!selected.includes(k)).sort((a,b)=>score(b)-score(a)||overlap(a)-overlap(b))[0]);
+  const needed=missing.length?missing:blocks;
+  const weights=Object.fromEntries(available.map(k=>[k,needed.reduce((s,b)=>s+(b.options.includes(k)?b.weight:0),0)]).filter(([,n])=>n));
+  selected.push(rankBrokers(access,selected,weights)[0]);
  }
  const totals=Object.fromEntries(selected.map(k=>[k,0]));
  for(const b of blocks.slice().sort((a,b)=>a.options.length-b.options.length||a.weight-b.weight)){
@@ -287,6 +304,7 @@ function project(v,plan){
  const {m,h,future,move,b}=plan,years=core.num(v.until),spendingYears=core.num(v.duration);
  const draw=spendingYears?core.num(v.draw):0,principal=m.amount;
  const initial=appliedWeights(m),later=future?appliedWeights(future):initial;
+ const purchase=spendingYears?0:core.num(v.purchase);
  let extra=0,maxDraw=null;
  const paths=scenarioRates.map((row,index)=>{
   const rate=rateFor(row,initial),after=rateFor(row,later),points=[principal];
@@ -299,12 +317,19 @@ function project(v,plan){
    if(index===1){
     discount/=growth;
     pv+=((i<=years*12?b.surplus-b.deficit:0)-debtService)*discount;
-    if(i<=years*12)pvAdds+=discount;else pvDraws+=discount;
+    if(i<=years*12){
+     pvAdds+=discount;
+     // New savings also need to cover any cash deficit before the purchase.
+     if(purchase)extra=Math.max(extra,Math.ceil(-pv/pvAdds-1e-8));
+    }else pvDraws+=discount;
    }
    if(future&&i===move)atMove=Math.max(0,next);
    if(next<0){missing-=next;if(!empty)empty=i}
    value=Math.max(0,next);
    if(i%12===0)points.push(value);
+  }
+  if(index===1&&purchase&&pvAdds){
+   extra=Math.max(extra,Math.ceil((purchase*discount-pv)/pvAdds-1e-8));
   }
   if(index===1&&pvDraws){
    maxDraw=Math.max(0,Math.floor(pv/pvDraws+1e-8));
@@ -312,6 +337,7 @@ function project(v,plan){
   }
   return {rate,after,points,missing,empty,atMove};
  });
- return {paths,extra,maxDraw,years,spendingYears,add:m.add,draw,principal,initial,later,weightsAt:month=>future&&month>=move?later:initial};
+ const gap=Math.max(0,Math.ceil(purchase-paths[1].points.at(-1)-1e-8));
+ return {paths,purchase,gap,extra,maxDraw,years,spendingYears,add:m.add,draw,principal,initial,later,weightsAt:month=>future&&month>=move?later:initial};
 }
-if(typeof module!=='undefined')module.exports={possibleStop,accessFor,strategy,model,project,build,markets,scenarioRates,kindIndex,gate,offer,register};
+if(typeof module!=='undefined')module.exports={rankBrokers,brokerOrder,possibleStop,accessFor,strategy,model,project,build,markets,scenarioRates,kindIndex,gate,offer,register};

@@ -29,12 +29,10 @@ function cashFlow(v){
  return {net,expense,balance,surplus:Math.max(0,balance),deficit:Math.max(0,-balance)};
 }
 function budget(v){
- const total=num(v.capital),debt=num(v.debt),expense=num(v.expense),months=[3,3,6,9,12][v.income]||3;
+ const total=num(v.capital),expense=num(v.expense),months=[3,3,6,9,12][v.income]||3;
  const target=expense*months;
- // Retain a month of essentials before repaying expensive debt.
- const paid=Math.min(debt,Math.max(0,total-expense)),reserve=Math.min(target,total-paid);
- const missing=target-reserve+debt-paid,{surplus,deficit}=cashFlow(v);
- return {total,expense,months,paid,debt,reserve,target,missing,surplus,deficit,free:total-paid-reserve};
+ const reserve=Math.min(target,total),{surplus,deficit}=cashFlow(v);
+ return {total,expense,months,reserve,target,missing:target-reserve,surplus,deficit,free:total-reserve};
 }
 function paymentFactor(rate,years){
  const r=rate/1200;
@@ -61,6 +59,12 @@ function pricePortion(amount,percent){
 }
 function housing(v,b=budget(v)){
  const zero={equityShare:null,allocated:0,liquid:b.free,monthly:b.surplus,payment:0,loan:0,term:0,localHome:v.housing===1,active:false};
+ if(v.housing===1&&num(v.homeValue)>0){
+  // The monthly payment is already in spending. Only the net home value enters wealth.
+  const price=num(v.homeValue),outstanding=num(v.outstanding),equity=price-outstanding;
+  const netAssets=b.total+equity,equityShare=netAssets>0&&equity>=0?100*equity/netAssets:null;
+  return {...zero,active:true,owned:true,c:v.destination,price,outstanding,equity,netAssets,equityShare};
+ }
  if(!(v.housing>=2)||b.missing)return zero;
  const c=v.houseCountry,gate=propertyGate(v),loanMode=v.housing===3;
  const rule=borrowing[c]||{};

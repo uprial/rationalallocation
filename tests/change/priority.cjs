@@ -12,7 +12,7 @@ const profile={...require('./support.cjs').base,country:'LT',destination:'LT',cu
 const calc=(patch={})=>build({...profile,...patch},new Date(2026,11,22));
 const sum=(a,k)=>a.reduce((s,z)=>s+z[k],0);
 const names=m=>m.accounts.map(a=>a.key);
-const matrix={LT:{RU:['IB','T212'],BY:['T212']},PL:{RU:['T212','IB'],BY:['T212']},CY:{RU:['T212','IB'],BY:['T212']}};
+const matrix={LT:{RU:['IB','LY','T212'],BY:['T212','LY']},PL:{RU:['T212','IB'],BY:['T212']},CY:{RU:['T212','IB'],BY:['T212']}};
 for(const [country,ports] of Object.entries(matrix))for(const [id,brokers] of Object.entries(ports)){
  test('FOCUS '+country+' / '+id,()=>{
   let n=0;
@@ -47,7 +47,7 @@ const calcHome=opts=>{
 test('33 home equity / net wealth',()=>{
  let n=0;
  for(const housing of [2,3])for(const capital of [40000,160000,460000])for(const price of [0,80000,200000,800000])for(const cost of [0,1.2,6.5])for(const debt of [0,17000])for(const down of [20,30,100]){
-  const {h,b}=calcHome({housing,capital,price,cost,debt,down,houseCountry:'LT',rate:4,term:20});
+  const {h,b}=calcHome({housing,capital:capital-debt,price,cost,down,houseCountry:'LT',rate:4,term:20});
   if(!price||h.gap){assert.equal(h.equityShare,null);n++;continue}
   const net=capital-debt-Math.ceil(price*cost/100);
   assert.equal(h.netAssets,net);assert.equal(h.equity,price-h.loan);

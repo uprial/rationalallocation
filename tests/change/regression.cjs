@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('fs');
 const {build,project,markets}=require('../../dist/portfolio.js');
 const {allocate,housing,budget,splitAmount}=require('../../dist/logic.js');
 const date=new Date(2026,11,21);
-const ref={...require('./support.cjs').base,income:0,country:'DE',living:'',citizens:['DE'],moving:false,destination:'DE',currency:'EUR',capital:230000,expense:2000,monthly:2300,debt:0,housing:0,houseCountry:'DE',price:320000,down:20,cost:12,rate:5,term:25,net:6300,existing:200,until:20,duration:26,draw:2000,tolerance:4,reaction:2,experience:2,bond:2};
+const ref={...require('./support.cjs').base,income:0,country:'DE',living:'',citizens:['DE'],moving:false,destination:'DE',currency:'EUR',capital:230000,expense:2000,monthly:2300,housing:0,houseCountry:'DE',price:320000,down:20,cost:12,rate:5,term:25,net:6300,existing:200,until:20,duration:26,draw:2000,tolerance:4,reaction:2,experience:2,bond:2};
 let cases=[],risk=0,loans=0,paths=0,orders=0;
 const sum=(pieces,f)=>pieces.reduce((n,p)=>n+p[f],0);
 
@@ -21,7 +21,7 @@ check('Три гражданства','LT','EUR',{citizens:['LT','DE','US']});
 check('Покупка за свои деньги','LT','EUR',{housing:2,price:150000,cost:7});
 check('Переезд внутри ЕС','LT','EUR',{future:'DE',moving:true,moveDate:'2027-08',destination:'DE'});
 check('Первый взнос 10%','IE','EUR',{housing:3,price:225000,down:10,cost:8});
-check('Долг и маленький резерв','US','USD',{capital:4000,debt:3800});
+check('Маленький резерв после запланированных расходов','US','USD',{capital:4000-3800});
 check('Три брокера','US','USD',{capital:400000});
 check('Краткосрочные облигации','US','USD',{until:4,duration:0});
 check('Не хватает на жильё','CA','CAD',{housing:2,price:900000,cost:4});
@@ -69,7 +69,7 @@ function diff(key,variant,base={}){
  }
  assert.notDeepEqual(outcome(x),outcome(y),key);impact.push(key);
 }
-for(const [k,value] of Object.entries({country:'US',living:'FR',restricted:true,us:true,noETF:true,citizens:['BY'],destination:'FR',currency:'USD',capital:150000,expense:4500,debt:30000,housing:1,income:4,until:4,duration:1,draw:6500}))diff(k,value);
+for(const [k,value] of Object.entries({country:'US',living:'FR',restricted:true,us:true,noETF:true,citizens:['BY'],destination:'FR',currency:'USD',capital:150000,expense:4500,housing:1,income:4,until:4,duration:1,draw:6500}))diff(k,value);
 diff('net',3800,{monthly:undefined,net:4300});
 diff('permit','none',{citizens:['RU']});
 diff('moving',true,{...move,moving:false});diff('moveDate','2029-08',move);diff('future','LT',move);

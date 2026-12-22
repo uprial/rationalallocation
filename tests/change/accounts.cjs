@@ -24,7 +24,7 @@ for(const c of codes)for(const id of codes){
 }
 assert.equal(stats.pairs,62001);
 assert.equal(Object.keys(stats.byEntity).length,10);
-for(const [country,keys] of [['LT',['SWED','IB','T212']],['DE',['IB','T212']]])for(const id of ['BY','RU','FR','DE'])for(let mask=0;mask<2**keys.length;mask++){
+for(const [country,keys] of [['LT',['SWED','IB','T212','LY']],['DE',['IB','T212']]])for(const id of ['BY','RU','FR','DE'])for(let mask=0;mask<2**keys.length;mask++){
  const exclusions=keys.filter((k,i)=>mask&(1<<i));
  const v=profile(country,id,{exclusions}),a=accessFor(v);
  const allowed=keys.filter(k=>!(id==='BY'&&k==='IB')&&!exclusions.includes(k));

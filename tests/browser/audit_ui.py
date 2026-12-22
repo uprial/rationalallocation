@@ -60,10 +60,12 @@ def early():
  click('[name=restricted]')
  assert pg.locator('#stop').is_hidden() and pg.locator('button[type=submit]').is_enabled()
 def mutual():
- for v,keys in [(profile('US','US','USD',noETF=True),['FID','SCH']),(profile('LT','BY',noETF=True),['SWED'])]:
+ for v,keys in [(profile('US','US','USD',noETF=True),['FID','IB','SCH','VBS']),(profile('LT','BY',noETF=True),['LY','SWED','T212'])]:
   setup(v)
   shown=pg.locator('[data-broker]').evaluate_all('xs=>xs.map(x=>x.dataset.broker).sort()')
   assert shown==keys,shown
+  codes=pg.locator('#routes .order').evaluate_all('xs=>xs.map(x=>x.dataset.instrument).sort()')
+  assert codes==(['FSKAX','FTIHX','FXNAX'] if v['country']=='US' else ['SWB','SWEM','SWGL']),codes
 def no_credit():
  setup({**housing,'net':1000,'capital':190000})
  text=pg.locator('.homePlan').inner_text()
@@ -135,11 +137,87 @@ def no_matches():
  msg=pg.locator('.countryList').inner_text()
  assert 'проверьте' not in msg.lower() and 'check ' not in msg.lower(),msg
 
+def simpler_form():
+ assert not pg.locator('[name=noETF]').count()
+ setup(profile('DE','DE'));edit(3)
+ assert not pg.locator('[name=existing],[name=debt],.debtFields').count()
+ text=pg.locator('form').inner_text().lower()
+ for word in ('капитал','резерв','рыночн','недвижим'):assert word in text
+ act('cancelEdit');edit(4)
+ click('[name=housing][value="1"]')
+ assert 'ипотек' in pg.locator('.choice').nth(1).inner_text().lower()
+ fill('homeValue',210000);fill('outstanding',72000)
+ assert '138000' in ''.join(pg.inner_text('#homePreview').split())
+ submit()
+ visible=''.join(pg.inner_text('.homePlan').split())
+ assert '138000' in visible and '233000' in visible
+ assert '92000' in ''.join(pg.inner_text('.dashboard').split())
+ edit(4);click('[name=housing][value="3"]');fill('existing',1001);submit()
+ assert pg.inner_text('#error')
+ click('[name=housing][value="0"]');submit()
+ assert not pg.locator('.homePlan').count()
+ edit(11)
+ assert 'индексн' in pg.inner_text('form').lower() and 'фонд' in pg.inner_text('form').lower()
+def goals():
+ setup(profile('DE','DE'));edit(5)
+ assert pg.locator('[name=duration]').evaluate_all('xs=>xs.map(x=>+x.value)')==[30,45,60]
+ assert 'ипотек' not in pg.inner_text('form').lower()
+ click('[name=duration][value="45"]')
+ click('[name=goal][value="1"]')
+ assert not pg.locator('[name=duration],[name=draw]').count()
+ fill('until',5);fill('purchase',0);submit()
+ assert pg.inner_text('#error')
+ fill('purchase',700000);submit()
+ assert pg.locator('#point').get_attribute('max')=='5'
+ assert '700000' in ''.join(pg.inner_text('#purchasePlan').split())
+ assert 'увелич' in pg.inner_text('#purchasePlan').lower()
+ edit(5);fill('purchase',1000);submit()
+ assert 'хватает' in pg.inner_text('#purchasePlan').lower()
+ edit(5);click('[name=goal][value="0"]')
+ assert not pg.locator('[name=purchase]').count()
+ assert pg.locator('[name=duration]:checked').input_value()=='45'
+ submit()
+ assert not pg.locator('#purchasePlan').count()
+ assert pg.locator('#point').get_attribute('max')=='50'
+def goal_rounding():
+ setup(profile('LT','LT',until=5,duration=0,housing=1,homeValue=210000,outstanding=72000))
+ def number(cell):
+  import re
+  return int(re.sub(r'[^0-9]','',cell.inner_text()))
+ total=number(pg.locator('#purchasePlan b').nth(1))
+ chart=number(pg.locator('#chartFigures b').nth(1))
+ parts=sum(map(number,pg.locator('#assetYear .baseParts b').all()))
+ assert total==chart==parts==230045,(total,chart,parts)
+ assert number(pg.locator('#purchasePlan b').nth(2))==300000-total
+ assert number(pg.locator('#purchasePlan b').nth(3))==1102
+def manual_restore():
+ # R88. Undo the unusable order without discarding earlier broker choices.
+ setup(profile('LT','LT'))
+ click('[data-only=SWED]')
+ click('[data-pair=SWED-SWB]')
+ assert pg.locator('.halted').count()
+ assert pg.locator('[data-act=undoSelection]').count()==1
+ act('undoSelection')
+ assert pg.locator('[data-broker]:checked').evaluate_all('xs=>xs.map(x=>x.dataset.broker)')==['SWED']
+ assert pg.locator('#routes .order').count()==3
+ act('restore')
+ assert pg.locator('[data-broker]:checked').count()==4
+def alternatives():
+ setup(profile('LT','LT'))
+ brokers=pg.locator('[data-broker]').evaluate_all('xs=>xs.map(x=>x.dataset.broker)')
+ assert brokers==['SWED','IB','LY','T212'],brokers
+ assert '4' in pg.inner_text('#alternatives summary')
+ for k in brokers:
+  click('[data-only="'+k+'"]')
+  assert pg.locator('#routes .order').evaluate_all('xs=>[...new Set(xs.map(x=>x.dataset.company))]')==[k]
+ act('restore')
+ assert len(pg.locator('#routes .account').all())==2
+
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=shutil.which('chromium'))
  ctx=b.new_context(viewport={'width':360,'height':800},locale='ru-RU')
  install_fixture(ctx)
- for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches)]:
+ for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore)]:
   pg=ctx.new_page()
   errors=[]
   pg.on('pageerror',lambda e:errors.append(str(e)))

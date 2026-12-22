@@ -45,15 +45,29 @@ function substitutions(m){
 }
 function availableControls(m){
  const other=new Set(a.unavailable||[]);
- const keys=m.access.venuePool.filter(k=>anyProduct({...a,unavailable:[]},{...m.access,candidates:[k]}));
- const enabled=keys.filter(k=>!(a.exclusions||[]).includes(k));
- const brokers=keys.map(k=>`<label><input type="checkbox" data-broker="${k}" ${enabled.includes(k)?'checked':''}>${markets[k].name}</label>`).join('');
+ const access={...m.access,candidates:m.access.venuePool};
+ const keys=access.venuePool.filter(k=>anyProduct({...a,unavailable:[]},{...access,candidates:[k]}));
+ // Rank even the unchecked accounts using the same concrete instruments as the plan.
+ const blocks=m.blocks.map(b=>({...b,options:keys.filter(k=>b.id&&offer(a,access,k,b.id))}));
+ const brokers=brokerOrder(access,blocks,keys).map(k=>{
+  const selected=m.accounts.find(acc=>acc.key===k);
+  const ir=access.book.primary.includes(k);
+  const solo=keys.length>1&&build({...a,exclusions:keys.filter(x=>x!==k)}).ready;
+  const detail=[ir?t('Приоритет IR','IR priority'):'',k==='SWED'?t('Обычные фонды','Mutual funds'):'',
+    selected?t('В плане ','In plan ')+percent(selected.weight):''].filter(Boolean).join(' · ');
+  return `<div class="brokerLine"><label><input type="checkbox" data-broker="${k}" ${a.exclusions?.includes(k)?'':'checked'}><span>${markets[k].name}${detail?'<small>'+detail+'</small>':''}</span></label>
+  ${solo?`<button class="link" type="button" data-only="${k}" aria-label="${t('Только ','Only ')+markets[k].name}">${t('Только этот','Only this one')}</button>`:''}</div>`;
+ }).join('');
  const pairs=[...new Set([...m.pieces.filter(z=>z.broker).map(z=>z.broker+'-'+z.id),...other])].map(pair=>{
   const [k,id]=pair.split('-'),f=listings[id]||register.mutual[id];
   if(!f||!keys.includes(k))return '';
   return `<label><input type="checkbox" data-pair="${pair}" ${other.has(pair)?'':'checked'}>${markets[k].name} · ${f.ticker} · ${f.venue||f.ccy}</label>`;
  }).join('');
- return `<details class="extras" id="alternatives"><summary>${t('Изменить доступные счета и фонды','Change available brokers and funds')}</summary><div class="brokers"><div>${brokers}</div></div><div class="switches">${pairs}</div></details>`;
+ return `<details class="extras" id="alternatives"><summary>${t('Выбрать брокеров и фонды','Choose brokers and funds')} · ${t('вариантов','options')} ${keys.length}</summary>
+ <p>${t('Отметьте, где готовы покупать. Распределим покупки между подходящими счетами из вашего списка.','Select the accounts you want to use. We allocate purchases among suitable accounts on your list.')}</p>
+ <div class="brokers">${brokers}</div>
+ ${a.exclusions?.length||other.size?button('restore',t('Вернуть автоматический подбор','Restore automatic selection'),'link'):''}
+ <h3>${t('Разрешённые покупки','Allowed purchases')}</h3><div class="switches">${pairs}</div></details>`;
 }
 function routingView(m,later=false){
  const name=later?moveTitle():t('План покупок','Purchase plan');
@@ -61,13 +75,13 @@ function routingView(m,later=false){
  ${later?'<p>'+t('Целевые суммы на дату переезда по базовому прогнозу.','Targets at the move date under the base projection.')+'</p>':''}
  ${m.accounts.map(acc=>{
   const p=acc.protection;
-  const open=acc.key==='STK'?refs[markets.STK.country+m.access.residence]:acc.key==='EXP'?register.d[register.intl[m.access.residence]]:acc.key==='VBS'?register.d.vgstart:acc.key==='T212'?register.d.tgeo:acc.key==='SWED'?register.d.sw:refs[markets[acc.key].country];
+  const open=acc.key==='LY'&&m.access.residence==='LT'?refs.lyLTEligibility:acc.key==='STK'?refs[markets.STK.country+m.access.residence]:acc.key==='EXP'?register.d[register.intl[m.access.residence]]:acc.key==='VBS'?register.d.vgstart:acc.key==='T212'?register.d.tgeo:acc.key==='SWED'?register.d.sw:refs[markets[acc.key].country];
   return `<div class="account"><div class="sectionLine"><h3>${markets[acc.key].name}</h3><b>${percent(acc.weight)} · ${accountAmount(m,acc)}</b></div>
   <p class="firm">${p.name} · ${ext(p.registry,p.scheme)} · ${p.code}</p>
   ${acc.rows.map(z=>`<div class="order" data-instrument="${z.id}" data-company="${acc.key}"><div><b>${dot(z.kind)}${z.fund.ticker}</b><small>${percent(z.weight)} · ${blockName(z,m)}</small></div>
   <div><strong>${z.fund.name}</strong><small>${routeDetail(z)}</small><small>${ext(z.url,t('Карточка фонда','Fund details'))}${z.terms?' · '+ext(z.terms,t('Условия торгов','Trading terms')):''}</small></div>
   <div><b>${mainAmount(m,z)}</b><small>${m.add&&!monthlyOnly(m)?'+'+money(z.add)+perMo():''}</small></div></div>`).join('')}
-  <p class="firm">${ext(open,t('Условия счёта','Account information'))} · ${ext(p.source,t('Защита активов','Investor protection'))}${acc.key==='STK'?' · '+ext(refs['stakeLend'+m.access.residence],'Stock Lending'):acc.key==='LY'?' · '+ext(refs.lyBE,'FSMA'):''}</p></div>`;
+  <p class="firm">${ext(open,t('Условия счёта','Account information'))} · ${ext(p.source,t('Защита активов','Investor protection'))}${acc.key==='STK'?' · '+ext(refs['stakeLend'+m.access.residence],'Stock Lending'):acc.key==='LY'?' · '+(m.access.residence==='LT'?ext(refs.lyLT,'Lietuvos bankas'):ext(refs.lyBE,'FSMA')):''}</p></div>`;
  }).join('')}
  ${m.hold.map(z=>`<div class="reserve"><b>${t('Оставить в банке','Keep in cash')} · ${percent(z.weight)}</b><p>${bankAmount(z.value,z.add)}</p></div>`).join('')}
  ${substitutions(m).map(x=>'<p class="task">'+x+'</p>').join('')}
@@ -76,7 +90,7 @@ function routingView(m,later=false){
 }
 function stopped(plan){
  const restore=a.exclusions?.length||a.unavailable?.length;
- return `<section class="panel halted"><h1 id="heading" tabindex="-1">${t('Подбор остановлен','No available plan')}</h1><p role="alert">${stopMessage(plan.stop)}</p><div class="resultActions">${restore?button('restore',t('Вернуть счета и фонды','Restore brokers and funds'),'primary'):''}${mainButton()}</div></section>`;
+ return `<section class="panel halted"><h1 id="heading" tabindex="-1">${t('Подбор остановлен','No available plan')}</h1><p role="alert">${stopMessage(plan.stop)}</p><div class="resultActions">${previousChoice?button('undoSelection',t('Отменить последнее исключение','Undo last exclusion'),'soft'):''}${restore?button('restore',t('Вернуть счета и фонды','Restore brokers and funds'),'primary'):''}${mainButton()}</div></section>`;
 }
 const palette={world:'#245fee',local:'#7497f8',bonds:'#0a9c92',cash:'#e5a02d'};
 const namesFor=()=>({world:t('Акции мира','Global shares'),local:t('Акции страны расходов','Local shares'),bonds:t('Облигации','Bonds'),cash:t('Деньги в банке','Bank cash')});
@@ -91,11 +105,9 @@ const mainAmount=(m,z)=>monthlyOnly(m)?money(z.add)+perMo():money(z.value);
 const accountAmount=(m,acc)=>mainAmount(m,{value:sumRows(acc.rows),add:acc.rows.reduce((s,p)=>s+p.add,0)});
 function bankRows(plan){
  const {b,h}=plan,rows=[];
- if(b.paid)rows.push([t('Погасить дорогой долг','Pay off high-interest debt'),money(b.paid)]);
  rows.push([t('Оставить в резерве','Keep as reserve')+' · '+b.months+t(' мес.',' mo'),money(b.reserve)]);
  if(b.reserve)rows.push([bankNote(plan.today),bankDisplay(plan.today)]);
  if(b.missing){
-  if(b.debt>b.paid)rows.push([t('Остаток долга','Unpaid debt'),money(b.debt-b.paid)]);
   if(b.reserve<b.target)rows.push([t('До полного резерва','Reserve shortfall'),money(b.target-b.reserve)]);
   return rows;
  }
@@ -113,7 +125,20 @@ function rateReference(c,unit){
  const note=c==='LT'?t('Взнос 10% возможен для первого жилья, если у заёмщиков не было жилья последние пять лет.','A 10% deposit may apply to first-home buyers who have not owned a home in the last five years.'):'';
  return reference+(note?' · '+note:'');
 }
+function homeTitle(h){
+ return (h.owned?t('Своё жильё','Your home'):t('Квартира','Apartment'))+' · '+countryName(h.c);
+}
 function homeData(h){
+ if(h.owned){
+  const rows=[
+   [t('Рыночная стоимость жилья','Current home value'),money(h.price)],
+   [t('Остаток ипотеки','Outstanding mortgage'),money(h.outstanding)],
+   [t('Стоимость жилья за вычетом ипотеки','Home equity'),money(h.equity)],
+   [t('Чистый капитал вместе с жильём','Net worth including your home'),money(h.netAssets)]
+  ];
+  if(h.equityShare!==null)rows.push([t('Доля жилья в чистом капитале','Home equity share of net worth'),percent(h.equityShare)]);
+  return rows;
+ }
  const rows=[[t('Предел цены без кредита','Cash price ceiling'),money(h.cashMax)]];
  if(h.loanMode&&h.cap)rows.push([t('Предел цены с ипотекой','Mortgage price ceiling'),money(h.max)]);
  if(h.loan&&!h.gap)rows.push([t('Остаток после платежа','Savings after payment'),money(h.monthly)+perMo()]);
@@ -141,10 +166,13 @@ function homeData(h){
 }
 function homePanel(h){
  if(!h.active)return '';
+ if(h.owned)return `<section class="panel homePlan"><h2>${homeTitle(h)}</h2>
+  <div class="metrics">${lines(homeData(h))}</div>
+  <p class="fineprint">${t('Стоимость жилья учитываем в чистом капитале. На покупку фондов идут только финансовые активы за вычетом резерва.','Your home counts towards net worth. Fund purchases use financial assets after setting aside your reserve.')}</p></section>`;
  const src=[sourceByCountry[h.c],h.loanMode&&borrowing[h.c]?.source,euStates.includes(h.c)?'eu':'',euStates.includes(h.c)?'mort':'',h.c==='DE'?'de4':'',h.c==='CA'?'ca3':'',h.c==='AU'?'aurestr':''].filter(Boolean);
  const labels={nzland:'LINZ',eesti:'Eesti Pank',ltRLR:'Lietuvos bankas',fiLTC:'FIN-FSA',noLTV:'Finansdepartementet',seLTV:'Finansdepartementet',sg:'SLA',ru1:t('Банк России · ПДН','Bank of Russia'),kz2:'Отбасы банк',de4:'Sparkasse · '+t('Расходы','Fees'),de5:'Sparkasse',lt5:'Swedbank',uk:'MoneyHelper',ie:'Central Bank of Ireland',es2:'Banco de España',pt:'Banco de Portugal',us:'CFPB',au3:'MoneySmart',ca2:'FCAC',ca3:'CMHC',pl:'gov.pl',ae:'UAE',aurestr:'Foreign Investment',eu:t('Право покупки в ЕС','EU purchase rights'),mort:t('Ипотека в ЕС','EU mortgages')};
  const status=h.gap?t('Сначала накопить','Save first'):h.gate!=='domestic'?t('Бюджет покупки','Purchase budget'):!h.price?t('Бюджет поиска','Search budget'):h.loan?t('Платёж в пределах бюджета','Payment within budget'):t('Хватает своих денег','Cash covers the cost');
- return `<section class="panel homePlan"><div class="sectionLine"><h2>${t('Квартира','Apartment')} · ${countryName(h.c)}</h2><b>${status}</b></div>
+ return `<section class="panel homePlan"><div class="sectionLine"><h2>${homeTitle(h)}</h2><b>${status}</b></div>
  <div class="metrics">${lines(homeData(h))}</div>
  ${h.loanMode?'<p class="fineprint">'+rateReference(h.c,a.currency)+'</p>':''}
  <p class="fineprint">${t('Расчёт бюджета по заданным условиям. Бюджет не гарантирует право покупки или выдачу кредита.','Budget scenario only. Purchase rights and loan approval are unverified.')} ${src.map(k=>ext(evidence[k],labels[k])).join(' · ')}</p></section>`;
@@ -153,8 +181,9 @@ function moveTitle(){return new Intl.DateTimeFormat(lang,{month:'long',year:'num
 function resultPage(){
  currentChart=null;
  const plan=resultPlan=build(a);if(!plan.ready)return stopped(plan);
+ previousChoice=null;
  const {b,h,m,r,ready}=plan;
- const title=ready?t('Ваш портфель','Your portfolio'):h.active?t('Бюджет на жильё','Your home budget'):t('Сначала резерв и долги','Debt and reserve first');
+ const title=t('Ваш портфель','Your portfolio');
  const tags=[countryName(a.country),countryName(a.destination),a.currency];
  return `<article class="result"><section class="summary panel">
  <div class="summaryHead"><div><p class="eyebrow">${t('План действий','Action plan')}</p><h1 id="heading" tabindex="-1">${title}</h1></div>${button('print',d.print,'soft','download')}</div>
@@ -176,12 +205,26 @@ const chartColors=['#cf7920','#245fee','#008f88'];
 const chartValue=(v,unit=a.currency)=>money(Math.round(v),unit);
 const shortValue=v=>new Intl.NumberFormat(lang,{notation:'compact',maximumFractionDigits:1}).format(v);
 const rateView=v=>new Intl.NumberFormat(lang,{maximumFractionDigits:3}).format(v*100)+'%';
+// A fractional currency unit cannot cover a whole unit of the purchase.
+const wholeAvailable=n=>Math.floor(n+1e-8);
+function purchaseRows(sim){
+ const atGoal=sim.paths[1].points.at(-1);
+ const rows=[
+  [t('Стоимость покупки','Purchase price'),money(sim.purchase)],
+  [t('Базовый прогноз к покупке','Base projection at purchase'),money(wholeAvailable(atGoal))],
+  sim.gap?[t('Не хватает на покупку','Purchase shortfall'),money(sim.gap)]:
+   [t('Хватает на покупку. Остаток','Covered. Remaining balance'),money(wholeAvailable(atGoal)-sim.purchase)]
+ ];
+ if(sim.extra)rows.push([t('Увеличить взнос на','Increase monthly savings by'),money(sim.extra)+perMo()]);
+ return rows;
+}
 function simulationPanel(m){
  if(!num(a.until)&&!num(a.duration))return '<section class="panel"><h2>'+t('Снять сейчас ','Withdraw now ')+money(m.amount)+'</h2></section>';
  return `<section class="panel" id="simulation">
  <h2>${t('Как может измениться капитал','How your assets could change')}</h2>
 
  <p>${t('Финансовый портфель в сегодняшних ценах. Без жилья и резерва.','Financial assets in today’s money, excluding your home and reserve.')} ${num(a.duration)?t('Снятия по ','Draw ')+money(num(a.draw))+perMo()+t(' в течение ',' over ')+num(a.duration)+t(' лет.',' years.'):''}</p>
+ ${a.goal===1?'<div id="purchasePlan" class="metrics"></div>':''}
  <div id="chartArea">
  <div id="chartFigures"></div>
  <div id="plot"></div>
@@ -194,10 +237,14 @@ function simulationPanel(m){
  ${Object.keys(kindIndex).map(k=>`<tr><th>${placeName(k,m)}</th>${scenarioRates.map(q=>'<td>'+rateView(q[kindIndex[k]])+'</td>').join('')}</tr>`).join('')}</tbody></table></details></section>`;
 }
 function chartDisclaimer(){
- return t('Ставки условные, сверх инфляции. Взносы и выплаты в конце месяца. Платёж по новой ипотеке вычитается до погашения, включая период снятий. Считаем, что отложенная сделка одобрена. Без налогов, комиссий и изменения курса. После переезда предполагаем переход к новому портфелю.','Illustrative real rates with month-end cash flows. Mortgage payments are deducted until maturity, even during withdrawals. Conditional purchases assume approval. No tax, fees or FX changes. We assume transition to the new portfolio on moving.');
+ return t('Ставки условные, сверх инфляции. Взносы и выплаты в конце месяца. Без налогов, комиссий и изменения курса.','Illustrative real rates with month-end cash flows. No tax, fees or FX changes.')+
+ (resultPlan.h.loan?t(' Платёж по новой ипотеке вычитается до погашения.',' New mortgage payments are deducted until maturity.'):'')+
+ (resultPlan.h.queued?t(' Предполагаем, что отложенная сделка одобрена.',' Conditional purchases assume approval.'):'')+
+ (resultPlan.future?t(' После переезда предполагаем переход к новому портфелю.',' We assume transition to the new portfolio on moving.'):'');
 }
 function drawChart(){
  const sim=project(a,resultPlan),{years:y,spendingYears:duration,add,draw,principal}=sim;
+ if(sim.purchase)$('#purchasePlan').innerHTML=lines(purchaseRows(sim));
  const end=y+duration;
  const at=Math.min(end,Number(forecast.point??end));
  const maximum=Math.max(1,...sim.paths.flatMap(o=>o.points))*1.07;
@@ -221,8 +268,9 @@ function drawChart(){
  ${onGoal?`<path d="M${x(y)} ${T-6} V${B}" stroke="#7584a7" stroke-dasharray="5 6"/>${label(x(y),T-12,goalLabel,x(y)>R-35?'end':'middle')}`:''}
  ${series.map((points,i)=>`<polyline stroke="${chartColors[i]}" stroke-width="${i===1?3.5:2.1}" points="${points.join(' ')}" stroke-linejoin="round" fill="none" ${i===1?'':'stroke-dasharray="6 3"'}/>`).join('')}${focus}
  ${sim.paths.map((p,i)=>`<circle cx="${x(at)}" cy="${yPos(p.points[at])}" r="4.3" fill="${chartColors[i]}" stroke="white" stroke-width="1.5"/>`).join('')}</svg>`;
- $('#chartFigures').innerHTML=sim.paths.map((p,i)=>`<div><span style="color:${chartColors[i]}">${chartKeys()[i]} · ${rateView(p.rate)+(p.rate!==p.after?' / '+rateView(p.after):'')}</span><b>${chartValue(p.points[at])}</b></div>`).join('');
- const base=Math.round(sim.paths[1].points[at]);
+ const amountAt=sim.purchase&&at===end?wholeAvailable:Math.round;
+ $('#chartFigures').innerHTML=sim.paths.map((p,i)=>`<div><span style="color:${chartColors[i]}">${chartKeys()[i]} · ${rateView(p.rate)+(p.rate!==p.after?' / '+rateView(p.after):'')}</span><b>${money(amountAt(p.points[at]))}</b></div>`).join('');
+ const base=amountAt(sim.paths[1].points[at]);
 
  const shown=sim.weightsAt(at*12);
  const m={...(shown===sim.later&&resultPlan.future?resultPlan.future:resultPlan.m),blocks:Object.keys(kindIndex).map((kind,i)=>({kind,weight:shown[i]})).filter(b=>b.weight>0)};
@@ -230,7 +278,7 @@ function drawChart(){
  $('#assetYear').innerHTML=`<b>${t('Базовый состав на выбранный год','Base holdings in selected year')}</b><div class="assetStack">${m.blocks.map(b=>`<i style="width:${base?b.weight:0}%;background:${palette[b.kind]}"></i>`).join('')}</div>
  <div class="baseParts">${m.blocks.map((b,i)=>`<span>${dot(b.kind)}${placeName(b.kind,m)} <b>${chartValue(parts[i])}</b></span>`).join('')}</div>`;
 
- let note=y?t('К началу снятий через '+y+' г. — ','At year '+y+', before withdrawals — ')+chartValue(sim.paths[1].points[y])+'. ':'';
+ let note=y&&duration?t('К началу снятий через '+y+' г. — ','At year '+y+', before withdrawals — ')+chartValue(sim.paths[1].points[y])+'. ':'';
  if(resultPlan.h.loan)note+=t('Ипотека учтена в платежах. ','Mortgage payments included. ');
  const shortage=sim.paths.map((p,i)=>p.empty?chartKeys()[i]+t(' · дефицит с '+Math.ceil(p.empty/12)+'-го года. Не покрыто расходов на ',' · shortfall from year '+Math.ceil(p.empty/12)+'. Unfunded spending totals ')+chartValue(p.missing):'').filter(Boolean);
  const adjust=sim.paths[1].empty&&sim.spendingYears?(sim.extra?t('Чтобы покрыть снятия в базовом сценарии, увеличьте взнос на ','To cover withdrawals in the base case, increase contributions by ')+money(sim.extra)+perMo()+'. ':'')+(sim.maxDraw?t('Вариант без увеличения взноса — снимать до ','At the current contribution, limit withdrawals to ')+money(sim.maxDraw)+perMo()+'.':t('Без новых средств даже минимальные снятия не обеспечены.','Current funds cannot support regular withdrawals.')):'';

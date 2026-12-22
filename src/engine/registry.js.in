@@ -8,7 +8,7 @@ const protectionBook=(()=>{
  function entity(k,c){
   if(k==='T212')return cy.includes(c)?entities.TCY:de.includes(c)?entities.TDE:null;
   if(k==='IB')return c==='US'?entities.IBUS:entities.IBIE;
-  if(k==='LY')return c==='BE'?entities.LY:null;
+  if(k==='LY')return ['BE','LT'].includes(c)?entities.LY:null;
   if(k==='STK')return stakeRegions.includes(c)?entities.DW:null;
   if(k==='EXP')return intl[c]?entities.SCH:null;
   return entities[k];

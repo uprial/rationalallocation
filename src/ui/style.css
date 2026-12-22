@@ -362,7 +362,6 @@ select[data-enhanced][hidden]{display:none}
 #savingPreview div,#savingPreview:has(>span){display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;align-items:center;font-weight:700}
 #savingPreview b{font-size:1.32rem;letter-spacing:-.03em}
 #savingPreview small{font-size:.87rem;color:#364f70}
-.debtFields summary{font-weight:700;font-size:.925rem;color:#31517b;cursor:pointer}
 #homePreview .ledger{font-size:.94rem}
 .panel .summaryModel{font-weight:600;font-size:.89rem;line-height:1.55;color:#425e7d;margin-top:12px}
 .account .verify{color:#93520d;margin:6px 0;font-size:.88rem}
@@ -401,4 +400,22 @@ select[data-enhanced][hidden]{display:none}
 @media(max-width:760px){
  #foot .brochure-link{order:-1}
  #foot span:last-child{text-align:center}
+}
+.years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;border:0;margin:20px 0 0;padding:0}
+.years legend{font-weight:700;margin-bottom:10px;padding:0}
+.years .choice{justify-content:center;min-height:48px;padding:8px 2px;font-size:clamp(.8rem,3.8vw,1rem);text-align:center}
+.years .choice:has(:checked){color:var(--blue)}
+.field+.note,.duo+.note{margin-top:10px;padding:11px 14px;line-height:1.55}
+.brokers .brokerLine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+.brokerLine input{flex-shrink:0}
+.brokerLine button{padding:10px 0}
+.brokerLine label{min-width:0;overflow-wrap:anywhere}
+.brokerLine small{font-weight:550}
+#alternatives h3{margin-top:18px}
+#purchasePlan{margin:18px 0 24px;padding:16px 18px;border-radius:14px;background:var(--soft)}
+#purchasePlan .ledger:last-child{color:#1745ad;font-weight:700}
+@media(max-width:500px){
+ .brokers .brokerLine{grid-template-columns:1fr;gap:2px;margin:14px 0}
+ .brokerLine button{justify-self:end;padding:6px 0}
+ #purchasePlan{padding:10px 12px}
 }

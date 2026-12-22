@@ -6,7 +6,7 @@ delete base.futurePermit; // Legacy fixture predates the future residence questi
 const calc=patch=>build({...base,...patch});
 const tests={
  R32(){const m=calc({country:'US',citizens:['US'],currency:'USD',destination:'US',noETF:true}).m;assert(m.accounts.length);assert(m.pieces.filter(z=>z.broker).every(z=>z.fund.type==='mutual'))},
- R33(){for(const v of [{country:'KZ'},{permit:'none'},{country:'BY'},{restricted:true},{citizens:['BY','US']},{exclusions:['SWED','SEB','T212','IB']}]){const p=calc(v);assert(p.stop&&!p.ready&&!p.m)}},
+ R33(){for(const v of [{country:'KZ'},{permit:'none'},{country:'BY'},{restricted:true},{citizens:['BY','US']},{exclusions:['SWED','SEB','T212','IB','LY']}]){const p=calc(v);assert(p.stop&&!p.ready&&!p.m)}},
  R34(){
   const banned=new RegExp(fs.readFileSync(path.join(__dirname,'../fixtures/no-delegation.txt'),'utf8').trim(),'iu');
   for(const sample of ['Уточните у брокера','проверьте, доступен ли фонд','запросите доступ','please verify this ETF','Contact the broker','Check account coverage','подтвердить доступность самостоятельно'])assert(banned.test(sample));

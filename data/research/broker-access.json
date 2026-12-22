@@ -47,7 +47,18 @@
   {
     "broker": "Lightyear Europe AS",
     "countries": [
-      "BE"
+      "LT"
+    ],
+    "kind": "service",
+    "scope": "Банк Литвы указывает услуги исполнения поручений и хранения в Литве для обращающихся ценных бумаг и паёв фондов. Надзор в Эстонии.",
+    "source": "ly_lithuania",
+    "source2": "ly_licensed"
+  },
+  {
+    "broker": "Lightyear Europe AS",
+    "countries": [
+      "BE",
+      "LT"
     ],
     "kind": "scheme",
     "scope": "Участник эстонского фонда защиты инвесторов. Максимум 20 000 евро при невозможности вернуть активы, без покрытия падения котировок.",
@@ -57,7 +68,8 @@
   {
     "broker": "Lightyear Europe AS",
     "countries": [
-      "BE"
+      "BE",
+      "LT"
     ],
     "kind": "execution",
     "scope": "Первичный листинг Xetra может исполняться на сегменте Tradegate XGAT. Контрагент исполнения может совпадать у разных брокеров.",

@@ -49,7 +49,7 @@ function makePlan(){
  title(t('Распределить ','Allocate ')+money(b.total));
  for(const [label,value] of bankRows(resultPlan))row(label,value);
  if(h.active){
-  title(t('Квартира','Apartment')+' · '+countryName(h.c));
+  title(homeTitle(h));
   for(const [label,value] of homeData(h))row(label,value);
   para($('.homePlan .fineprint').textContent,9.5);
  }
@@ -75,9 +75,11 @@ function makePlan(){
  para($('#routes .fineprint').textContent,9.5);
  if(currentChart){
   const {paths,years,spendingYears,add,draw,principal,maximum,end}=currentChart;
-  room(392);
+  const purchase=currentChart.purchase;
+  room(purchase?460:392);
   title(t('Как может измениться капитал','How your assets could change'));
-  para(t('Стартовый капитал ','Starting amount ')+money(principal)+'  ·  '+t('Взнос в месяц ','Monthly savings ')+money(add)+'  ·  '+t('Лет до цели ','Years to goal ')+years+'. '+t('Снятие в месяц ','Monthly withdrawals ')+money(draw)+'  ·  '+t('Лет выплат ','Withdrawal years ')+spendingYears+'.',10.5);
+  para(t('Стартовый капитал ','Starting amount ')+money(principal)+'  ·  '+t('Взнос в месяц ','Monthly savings ')+money(add)+'  ·  '+t('Лет до цели ','Years to goal ')+years+'. '+(purchase?'':t('Снятие в месяц ','Monthly withdrawals ')+money(draw)+'  ·  '+t('Лет выплат ','Withdrawal years ')+spendingYears+'.'),10.5);
+  if(purchase)for(const [label,value] of purchaseRows(currentChart))row(label,value);
   const x=k=>left+66+433*k/end,base=y+153,pos=v=>base-140*v/maximum;
   for(let i=0;i<5;i++){
    const h=pos(i*maximum/4);
@@ -97,10 +99,10 @@ function makePlan(){
    s.points.slice(1).forEach((v,i)=>p.line(x(i),pos(s.points[i]),x(i+1),pos(v)));
   });
   p.setLineWidth(.65);y=base+40;
-  row(t('Годовая доходность','Annual return'),t('К цели  /  В конце','At goal  /  Final'));
+  row(t('Годовая доходность','Annual return'),purchase?t('К покупке','At purchase'):t('К цели  /  В конце','At goal  /  Final'));
   paths.forEach((s,i)=>{
    lineText(chartKeys()[i]+'  ·  '+rateView(s.rate)+(s.rate!==s.after?' / '+rateView(s.after):''),left,y,10,true,chartColors[i]);
-   lineText(chartValue(s.points[years])+'  /  '+chartValue(s.points[end]),553,y,10,true,ink,'right');y+=19;
+   lineText(purchase?money(wholeAvailable(s.points[end])):chartValue(s.points[years])+'  /  '+chartValue(s.points[end]),553,y,10,true,ink,'right');y+=19;
   });
   for(const msg of document.querySelectorAll('#projectionNote .shortage,#projectionNote .tweak'))para(msg.textContent,10,true,ink);
   para(chartDisclaimer(),10);

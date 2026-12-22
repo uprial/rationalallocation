@@ -9,7 +9,7 @@ const countryName=code=>code==='MULTI'?d.otherCountry:lang==='ru'&&code==='US'?'
 const money=(n,unit=a.currency)=>new Intl.NumberFormat(lang,{maximumFractionDigits:0}).format(n)+(unit==='MULTI'?'':' '+unit);
 const percent=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:1}).format(n)+'%';
 let forecast={};
-let backup, currentChart=null, resultPlan=null;
+let backup, currentChart=null, resultPlan=null, previousChoice=null;
 const revisit=new Set();
 const numberText=n=>new Intl.NumberFormat(lang,{maximumFractionDigits:2}).format(n);
 const pickCountry=()=>t('Выберите страну','Select country');
@@ -22,10 +22,10 @@ function flow(){
 }
 const count=()=>flow().length;
 function labels(){
- d.titles=t(['Насколько устойчив ваш доход?','Где вы живёте и платите налоги?','Где будете тратить деньги?','Сколько остаётся каждый месяц?','Планируете покупку жилья?','Когда понадобятся инвестиции?','Ваш опыт и горизонт','Что вы сделаете при падении?','Как вы обычно принимаете решения?','Какой разброс вам подходит?','Опыт и отношение к риску','Какой риск вам подходит?'],
- ['How stable is your income?','Where do you live and pay tax?','Where will you spend your money?','How much do you save each month?','Planning to buy a home?','When will you need your investments?','Experience and holding period','What would you do in a downturn?','How do you make decisions?','Which range would you choose?','Experience and attitude to risk','Which risk would you accept?']);
- d.intros=t(['Доход сейчас и в будущем, включая зарплату и пенсию.','Укажите все гражданства. Если для вас нет брокера и фонда, вы узнаете об этом сразу.','В этой валюте будут все суммы. Смена валюты очистит поля с суммами.','Из дохода после налогов вычтем расходы. Остаток пойдёт на ваши цели.','Рассчитаем бюджет на квартиру и отделим деньги на покупку от портфеля.','Сроки войдут в обе анкеты и в прогноз.','Vanguard · Долгосрочные вложения и опыт с ценными бумагами.','Vanguard · Если такое уже случалось, выберите своё фактическое действие.','Vanguard · Насколько вы согласны с каждым утверждением?','Vanguard · Возможный результат за год при вложении 10 000 долларов.','Schwab · Отдельная шкала знаний и готовности к риску.','Schwab · Примеры условные, будущая доходность неизвестна.'],
- ['Your current and future income, including salary and pension.','Include all citizenships. You will know right away if no broker and fund match.','All amounts use this currency. Switching it clears entered amounts.','Spending is deducted from take-home pay.','We separate the home budget from investable funds.','Both questionnaires and the projection use these periods.','Vanguard · Long-term investment plans and experience.','Vanguard · If this happened to you, use your actual response.','Vanguard · How strongly do you agree with each statement?','Vanguard · Hypothetical one-year outcomes on $10,000.','Schwab · Separate scales for knowledge and risk tolerance.','Schwab · These hypothetical outcomes are not forecasts.']);
+ d.titles=t(['Насколько устойчив ваш доход?','Где вы живёте и платите налоги?','Где будете тратить деньги?','Сколько остаётся каждый месяц?','Что у вас с жильём?','Для чего вы инвестируете?','Ваш опыт и горизонт','Что вы сделаете при падении?','Как вы обычно принимаете решения?','Какой разброс вам подходит?','Опыт и отношение к риску','Какой риск вам подходит?'],
+ ['How stable is your income?','Where do you live and pay tax?','Where will you spend your money?','How much do you save each month?','What are your housing plans?','What are you investing for?','Experience and holding period','What would you do in a downturn?','How do you make decisions?','Which range would you choose?','Experience and attitude to risk','Which risk would you accept?']);
+ d.intros=t(['Доход сейчас и в будущем, включая зарплату и пенсию.','Укажите все гражданства. Мы сами подберём доступные фонды и брокеров. Если подходящих нет, сразу скажем.','В этой валюте будут все суммы. Смена валюты очистит поля с суммами.','Из дохода после налогов вычтем расходы. Остаток пойдёт на ваши цели.','Учитываем жильё отдельно от денег, которые можно вложить в фонды.','Выберите одну цель для этого портфеля.','Vanguard · Долгосрочные вложения и опыт с ценными бумагами.','Vanguard · Если такое уже случалось, выберите своё фактическое действие.','Vanguard · Насколько вы согласны с каждым утверждением?','Vanguard · Возможный результат за год при вложении 10 000 долларов.','Schwab · Отдельная шкала знаний и готовности к риску.','Schwab · Примеры условные, будущая доходность неизвестна.'],
+ ['Your current and future income, including salary and pension.','Include all citizenships. We match brokers and funds automatically and tell you immediately if none fit.','All amounts use this currency. Switching it clears entered amounts.','Spending is deducted from take-home pay.','We separate the home budget from investable funds.','Choose one goal for this portfolio.','Vanguard · Long-term investment plans and experience.','Vanguard · If this happened to you, use your actual response.','Vanguard · How strongly do you agree with each statement?','Vanguard · Hypothetical one-year outcomes on $10,000.','Schwab · Separate scales for knowledge and risk tolerance.','Schwab · These hypothetical outcomes are not forecasts.']);
 }
 function riskFields(i){
  const level=t(['Полностью не согласен','Не согласен','Скорее согласен','Согласен','Полностью согласен'],['Strongly disagree','Disagree','Somewhat agree','Agree','Strongly agree']);
@@ -42,7 +42,7 @@ function riskFields(i){
  case 10:return question('knowledge',t('Насколько вы знакомы с инвестициями?','How much do you know about investing?'),t(['Нет знаний','Основы','Хорошие знания','Обширные знания'],['None','Limited','Good','Extensive']))+
  question('appetite',t('Какое соотношение риска и ожидаемой доходности вам подходит?','Which risk and expected return would you prefer?'),t(['Ниже среднего','На среднем уровне','Выше среднего'],['Below average','Average','Above average']))+
  question('owned',t('Какие активы у вас были? Выберите последний подходящий пункт.','What have you held? Choose the last applicable item.'),t(['Деньги и фонды денежного рынка','Облигации и фонды облигаций','Акции и фонды акций','Международные бумаги или фонды'],['Cash or money market funds','Bonds or bond funds','Stocks or stock funds','International securities or funds']));
- case 11:return question('stock25',t('Рынок и ваша отдельная акция упали на 25% за три месяца. Что вы сделаете с акцией?','The market and a stock you hold fell 25% in three months. What would you do with that stock?'),act)+
+ case 11:return question('stock25',t('За три месяца индексный фонд мировых акций в вашем портфеле подешевел на 25%. Что вы сделаете с паями фонда?','Your global equity index fund fell 25% in three months. What would you do with your fund units?'),act)+
  '<h3 class="rangeTitle">'+t('Выберите годовой диапазон','Choose a yearly range')+'</h3>'+
  radios('band',['A   −9.5%  /  +22.8%','B   −13.3%  /  +27.0%','C   −20.9%  /  +30.9%','D   −29.5%  /  +34.4%','E   −36.0%  /  +39.9%'].map(v=>lang==='ru'?v.replaceAll('.',','):v),[7.1,8.3,9.2,9.8,10.2].map(n=>t('В среднем ','Average ')+percent(n)));
  }
@@ -62,7 +62,7 @@ function stopMessage(code){
   equity:t('Нет доступного набора фондов для всей доли акций.','No eligible funds cover the full stock allocation.'),
   bonds:t('Нет доступного фонда облигаций для этого срока и валюты.','No eligible bond fund matches this horizon and currency.'),
   amount:t('Суммы недостаточно для всех позиций портфеля.','The amount is too small to fund every holding.'),
-  budget:t('После долгов и резерва не остаётся средств для покупки фондов.','There is no investable cash after debts and reserves.'),
+  budget:t('После выделения резерва не остаётся средств для покупки фондов.','There is no investable cash after setting aside your reserve.'),
   housing:t('Покупка жилья занимает весь доступный бюджет.','The home purchase uses the available budget.'),
   time:t('При этих сроках нет денег или времени для вложений.','There is no investable amount or holding period for this goal.')
  };
@@ -116,7 +116,6 @@ function fields(){
  select('living',t('Страна проживания','Country of residence'),names,t('Та же страна','Same as tax residence'),true)+
  '<div id="citizens">'+citizensArea()+'</div><div id="permitBox">'+permitField()+'</div>'+
  check('us',t('Есть налоговый статус США, в том числе грин-карта','I have US tax status, including a green card'))+
- check('noETF',t('ETF мне недоступны','I cannot buy ETFs'))+
  check('restricted',t('Мне ограничили покупку иностранных бумаг','I face restrictions on foreign securities'));
  case 2:{
  const currencies=[...new Set(['EUR','USD','GBP',...Object.values(units),...(Intl.supportedValuesOf?.('currency')||[])])];
@@ -128,31 +127,42 @@ function fields(){
  select('currency',t('Валюта расходов','Spending currency'),currencies.sort().map(x=>[x,x+' · '+currencyNames.of(x)]),t('Выберите валюту','Select currency'))+
  button('auto',t('Подставить по резидентству','Use residence defaults'),'link plus');
  }
- case 3:return cash('capital',t('Накопления вместе с резервом','Liquid savings including your reserve'),'150 000')+
+ case 3:return cash('capital',t('Ваш финансовый капитал','Your financial assets'),'150 000')+
+ info(t('Сложите деньги на счетах, наличные, вклады и рыночную стоимость ценных бумаг. Включите резерв. Недвижимость сюда не входит.','Include cash, bank balances, deposits, your reserve and the current market value of investments. Exclude real estate.'))+
  duo(cash('net',t('Доход на руки','Net monthly income'),'4 500'),cash('expense',t('Все расходы','Monthly spending'),'2 000'))+
- '<p class="note">'+t('Суммы за месяц. Включите в расходы действующие платежи по кредитам. Если живёте на накопления, доход может быть нулевым.','Monthly amounts. Include current loan payments in spending. Enter zero income if you live off savings.')+'</p>'+
- '<div id="savingPreview" aria-live="polite"></div>'+
- `<details class="debtFields" ${a.debt||a.existing?'open':''}><summary>${t('Есть кредиты или дорогой долг','Existing loans or expensive debt')}</summary>
- ${cash('existing',t('Из расходов выше — платежи по кредитам в месяц','Loan payments already included in spending'),'0')}
- ${cash('debt',t('Сумма дорогого долга для погашения сейчас','High-interest debt to repay now'),'0')}
- ${info(t('Платежи уже учтены в расходах. Повторно их не вычитаем.','Loan payments are already in your expenses and are counted once.'))}</details>`;
- case 4:return radios('housing',t(['Покупку не планирую','Уже есть жильё в стране расходов','Хочу купить за свои деньги','Рассматриваю ипотеку'],['No plans to buy','I own a home in my spending country','Buy with cash','Consider a mortgage']))+
+ info(t('Суммы за месяц. Включите в расходы действующие платежи по кредитам и ипотеке. Если живёте на накопления, доход может быть нулевым.','Enter monthly amounts. Include current loan and mortgage payments in spending. Enter zero income if you live off savings.'))+
+ '<div id="savingPreview" aria-live="polite"></div>';
+ case 4:return radios('housing',t(['Нет своего жилья и не планирую покупать','Есть жильё в стране расходов, даже если ипотека ещё не погашена','Хочу купить за свои деньги','Рассматриваю новую ипотеку'],['I don’t own a home here or plan to buy one','I own a home in my spending country, with or without a mortgage','Buy with cash','Consider a new mortgage']))+
+ (a.housing===1?`<div class="houseInputs">
+ ${cash('homeValue',t('Рыночная стоимость жилья','Current home value'),'240 000')}
+ ${cash('outstanding',t('Остаток ипотеки без будущих процентов','Outstanding mortgage principal'),'0')}
+ ${info(t('Если ипотеки нет, оставьте второе поле пустым. Платёж уже учтён в расходах.','If the home is paid off, leave the second field blank. Payments are already in your spending.'))}
+ <div id="homePreview" aria-live="polite"></div></div>`:'')+
  (a.housing>=2?`<div class="houseInputs">${country('houseCountry',t('Где покупать квартиру','Purchase country'))}
  ${duo(cash('price',t('Цена квартиры','Apartment price'),'250 000'),numberField('cost',t('Расходы на сделку','Closing costs'),'3','%',true))}
  ${a.housing===3?duo(numberField('down',t('Взнос от','Min. deposit'),'20','%',true),numberField('rate',t('Ставка в год','Annual rate'),'5','%',true),numberField('term',t('Срок кредита','Loan term'),'25',t('лет','years'))):''}
- ${a.housing===3?info(rateReference(a.houseCountry,a.currency)):''}
+ ${a.housing===3?cash('existing',t('Из расходов за месяц — платежи по действующим кредитам','Of your monthly spending, current loan payments'),'0')+
+ info(t('Нужны для расчёта лимита новой ипотеки. Второй раз их не вычитаем. Если кредитов нет, оставьте поле пустым.','This sets the limit for your new mortgage. These payments are counted once. Leave blank if you have no loans.'))+info(rateReference(a.houseCountry,a.currency)):''}
  <div id="homePreview" aria-live="polite"></div>
  ${info(t('Без цены покажем доступный бюджет. Расходы на сделку — оценка без комиссии агента. Укажите местные сборы и налоги для своего объекта.','Leave the price blank for a budget estimate. Closing costs exclude agent fees. Adjust the estimate for local fees and taxes.'))}
  </div>`:'');
 
- case 5:return numberField('until',t('Лет до первого снятия','Years until first withdrawal'),'20',null)+
- numberField('duration',t('Сколько лет будете снимать деньги','Years of withdrawals'),'30',null)+
- '<div id="drawField">'+drawField()+'</div>'+
- info(t('Для начала выплат сейчас укажите 0 в первом поле. Для одной покупки укажите 0 во втором.','Enter 0 in the first field for immediate withdrawals or 0 in the second for a single purchase.'));
+ case 5:return radios('goal',t(['Регулярный доход от капитала','Крупная покупка'],['Regular income from investments','One large purchase']))+
+ (a.goal===1?
+  numberField('until',t('Через сколько лет планируете покупку','Years until purchase'),'5',null)+
+  cash('purchase',t('Стоимость покупки в сегодняшних ценах','Purchase price in today’s money'),'50 000')+
+  info(t('Укажите срок от 1 до 60 лет.','Enter 1 to 60 years.')+
+   (a.housing>=2&&num(a.price)?t(' Покупку жилья из предыдущего шага уже учли.',' The home purchase from the previous step is already included.'):'')):
+ a.goal===0?
+  numberField('until',t('Через сколько лет начнёте снимать деньги','Years until withdrawals begin'),'0',null)+
+  info(t('Для начала выплат сейчас укажите 0.','Enter 0 to start now.'))+
+  '<fieldset class="years"><legend>'+t('Сколько лет будете снимать деньги','How long will withdrawals last?')+'</legend>'+
+  [30,45,60].map(n=>`<label class="choice"><input type="radio" name="duration" value="${n}" ${a.duration===n?'checked':''}><strong>${n} ${t('лет','years')}</strong></label>`).join('')+'</fieldset>'+
+  cash('draw',t('Сколько снимать из портфеля в месяц','Monthly withdrawals from your portfolio'),'2 000')+
+  (a.housing===3&&housing(a).loan?info(t('Платёж по новой ипотеке добавим автоматически до конца её срока.','We add the new mortgage payment automatically until the loan ends.')):''):'');
  default:return riskFields(step);
  }
 }
-function drawField(){return num(a.duration)>0?numberField('draw',t('Снимать в месяц сверх новой ипотеки','Monthly withdrawal before new mortgage payments'),'2 000'):''}
 function previewSavings(){
  const el=$('#savingPreview');if(!el)return;
  const valid=['expense','net'].every(k=>/^\d{1,11}$/.test(String(a[k]??'').replace(/\s/g,'')))&&num(a.expense)>0;
@@ -168,6 +178,11 @@ function previewHome(){
  const el=$('#homePreview');if(!el)return;
  if(validate(4)){el.textContent='';return}
  const b=budget(a),h=housing(a,b);
+ if(h.owned){
+  el.innerHTML=financialRow(t('Стоимость жилья за вычетом ипотеки','Home equity'),money(h.equity))+
+   financialRow(t('Чистый капитал вместе с жильём','Net worth including your home'),money(h.netAssets));
+  return;
+ }
  if(!Number.isFinite(h.max))return;
  el.innerHTML=financialRow(t('Предел цены по бюджету','Budget ceiling'),money(h.max))+
   (h.planned?financialRow(t('Расходы на сделку','Closing costs'),money(h.fees)):'')+
@@ -231,11 +246,11 @@ function updateField(el){
 function resetCurrency(old){
  if(!old||old===a.currency)return;
  if(editing){
-  if(a.housing>=2&&num(a.price))revisit.add(4);
-  if(num(a.duration)&&a.manualDraw)revisit.add(5);
+  if(a.housing===1||a.housing===3&&num(a.existing)||a.housing>=2&&num(a.price))revisit.add(4);
+  if(a.goal===1||num(a.duration)&&a.manualDraw)revisit.add(5);
  }
  delete a.manualDraw;
- for(const k of ['capital','expense','monthly','debt','price','draw','net','existing'])delete a[k];
+ for(const k of ['capital','expense','monthly','homeValue','outstanding','purchase','price','draw','net','existing'])delete a[k];
 }
 main.addEventListener('input',e=>{
  const el=e.target;
@@ -243,10 +258,9 @@ main.addEventListener('input',e=>{
  if(!el.closest('.question')||el.tagName==='SELECT'||['checkbox','radio'].includes(el.type))return;
  updateField(el);
  $('#error').textContent='';
- if(el.name==='duration'&&!!$('#drawField input')!==(num(a.duration)>0))$('#drawField').innerHTML=drawField();
  if(el.name==='draw')a.manualDraw=true;
  if(step===3)previewSavings();
- if(['capital','expense','price','debt','net','duration','until'].includes(el.name))updateCount();
+ if(['capital','expense','price','net','purchase','until'].includes(el.name))updateCount();
  if(step===4)previewHome();
  if(!el.dataset.search)refreshGate();
 });
@@ -269,7 +283,9 @@ document.addEventListener('change',e=>{
   if(['country','future','moving','destination'].includes(k))updateDefault();
   resetCurrency(old);
   if(k==='housing'){a.term??='25';updateHousingDefaults()}
-  if(k==='housing'||k==='moving'||k==='future'||k==='destination'||k==='houseCountry'||k.startsWith('citizen')){
+  if(k==='duration')a.regularYears=a.duration;
+  if(k==='goal')a.duration=a.goal===1?0:a.regularYears;
+  if(k==='goal'||k==='housing'||k==='moving'||k==='future'||k==='destination'||k==='houseCountry'||k.startsWith('citizen')){
    const pos=(el.hidden?el.previousElementSibling:el).getBoundingClientRect().top;render();
    const other=$('[name="'+k+'"]'+(el.type==='radio'?':checked':''));
    const visible=other?.hidden?other.previousElementSibling:other;
@@ -280,11 +296,13 @@ document.addEventListener('change',e=>{
  }
  if(el.dataset.broker||el.dataset.pair){
   const pair=!!el.dataset.pair,key=el.dataset.broker||el.dataset.pair,list=pair?'unavailable':'exclusions';
+  previousChoice={list,values:a[list]||[],pair,key};
   a[list]=el.checked?(a[list]||[]).filter(x=>x!==key):[...(a[list]||[]),key];
   const pos=el.getBoundingClientRect().top;const opened=Array.from(document.querySelectorAll('details[open]')).map(z=>z.id).filter(Boolean);
   render();opened.forEach(id=>{if($('#'+id))$('#'+id).open=true});
   const focus=$('[data-'+(pair?'pair':'broker')+'="'+key+'"]');
- if(focus){window.scrollBy(0,focus.getBoundingClientRect().top-pos);focus.focus({preventScroll:true})}
+  if(focus){window.scrollBy(0,focus.getBoundingClientRect().top-pos);focus.focus({preventScroll:true})}
+  else if($('.halted'))$('#heading').focus();
  }
 });
 function showStop(code){
@@ -342,14 +360,20 @@ function validate(i){
  case 2:if(a.moving&&(!a.future||a.future===a.country||!/^\d{4}-(0[1-9]|1[012])$/.test(a.moveDate)||inMonths(a.moveDate)<1||inMonths(a.moveDate)>600))return t('Укажите новую страну и будущий месяц в пределах 50 лет.','Choose a different country and a future month within 50 years.');
  if(step===2&&$('[name=futurePermit]')&&!a.futurePermit)return answer;
  if(!a.destination||!a.currency)return t('Укажите страну и валюту расходов.','Choose a spending country and currency.');break;
- case 3:if(!numeric('capital')||!numeric('expense',1)||!numeric('net')||!numeric('debt',0,99999999999,true))return t('Введите целые суммы до 11 цифр. Расходы должны быть больше нуля.','Use whole amounts up to 11 digits. Expenses must be positive.');
- if(!numeric('existing',0,num(a.expense),true))return t('Платежи по кредитам не могут превышать общие расходы.','Loan payments must be included in total spending.');break;
+ case 3:if(!numeric('capital')||!numeric('expense',1)||!numeric('net'))return t('Введите целые суммы до 11 цифр. Расходы должны быть больше нуля.','Use whole amounts up to 11 digits. Expenses must be positive.');
+ break;
  case 4:if(a.housing==null)return answer;
+ if(a.housing===1&&(!numeric('homeValue',1)||!numeric('outstanding',0,99999999999,true)))return t('Введите стоимость жилья больше нуля. Остаток ипотеки можно оставить пустым.','Enter a positive home value. The mortgage balance is optional.');
+ if(a.housing===3&&!numeric('existing',0,num(a.expense),true))return t('Платежи по кредитам не могут превышать общие расходы.','Loan payments cannot exceed total spending.');
  if(a.housing>=2&&(!a.houseCountry||!numeric('price',1,99999999999,true)||!numeric('cost',0,60,false,true)))return t('Укажите страну и расходы от 0 до 60%. Цена должна быть положительной или пустой.','Choose a country, costs from 0 to 60% and a positive or blank price.');
  const yearsLimit=borrowing[a.houseCountry]?.maxYears;
  if(a.housing===3&&yearsLimit&&num(a.term)>yearsLimit)return t('Для этой страны расчётный срок до ','The term used for this country is up to ')+yearsLimit+t(' лет.',' years.');
  if(a.housing===3&&(!numeric('down',1,99,false,true)||!numeric('term',1,40)||!numeric('rate',0,60,false,true)))return t('Взнос от 1 до 99%, ставка от 0 до 60%, срок от 1 до 40 полных лет.','Deposit 1–99%, rate 0–60%, term 1–40 whole years.');break;
- case 5:if(!numeric('until',0,60)||!numeric('duration',0,60)||num(a.duration)>0&&!numeric('draw',1))return t('Укажите сроки от 0 до 60 полных лет и положительную сумму регулярного снятия.','Use periods of 0–60 whole years and a positive regular withdrawal.');
+ case 5:
+ if(a.goal==null)return answer;
+ if(a.goal===1){
+  if(!numeric('until',0,60)||!numeric('purchase',1))return t('Укажите срок от 1 до 60 лет и стоимость покупки больше нуля.','Enter a period of 1–60 years and a positive purchase price.');
+ }else if(!numeric('until',0,60)||![30,45,60].includes(a.duration)||!numeric('draw',1))return t('Укажите, через сколько лет начнёте снимать деньги (от 0 до 60), выберите срок выплат и введите сумму больше нуля.','Enter a start in 0–60 years, select a withdrawal period and enter a positive amount.');
  break;
  default:{
   const required={6:['holding','experience'],7:['bond','reaction'],8:['flight','tip','smooth'],9:['range'],10:['knowledge','appetite','owned'],11:['stock25','band']};
@@ -384,9 +408,9 @@ function methodology(){
  // Tier 0. First paragraph protected by tests/tier0.json and AGENTS.md.
  return '<p data-tier="0">'+t('из цели, терпимости к риску и капитала - получите конкретные брокеров, фонды и их долю','Get specific brokers, funds and portfolio weights based on your goal, risk tolerance and capital.')+'</p>'+
  '<h3>Vanguard + Charles Schwab</h3><p>'+ext(evidence.vquest,'Vanguard Investor Questionnaire')+' · '+ext(evidence.schwab,'Schwab Investor Profile Questionnaire')+'</p>'+
- '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет с равными весами. Одинаковые сроки спрашиваем один раз. При коротком горизонте Schwab завершает оценку после двух вопросов.','Stocks, bonds and cash are the equal-weight average of the two questionnaires. Timing is entered once. Schwab stops after two answers for very short horizons.')+'</p>'+
+ '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет с равными весами. Одинаковые сроки спрашиваем один раз. При коротком горизонте Schwab завершает оценку после двух вопросов. В примере Schwab про падение на 25% мы заменили акцию на индексный фонд. Баллы за ответы сохранены.','Stocks, bonds and cash are the equal-weight average of the two questionnaires. Timing is entered once. Schwab stops after two answers for very short horizons. The 25% decline example uses a global equity index fund in place of a single stock. Its scoring is unchanged.')+'</p>'+
  '<h3>'+t('Брокеры и фонды','Brokers and funds')+'</h3><p>'+ext(accountBook.source,'IR')+' · '+ext(evidence.rial,'Rial')+' · '+ext(register.d.sipcdb,'SIPC')+' · '+ext(register.d.icf,'EU')+'</p>'+
- '<p>'+t('Страна расходов и примеры Rial определяют состав внутри класса активов. Приоритет у ETF, затем у доступных обычных фондов. Если портфель нельзя собрать полностью, подбор останавливается. Участие в системе компенсации относится к конкретному юридическому лицу. Защита действует при невозврате активов в пределах правил системы и не покрывает рыночные потери.','Spending country and Rial examples inform fund choice within a class. ETFs take priority, followed by eligible mutual funds. An incomplete portfolio stops the process. Protection applies to the named entity, subject to scheme rules on missing assets. It excludes market losses.')+'</p>'+
+ '<p>'+t('Страна расходов и примеры Rial определяют состав внутри класса активов. Сначала подбираем ETF, затем доступные обычные фонды. Для выбранных бумаг сначала используем приоритеты таблицы IR. Затем избегаем известных пересечений по хранению и смотрим, какую долю портфеля можно купить у брокера. Если портфель нельзя собрать полностью, подбор останавливается. Участие в системе компенсации относится к конкретному юридическому лицу. Защита действует при невозврате активов в пределах правил системы и не покрывает рыночные потери.','Spending country and Rial examples inform fund choice within a class. ETFs take priority, followed by eligible mutual funds. For eligible trades we follow the IR list, then avoid known custody overlaps and favour greater coverage of the portfolio. An incomplete portfolio stops the process. Protection applies to the named entity, subject to scheme rules on missing assets. It excludes market losses.')+'</p>'+
  '<h3>'+t('Бюджет','Budget')+'</h3><p>'+t('Резерв составляет от 3 до 12 месяцев расходов. Жильё учитывается отдельно. Для ипотеки берём меньшую из сумм — 80% свободного дохода или 35% дохода после налогов за вычетом платежей по другим кредитам. Для стресс-сценария повышаем ставку на 2 п. п., в Норвегии на 3 п. п. Минимальная расчётная ставка в Канаде 5,25%, в Эстонии и Литве 6%, в Норвегии 7%.','The reserve is 3 to 12 months of expenses. Housing is separate. Mortgage payments are capped at the lower of 80% of savings and 35% of net income less other loan payments. We raise the rate by 2 percentage points for the stress test, or 3 points in Norway. The minimum stress rate is 5.25% in Canada, 6% in Estonia and Lithuania, and 7% in Norway.')+'</p>';
 }
 function showEdit(){modal(d.edit,flow().map((i,n)=>button('goto'+i,'<span>'+(n+1)+'. '+d.titles[i]+'</span>'+icon('pencil',17),'review')).join(''))}
@@ -396,6 +420,18 @@ function modal(title,body){
  dialog.scrollTop=0;$('.close').focus({preventScroll:true});
 }
 document.addEventListener('click',e=>{
+ const only=e.target.closest('[data-only]');
+ if(only){
+  const key=only.dataset.only,top=only.getBoundingClientRect().top;
+  a.exclusions=resultPlan.m.access.venuePool.filter(k=>k!==key);
+  render();
+  if($('#alternatives')){
+   $('#alternatives').open=true;
+   const control=$('[data-only="'+key+'"]');
+   if(control){window.scrollBy(0,control.getBoundingClientRect().top-top);control.focus({preventScroll:true})}
+  }
+  return;
+ }
  const action=e.target.closest('[data-act]')?.dataset.act;
  if(e.target===dialog&&(!e.target.getBoundingClientRect||e.clientX<dialog.getBoundingClientRect().left||e.clientX>dialog.getBoundingClientRect().right||e.clientY<dialog.getBoundingClientRect().top||e.clientY>dialog.getBoundingClientRect().bottom)){dialog.close();return}
  if(!action)return;
@@ -413,7 +449,18 @@ document.addEventListener('click',e=>{
  case 'method':modal(t('Методика и источники','Methodology and sources'),methodology());break;
  case 'close':dialog.close();break;
  case 'back':step=flow()[flow().indexOf(step)-1];render(true);break;
- case 'restore':a.exclusions=[];a.unavailable=[];render(true);break;
+ case 'undoSelection':{
+  if(!previousChoice)break;
+  const {list,values,pair,key}=previousChoice;
+  a[list]=values;
+  render();
+  if($('#alternatives')){
+   $('#alternatives').open=true;
+   $('[data-'+(pair?'pair':'broker')+'="'+key+'"]')?.focus();
+  }
+  break;
+ }
+ case 'restore':previousChoice=null;a.exclusions=[];a.unavailable=[];render(true);break;
  case 'edit':showEdit();break;
  case 'cancelEdit':a=backup;backup=null;revisit.clear();editing=false;step=resultStep;render(true);break;
  case 'print':savePlan();break;
@@ -421,7 +468,7 @@ document.addEventListener('click',e=>{
  case 'orders':$('#routes')?.scrollIntoView();break;
  case 'fallbackPrint':dialog.close();window.print();break;
  case 'reset':modal(t('Начать заново?','Start over?'),'<p>'+t('Текущие ответы и расчёты будут удалены.','This will clear your current answers and calculations.')+'</p><div class="actions">'+button('close',t('Отмена','Cancel'),'soft')+button('confirmReset',d.reset,'primary')+'</div>');break;
- case 'confirmReset':dialog.close();editing=false;revisit.clear();a={};forecast={};currentChart=null;backup=null;resultPlan=null;step=1;render(true);break;
+ case 'confirmReset':dialog.close();previousChoice=null;editing=false;revisit.clear();a={};forecast={};currentChart=null;backup=null;resultPlan=null;step=1;render(true);break;
  }
 });
 render();
