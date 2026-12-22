@@ -2206,5 +2206,29 @@
     "downloaded_utc": "2026-12-22T18:15:33Z",
     "sha256": "84dfe211017f67809a182c62c5213b30fce3fafc3ab3da45ec50a88d16ab45cc",
     "bytes": 49012
+  },
+  {
+    "source": "if_SBMX",
+    "publisher": "investfunds.ru",
+    "url": "https://investfunds.ru/funds/5247/",
+    "downloaded_utc": "2026-12-22T18:18:50Z",
+    "sha256": "14479152bd7a957f200c892641ae3bda0152fa6f5ac9fe3ee11962eb36c99a5a",
+    "bytes": 156263
+  },
+  {
+    "source": "if_SBGB",
+    "publisher": "investfunds.ru",
+    "url": "https://investfunds.ru/funds/5393/",
+    "downloaded_utc": "2026-12-22T18:18:52Z",
+    "sha256": "4f353475e7bc06d908b3c9d633cd883ec3b4415795a4687c616f2d0c4b728d7b",
+    "bytes": 155222
+  },
+  {
+    "source": "if_SBRB",
+    "publisher": "investfunds.ru",
+    "url": "https://investfunds.ru/funds/5713/",
+    "downloaded_utc": "2026-12-22T18:18:50Z",
+    "sha256": "4052ba43decbf106076eab53c1ffc0cf61dd017d8c41031d99c600829425cffa",
+    "bytes": 155766
   }
 ]

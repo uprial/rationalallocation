@@ -69,7 +69,7 @@ for example in examples:
 
 manifest = read('research/sources')
 sources = unique(manifest, 'source')
-assert len(unique(manifest, 'url')) == 276
+assert len(unique(manifest, 'url')) == 279
 for row in manifest:
     assert row['url'].startswith('https://') and re.fullmatch('[a-f0-9]{64}', row['sha256'])
 for path in sorted((DATA / 'research').glob('*.json')):
@@ -106,7 +106,7 @@ for row in classes:
     assert row['distribution'] in ('Accumulating', 'Distributing')
 portfolios = read('research/portfolios')
 assert unique(portfolios, 'portfolio') == {x['portfolio'] for x in tax if x['portfolio']}
-assert len(portfolios) == 38 and sum(bool(x['portfolio']) for x in tax) == 49
+assert len(portfolios) == 41 and all(x['portfolio'] for x in tax)
 for row in portfolios:
     assert set(row['site_ids'].split(', ')) == {t['site_id'] for t in tax if t['portfolio'] == row['portfolio']}
 for key, n, subtotal in [('VAGF', 12395, 6133882887), ('CHSPI', 200, 5230208921), ('IGLS', 19, 2930758000),
@@ -119,13 +119,20 @@ for t in tax:
         assert (t['portfolio'], t['hmrc_history'], t['dk_2026']) == ('VAGF', 1, 0)
 # R82. Securities identifiers are not proof of holdings or tradability.
 records = read('research/fund-registration')
-assert unique(records, 'site_id') == {t['site_id'] for t in tax if not t['portfolio']} == {'SBMX', 'SBRB', 'SBGB'}
+assert unique(records, 'site_id') == {'SBMX', 'SBRB', 'SBGB'}
 assert unique(records, 'registration') == {'3555', '3785', '3629'}
 assert all(listings[z['site_id']]['isin'] == z['isin'] for z in records)
 for row in portfolios:
-    if row['portfolio'] in ('XSMI', 'CAC', 'FWRA'):
+    if row['portfolio'] in ('XSMI', 'CAC', 'FWRA', 'SBMX', 'SBRB', 'SBGB'):
         assert len(row['top10']) == row['rows'] == 10
         assert abs(sum(weight for _, weight in row['top10']) - row['sum_pct']) < 0.06
+# R83. Independent registration and portfolio sources for each of the three Russian listings.
+for t, weight in [('SBMX', 17.36), ('SBRB', 9.61), ('SBGB', 6.04)]:
+    portfolio, = [r for r in portfolios if r['portfolio'] == t]
+    assert portfolio['source'] == 'if_' + t and portfolio['top10'][0][1] == weight
+    assert portfolio['as_of'] == '2026-10-30'
+    assert all(w > 0 for _, w in portfolio['top10'])
+    assert len({name for name, _ in portfolio['top10']}) == 10
 # R80. Quarterly year-on-year percentages are not prices. Never fill gaps with zero.
 history = read('research/house-index')
 by_period = {(t['country'], t['segment'], t['period']): t for t in history}
