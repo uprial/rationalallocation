@@ -41,6 +41,8 @@ def inventory(folder):
 
 def include(match):
     name = match.group(1)
+    if name == 'origin':
+        return ENTRIES['origin']
     if name == 'scripts':
         return '\n'.join(f'<script src="{file}" defer></script>' for file in ENTRIES['scripts'])
     path = (DATA / name).resolve()

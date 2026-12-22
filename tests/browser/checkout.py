@@ -23,7 +23,8 @@ def verify(case, view):
 def run(opts):
     if '--live' in opts:
         os.environ.pop('RA_FIXTURE', None)
-        site = os.environ.get('SITE', 'https://rationalallocation.com/')
+        entries = Path(__file__).resolve().parents[2] / 'src/templates/entries.json'
+        site = os.environ.get('SITE') or json.loads(entries.read_text())['origin']
     else:
         os.environ['RA_FIXTURE'] = '1'
         site = 'http://127.0.0.1:3198/'

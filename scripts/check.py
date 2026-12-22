@@ -6,7 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from build import build, ROOT
+from build import build, ROOT, ENTRIES
 
 if not __debug__:
     raise SystemExit('Python assertions are disabled. Unset PYTHONOPTIMIZE and remove -O.')
@@ -27,7 +27,7 @@ if phase == 'published':
 env['QA_OUT'] = str(out)
 env.pop('RA_FIXTURE', None)
 if live:
-    env['SITE'] = env.get('SITE', 'https://rationalallocation.com/').rstrip('/') + '/'
+    env['SITE'] = env.get('SITE', ENTRIES['origin']).rstrip('/') + '/'
 else:
     env.pop('SITE', None)
 

@@ -6,7 +6,7 @@
 <title>Брошюра Rial · Пассивные инвестиции для начинающих — Rational Allocation</title>
 <meta name="description" content="Брошюра Rial о пассивных инвестициях. Адаптивная версия для чтения и авторские оригиналы для печати.">
 <meta name="theme-color" content="#f5f8fc">
-<link rel="canonical" href="https://rationalallocation.com/brochure.html">
+<link rel="canonical" href="{{origin}}brochure">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">

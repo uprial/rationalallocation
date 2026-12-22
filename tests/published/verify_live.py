@@ -3,13 +3,14 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
 import os
+import re
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from build import assemble, inventory
+from build import assemble, inventory, ENTRIES
 
 
 def compare(path, other, label):
@@ -26,11 +27,18 @@ def verify(folder):
         for path in files:
             compare(path, (stage / path.name).read_bytes(), 'second build')
     print(f'Identical builds: {len(files)} files', flush=True)
-    base = os.environ.get('SITE', 'https://rationalallocation.com/').rstrip('/') + '/'
+    base = os.environ.get('SITE', ENTRIES['origin']).rstrip('/') + '/'
 
     def fetch(path):
         url = base + ('' if path.name == 'index.html' else path.name)
-        body = subprocess.check_output(['curl', '-fsSL', '--max-time', '20', '--compressed', url])
+        response = subprocess.check_output(['curl', '-fsSL', '--max-time', '20', '--compressed',
+                                            '--write-out', '\n%{url_effective}', url])
+        body, effective = response.rsplit(b'\n', 1)
+        if path.suffix == '.html' and base == ENTRIES['origin']:
+            # R70. On Sites the physical file brochure.html redirects to /brochure.
+            canonical = re.findall(rb'<link rel="canonical" href="([^"]+)">', body)
+            if canonical != [effective] or not effective.startswith(base.encode()):
+                raise ValueError(f'{path.name}: canonical {canonical} differs from {effective}')
         compare(path, body, url)
         return path.name, len(body)
 

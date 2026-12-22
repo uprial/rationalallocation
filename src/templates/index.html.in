@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#f5f8fc">
 <meta property="og:title" content="Rational Allocation — подбор пассивного портфеля">
 <meta property="og:description" content="Портфель по цели, страна расходов, брокеры, фонды и сценарии капитала.">
+<link rel="canonical" href="{{origin}}">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="trakai.jpg" as="image">

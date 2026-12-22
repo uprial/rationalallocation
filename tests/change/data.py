@@ -38,13 +38,18 @@ def check_rebuild_inputs():
     documented = {task or shortcut for task, shortcut in
                   re.findall(r'npm (?:run ([a-z0-9:-]+)|(test|start)\b)', schedule)}
     assert tasks == documented, tasks ^ documented
+    # Both public addresses must point search engines at the same primary host.
+    primary = 'https://ra.iroslyakov.com/'
+    for page, suffix in [('index.html', ''), ('brochure.html', 'brochure')]:
+        html = (root / 'dist' / page).read_text()
+        assert re.findall(r'<link rel="canonical" href="([^"]+)">', html) == [primary + suffix], page
     inputs = {str(p.relative_to(DATA)) for p in DATA.glob('*/*')
               if p.is_file() and p.parent.name not in ('research', 'rial')}
     inputs.add('rial/brochure.html')
     markers = set()
     for template in (root / 'src').glob('*/*.in'):
         markers.update(re.findall(r'\{\{([\w./-]+)\}\}', template.read_text()))
-    assert inputs == markers - {'scripts'}, inputs ^ (markers - {'scripts'})
+    assert inputs == markers - {'scripts', 'origin'}, inputs ^ (markers - {'scripts', 'origin'})
     for folder in (DATA, root / 'tests/fixtures', root / 'src/templates'):
         for path in folder.rglob('*.json'):
             json.loads(path.read_text(), object_pairs_hook=distinct)
