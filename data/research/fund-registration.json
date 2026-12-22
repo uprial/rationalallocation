@@ -1,0 +1,23 @@
+[
+  {
+    "site_id": "SBMX",
+    "isin": "RU000A0ZZH92",
+    "registration": "3555",
+    "board": null,
+    "source": "market_SBMX"
+  },
+  {
+    "site_id": "SBRB",
+    "isin": "RU000A100P44",
+    "registration": "3785",
+    "board": null,
+    "source": "market_SBRB"
+  },
+  {
+    "site_id": "SBGB",
+    "isin": "RU000A1000F9",
+    "registration": "3629",
+    "board": null,
+    "source": "market_SBGB"
+  }
+]

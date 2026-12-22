@@ -61,7 +61,7 @@
   },
   {
     "site_id": "CAC",
-    "portfolio": "",
+    "portfolio": "CAC",
     "hmrc_history": 1,
     "dk_2026": 1
   },
@@ -91,7 +91,7 @@
   },
   {
     "site_id": "XSMI",
-    "portfolio": "",
+    "portfolio": "XSMI",
     "hmrc_history": 1,
     "dk_2026": 0
   },
@@ -295,7 +295,7 @@
   },
   {
     "site_id": "FWRA",
-    "portfolio": "",
+    "portfolio": "FWRA",
     "hmrc_history": 1,
     "dk_2026": 0
   },

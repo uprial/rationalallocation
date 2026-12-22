@@ -2158,5 +2158,53 @@
     "downloaded_utc": "2026-12-22T18:12:57Z",
     "sha256": "ad22fa02ddd58198cd3ed0ba15719e25de9199f4553ba11f9d85c9abc2c9d32f",
     "bytes": 34985
+  },
+  {
+    "source": "just_FWRA",
+    "publisher": "www.justetf.com",
+    "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000716YHJ7",
+    "downloaded_utc": "2026-12-22T18:15:02Z",
+    "sha256": "4040e43f576ab0124b7b38ce655b0d309129e738b341aa7a35d4e5f8e411aa97",
+    "bytes": 442349
+  },
+  {
+    "source": "just_XSMI",
+    "publisher": "www.justetf.com",
+    "url": "https://www.justetf.com/en/etf-profile.html?isin=LU0274221281",
+    "downloaded_utc": "2026-12-22T18:15:02Z",
+    "sha256": "4e37166e0aa20cf40877c1c59f3b5387493bfd95567b094eb2e7c7a53acd7d94",
+    "bytes": 445956
+  },
+  {
+    "source": "just_CAC",
+    "publisher": "www.justetf.com",
+    "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0007052782",
+    "downloaded_utc": "2026-12-22T18:15:02Z",
+    "sha256": "3f641fc58d448677e40315e1330fac65309b514ed0e0bd7d1efa7da9dd516f70",
+    "bytes": 445642
+  },
+  {
+    "source": "market_SBMX",
+    "publisher": "smart-lab.ru",
+    "url": "https://smart-lab.ru/q/etf/SBMX/",
+    "downloaded_utc": "2026-12-22T18:15:29Z",
+    "sha256": "3365be719f4d54e3a65db774421717750b283c7b1c4605eef71d1ca3e3133d73",
+    "bytes": 48996
+  },
+  {
+    "source": "market_SBRB",
+    "publisher": "smart-lab.ru",
+    "url": "https://smart-lab.ru/q/etf/SBRB/",
+    "downloaded_utc": "2026-12-22T18:15:31Z",
+    "sha256": "d930d6e00d7deb3d2f4bcad497716711f0e9d0b3e54cffc3b958af1c31a1b388",
+    "bytes": 48994
+  },
+  {
+    "source": "market_SBGB",
+    "publisher": "smart-lab.ru",
+    "url": "https://smart-lab.ru/q/etf/SBGB/",
+    "downloaded_utc": "2026-12-22T18:15:33Z",
+    "sha256": "84dfe211017f67809a182c62c5213b30fce3fafc3ab3da45ec50a88d16ab45cc",
+    "bytes": 49012
   }
 ]
