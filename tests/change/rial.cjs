@@ -48,8 +48,8 @@ function check(label,slide,v){
  const de=slide===840&&!x.housing;
  // The historical sleeve was 16% of liquid assets. Measure the newly
  // authorised shift independently and retain the original absolute ISIN gap.
- const liquid=x.capital-3000;
- const newTilt=de?Math.min(r.stocks,liquid?Math.round(40*(liquid+3000)/liquid)/2:20):0;
+ const liquid=x.capital-3000||x.net-x.expense;
+ const newTilt=de?Math.min(r.stocks,liquid>0?Math.round(40*(liquid+3000)/liquid)/2:0):0;
  const belgianSubstitute=x.country==='BE'&&x.citizens.includes('BY');
  if(belgianSubstitute&&r.bonds){
   assert.equal(w.VAGF,r.bonds);

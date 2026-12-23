@@ -10,8 +10,9 @@ for(const file of scripts)new vm.Script(fs.readFileSync(path.join(site,file),'ut
 const early=vm.createContext({document:{getElementById:()=>null},window:{addEventListener:(event,handler)=>{if(event==='resize')handler()}}});
 for(const file of scripts.slice(0,scripts.indexOf('app.js')))vm.runInContext(fs.readFileSync(path.join(site,file),'utf8'),early,{filename:file});
 // R75. Global browser scripts share a scope, unlike separate CommonJS modules.
-assert.equal(vm.runInContext("defaultRate('DE','EUR')",early),4.26);
+assert.equal(vm.runInContext("defaultRate('DE','EUR')",early),require('../../data/housing/rates.json').ECB.markets.DE[1]);
 assert.equal(vm.runInContext('rateFor([.1,.2],[80,20])',early),.12);
+require('./v31.cjs');
 const plans=require('./plans.cjs');
 for(const file of ['integrity','implementation','policy','active','international','world','belgium','goals','housing','audit16','stress','averaging','eligibility','ru-by','coverage','regions','regional-regressions','priority','selection','attribution','rial','alternatives','recheck','precision','access-regressions','bugs','regression','compare','accounts','exposure'])plans.run(file);
 const stats=plans.report();

@@ -86,6 +86,8 @@ function tradingCost(orders,value){
 // The original answers stay fixed. Only time to first use changes, once per anniversary.
 function calendar(v,plan,end){
  const {m,h,future,move,b}=plan,until=core.num(v.until);
+ // A first deposit is a flow, not a balance to reuse at later reviews.
+ const revalue=h.active||(!m.amount&&m.add>0);
  const dates=[0];
  for(let month=12;month<=(h.active?end:Math.min(end,until*12));month+=12)dates.push(month);
  if(future&&!dates.includes(move))dates.push(move);
@@ -97,13 +99,13 @@ function calendar(v,plan,end){
   const moved=future&&month>=move,base=moved?future:m;
   const p={...withHome(moved?nextResidence(v):v,b,h,month),until:Math.max(0,until-Math.floor(month/12))};
   const r=month===0?plan.r:core.allocate(p);
-  const marker=[!!moved,r.stocks,r.bonds,r.cash,shortBonds(p),p.until===0,p.until<5,h.active?month:0].join('/');
+  const marker=[!!moved,r.stocks,r.bonds,r.cash,shortBonds(p),p.until===0,p.until<5,revalue?month:0].join('/');
   if(marker===last?.marker)continue;
-  if(last&&h.active){
+  if(last&&revalue){
    const state={...plan,m:{...m,amount:reference}};
    reference=evaluatePath(v,state,[{...last,end:month}],1,0,core.num(v.draw),true).value;
   }
-  const balance=h.active?Math.round(reference):base.amount;
+  const balance=revalue?Math.max(0,Math.round(reference)):base.amount;
   const full=month===0||moved&&month===move?base:model(p,r,balance,p.until?b.surplus-(month<h.term*12?h.payment:0):0,base.access);
   // A minimum holding period can rule out NEW subscriptions near the goal.
   // Existing holdings may still be held. Do not fabricate a new executable order.
@@ -189,7 +191,7 @@ function project(v,plan,{gross=false}={}){
  const frames=calendar(v,plan,(years+spendingYears)*12);
  const frameAt=month=>frames.findLast(f=>f.month<=month);
  const run=(add,d,index=1,full=true)=>{
-  if(add&&plan.h.active){
+  if(add&&(plan.h.active||(!plan.m.amount&&plan.m.add>0))){
    const changed={...plan,b:{...plan.b,surplus:plan.b.surplus+add}};
    return evaluatePath(v,changed,calendar(v,changed,(years+spendingYears)*12),index,0,d,full,gross);
   }

@@ -14,11 +14,21 @@ assert.deepEqual(Object.keys(october).sort(),[...euStates].sort());
 // R130. Peru domestic currency. Effective rates use the monthly equivalent.
 for(const [c,observed] of [['PE',7.47376207158789],['EC',8.34]]){
  const q=mortgageRateFor(c,units[c]);
- assert.equal(q?.effective,observed,c);
- assert.equal(q.period,'2026-11');
- assert(Math.abs((1+q.value/1200)**12-1-observed/100)<0.00006,c);
+ if(q.period==='2026-11')assert.equal(q.effective,observed,c);
+ assert(Math.abs((1+q.value/1200)**12-1-q.effective/100)<0.00006,c);
 }
-const cases={...october,MX:11.29,PE:7.23,EC:8.04,BR:10.69,NO:5.39,AU:6.38,CA:4.43,GB:4.70,NZ:5.17,US:7.15};
+const historical={...october,MX:11.29,PE:7.23,EC:8.04,BR:10.69,NO:5.39,AU:6.38,CA:4.43,GB:4.70,NZ:5.17,US:7.15};
+const cases={};
+for(const [provider,group] of Object.entries(require('../../data/housing/rates.json'))){
+ for(const [code,[unit,observed]] of Object.entries(group.markets)){
+  const rate=group.effective?Math.round(((1+observed/100)**(1/12)-1)*120000)/100:observed;
+  const q=mortgageRateFor(code,unit);
+  assert.deepEqual([q.period,q.provider,q.value],[group.period,provider,rate]);
+  if(group.period===({PE:'2026-11',EC:'2026-11',US:'2026-12-17'}[code]||'2026-10'))assert.equal(rate,historical[code]);
+  cases[code]=rate;
+ }
+}
+assert.deepEqual(Object.keys(cases).sort(),Object.keys(historical).sort());
 for(const [c,rate] of Object.entries(cases)){
  const v=profile(c,c,{houseCountry:c,capital:100000,price:100000,down:20,net:9500,expense:1200,housing:3,term:25,cost:2});
  assert.equal(mortgageRateFor(c,units[c])?.value,rate,c);

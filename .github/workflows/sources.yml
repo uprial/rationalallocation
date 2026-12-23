@@ -6,23 +6,6 @@ on:
 permissions:
   contents: read
 jobs:
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - run: |
-          python3 - <<'PY'
-          from workflow import exam
-          import json,subprocess
-          from pathlib import Path
-          g,control=exam.bank()
-          cases=exam.case_ids(g,control,[1,2,3,4,5,7,8,9,10,11,12,13,14],"practice")
-          print("SCOPE31",exam.digest(sorted(f'{k}/{i}' for _,k,i in cases)), len(cases), exam.digest([g,sorted(control)]))
-          print('INVENTORY31',json.dumps(subprocess.check_output(['git','ls-files'],text=True).splitlines()))
-          PY
-          git grep -nE '2026-12-22|2026-12-23|4[.]26|2026-10|2026-11|22 декабря|December 22|источников по понедельникам|17 6 \*|sources.yml' -- tests/change tests/browser tests/sources scripts | cut -c 1-190 | head -100
   sources:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -43,7 +26,13 @@ jobs:
           python -m pip install -r requirements.txt
           npm ci --ignore-scripts
           python -m playwright install --with-deps chromium
+      - name: Check contribution and layout
+        run: |
+          npm run build
+          node tests/change/policy.cjs
+          python3 scripts/check.py tier0
       - name: Portfolio, data and browser tests
+        if: always()
         run: npm test
       - name: First contribution and reference dates
         if: always()

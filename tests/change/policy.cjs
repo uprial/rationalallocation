@@ -119,6 +119,10 @@ console.log('Brochure rules: annual averages, fees, concentration, local sleeves
  assert(Math.abs(m.pieces.reduce((a,z)=>a+z.add,0)-1500)<.01);
  const tiny=build({...first,net:1100},date);
  assert(tiny.m.local<=tiny.r.stocks);
- const covered=build({...first,housing:1,houseCountry:'DE',price:120000,existing:0},date);
+ const covered=build({...first,housing:1,homeValue:120000,outstanding:0},date);
  assert.equal(covered.m.local,0);
+ const mortgage=build({...first,housing:1,homeValue:100375,outstanding:100000},date);
+ assert.deepEqual([mortgage.m.concentration.goal,mortgage.m.local],[975,40]);
+ assert(project(first,build(first,date)).modelAt(12).local<m.local);
+ assert.equal(build({...first,goal:1,purchase:40000,duration:0,until:5},date).m.local,0);
 }

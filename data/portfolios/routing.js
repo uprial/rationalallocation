@@ -34,7 +34,8 @@ function stockBudget(v,amount,add){
  const liquid=amount||add;
  const home=v.home?Math.max(0,v.property||0):0;
  const total=Math.max(0,liquid+(v.reserve||0)+(v.property||0));
- const goal=.20*(amount?total:liquid);
+ // The first payment is part of wealth. The reserve never funds an order.
+ const goal=.20*total;
  return {total,goal,home,excess:Math.max(0,home-goal),
   desired:liquid&&!(v.home&&!v.propertyCountry)?Math.max(0,Math.round(200*(goal-home)/liquid)/2):0};
 }

@@ -2,6 +2,7 @@
 import re, shutil, pathlib, os, json
 from playwright.sync_api import sync_playwright
 from fixture import install_fixture, launch, language
+rates=json.loads((pathlib.Path(__file__).resolve().parents[2]/'data/housing/rates.json').read_text())['ECB']['markets']
 site='http://127.0.0.1:3198/'
 if not os.environ.get('SITE'):os.environ['RA_FIXTURE']='1'
 def run(b,touch):
@@ -78,11 +79,11 @@ def run(b,touch):
  sub();choose(3)
  assert not p.locator('[name=net],[name=expense],[name=monthly],[name=debt]').count()
  assert p.locator('[name=existing]').count()==1
- assert val('rate')=='4.26'
+ assert float(val('rate'))==rates['DE'][1]
  pick('houseCountry','NZ','NZ',True);assert val('cost')=='1' and val('rate')=='5'  # EUR, not NZD
- pick('houseCountry','LT','LT');assert val('rate')=='4.37' and val('down')=='15'
+ pick('houseCountry','LT','LT');assert float(val('rate'))==rates['LT'][1] and val('down')=='15'
  field('rate','3.7');choose(2);choose(3);assert val('rate')=='3.7'
- pick('houseCountry','герм','DE');assert val('cost')=='6.5' and val('rate')=='4.26'
+ pick('houseCountry','герм','DE');assert val('cost')=='6.5' and float(val('rate'))==rates['DE'][1]
  field('rate','5')
  field('price',320000)
  assert '1010' in digits('#homePreview') and '1290' in digits('#homePreview')

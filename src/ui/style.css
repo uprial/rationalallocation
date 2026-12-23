@@ -388,7 +388,7 @@ body:has(.quiz){background:white}
 .progress .current:before{background:var(--blue);color:white;box-shadow:0 0 0 5px #eff4ff}
 .progress .complete:before{content:'✓';color:var(--blue);background:var(--tint)}
 .progress span:not(:last-child):after{content:'';height:1px;flex:1;background:var(--line);margin:0 14px 0 6px}
-.countriesRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:end}
+.countriesRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px;align-items:end}
 form .field{font-size:.9rem;font-weight:680;gap:7px;margin:17px 0 0}
 .field input,.field select{font-weight:570;min-height:48px;height:48px;padding-block:10px;border-color:var(--line)}
 .field input:focus,.field input[data-search][aria-expanded=true],.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #254df51e;outline:none}

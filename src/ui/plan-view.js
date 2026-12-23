@@ -529,14 +529,21 @@ function netSummary(sim){
  const costsRows=[['fund',t('Расходы фондов','Fund costs')],['custody',t('Хранение активов','Custody')],['account',t('Обслуживание','Account fees')],['trade',t('Сделки','Trading')],['fx',t('Обмен валют','Conversion')],['total',t('Всего','Total')]]
   .map(([k,label])=>[label,chartValue(first[k]),chartValue(costs[k])]);
  const brokers=new Set(sim.frames.flatMap(f=>f.m.accounts.map(x=>x.key)));
- const notes=[t('Расходы уже вычтены. Считаем покупку в начале, затем покупки по календарю и сделки на разницу долей. Тарифы и курсы фиксируем на декабрь 2026 года.','Costs already deducted. Assumes an initial purchase, scheduled orders and trades for changes in target weights. December 2026 prices and exchange rates are held constant.')];
- if([...brokers].some(k=>expensesBook.brokers[k].custody==null))notes.push(t('Если в тарифе хранение отдельно не указано, дополнительную плату в расчёт не включаем.','Where custody is not itemised we do not add a separate fee.'));
+ const notes=[t('Расходы уже вычтены. Считаем покупку в начале, затем покупки по календарю и сделки на разницу долей.','Costs already deducted. Assumes an initial purchase, scheduled orders and trades for changes in target weights.')+
+   t(' Тарифы на ',' Fees as of ')+expensesBook.date+t(', курсы за ', ', exchange rates for ')+expensesBook.fx.period+'.'];
+ const unknown=new Set();
+ for(const f of sim.frames)for(const acct of f.m.accounts){
+  const c=f.m.access.residence;
+  if(accountTariff(acct.key,c).custody==null)unknown.add(markets[acct.key].name+' ('+c+')');
+ }
+ if(unknown.size)notes.push(t('Отдельная комиссия за хранение неизвестна и в расчёт не входит для ','Separate custody fees are unknown and excluded for ')+[...unknown].join(', ')+'.');
+ if(resultPlan.future)notes.push(t('Смена резидентства с ','Change of tax residence from ')+countryName(a.country)+t(' на ',' to ')+countryName(a.future)+' · '+a.moveDate+'. '+t('Счета и покупки пересчитаны. Личные налоги до и после переезда в прогноз не входят.','Accounts and purchases are recalculated. Personal taxes before and after the move are excluded.'));
  if(brokers.has('HL'))notes.push(t('HL · плата платформы за позиции учтена один раз в хранении.','HL platform fee counted once under custody.'));
  const ibPlans=sim.frames.filter(f=>f.m.accounts.some(x=>x.key==='IB'));
  if(ibPlans.some(f=>f.m.access.residence==='US'))notes.push('IBKR Lite · US');
  if(ibPlans.some(f=>f.m.accounts.some(x=>x.key==='IB'&&x.protection.seat==='IE')))notes.push('IBKR Ireland · Fixed SmartRouting');
  if(ibPlans.some(f=>f.m.access.residence!=='US'&&f.m.accounts.some(x=>x.key==='IB'&&x.protection.seat==='US')))
-  notes.push(t('IBKR Pro Fixed. Комиссии за целые паи оценены по ценам закрытия 22 декабря 2026 года.','IBKR Pro Fixed. Whole-share commissions estimated at December 22, 2026 closing prices.'));
+  notes.push(t('IBKR Pro Fixed. Комиссии за целые паи оценены по ценам закрытия за ','IBKR Pro Fixed. Whole-share commissions use closing prices for ')+expensesBook.usClose.asOf+'.');
  if(brokers.has('VBS'))notes.push(t('Vanguard — стандартный тариф без скидки за электронные документы.','Vanguard uses the standard fee without e-delivery discounts.'));
  if(brokers.has('TD'))notes.push(t('TD — ежемесячное пополнение по поручению.','TD assumes pre-authorized monthly contributions.'));
  if(sim.frames.some(f=>f.m.accounts.some(x=>['SCH','EXP'].includes(x.key)&&accountTariff(x.key,f.m.access.residence).fx))&&a.currency!=='USD')notes.push(t('Для конвертации у Schwab взята верхняя граница тарифа 3%.','Schwab conversion uses the published upper bound of 3%.'));

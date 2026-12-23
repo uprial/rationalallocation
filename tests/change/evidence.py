@@ -207,7 +207,7 @@ class Evidence(unittest.TestCase):
     def test_mortgage_key_and_period(self):
         csv = 'KEY,TIME_PERIOD,OBS_VALUE\nMIR.M.DE.B.A2C.A.R.A.2250.EUR.N,2026-11,4.35\nMIR.M.DE.B.A2C.A.R.A.2250.USD.N,2026-11,3.8'
         row, = self.run_import('mir_ecb', csv, args=['--period','2026-11'])['observations']
-        self.assertEqual((row['country'],row['before'],row['after']),('DE',4.26,4.35))
+        self.assertEqual((row['country'],row['before'],row['after']),('DE',json.loads((ROOT/'data/housing/rates.json').read_text())['ECB']['markets']['DE'][1],4.35))
         self.run_import('mir_ecb', csv, args=['--period','2025-11'], fails=True)
         self.run_import('mir_ecb', csv + '\n' + csv.splitlines()[1], args=['--period','2026-11'], fails=True)
 

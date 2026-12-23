@@ -392,9 +392,10 @@ function model(v,r,amount,add,access,allowTilt=true){
  }));
  const custody=review.custodySummary(accounts,access,[]);
  const local=blocks.reduce((n,b)=>n+(b.kind==='local'?b.weight:b.localWeight||0),0);
- concentration.stocks=amount*local/100;
- concentration.bonds=blocks.filter(b=>b.anchor===v.destination&&!b.deposit).reduce((s,b)=>s+b.value,0);
- concentration.deposits=blocks.filter(b=>b.deposit&&b.bank.country===v.destination).reduce((s,b)=>s+b.value,0);
+ const column=amount?'value':'add';
+ concentration.stocks=(amount||add)*local/100;
+ concentration.bonds=blocks.filter(b=>b.anchor===v.destination&&!b.deposit).reduce((s,b)=>s+b[column],0);
+ concentration.deposits=blocks.filter(b=>b.deposit&&b.bank.country===v.destination).reduce((s,b)=>s+b[column],0);
  concentration.direct=concentration.home+concentration.stocks+concentration.bonds+concentration.deposits;
  return {regions,strat,concentration,blocked:blockRisk(accounts,custody),amount,add,access,accounts,blocks,pieces,hold:pieces.filter(z=>!z.broker),years,local,world:r.stocks-local,short,custody,shared:!!custody.risks.length,target,available};
 }
