@@ -25,6 +25,19 @@ def parse_public_json(data, refresh):
         return json.loads(refresh())
 
 
+def static_account_terms(document):
+    # Exclude explicit HTML and inline hiding, including in archived evidence.
+    # This is not a CSS renderer. Only the live browser path computes layout.
+    hidden = re.compile(r'(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)',re.I)
+    for node in document.xpath('descendant-or-self::*[@style or @hidden or self::template or self::script or self::style or self::svg]'):
+        if (node.tag in ('template','script','style','svg') or 'hidden' in node.attrib
+                or hidden.search(node.get('style',''))):
+            if node is document:
+                return ''
+            node.drop_tree()
+    return ' '.join(' '.join(document.itertext()).split())
+
+
 def visible_terms(page):
     main = page.locator('main')
     main.wait_for(state='visible', timeout=20000)

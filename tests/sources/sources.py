@@ -1,5 +1,5 @@
 """Public pages only. A country list is never sufficient evidence of personal eligibility."""
-from web_fetch import public_document, render_empty_page
+from web_fetch import public_document, render_empty_page, static_account_terms
 from pathlib import Path
 import concurrent.futures,datetime,hashlib,json,os,re,subprocess,sys
 from lxml import html
@@ -88,6 +88,7 @@ def text(k):
  if raw[k].startswith(b'%PDF-'):
   return ' '.join(subprocess.check_output(['pdftotext','-layout','-','-'],input=raw[k]).decode().split())
  h=tree(k)
+ if k=='mdaccount':return static_account_terms(h)
  for t in h.xpath('//style|//script|//svg'):t.drop_tree()
  return ' '.join(' '.join(h.itertext()).split())
 def check(k,terms,body=None):

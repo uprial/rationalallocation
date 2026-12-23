@@ -90,6 +90,18 @@ def test_current_account_page():
 test_current_account_page()
 
 
+# R148. The original HTML path must not count a withdrawn, explicitly hidden condition either.
+def test_static_account_terms():
+    from lxml import html
+    from web_fetch import static_account_terms
+    for attr in ('hidden','style="display:none"','style="color:black; DISPLAY : none !important;"',
+                 'style="visibility:hidden"'):
+        page=html.fromstring(f'<main>New terms<span {attr}>Old offer</span> apply</main>')
+        assert static_account_terms(page)=='New terms apply'
+    assert static_account_terms(html.fromstring('<main>Current <span>terms</span></main>'))=='Current terms'
+test_static_account_terms()
+
+
 def read(name):
     if name.startswith('research/'):
         return list(rows(name.split('/')[1]))
