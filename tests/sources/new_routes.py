@@ -1,4 +1,5 @@
 """Public eligibility, compensation schemes and broker-specific evidence. No accounts or orders."""
+from web_fetch import public_document
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json,re,subprocess
@@ -32,7 +33,7 @@ for r in data['mutual']:
 for s in data['hl']:urls[s]=directory['HL'+s]
 for s,r in data['td'].items():urls[s]=directory[r['src']]
 def fetch(k):
-    return k,subprocess.check_output(['curl','-fsSL','--compressed','--proto','=https','--proto-redir','=https','--retry','2',
+    return k,public_document(['curl','-fsSL','--compressed','--proto','=https','--proto-redir','=https','--retry','2',
         '--max-time','38','--max-filesize','18000000',urls[k]])
 with ThreadPoolExecutor(5) as pool:
     raw=dict(pool.map(fetch,urls))

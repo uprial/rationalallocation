@@ -1,4 +1,5 @@
 """Contract-specific registers, fund and distribution evidence."""
+from web_fetch import public_document
 import os,sys,subprocess,json,concurrent.futures,hashlib
 from pathlib import Path
 from lxml import html
@@ -18,7 +19,7 @@ expected={routes[iso]:(name,code,branch) for branch,partners in groups.items() f
 assert len(expected)==len(routes)==sum(map(len,groups.values()))
 def get(k):
  url=d[k]
- b=subprocess.check_output(['curl','-fsSL','--max-time','35','--retry','2','--proto','=https','--proto-redir','=https',url]) if live else (cache/'evidence'/(k+'.web')).read_bytes()
+ b=public_document(['curl','-fsSL','--max-time','35','--retry','2','--proto','=https','--proto-redir','=https',url]) if live else (cache/'evidence'/(k+'.web')).read_bytes()
  tree=html.fromstring(b,parser=html.HTMLParser(encoding='UTF-8'))
  s=' '.join(tree.text_content().split())
  for label in terms[k]:assert label.lower() in s.lower(),(k,label)

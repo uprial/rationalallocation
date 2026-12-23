@@ -1,3 +1,4 @@
+from web_fetch import public_document
 import json,re,subprocess,sys,hashlib
 from html import unescape
 from pathlib import Path
@@ -36,7 +37,7 @@ manifest={}
 def raw(k):
  url=urls[k]
  if '--replay' not in sys.argv:
-  b=subprocess.check_output(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','2','--max-time','38','--max-filesize','18000000',url])
+  b=public_document(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','2','--max-time','38','--max-filesize','18000000',url])
  else:b=(base/(k+'.web')).read_bytes()
  manifest[k]=dict(file=k+'.web',url=url,sha256=hashlib.sha256(b).hexdigest())
  return b

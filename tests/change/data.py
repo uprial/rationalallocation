@@ -11,6 +11,26 @@ DATA = Path(__file__).resolve().parents[2] / 'data'
 sys.path.insert(0, str(DATA.parent / 'scripts'))
 from research import distinct, rows
 
+# R141. A brief upstream 503 during live evidence collection is not a
+# permanent refusal. A bad URL, persistent outage or failed check must fail.
+sys.path.insert(0,str(DATA.parent/'tests/sources'))
+from web_fetch import public_document
+def test_evidence_fetch():
+    for codes in ([503,502,504,200], [404], [403], [503]*6):
+        remaining=iter(codes)
+        waits=[]
+        def sample(command, **opts):
+            status=next(remaining)
+            if status==200:return b'actual response'
+            raise subprocess.CalledProcessError(22, command, stderr=f'curl: (22) The requested URL returned error: {status}\n'.encode())
+        try:
+            assert public_document(['curl','-fsSL','https://example.org'],sample,waits.append)==b'actual response'
+            assert codes[-1]==200
+        except subprocess.CalledProcessError:
+            assert codes[-1]!=200
+        assert not list(remaining) and len(waits)==len(codes)-1
+test_evidence_fetch()
+
 
 def read(name):
     if name.startswith('research/'):

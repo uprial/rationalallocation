@@ -1,4 +1,5 @@
 """Public sources. Use --replay PATH for local snapshots."""
+from web_fetch import public_document
 import json,re,sys,hashlib,subprocess
 from pathlib import Path
 urls={
@@ -67,7 +68,7 @@ checks={
 'sipc':['$500,000','$250,000','A non-U.S. citizen','treated the same as a resident or citizen of the United States']}
 def read(k):
  url=urls[k]
- raw=subprocess.check_output(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','2','--max-time','35','--max-filesize','2500000',url]) if '--replay' not in sys.argv else (P/(k+'.raw')).read_bytes()
+ raw=public_document(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','2','--max-time','35','--max-filesize','2500000',url]) if '--replay' not in sys.argv else (P/(k+'.raw')).read_bytes()
  if raw[:4]==b'%PDF':s=subprocess.check_output(['pdftotext','-layout','-','-'],input=raw).decode();h=None
  else:
   h=html.fromstring(raw,parser=html.HTMLParser(encoding='UTF-8'))

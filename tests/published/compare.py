@@ -54,14 +54,14 @@ def compare_reports(root):
     web = read(local, 'web')
     compare_cases(web, read(live, 'web'), ('lang', 'index'), 76)
     downloads = [row for row in web if row['pages']]
-    if len(downloads) != 44:
-        raise ValueError('Expected 44 downloaded documents')
+    if len(downloads) != 46:
+        raise ValueError('Expected 46 downloaded documents')
     for row in downloads:
         path = Path('screens') / f"{row['lang']}{row['index']}.pdf"
         pages = list(pdf_pages(local / path))
         if len(pages) != row['pages'] or pages != list(pdf_pages(live / path)):
             raise ValueError(f'{path}: different pages, text, links or rendering')
-    print('Local = live: 12 reference profiles, 362 + 166 checks, 76 screen cases, 44 PDF exports')
+    print('Local = live: 12 reference profiles, 362 + 166 checks, 76 screen cases, 46 PDF exports')
 
 
 if __name__ == '__main__':

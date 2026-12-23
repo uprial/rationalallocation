@@ -39,7 +39,13 @@ with sync_playwright() as pw:
     z=check(pg,v,e)
     assert not js,js
     if i in (0,1,2,3,6,9,11,14,15,20,23):pg.screenshot(path=out/(code+'.png'),full_page=True)
-    if i<14 or i>=30:
+    # R140. With IBKR LLC in Kazakhstan the DE → KZ move now has orders
+    # in both jurisdictions. Check the future account and export in each language.
+    if i==21:
+     assert {(o[0],o[1],o[6]) for o in e['future']}=={('IB',k,'SEC 8-47257') for k in ('EWG','BND','VT')}
+     assert 'SEC 8-47257' in pg.locator('#future').inner_text()
+     assert any(o[6]=='C423427' for o in e['orders'])
+    if i<14 or i==21 or i>=30:
      assert not z['stop'],z['stop']
      for action in ('edit','print'):
       assert pg.locator(f'.result [data-act={action}]').count()==2
@@ -100,4 +106,4 @@ with sync_playwright() as pw:
  b.close()
 Path('web.json').write_text(json.dumps(summary,ensure_ascii=False))
 print('Checked',len(summary),'PDFs',sum(bool(x['pages']) for x in summary),'failures',fail)
-assert not fail and len(summary)==76
+assert not fail and len(summary)==76 and sum(bool(x['pages']) for x in summary)==46

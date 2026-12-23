@@ -1,4 +1,5 @@
 """Reconcile the dated mortgage inputs with central bank series and Freddie Mac."""
+from web_fetch import public_document
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from datetime import datetime
@@ -25,7 +26,7 @@ def download(item):
     # Use FRED for the historical PMMS date rather than the rolling Freddie Mac headline.
     ref = refs[provider]
     url = sources[ref.get('source2', ref['source'])]
-    data = subprocess.check_output(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
+    data = public_document(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
                                     '--max-time', '65', '--retry', '2', '--max-filesize', '6000000', url])
     if provider == 'ECB':
         rows = list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'))))

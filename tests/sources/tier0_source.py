@@ -1,11 +1,12 @@
 """Verify the original posters against Rial's post, without importing new wording."""
+from web_fetch import public_document
 import hashlib, json, os, subprocess
 from pathlib import Path
 from lxml import html
 root=Path(__file__).resolve().parent
 ref=json.loads((root.parent/'fixtures'/'tier0.json').read_text())
 def fetch(url):
- return subprocess.check_output(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','2','--max-time','35',url])
+ return public_document(['curl','-fsSL','--proto','=https','--proto-redir','=https','--retry','2','--max-time','35',url])
 def compare():
  doc=html.fromstring(fetch(ref['post']))
  entries=doc.xpath('//article[contains(concat(" ", normalize-space(@class), " ")," post ")]')

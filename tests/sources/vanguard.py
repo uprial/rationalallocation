@@ -1,3 +1,4 @@
+from web_fetch import public_document
 from pathlib import Path
 from hashlib import sha256
 import json
@@ -18,7 +19,7 @@ root=Path(os.environ.get('VG_FILES',cache.name))
 def path(n):return root/(n+'.web')
 names=list(urls)
 for n in names:
- if not path(n).exists():subprocess.run(['curl','-fsSL','--max-time','45',urls[n],'-o',str(path(n))],check=True)
+ if not path(n).exists():path(n).write_bytes(public_document(['curl','-fsSL','--max-time','45',urls[n]]))
  if n in gold['sources'] and gold['sources'][n][1]!=sha256(path(n).read_bytes()).hexdigest():
   print('Source has changed, verify order and wording:',n)
 assert sha256(path('vjs7').read_bytes()).hexdigest()==gold['sources']['vjs7'][1], 'Review changed Vanguard script before replay'

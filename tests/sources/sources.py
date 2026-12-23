@@ -1,4 +1,5 @@
 """Public pages only. A country list is never sufficient evidence of personal eligibility."""
+from web_fetch import public_document
 from pathlib import Path
 import concurrent.futures,datetime,hashlib,json,os,re,subprocess,sys
 from lxml import html
@@ -62,7 +63,7 @@ def get(k):
  # R139. The official Rada print page may send gzip even without Accept-Encoding.
  if k=='uaControl':session.append('--compressed')
  data=['-H','Content-Type: application/json','-d',json.dumps(requests[k],separators=(',',':'))] if k in requests else []
- return subprocess.check_output(['curl','-fsSL',*session,*data,'--proto','=https','--proto-redir','=https','--max-time','38','--retry','2','--retry-delay','1','--max-filesize','18000000',urls[k]])
+ return public_document(['curl','-fsSL',*session,*data,'--proto','=https','--proto-redir','=https','--max-time','38','--retry','2','--retry-delay','1','--max-filesize','18000000',urls[k]])
 raw={};errors=[]
 with concurrent.futures.ThreadPoolExecutor(7) as ex:
  futures={ex.submit(get,k):k for k in sorted(urls)}
