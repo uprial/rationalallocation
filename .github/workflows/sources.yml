@@ -1,7 +1,7 @@
-name: Verify public broker and fund evidence
+name: Validate changes and verify public sources
 on:
-  schedule:
-    - cron: '17 6 * * 1'
+  push:
+    branches-ignore: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -25,4 +26,8 @@ jobs:
           python -m pip install -r requirements.txt
           npm ci --ignore-scripts
           python -m playwright install --with-deps chromium
-      - run: npm run test:sources
+      - name: Portfolio, data and browser tests
+        run: npm test
+      - name: Reconcile public evidence
+        if: github.event_name == 'workflow_dispatch'
+        run: npm run test:sources
