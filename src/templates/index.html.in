@@ -9,13 +9,13 @@
 <meta property="og:title" content="Rational Allocation — подбор пассивного портфеля">
 <meta property="og:description" content="Портфель по цели, страна расходов, брокеры, фонды и сценарии капитала.">
 <link rel="canonical" href="{{origin}}">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 {{scripts}}
 </head>
 <body>
-<header><nav class="wrap" aria-label="Меню"><div class="brand"><img src="mark.svg" alt="" width="43" height="38">Rational Allocation</div><div id="nav"></div></nav></header>
+<header><nav class="wrap" aria-label="Меню"><div class="brand"><img src="mark.svg" alt="" width="37" height="37">Rational Allocation</div><div id="nav"></div></nav></header>
 <main class="wrap" id="main"><noscript>Включите JavaScript в браузере для прохождения анкеты. Enable JavaScript to complete the questionnaire.</noscript></main>
 <footer class="wrap" id="foot"></footer>
 <dialog id="dialog" aria-labelledby="modalTitle"></dialog>

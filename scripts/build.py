@@ -21,7 +21,7 @@ OUTPUT = ROOT / 'dist'
 ENTRIES = json.loads((SRC / 'templates/entries.json').read_text(encoding='utf-8'))
 PUBLIC = set(ENTRIES['scripts']) | {
     'index.html', 'style.css', 'brochure.html', 'brochure.css', 'brochure.js',
-    'mark.svg', 'manrope.ttf',
+    'mark.svg', 'favicon.svg', 'manrope.ttf',
     'OFL.txt', 'unicode-license.txt', 'lucide-license.txt', 'jspdf-license.txt',
     'fonts.js', 'pdf-lib.js',
 }
@@ -77,6 +77,7 @@ def icons():
 def assemble(target, full=False):
     files = {
         ASSETS / 'mark.svg': 'mark.svg',
+        ASSETS / 'favicon.svg': 'favicon.svg',
         ASSETS / 'fonts/manrope.ttf': 'manrope.ttf',
         MODULES / 'jspdf/dist/jspdf.umd.min.js': 'pdf-lib.js',
         MODULES / 'jspdf/LICENSE': 'jspdf-license.txt',

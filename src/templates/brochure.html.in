@@ -7,7 +7,7 @@
 <meta name="description" content="Брошюра Rial о пассивных инвестициях. Адаптивная версия для чтения и печати на одном листе A4.">
 <meta name="theme-color" content="#f5f8fc">
 <link rel="canonical" href="{{origin}}brochure">
-<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="brochure.css">
@@ -15,7 +15,7 @@
 </head>
 <body class="reader">
 <header><nav class="wrap" aria-label="Меню">
- <a class="brand" href="./"><img src="mark.svg" alt="" width="43" height="38">Rational Allocation</a>
+ <a class="brand" href="./"><img src="mark.svg" alt="" width="37" height="37">Rational Allocation</a>
  <a class="to-form" href="./">К анкете</a>
 </nav></header>
 <main class="wrap">

@@ -7,12 +7,32 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from xml.etree import ElementTree
+
+from lxml import html
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / name) for name in ('scripts', 'tests/published', 'tests/browser')]
 
 
 class Inventory(unittest.TestCase):
+    def test_rial_piggy_bank_on_both_pages(self):
+        dist = ROOT / 'dist'
+        for page in ('index.html', 'brochure.html'):
+            with self.subTest(page=page):
+                document = html.parse(str(dist / page))
+                self.assertEqual(document.xpath('//head/link[@rel="icon"]/@href'), ['favicon.svg'])
+                self.assertEqual(document.xpath('//header//img/@src'), ['mark.svg'])
+                mark = document.xpath('//header//img')[0]
+                self.assertEqual(mark.get('width'), mark.attrib['height'])
+        for name in ('mark.svg', 'favicon.svg'):
+            svg = ElementTree.parse(dist / name).getroot()
+            self.assertEqual(svg.get('viewBox'), '0 0 64 64')
+            self.assertIsNotNone(svg.find('.//{*}path[@stroke="#068056"]'))
+        favicon = ElementTree.parse(dist / 'favicon.svg').getroot()
+        self.assertIn('prefers-color-scheme:dark', favicon.findtext('{*}style', ''))
+        self.assertIsNotNone(favicon.find('.//{*}path[@stroke="#68f3a5"]'))
+
     def test_r68_git_snapshots_reject_tracked_outputs_before_build(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
@@ -62,7 +82,7 @@ class Inventory(unittest.TestCase):
                 inventory(folder)
             style.write_bytes(b'x')
             # Keep the independent file list separate from the build allowlist.
-            expected = set('''index.html brochure.html style.css brochure.css brochure.js mark.svg
+            expected = set('''index.html brochure.html style.css brochure.css brochure.js mark.svg favicon.svg
                 manrope.ttf OFL.txt unicode-license.txt lucide-license.txt jspdf-license.txt
                 icons.js geography.js logic.js content.js catalog.js accounts.js review.js
                 registry.js portfolio.js plan-view.js export.js country.js app.js fonts.js pdf-lib.js'''.split())
