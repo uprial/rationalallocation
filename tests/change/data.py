@@ -14,7 +14,7 @@ from research import distinct, rows
 # R141. A brief upstream 503 during live evidence collection is not a
 # permanent refusal. A bad URL, persistent outage or failed check must fail.
 sys.path.insert(0,str(DATA.parent/'tests/sources'))
-from web_fetch import public_document
+from web_fetch import public_document, parse_public_json
 def test_evidence_fetch():
     for codes in ([503,502,504,200], [404], [403], [503]*6):
         remaining=iter(codes)
@@ -30,6 +30,21 @@ def test_evidence_fetch():
             assert codes[-1]!=200
         assert not list(remaining) and len(waits)==len(codes)-1
 test_evidence_fetch()
+
+# R142. A 200 response may lack a document. Only retry a decoding failure.
+def test_monthly_observation():
+    def unexpected():
+        raise AssertionError('Do not replace a readable response')
+    sample=b'{"periods":[]}'
+    assert parse_public_json(sample,unexpected)=={'periods':[]}
+    assert parse_public_json(b'',lambda:sample)=={'periods':[]}
+    try:
+        parse_public_json(b'<html>',lambda:b'')
+    except json.JSONDecodeError:
+        pass
+    else:
+        raise AssertionError('Missing source silently accepted')
+test_monthly_observation()
 
 
 def read(name):

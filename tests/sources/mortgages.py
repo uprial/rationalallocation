@@ -1,5 +1,5 @@
 """Reconcile the dated mortgage inputs with central bank series and Freddie Mac."""
-from web_fetch import public_document
+from web_fetch import public_document, parse_public_json
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from datetime import datetime
@@ -26,8 +26,9 @@ def download(item):
     # Use FRED for the historical PMMS date rather than the rolling Freddie Mac headline.
     ref = refs[provider]
     url = sources[ref.get('source2', ref['source'])]
-    data = public_document(['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
-                                    '--max-time', '65', '--retry', '2', '--max-filesize', '6000000', url])
+    request = ['curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
+               '--max-time', '65', '--retry', '2', '--max-filesize', '6000000', url]
+    data = public_document(request)
     if provider == 'ECB':
         rows = list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'))))
         for country, (unit, rate) in markets.items():
@@ -55,7 +56,13 @@ def download(item):
         actual=float(value.replace(',','.'))
     elif provider == 'BCRP':
         assert (country, markets[country][0]) == ('PE','PEN') and group['effective']
-        body=json.loads(data)
+        # R142. BCRP sometimes returns an empty page with HTTP 200.
+        # Ask the same bank for November alone. Series, labels, date and
+        # annual effective rate must still pass all the checks below.
+        assert url.endswith('/PN07848NM/json/2026-10/2026-11/esp')
+        def refetch():
+            return public_document([*request[:-1],url.replace('/2026-10/','/2026-11/')])
+        body=parse_public_json(data,refetch)
         series,=body['config']['series']
         assert '/PN07848NM/' in url and 'efectivos anuales' in series['name'] and series['name'].endswith('MN - Hipotecario')
         assert month=='2026-11'
