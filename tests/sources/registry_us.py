@@ -4,6 +4,8 @@ from pathlib import Path
 urls={
  "sipcdb": "https://www.sipc.org/list-of-members",
  "sipcdata": "https://services.sipc.org/api/MemberList",
+ "finhapi": "https://files.brokercheck.finra.org/firm/firm_311868.pdf",
+ "finapex": "https://files.brokercheck.finra.org/firm/firm_13071.pdf",
  "findw": "https://files.brokercheck.finra.org/firm/firm_165429.pdf",
  "finfid": "https://files.brokercheck.finra.org/firm/firm_7784.pdf",
  "finsch": "https://files.brokercheck.finra.org/firm/firm_5393.pdf",
@@ -48,6 +50,8 @@ def check(k,*terms):
  for term in terms:assert term.casefold() in text.casefold(),(k,term)
  return text
 firms={
+ '70646':('HAPI SECURITIES LLC','311868','finhapi'),
+ '23522':('APEX CLEARING CORPORATION','13071','finapex'),
  '69161':('DRIVEWEALTH LLC','165429','findw'),
  '23292':('FIDELITY BROKERAGE SERVICES LLC','7784','finfid'),
  '16514':('CHARLES SCHWAB & CO INC','5393','finsch'),

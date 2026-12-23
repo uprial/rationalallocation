@@ -40,6 +40,21 @@
   "RBNZ": {"period": "2026-10", "markets": {
     "NZ": ["NZD", 5.17]
   }},
+  "Banxico": {"period": "2026-10", "markets": {
+    "MX": ["MXN", 11.29]
+  }},
+  "BCE": {"period": "2026-11", "effective": true, "markets": {
+    "EC": ["USD", 8.34]
+  }},
+  "BCRP": {"period": "2026-11", "effective": true, "markets": {
+    "PE": ["PEN", 7.47376207158789]
+  }},
+  "BCB": {"period": "2026-10", "markets": {
+    "BR": ["BRL", 10.69]
+  }},
+  "SSB": {"period": "2026-10", "markets": {
+    "NO": ["NOK", 5.39]
+  }},
   "PMMS": {"period": "2026-12-17", "markets": {
     "US": ["USD", 7.15]
   }}

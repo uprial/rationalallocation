@@ -46,20 +46,45 @@ function riskFields(i){
  radios('band',['A   −9.5%  /  +22.8%','B   −13.3%  /  +27.0%','C   −20.9%  /  +30.9%','D   −29.5%  /  +34.4%','E   −36.0%  /  +39.9%'].map(v=>lang==='ru'?v.replaceAll('.',','):v),[7.1,8.3,9.2,9.8,10.2].map(n=>t('В среднем ','Average ')+percent(n)));
  }
 }
-function stopMessage(code){
- if(code.startsWith('move-'))return t('После переезда. ','After moving. ')+stopMessage(code.slice(5));
+function stopMessage(code,residence=a.living||a.country){
+ if(code.startsWith('move-'))return t('После переезда. ','After moving. ')+stopMessage(code.slice(5),a.future);
+ const control=countryBook[residence]?.offshoreControl;
+ if(code==='country'&&control){
+  if(control==='BCEAO')return t('Для покупки иностранных бумаг через местный банк нужны разрешения и подтверждение, что не менее 75% суммы поступает из внешних источников. Для такой схемы нет готового плана.',
+   'A local bank transfer to buy foreign securities requires authorisation and proof of at least 75% external funding. This funding arrangement is outside the model.')+
+   ' '+ext(register.d.waemuRules,t('BCEAO, приложение 3, пункт 3','BCEAO, annex 3, item 3'));
+  if(control==='CBSI')return t('Центробанк Соломоновых Островов запрещает постоянным резидентам портфельные инвестиции за рубежом. Специальные разрешения в расчёт не входят.',
+   'Solomon Islands exchange control rules prohibit overseas portfolio investment by permanent residents. Special authorisations are outside this model.')+
+   ' '+ext(register.d.sbPolicy,t('Правила CBSI','CBSI policy'))+' · '+ext(register.d.sbControl,t('Статья 10','Regulation 10'));
+  if(control==='SAFE')return t('Валюту, купленную в материковом Китае по стандартной личной квоте, нельзя направить на зарубежные ценные бумаги. Сценарий с деньгами за рубежом в расчёт не входит.',
+   'Foreign currency bought under the standard individual quota in mainland China cannot fund overseas securities. This model does not cover money already held abroad.')+
+   ' '+ext(register.d.cnControl,t('Правила SAFE, пункт 5','SAFE rules, item 5'));
+  if(control==='RBF')return t('По правилам Резервного банка Фиджи от 1 января 2026 года переводы за рубеж для инвестиций частных лиц приостановлены.',
+   'Under the Reserve Bank of Fiji rules effective 1 January 2026, transfers for offshore investment by individuals are suspended.')+
+   ' '+ext(register.d.fjControl,t('Правила, часть 2','Rules, part 2'));
+  const [authority,link,label]={
+   CBS:[t('Центрального банка Самоа','Central Bank of Samoa'),register.d.wsControl,t('Правила, раздел V','Rules, section V')],
+   CBBZ:[t('Центрального банка Белиза','Central Bank of Belize'),register.d.bzControl,t('Правила, статьи 15 и 28','Rules, sections 15 and 28')],
+   CBB:[t('Центрального банка Барбадоса','Central Bank of Barbados'),register.d.bbControl,t('Правила валютного контроля','Exchange control rules')]
+  }[control];
+  return t(`Для зарубежных инвестиций нужно индивидуальное разрешение ${authority}. Для такого случая у нас нет готового плана.`,
+   `Offshore investments require individual approval from the ${authority}. We have no plan for that case.`)+
+   ' '+ext(link,label);
+ }
  const dict={
   tax:t('Для нескольких налоговых резидентств нет подходящего счёта.','No supported account for multiple tax residences.'),
   cross:t('Для этой пары стран проживания и налогового резидентства нет подтверждённого счёта.','No supported account for this combination of address and tax residence.'),
   country:t('В базе нет брокера с нужной защитой счёта и фондами для этой страны и гражданства.','No broker with the required protection and funds matches this country and citizenship in our database.'),
   passport:t('В базе нет доступной пары брокера и фонда для этого гражданства и места жительства.','No broker and fund match this citizenship and residence in our database.'),
-  permit:t('Для этого профиля нет доступного счёта без действующего ВНЖ в ЕС.','This profile has no supported account without a valid EU residence permit.'),
+  permit:t('Для этого профиля нет доступного счёта без действующего ВНЖ в стране проживания.','This profile has no supported account without a valid permit in the country of residence.'),
   restricted:t('С этим ограничением в базе нет доступной покупки.','No purchase in our database fits this restriction.'),
   us:t('В базе нет подходящего счёта для налогового статуса США при проживании за рубежом.','No supported account for US tax status abroad.'),
   excluded:t('Все подходящие брокеры исключены.','All matching brokers are excluded.'),
   product:t('У подходящих брокеров нет подходящего фонда в каталоге.','No matching fund is listed at the eligible brokers.'),
   equity:t('Нет доступного набора фондов для всей доли акций.','No eligible funds cover the full stock allocation.'),
   bonds:t('Нет доступного фонда облигаций для этого срока и валюты.','No eligible bond fund matches this horizon and currency.'),
+  allowance:t('План превышает базовый лимит Намибии в 2 млн NAD. Лимит обновляется 1 января и включает стартовый перевод и взносы за тот же год. Отдельная инвестиционная квота требует разрешения NAMRA.',
+   'This plan exceeds Namibia’s standard NAD 2 million allowance. The limit resets on 1 January and covers the opening transfer and contributions in the same year. The separate investment allowance requires NAMRA tax clearance.')+' '+ext(register.d.naTransfer,'BON 2026/01')+' · '+ext(register.d.naTax,'BON 2026/04'),
   amount:t('Суммы недостаточно для всех позиций портфеля.','The amount is too small to fund every holding.'),
   budget:t('После выделения резерва не остаётся средств для покупки фондов.','There is no investable cash after setting aside your reserve.'),
   housing:t('Покупка жилья занимает весь доступный бюджет.','The home purchase uses the available budget.'),
@@ -96,8 +121,8 @@ const info=s=>'<p class="note">'+s+'</p>';
 function permitField(future=false){
  const status=residenceDocuments(passports(a),future?a.future:a.living||a.country,euStates,future?a.futurePermit:a.permit);
  if(['outside','citizen','eea'].includes(status))return '';
- return select(future?'futurePermit':'permit',future?t('ВНЖ в новой стране','Residence permit after moving'):t('Ваш документ для проживания в ЕС','Your EU residence document'),[
-  ['temporary',t('Временный ВНЖ','Temporary permit')],['permanent',t('Постоянный ВНЖ','Permanent permit')],['none',t('Нет действующего ВНЖ ЕС','No valid EU permit')]],
+ return select(future?'futurePermit':'permit',future?t('ВНЖ в новой стране','Residence permit after moving'):t('ВНЖ в стране проживания','Residence permit where you live'),[
+  ['temporary',t('Временный ВНЖ','Temporary permit')],['permanent',t('Постоянный ВНЖ','Permanent permit')],['none',t('Нет действующего ВНЖ','No valid residence permit')]],
   pickCountry());
 }
 function citizensArea(){

@@ -11,10 +11,13 @@ from rendered import check, exclude, expected, observation
 from scenarios import eu, group_cases
 
 
+world=json.loads((Path(__file__).resolve().parent.parent/'fixtures/access-world.json').read_text())
+
 def verify(case, view):
     c, p, mode, _ = case
     if p in ('RU', 'BY') and mode in ('basic', 'permit-temporary', 'permit-permanent'):
         ok = c in eu or c in ('US', 'AU', 'NZ', 'GB', 'CA', 'AE', 'QA', 'CH')
+        if p=='RU' and c in [*world['ibLLC'],*world['ibPrincipal'],'NO','IS','LI']:ok=True
         assert bool(view['orders']) == ok, (case, view['stop'])
     if not view['stop'] and mode not in ('836', '840', '846'):
         assert view['mix'] == [80, 17.5, 2.5]

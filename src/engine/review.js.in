@@ -43,7 +43,9 @@ function productEvidence(key,id,fund,residence){
  return hit(key==='T212'?'card':key==='FID'?'quote':key==='EXP'?'enquiry':['FIN','TB'].includes(key)?'model':'market');
 }
 function residenceDocuments(citizens,residence,eu,permit){
- if(!eu.includes(residence)||!citizens.some(k=>k==='RU'||k==='BY'))return 'outside';
+ const permitArea=eu.includes(reviewRegister.member[residence]||residence)||
+  ['IS','NO','LI'].includes(residence)&&!citizens.includes('BY');
+ if(!permitArea||!citizens.some(k=>k==='RU'||k==='BY'))return 'outside';
  if(citizens.some(k=>eu.includes(k)))return 'citizen';
  // Reg. 833/2014, Art. 5e/5f covers EEA and Swiss nationals. The CSD
  // exemption in Reg. 765/2006, Art. 1x is narrower than its sale exemption.

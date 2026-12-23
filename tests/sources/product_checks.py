@@ -31,7 +31,20 @@ def add_requests(urls,refs,contracts,quotes):
                       productSymbol=symbol,productType=['ETF'],sortDirection='asc',sortField='symbol')
  return requests
 
-def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes):
+def complete_contracts(rows,lookup):
+ # Intermittent IBCID placeholders are not contracts. Only these rows can
+ # be re-requested. A conflicting positive result must fail the checks below.
+ ids=[r['conid'] for r in rows if r.get('assetClass')=='unknown' and r.get('error')=='no contract found']
+ if not ids:return rows
+ assert all(type(i) is int and i>0 for i in ids) and len(ids)==len(set(ids))
+ fresh=lookup(sorted(ids))
+ assert sorted(r['conid'] for r in fresh)==sorted(ids),('Incomplete IBKR response',ids)
+ assert all(not r.get('error') and all(r.get(k) for k in ('ticker','type','currency','listingExchange','allExchanges'))
+            for r in fresh),('No matching IBKR contract',ids)
+ index={r['conid']:r for r in fresh}
+ return [index.get(r['conid'],r) for r in rows]
+
+def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes,get):
  check('aepeg',['UAE Dirham peg to the US Dollar'])
  # Join by conid. A global symbol or another listing of the same share class is insufficient.
  codes={'Deutsche Börse Xetra':['IBIS','IBIS2'],'London Stock Exchange':['LSEETF'],
@@ -40,6 +53,15 @@ def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes):
         'ASX':['ASX'],'Euronext Amsterdam':['AEB']}
  rows=json.loads(raw['ibcontracts'])['secdef']
  assert len(rows)==len(set(r['conid'] for r in contracts.values()))==52
+ def regional(ids):
+  # Same public IBKR contract service. Registered entity and residence
+  # verification remain independent of this instrument-only endpoint.
+  key='ibcontractsRegional'
+  urls[key]='https://www.interactivebrokers.co.uk/portal.proxy/v1/mkt/trsrv/secdef?conids='+','.join(map(str,ids))
+  raw[key]=get(key)
+  return json.loads(raw[key])['secdef']
+ assert len({r['conid'] for r in rows})==len(rows)
+ rows=complete_contracts(rows,regional)
  products=set()
  for key,q in requests.items():
   for r in json.loads(raw[key])['products']:
@@ -93,6 +115,14 @@ def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes):
    assert urls[key]==url and tree(key).xpath('//link[@rel="canonical"]/@href')==[url]
    assert listings[code]['ticker']==code and listings[code]['ccy']=='USD' and code in quotes['SCH']
    check(key,[code+' Stock Price Today','allows you to buy '+code+' shares'])
+ assert set(quotes['HAPI'])=={'VT','VTI','BND','EWG','EWU','SGOV','VXUS'}
+ for code in quotes['HAPI']:
+  k='HAPI'+code
+  assert urls[k]=='https://hapi.trade/en/stock/'+code
+  f=listings[code]
+  assert f['ticker']==code and f['ccy']=='USD' and f['isin'].startswith('US')
+  label='Vanguard' if code in ('VT','VTI','VXUS','BND') else 'iShares'
+  check(k,[code+' '+label,'This ETF is listed on the '+f['venue'].replace(' ','')+' stock exchange','Sign Up To Buy'])
  for code in quotes['SCH']:
   key='SCH'+code
   assert urls['wall'+key] in [u.split('#',1)[0] for u in tree(key).xpath('//iframe/@src')],code
@@ -101,4 +131,4 @@ def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes):
   'Vanguard FTSE Canada All Cap Index ETF VCN CAN Vanguard','Vanguard FTSE Global All Cap ex Canada Index ETF VXC CAN Vanguard'])
  return {'ibkrListings':len(contracts),'ibkrContracts':len(rows),'scalableCountryISINs':len(providers)*len(offers['SC']['ids']),
          'ing':len(offers['ING']['ids']),'dkbSavings':len(offers['DKB']['ids']),'sebXetra':len(offers['SEB']['ids']),
-         'stakeOffers':2*len(quotes['STK']),'schwabQuotes':len(quotes['SCH']),'hlListings':len(quotes['HL']),'td':2}
+         'hapiOffers':len(quotes['HAPI']),'stakeOffers':2*len(quotes['STK']),'schwabQuotes':len(quotes['SCH']),'hlListings':len(quotes['HL']),'td':2}

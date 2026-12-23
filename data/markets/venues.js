@@ -8,6 +8,7 @@ const regionalOffers={
 // remains separate for comparison with the previous provider catalogue.
 const ingExtra=['IE000716YHJ7','IE00B4M7GH52','IE00B810Q511'];
 const quotePages={
+ HAPI:'VT BND SGOV VTI VXUS EWG EWU'.split(' '),
  STK:'VT VTI BND EWG EWU VXUS SGOV'.split(' '),
  HL:["VUKE","AGBP","AGGU","IBGS","IGLS","IB01","SPOL","VWRP"],
  SCH:["VT","VTI","BND","EWG","EWU","VXUS","SGOV"]

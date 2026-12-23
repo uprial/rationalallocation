@@ -310,5 +310,137 @@
     "portfolio": "VAGF",
     "hmrc_history": 1,
     "dk_2026": 0
+  },
+  {
+    "site_id": "VAGX",
+    "portfolio": "VAGF",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IBTC",
+    "portfolio": "IBTC",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VWRA_CH",
+    "portfolio": "VWCE",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "FWIA",
+    "portfolio": "FWRA",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IBCJ",
+    "portfolio": "SPOL",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "VUKE_X",
+    "portfolio": "VUKE",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VAB",
+    "portfolio": "VAB",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "VSC",
+    "portfolio": "VSC",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IS0L",
+    "portfolio": "IS0L",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IS0M",
+    "portfolio": "IS0M",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IS0P",
+    "portfolio": "IS0P",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IFRB",
+    "portfolio": "IFRB",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "EUNH",
+    "portfolio": "EUNH",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IGLT",
+    "portfolio": "IGLT",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "CBU7",
+    "portfolio": "CBU7",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "IAEX",
+    "portfolio": "IAEX",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "SXR2",
+    "portfolio": "SXR2",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "SAUS",
+    "portfolio": "SAUS",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "CS1",
+    "portfolio": "CS1",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "GRE",
+    "portfolio": "GRE",
+    "hmrc_history": 1,
+    "dk_2026": 1
+  },
+  {
+    "site_id": "X03G",
+    "portfolio": "X03G",
+    "hmrc_history": 1,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "XB4A",
+    "portfolio": "XB4A",
+    "hmrc_history": 1,
+    "dk_2026": 0
   }
 ]

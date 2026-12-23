@@ -94,135 +94,158 @@
     "CY": [
       [
         "Bank of Cyprus",
-        "$banks.CY0"
+        "$banks.CY0",
+        "$registers.proofECB"
       ]
     ],
     "US": [
       [
         "Chase",
-        "$banks.US0"
+        "$banks.US0",
+        "$registers.proofUS"
       ]
     ],
     "CA": [
       [
         "TD Canada Trust",
-        "$banks.CA0"
+        "$banks.CA0",
+        "$registers.proofCA"
       ]
     ],
     "AU": [
       [
         "CommBank",
-        "$banks.AU0"
+        "$banks.AU0",
+        "$registers.proofAU"
       ]
     ],
     "GB": [
       [
         "Lloyds Bank",
-        "$banks.GB0"
+        "$banks.GB0",
+        "$registers.proofGB"
       ]
     ],
     "FR": [
       [
         "BNP Paribas",
-        "$banks.FR0"
+        "$banks.FR0",
+        "$registers.proofECB"
       ]
     ],
     "ES": [
       [
         "Santander",
-        "$banks.ES0"
+        "$banks.ES0",
+        "$registers.proofECB"
       ]
     ],
     "PT": [
       [
         "ActivoBank",
-        "$banks.PT0"
+        "$banks.PT0",
+        "$registers.proofECB"
       ]
     ],
     "GE": [
       [
         "Bank of Georgia",
-        "$banks.GE0"
+        "$banks.GE0",
+        "$registers.bankListGE"
       ]
     ],
     "KZ": [
       [
         "Halyk Bank",
-        "$banks.KZ0"
+        "$banks.KZ0",
+        "$registers.bankListKZ"
       ]
     ],
     "AM": [
       [
         "Ameriabank",
-        "$banks.AM0"
+        "$banks.AM0",
+        "$registers.bankListAM"
       ]
     ],
     "AE": [
       [
         "ADCB",
-        "$banks.AE0"
+        "$banks.AE0",
+        "$registers.proofAE"
       ]
     ],
     "CH": [
       [
         "UBS",
-        "$banks.CH0"
+        "$banks.CH0",
+        "$registers.proofCH"
       ]
     ],
     "NL": [
       [
         "ABN AMRO",
-        "$banks.NL0"
+        "$banks.NL0",
+        "$registers.proofECB"
       ]
     ],
     "IE": [
       [
         "Bank of Ireland",
-        "$banks.IE0"
+        "$banks.IE0",
+        "$registers.proofECB"
       ]
     ],
     "PL": [
       [
         "PKO Bank Polski",
-        "$banks.PL0"
+        "$banks.PL0",
+        "$registers.proofPL"
       ]
     ],
     "TR": [
       [
         "İşbank",
-        "$banks.TR0"
+        "$banks.TR0",
+        "$registers.bankListTR"
       ]
     ],
     "RS": [
       [
         "Raiffeisen banka",
-        "$banks.RS0"
+        "$banks.RS0",
+        "$registers.proofRS"
       ]
     ],
     "KG": [
       [
         "BakAi Bank",
-        "$banks.KG0"
+        "$banks.KG0",
+        "$registers.bankListKG"
       ]
     ],
     "DE": [
       [
         "Comdirect",
-        "$banks.DE0"
+        "$banks.DE0",
+        "$registers.proofECB"
       ],
       [
         "ING",
-        "$instruments.ingb"
+        "$instruments.ingb",
+        "$registers.proofECB"
       ]
     ],
     "LT": [
       [
         "Swedbank",
-        "$instruments.ltb"
+        "$instruments.ltb",
+        "$registers.proofECB"
       ],
       [
         "Luminor",
-        "$banks.LT1"
+        "$banks.LT1",
+        "$registers.proofECB"
       ]
     ],
     "BY": [
@@ -240,7 +263,56 @@
     "NZ": [
       [
         "Kiwibank",
-        "$banks.NZ0"
+        "$banks.NZ0",
+        "$registers.proofNZ"
+      ]
+    ],
+    "MD": [
+      [
+        "maib",
+        "$banks.MD0",
+        "$registers.mdDeposits"
+      ]
+    ],
+    "KW": [
+      [
+        "NBK · Savings Account",
+        "$banks.KW0",
+        "$registers.kwBanks",
+        {
+          "KWD": 500
+        }
+      ]
+    ],
+    "OM": [
+      [
+        "Bank Muscat · Al Mazyona",
+        "$banks.OM0",
+        "$registers.omBanks",
+        {
+          "OMR": 100
+        }
+      ]
+    ],
+    "UZ": [
+      [
+        "Ipak Yuli · Foydali-14",
+        "$banks.UZ0",
+        "$registers.uzBanks",
+        {
+          "UZS": 1000
+        }
+      ]
+    ],
+    "KH": [
+      [
+        "Canadia Bank · Savings Account",
+        "$banks.KH0",
+        "$registers.proofKH",
+        {
+          "KHR": 4000,
+          "USD": 1
+        }
       ]
     ]
   },

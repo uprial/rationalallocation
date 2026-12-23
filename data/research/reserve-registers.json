@@ -1,0 +1,221 @@
+[
+  {
+    "residence": "AE",
+    "name": "ADCB",
+    "legalName": "Abu Dhabi Commercial Bank PJSC",
+    "registry": "Участники Федерации банков ОАЭ",
+    "source": "bankListAE"
+  },
+  {
+    "residence": "AM",
+    "name": "Ameriabank",
+    "legalName": "Ameriabank CJSC",
+    "registry": "Список банков Фонда гарантирования вкладов Армении",
+    "source": "bankListAM"
+  },
+  {
+    "residence": "AU",
+    "name": "CommBank",
+    "legalName": "Commonwealth Bank of Australia",
+    "registry": "APRA, реестр уполномоченных депозитных учреждений",
+    "source": "bankListAU"
+  },
+  {
+    "residence": "CA",
+    "name": "TD Canada Trust",
+    "legalName": "The Toronto-Dominion Bank",
+    "registry": "Список участников CDIC и торговых марок. Марку TD Canada Trust используют несколько компаний группы.",
+    "source": "bankListCA"
+  },
+  {
+    "residence": "CH",
+    "name": "UBS",
+    "legalName": "UBS Switzerland AG",
+    "registry": "Банковская лицензия FINMA в Цюрихе, категория 1",
+    "source": "bankListCH"
+  },
+  {
+    "residence": "CY",
+    "name": "Bank of Cyprus",
+    "legalName": "Bank of Cyprus Public Company Ltd",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "PQ0RAP85KK9Z75ONZW93"
+  },
+  {
+    "residence": "DE",
+    "name": "Comdirect",
+    "legalName": "COMMERZBANK Aktiengesellschaft",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "851WYGNLUQLFZBSYGB56"
+  },
+  {
+    "residence": "DE",
+    "name": "ING",
+    "legalName": "ING-DiBa AG",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "3KXUNHVVQFIJN6RHLO76"
+  },
+  {
+    "residence": "ES",
+    "name": "Santander",
+    "legalName": "Banco Santander, S.A.",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "5493006QMFDDMYWIAM13"
+  },
+  {
+    "residence": "FR",
+    "name": "BNP Paribas",
+    "legalName": "BNP Paribas S.A.",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "R0MUWSFPU8MPRO8K5P83"
+  },
+  {
+    "residence": "GB",
+    "name": "Lloyds Bank",
+    "legalName": "Lloyds Bank PLC",
+    "registry": "PRA, декабрь 2026 года, номер 119278",
+    "source": "bankListGB",
+    "lei": "H7FNTJ4851HG0EXQ1Z70"
+  },
+  {
+    "residence": "GE",
+    "name": "Bank of Georgia",
+    "legalName": "JSC Bank of Georgia",
+    "registry": "Лицензированные коммерческие банки Национального банка Грузии",
+    "source": "bankListGE"
+  },
+  {
+    "residence": "IE",
+    "name": "Bank of Ireland",
+    "legalName": "The Governor and Company of the Bank of Ireland",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "Q2GQA2KF6XJ24W42G291"
+  },
+  {
+    "residence": "KG",
+    "name": "BakAi Bank",
+    "legalName": "OJSC «BAKAI BANK»",
+    "registry": "Реестр коммерческих банков НБКР",
+    "source": "bankListKG"
+  },
+  {
+    "residence": "KH",
+    "name": "Canadia Bank · Savings Account",
+    "legalName": "Canadia Bank Plc",
+    "registry": "Национальный банк Камбоджи, участники платёжной системы Bakong",
+    "source": "bankListKH",
+    "source2": "bankProductKH"
+  },
+  {
+    "residence": "KW",
+    "name": "NBK · Savings Account",
+    "legalName": "National Bank of Kuwait",
+    "registry": "Коммерческие банки в реестре Центрального банка Кувейта",
+    "source": "bankListKW",
+    "source2": "bankProductKW"
+  },
+  {
+    "residence": "KZ",
+    "name": "Halyk Bank",
+    "legalName": "НАРОДНЫЙ БАНК КАЗАХСТАНА",
+    "registry": "Список банков-участников КФГД",
+    "source": "bankListKZ"
+  },
+  {
+    "residence": "LT",
+    "name": "Swedbank",
+    "legalName": "„Swedbank”, AB",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "549300GH3DFCXVNBHE59"
+  },
+  {
+    "residence": "LT",
+    "name": "Luminor",
+    "legalName": "Luminor Bank AS",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "213800JD2L89GGG7LF07",
+    "source2": "bankBranchLT"
+  },
+  {
+    "residence": "MD",
+    "name": "maib",
+    "legalName": "MOLDOVA — AGROINDBANK",
+    "registry": "Участники системы гарантирования вкладов Молдовы",
+    "source": "bankListMD"
+  },
+  {
+    "residence": "NL",
+    "name": "ABN AMRO",
+    "legalName": "ABN AMRO Bank N.V.",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "BFXS5XCH7N0Y05NIXW11"
+  },
+  {
+    "residence": "NZ",
+    "name": "Kiwibank",
+    "legalName": "Kiwibank Limited",
+    "registry": "RBNZ, зарегистрированные банки",
+    "source": "bankListNZ"
+  },
+  {
+    "residence": "OM",
+    "name": "Bank Muscat · Al Mazyona",
+    "legalName": "Bank Muscat SAOG",
+    "registry": "Лицензированные банки Центрального банка Омана",
+    "source": "bankListOM",
+    "source2": "bankProductOM"
+  },
+  {
+    "residence": "PL",
+    "name": "PKO Bank Polski",
+    "legalName": "Powszechna Kasa Oszczędności Bank Polski SA",
+    "registry": "Участники системы гарантирования вкладов BFG, торговые марки PKO BP и Inteligo",
+    "source": "bankListPL"
+  },
+  {
+    "residence": "PT",
+    "name": "ActivoBank",
+    "legalName": "Banco ActivoBank, S.A.",
+    "registry": "Список поднадзорных банков ЕЦБ за декабрь 2026 года",
+    "source": "bankListECB",
+    "lei": "529900GYIFZ0EH50GF42"
+  },
+  {
+    "residence": "RS",
+    "name": "Raiffeisen banka",
+    "legalName": "Raiffeisen banka a.d. Beograd",
+    "registry": "Национальный банк Сербии, список банков",
+    "source": "bankListRS"
+  },
+  {
+    "residence": "TR",
+    "name": "İşbank",
+    "legalName": "Türkiye İş Bankası A.Ş.",
+    "registry": "Ассоциация банков Турции, перечень банков",
+    "source": "bankListTR"
+  },
+  {
+    "residence": "US",
+    "name": "Chase",
+    "legalName": "JPMorgan Chase Bank, National Association",
+    "registry": "FDIC, действующая запись 628",
+    "source": "bankListUS"
+  },
+  {
+    "residence": "UZ",
+    "name": "Ipak Yuli · Foydali-14",
+    "legalName": "Joint-Stock Innovation Commercial Bank “Ipak Yuli”",
+    "registry": "Головные офисы коммерческих банков ЦБ Узбекистана",
+    "source": "bankListUZ",
+    "source2": "bankProductUZ"
+  }
+]

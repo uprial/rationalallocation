@@ -45,7 +45,7 @@ for(const country of codes){
  report.coverage[country]={ready:pass.size,blocked:pass.size?sorted(blocked):'*',eligible:sorted(eligible),used:sorted(used),etf:sorted(etf),mutual:sorted(mf)};
 }
 // Independent per-broker plans, alternative spending countries and explicit rejected orders.
-const regions=['DE','LT','US','AU','NZ','GB','CA','CY','PL','BE','AE','LV','EE'];
+const regions=['DE','LT','US','AU','NZ','GB','CA','CY','PL','BE','AE','LV','EE','DO','CH'];
 for(const c of regions)for(const id of [c,'BY']){
  for(const destination of ['US','GB','FR','IT','PL','CH','DE','CA','LT','ES','AT','AU','GR','NL']){
   for(const until of [20,2])for(const currency of new Set([units[destination],units[c]])){

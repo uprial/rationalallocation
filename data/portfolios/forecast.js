@@ -14,18 +14,26 @@ function pricedOrders(m,currency){
  const orders=[],service=[];
  let fund=0,unpriced=false;
  for(const a of m.accounts){
-  const k=a.key,tariff=expensesBook.brokers[k],account=tariff.account;
+  const k=a.key,tariff=accountTariff(k,m.access.residence),account=tariff.account;
   let mutual=0;
   for(const z of a.rows){
    const w=z.weight/100,ccy=unit(z.fund.ccy),mf=z.fund.type==='mutual',cost=expensesBook.funds[z.id];
    if(mf)mutual+=w;
    fund+=w*cost.pct/1200;
-   let min=0,fixed=0,pct=0,cap=Infinity,conversion=0,bands=null;
+   let min=0,fixed=0,pct=0,cap=Infinity,conversion=0,bands=null,maxPct=Infinity;
    const tr=tariff.trade;
    if(k==='IB'&&a.protection.seat==='IE'){
     pct=tr.IE.pct;min=tr.IE.min[ccy]*fx(ccy);
     fixed=(tr.IE.ETFExecutionExtraEUR[z.fund.venue]||0)*fx('EUR');
+   }else if(k==='IB'&&m.access.residence!=='US'){
+    // Pro Fixed for the US market. Estimate share count using the dated close
+    // and cap AFTER applying the minimum. The domestic Lite rate does not apply.
+    const us=tr.proUS;
+    min=us.min*fx('USD');
+    pct=us.share/expensesBook.usClose.funds[z.id].usd;
+    maxPct=us.cap;
    }else if(k==='HL')fixed=tr.GBP[mf?'mutual':'ETF']*fx('GBP');
+   else if(k==='HAPI')fixed=tr.USD.whole*fx('USD');
    else if(k==='STK'){min=tr.USD.min*fx('USD');pct=tr.USD.pct}
    else if(k==='ING'){
     fixed=(tr.EUR.flat+tr.EUR.venueExtra)*fx('EUR');pct=tr.EUR.pct;cap=(tr.EUR.cap-tr.EUR.flat)*fx('EUR');
@@ -36,7 +44,7 @@ function pricedOrders(m,currency){
     else if(k==='STK')conversion=m.access.residence==='AU'?tariff.fx.AU.USD_per_AUD*rates.AUD/rates.USD:tariff.fx.NZ.pct;
     else conversion=tariff.fx.upper??tariff.fx;
    }
-   orders.push({id:k+'-'+a.protection.code+'-'+z.id,w,min,fixed,pct,cap,conversion,bands});
+   orders.push({id:k+'-'+a.protection.code+'-'+z.id,w,min,fixed,pct,cap,conversion,bands,maxPct});
   }
   if(k==='HL'){
    const {ETF,mutual:mf}=account.GBP,g=fx('GBP'),shares=a.weight/100-mutual;
@@ -60,7 +68,7 @@ function tradingCost(orders,value){
  let trade=0,fx=0;
  if(value)for(const z of orders){
   const principal=Math.abs(value*z.w);
-  trade+=z.fixed+Math.max(z.min,Math.min(z.cap,z.pct*principal));
+  trade+=z.fixed+Math.min(z.maxPct*principal,Math.max(z.min,Math.min(z.cap,z.pct*principal)));
   fx+=z.bands?progressive(principal,z.bands):z.conversion*principal;
  }
  return {trade,fx};

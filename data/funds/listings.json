@@ -56,7 +56,8 @@
     "IAEX": "iShares AEX (Dist)",
     "SXR2": "iShares MSCI Canada (Acc)",
     "SAUS": "iShares MSCI Australia (Acc)",
-    "X03G": "Xtrackers II Germany Government Bond (Acc)"
+    "X03G": "Xtrackers II Germany Government Bond (Acc)",
+    "IBTC": "iShares $ Treasury Bond 1–3yr UCITS ETF"
   },
   "classes": {
     "IE00BK5BQT80": {
@@ -319,6 +320,16 @@
     "LU0643975161": {
       "fund": "X03G",
       "src": "issuerX03G"
+    },
+    "IE00BK7XZ629": {
+      "fund": "IBTC",
+      "src": "ibfact",
+      "class": "CHF Hedged · Acc"
+    },
+    "IE00BG47KF31": {
+      "fund": "VAGF",
+      "src": "vagxfact",
+      "class": "CHF Hedged · Acc"
     }
   },
   "listings": {
@@ -826,6 +837,33 @@
       "ccy": "EUR",
       "proof": "cardX03G",
       "ticker": "X03G"
+    },
+    "IBTC": {
+      "isin": "IE00BK7XZ629",
+      "venue": "SIX Swiss Exchange",
+      "ccy": "CHF",
+      "proof": "tIBTC",
+      "ticker": "IBTC",
+      "retail": "CH",
+      "kid": "chibtcde"
+    },
+    "VAGX": {
+      "isin": "IE00BG47KF31",
+      "venue": "SIX Swiss Exchange",
+      "ccy": "CHF",
+      "proof": "tVAGX",
+      "ticker": "VAGX",
+      "retail": "CH",
+      "kid": "chvagxde"
+    },
+    "VWRA_CH": {
+      "isin": "IE00BK5BQT80",
+      "venue": "SIX Swiss Exchange",
+      "ccy": "CHF",
+      "proof": "tVWRA_CH",
+      "ticker": "VWRA",
+      "retail": "CH",
+      "kid": "chvwrade"
     }
   }
 }

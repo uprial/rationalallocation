@@ -5,13 +5,18 @@
   "AD": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "ibVia": "IBUK"
   },
   "AE": {
     "currency": "AED",
     "selectable": true,
     "ib": true,
-    "schwab": "ae"
+    "schwab": "ae",
+    "t212": "TUK",
+    "ibService": "IBUS",
+    "ibVia": "DIFC"
   },
   "AF": {
     "currency": "AFN",
@@ -20,27 +25,32 @@
   "AG": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "AI": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "AL": {
     "currency": "ALL",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "AM": {
     "currency": "AMD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "AO": {
     "currency": "AOA",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK"
   },
   "AQ": {
     "selectable": true,
@@ -50,7 +60,9 @@
     "currency": "ARS",
     "selectable": true,
     "ib": true,
-    "schwab": "openAR"
+    "schwab": "openAR",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "AS": {
     "currency": "USD",
@@ -74,7 +86,8 @@
   "AW": {
     "currency": "AWG",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "AX": {
     "currency": "EUR",
@@ -84,17 +97,20 @@
   "AZ": {
     "currency": "AZN",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "BA": {
     "currency": "BAM",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "BB": {
     "currency": "BBD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "CBB"
   },
   "BD": {
     "currency": "BDT",
@@ -111,7 +127,8 @@
   "BF": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "BG": {
     "currency": "EUR",
@@ -123,7 +140,9 @@
   "BH": {
     "currency": "BHD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "t212": "TUK"
   },
   "BI": {
     "currency": "BIF",
@@ -132,7 +151,8 @@
   "BJ": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "BL": {
     "currency": "EUR",
@@ -142,28 +162,35 @@
   "BM": {
     "currency": "BMD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "schwab": "openBM",
+    "ibService": "IBUS"
   },
   "BN": {
     "currency": "BND",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "BO": {
     "currency": "BOB",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK"
   },
   "BQ": {
     "currency": "USD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "BR": {
     "currency": "BRL",
     "selectable": true,
     "ib": true,
-    "schwab": "openBR"
+    "schwab": "openBR",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "BS": {
     "currency": "BSD",
@@ -183,7 +210,8 @@
   "BW": {
     "currency": "BWP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "BY": {
     "currency": "BYN",
@@ -192,7 +220,8 @@
   "BZ": {
     "currency": "BZD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "CBBZ"
   },
   "CA": {
     "currency": "CAD",
@@ -220,23 +249,29 @@
     "selectable": true,
     "ib": true,
     "t212": "TDE",
-    "schwab": "sz"
+    "schwab": "sz",
+    "ibService": "IBUS",
+    "ibVia": "IBUK"
   },
   "CI": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "CK": {
     "currency": "NZD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "CL": {
     "currency": "CLP",
     "selectable": true,
     "ib": true,
-    "schwab": "openCL"
+    "schwab": "openCL",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "CM": {
     "currency": "XAF",
@@ -246,19 +281,25 @@
   "CN": {
     "currency": "CNY",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "SAFE"
   },
   "CO": {
     "currency": "COP",
     "selectable": true,
     "ib": true,
-    "schwab": "openCO"
+    "schwab": "openCO",
+    "t212": "TUK",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "CR": {
     "currency": "CRC",
     "selectable": true,
     "ib": true,
-    "schwab": "openCR"
+    "schwab": "openCR",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "CU": {
     "currency": "CUP",
@@ -267,12 +308,14 @@
   "CV": {
     "currency": "CVE",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "CW": {
     "currency": "XCG",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "CX": {
     "currency": "AUD",
@@ -317,12 +360,15 @@
   "DM": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "DO": {
     "currency": "DOP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "DZ": {
     "currency": "DZD",
@@ -336,7 +382,10 @@
     "currency": "USD",
     "selectable": true,
     "ib": true,
-    "schwab": "openEC"
+    "schwab": "openEC",
+    "t212": "TUK",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "EE": {
     "currency": "EUR",
@@ -348,7 +397,8 @@
   "EG": {
     "currency": "EGP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "EH": {
     "currency": "MAD",
@@ -385,22 +435,26 @@
   "FJ": {
     "currency": "FJD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "RBF"
   },
   "FK": {
     "currency": "FKP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "FM": {
     "currency": "USD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "FO": {
     "currency": "DKK",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "FR": {
     "currency": "EUR",
@@ -417,47 +471,60 @@
   "GB": {
     "currency": "GBP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK"
   },
   "GD": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "GE": {
     "currency": "GEL",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "GF": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TDE",
+    "member": "FR"
   },
   "GG": {
     "currency": "GBP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "ibService": "IBUS",
+    "ibVia": "IBUK"
   },
   "GH": {
     "currency": "GHS",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "ibService": "IBUS"
   },
   "GI": {
     "currency": "GIP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK"
   },
   "GL": {
     "currency": "DKK",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "GM": {
     "currency": "GMD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "GN": {
     "currency": "GNF",
@@ -467,7 +534,9 @@
   "GP": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TDE",
+    "member": "FR"
   },
   "GQ": {
     "currency": "XAF",
@@ -489,7 +558,9 @@
     "currency": "GTQ",
     "selectable": true,
     "ib": true,
-    "schwab": "openGT"
+    "schwab": "openGT",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "GU": {
     "currency": "USD",
@@ -499,7 +570,8 @@
   "GW": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "GY": {
     "currency": "GYD",
@@ -509,7 +581,8 @@
   "HK": {
     "currency": "HKD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "schwab": "openHK"
   },
   "HM": {
     "currency": "AUD",
@@ -518,7 +591,10 @@
   "HN": {
     "currency": "HNL",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "HR": {
     "currency": "EUR",
@@ -559,18 +635,23 @@
     "currency": "ILS",
     "selectable": true,
     "ib": true,
-    "schwab": "openIL"
+    "schwab": "openIL",
+    "ibService": "IBUS"
   },
   "IM": {
     "currency": "GBP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "ibService": "IBUS",
+    "ibVia": "IBUK"
   },
   "IN": {
     "currency": "INR",
     "selectable": true,
     "ib": true,
-    "schwab": "openIN"
+    "schwab": "openIN",
+    "ibService": "IBUS"
   },
   "IO": {
     "currency": "USD",
@@ -602,17 +683,24 @@
   "JE": {
     "currency": "GBP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "schwab": "openJE",
+    "t212": "TUK",
+    "ibService": "IBUS",
+    "ibVia": "IBUK"
   },
   "JM": {
     "currency": "JMD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "JO": {
     "currency": "JOD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "JP": {
     "currency": "JPY",
@@ -622,22 +710,26 @@
   "KE": {
     "currency": "KES",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "KG": {
     "currency": "KGS",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "KH": {
     "currency": "KHR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "KI": {
     "currency": "AUD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "KM": {
     "currency": "KMF",
@@ -647,7 +739,8 @@
   "KN": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "KP": {
     "currency": "KPW",
@@ -662,17 +755,22 @@
   "KW": {
     "currency": "KWD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "t212": "TUK"
   },
   "KY": {
     "currency": "KYD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "schwab": "openKY",
+    "ibService": "IBUS"
   },
   "KZ": {
     "currency": "KZT",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "LA": {
     "currency": "LAK",
@@ -687,7 +785,8 @@
   "LC": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "LI": {
     "currency": "CHF",
@@ -704,7 +803,8 @@
   "LR": {
     "currency": "LRD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "LS": {
     "currency": "ZAR",
@@ -745,17 +845,22 @@
   "MC": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "ibVia": "IBUK"
   },
   "MD": {
     "currency": "MDL",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "t212": "TUK"
   },
   "ME": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "MF": {
     "currency": "EUR",
@@ -770,17 +875,22 @@
   "MH": {
     "currency": "USD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "schwab": "openMH",
+    "ibService": "IBUS"
   },
   "MK": {
     "currency": "MKD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "t212": "TUK"
   },
   "ML": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "MM": {
     "currency": "MMK",
@@ -789,12 +899,14 @@
   "MN": {
     "currency": "MNT",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "MO": {
     "currency": "MOP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "MP": {
     "currency": "USD",
@@ -804,7 +916,9 @@
   "MQ": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TDE",
+    "member": "FR"
   },
   "MR": {
     "currency": "MRU",
@@ -814,7 +928,8 @@
   "MS": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "MT": {
     "currency": "EUR",
@@ -826,7 +941,8 @@
   "MU": {
     "currency": "MUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "MV": {
     "currency": "MVR",
@@ -842,7 +958,10 @@
     "currency": "MXN",
     "selectable": true,
     "ib": true,
-    "schwab": "openMX"
+    "schwab": "openMX",
+    "t212": "TUK",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "MY": {
     "currency": "MYR",
@@ -858,7 +977,9 @@
   "NA": {
     "currency": "NAD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "transferLimit": 2000000
   },
   "NC": {
     "currency": "XPF",
@@ -868,7 +989,8 @@
   "NE": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "NF": {
     "currency": "AUD",
@@ -910,30 +1032,39 @@
   "NU": {
     "currency": "NZD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "NZ": {
     "currency": "NZD",
     "selectable": true,
     "ib": true,
-    "stake": true
+    "stake": true,
+    "ibService": "IBUS"
   },
   "OM": {
     "currency": "OMR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "t212": "TUK"
   },
   "PA": {
     "currency": "PAB",
     "selectable": true,
     "ib": true,
-    "schwab": "openPA"
+    "schwab": "openPA",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "PE": {
     "currency": "PEN",
     "selectable": true,
     "ib": true,
-    "schwab": "openPE"
+    "schwab": "openPE",
+    "t212": "TUK",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "PF": {
     "currency": "XPF",
@@ -948,7 +1079,8 @@
   "PH": {
     "currency": "PHP",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK"
   },
   "PK": {
     "currency": "PKR",
@@ -992,24 +1124,31 @@
   "PW": {
     "currency": "USD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "PY": {
     "currency": "PYG",
     "selectable": true,
     "ib": true,
-    "schwab": "openPY"
+    "schwab": "openPY",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "QA": {
     "currency": "QAR",
     "selectable": true,
     "ib": true,
-    "schwab": "qa"
+    "schwab": "qa",
+    "t212": "TUK",
+    "ibService": "IBUS"
   },
   "RE": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TDE",
+    "member": "FR"
   },
   "RO": {
     "currency": "RON",
@@ -1021,7 +1160,9 @@
   "RS": {
     "currency": "RSD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "t212": "TUK"
   },
   "RU": {
     "currency": "RUB",
@@ -1031,22 +1172,26 @@
   "RW": {
     "currency": "RWF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "SA": {
     "currency": "SAR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "SB": {
     "currency": "SBD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "CBSI"
   },
   "SC": {
     "currency": "SCR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "SD": {
     "currency": "SDG",
@@ -1095,12 +1240,15 @@
   "SM": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS",
+    "ibVia": "IBUK"
   },
   "SN": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "SO": {
     "currency": "SOS",
@@ -1123,12 +1271,16 @@
   "SV": {
     "currency": "USD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "SX": {
     "currency": "XCG",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "SY": {
     "currency": "SYP",
@@ -1145,7 +1297,9 @@
   "TC": {
     "currency": "USD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "schwab": "openTC",
+    "ibService": "IBUS"
   },
   "TD": {
     "currency": "XAF",
@@ -1159,18 +1313,21 @@
   "TG": {
     "currency": "XOF",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "BCEAO"
   },
   "TH": {
     "currency": "THB",
     "selectable": true,
     "ib": true,
-    "schwab": "openTH"
+    "schwab": "openTH",
+    "t212": "TUK"
   },
   "TJ": {
     "currency": "TJS",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "TK": {
     "currency": "NZD",
@@ -1185,7 +1342,8 @@
   "TM": {
     "currency": "TMT",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "TN": {
     "currency": "TND",
@@ -1200,13 +1358,15 @@
   "TR": {
     "currency": "TRY",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "TT": {
     "currency": "TTD",
     "selectable": true,
     "ib": true,
-    "schwab": "openTT"
+    "schwab": "openTT",
+    "hapi": true
   },
   "TV": {
     "currency": "AUD",
@@ -1217,12 +1377,15 @@
     "currency": "TWD",
     "selectable": true,
     "ib": true,
-    "schwab": "openTW"
+    "schwab": "openTW",
+    "ibService": "IBUS"
   },
   "TZ": {
     "currency": "TZS",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "ibService": "IBUS"
   },
   "UA": {
     "currency": "UAH",
@@ -1232,7 +1395,9 @@
   "UG": {
     "currency": "UGX",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "ibService": "IBUS"
   },
   "UM": {
     "currency": "USD",
@@ -1247,12 +1412,15 @@
     "currency": "UYU",
     "selectable": true,
     "ib": true,
-    "schwab": "openUY"
+    "schwab": "openUY",
+    "hapi": true,
+    "ibService": "IBUS"
   },
   "UZ": {
     "currency": "UZS",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "VA": {
     "currency": "EUR",
@@ -1262,7 +1430,8 @@
   "VC": {
     "currency": "XCD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "VE": {
     "currency": "VES",
@@ -1271,7 +1440,9 @@
   "VG": {
     "currency": "USD",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "schwab": "openVG",
+    "ibService": "IBUS"
   },
   "VI": {
     "currency": "USD",
@@ -1286,7 +1457,8 @@
   "VU": {
     "currency": "VUV",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "WF": {
     "currency": "XPF",
@@ -1296,12 +1468,14 @@
   "WS": {
     "currency": "WST",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "CBS"
   },
   "XK": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "YE": {
     "currency": "YER",
@@ -1310,17 +1484,22 @@
   "YT": {
     "currency": "EUR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TDE",
+    "member": "FR"
   },
   "ZA": {
     "currency": "ZAR",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "ibService": "IBUS"
   },
   "ZM": {
     "currency": "ZMW",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "t212": "TUK",
+    "ibService": "IBUS"
   },
   "ZW": {
     "currency": "ZWG",

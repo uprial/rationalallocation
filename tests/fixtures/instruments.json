@@ -705,5 +705,35 @@
   "snapshot": "f28ead6a916769ef8261dc084859134eb5a3464d948cbe114a51e8f5ea45695e",
   "quote": null,
   "catalogue": true
+ },
+ "IBTC": {
+  "id": "IE00BK7XZ629",
+  "code": "IBTC",
+  "venue": "SIX Swiss Exchange",
+  "ccy": "CHF",
+  "source": "https://www.trading212.com/trading-instruments/invest/IBTC.CH",
+  "snapshot": "985f13c6b078d5626381ddb5c25da644a956777d380c91e7f5ce75da4b317a1e",
+  "quote": null,
+  "catalogue": true
+ },
+ "VAGX": {
+  "id": "IE00BG47KF31",
+  "code": "VAGX",
+  "venue": "SIX Swiss Exchange",
+  "ccy": "CHF",
+  "source": "https://www.trading212.com/trading-instruments/invest/VAGX.CH",
+  "snapshot": "1fea6341a7a89ad2ad6a655ad110d28a6db61ee53bd4fdf8d3efb518e66eddc3",
+  "quote": null,
+  "catalogue": true
+ },
+ "VWRA_CH": {
+  "id": "IE00BK5BQT80",
+  "code": "VWRA",
+  "venue": "SIX Swiss Exchange",
+  "ccy": "CHF",
+  "source": "https://www.trading212.com/trading-instruments/invest/VWRA.CH",
+  "snapshot": "e209c11492873349801cba21961c61ca68cc832598472677c328bf845642add0",
+  "quote": null,
+  "catalogue": true
  }
 }

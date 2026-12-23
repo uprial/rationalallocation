@@ -3,7 +3,7 @@ const protectionBook=(()=>{
  const geo=typeof module==='undefined'?geography:require('./geography');
  const d=geo.resolveSource(geo.sourceBook.registers);
  const {brokers,entities,order,overlaps}={{accounts/directory.json}};
- const intl=geo.countryValues('schwab');
+ const intl=geo.countryValues('schwab'),member=geo.countryValues('member');
  for(const firm of Object.values(entities)){
   firm.source=d[firm.source];firm.registry=d[firm.registry];
  }
@@ -15,12 +15,15 @@ const protectionBook=(()=>{
  function entity(k,c){
   const r=brokers[k]?.route,location=geo.countryBook[c];
   if(!r||!location)return null;
-  const code=r.byCountry?location[r.byCountry]:r.flag?(location[r.flag]?r.entity:null):
-    (r[c]??(geo.eeaStates.includes(c)?r.eea:null));
+  const mapped=r.byCountry&&location[r.byCountry];
+  const code=mapped??(r.flag?(location[r.flag]?r.entity:null):
+    (r[c]??(geo.eeaStates.includes(c)?r.eea:null)));
   return entities[code]||null;
  }
  function eligible(residence,ids){
   const area=residence==='US'?'US':geo.eeaStates.includes(residence)?'eea':'other';
+  // Broker directories do not override capital controls on retail remittances.
+  if(geo.countryBook[residence]?.offshoreControl)return [];
   return order[area].filter(k=>{
    const route=brokers[k].route;
    if(route.citizen&&!ids.includes(route.citizen))return false;
@@ -34,6 +37,7 @@ const protectionBook=(()=>{
   return {name,ticker,ccy,identifier,isin:identifier.length===12?identifier:null,type:'mutual',url:d[link],min,years};
  };
 {{funds/mutual.js}}
- return {d,entities,intl,entity,mutual,providers,eligible,markets,aliases,overlaps};
+ const ibVia=geo.countryValues('ibVia');
+ return {d,entities,intl,member,ibVia,entity,mutual,providers,eligible,markets,aliases,overlaps};
 })();
 if(typeof module!=='undefined')module.exports=protectionBook;

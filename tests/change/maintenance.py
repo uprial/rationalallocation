@@ -40,7 +40,7 @@ def inspect():
     references = production + tests + str([v for group in sources.values() for v in group.values() if v.startswith('$')])
     archive = sources.pop('archive')
     unused_sources = {f'{book}.{k}' for book, group in sources.items() for k in group
-                      if k not in references and not re.match(r'^(?:ly(?:LT)?|etm|HL|SCH|STK|stake|wallSCH)[A-Z]', k)}
+                      if k not in references and not re.match(r'^(?:ly(?:LT)?|etm|HL|SCH|STK|HAPI|stake|wallSCH)[A-Z]', k)}
     assert not unused_sources, ('Review unreferenced keys', sorted(unused_sources))
     assert all(url not in production for url in archive.values())
     return dict(unique_urls=len(urls), aliases=sum(map(len, sources.values())) + len(archive) - len(urls),

@@ -1,7 +1,7 @@
 [
   {
     "portfolio": "VWCE",
-    "site_ids": "VWCE, VWRA, VWRP, VWCE_AS",
+    "site_ids": "VWCE, VWRA, VWRP, VWCE_AS, VWRA_CH",
     "name": "Vanguard FTSE All-World UCITS",
     "as_of": "2026-06-30",
     "scope": "Бумаги по годовому отчёту",
@@ -29,7 +29,7 @@
   },
   {
     "portfolio": "VUKE",
-    "site_ids": "VUKE",
+    "site_ids": "VUKE, VUKE_X",
     "name": "Vanguard FTSE 100",
     "as_of": "2026-06-30",
     "scope": "Бумаги по годовому отчёту",
@@ -309,10 +309,10 @@
   },
   {
     "portfolio": "VAGF",
-    "site_ids": "VAGF, VAGS, VAGU",
+    "site_ids": "VAGF, VAGS, VAGU, VAGX",
     "name": "Vanguard Global Aggregate Bond UCITS ETF",
     "as_of": "2026-06-30",
-    "scope": "Облигации до валютных форвардов и других деривативов. Один портфель для трёх классов.",
+    "scope": "Облигации до валютных форвардов и других деривативов. Один портфель для четырёх классов.",
     "rows": 12395,
     "sum_pct": 98.820521,
     "value_unit": "USD",
@@ -477,7 +477,7 @@
   },
   {
     "portfolio": "SPOL",
-    "site_ids": "SPOL",
+    "site_ids": "SPOL, IBCJ",
     "name": "iShares MSCI Poland",
     "as_of": "2025-11-30",
     "scope": "Акции по годовому отчёту. Суммы переведены из тысяч в единицы отчётной валюты.",
@@ -603,7 +603,7 @@
   },
   {
     "portfolio": "FWRA",
-    "site_ids": "FWRA",
+    "site_ids": "FWRA, FWIA",
     "name": "Invesco FTSE All-World UCITS · Acc",
     "as_of": "2026-10-27",
     "scope": "Десять крупнейших из 2353 позиций, доли по снимку justETF.",
@@ -822,6 +822,684 @@
       [
         "Россия, облигация, [26243RMFS]",
         3.68
+      ]
+    ]
+  },
+  {
+    "portfolio": "IBTC",
+    "site_ids": "IBTC",
+    "name": "iShares $ Treasury Bond 1–3yr UCITS ETF",
+    "as_of": "2026-02-28",
+    "scope": "Казначейские облигации США до валютных форвардов. По годовому отчёту iShares plc.",
+    "rows": 90,
+    "sum_pct": 99.068484,
+    "value_unit": "1000 USD",
+    "nav": 12147616,
+    "reported_subtotal": 12034459,
+    "difference": 0,
+    "source": "annualfundIBGS"
+  },
+  {
+    "portfolio": "VAB",
+    "site_ids": "VAB",
+    "name": "Vanguard Canadian Aggregate Bond Index ETF",
+    "as_of": "2026-11-30",
+    "scope": "Отраслевая структура и денежный остаток по отчёту Vanguard. Доли округлены.",
+    "rows": 8,
+    "securities": 1353,
+    "sum_pct": 100.0,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsVAB",
+    "sectors": [
+      [
+        "Treasury/federal",
+        34.3
+      ],
+      [
+        "Provincials/municipals",
+        33.8
+      ],
+      [
+        "Industrial",
+        10.0
+      ],
+      [
+        "Government-related - agencies",
+        9.8
+      ],
+      [
+        "Corporate - financial institutions",
+        9.5
+      ],
+      [
+        "Utilities",
+        2.6
+      ],
+      [
+        "Government-related - supranationals",
+        0.4
+      ],
+      [
+        "Cash",
+        -0.4
+      ]
+    ]
+  },
+  {
+    "portfolio": "VSC",
+    "site_ids": "VSC",
+    "name": "Vanguard Canadian Short-Term Corporate Bond Index ETF",
+    "as_of": "2026-11-30",
+    "scope": "Отраслевая структура по отчёту Vanguard. Доли округлены.",
+    "rows": 3,
+    "securities": 482,
+    "sum_pct": 99.9,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsVSC",
+    "sectors": [
+      [
+        "Corporate - financial institutions",
+        59.2
+      ],
+      [
+        "Industrial",
+        35.0
+      ],
+      [
+        "Utilities",
+        5.7
+      ]
+    ]
+  },
+  {
+    "portfolio": "IS0L",
+    "site_ids": "IS0L",
+    "name": "iShares Germany Govt Bond UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Строки крупнейших эмитентов по отчёту iShares. Число бумаг указано отдельно.",
+    "rows": 1,
+    "securities": 66,
+    "sum_pct": 99.9,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsIS0L",
+    "issuers": [
+      [
+        "GERMANY (FEDERAL REPUBLIC OF)",
+        99.9
+      ]
+    ]
+  },
+  {
+    "portfolio": "IS0M",
+    "site_ids": "IS0M",
+    "name": "iShares Italy Govt Bond UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Строки крупнейших эмитентов по отчёту iShares. Число бумаг указано отдельно.",
+    "rows": 1,
+    "securities": 95,
+    "sum_pct": 100.0,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsIS0M",
+    "issuers": [
+      [
+        "ITALY (REPUBLIC OF)",
+        100.0
+      ]
+    ]
+  },
+  {
+    "portfolio": "IS0P",
+    "site_ids": "IS0P",
+    "name": "iShares Spain Govt Bond UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Строки крупнейших эмитентов по отчёту iShares. Число бумаг указано отдельно.",
+    "rows": 1,
+    "securities": 52,
+    "sum_pct": 99.96,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsIS0P",
+    "issuers": [
+      [
+        "SPAIN (KINGDOM OF)",
+        99.96
+      ]
+    ]
+  },
+  {
+    "portfolio": "IFRB",
+    "site_ids": "IFRB",
+    "name": "iShares France Govt Bond UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Строки крупнейших эмитентов по отчёту iShares. Число бумаг указано отдельно.",
+    "rows": 1,
+    "securities": 52,
+    "sum_pct": 99.95,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsIFRB",
+    "issuers": [
+      [
+        "FRANCE (REPUBLIC OF)",
+        99.95
+      ]
+    ]
+  },
+  {
+    "portfolio": "EUNH",
+    "site_ids": "EUNH",
+    "name": "iShares Core € Govt Bond UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Строки крупнейших эмитентов по отчёту iShares. Число бумаг указано отдельно.",
+    "rows": 10,
+    "securities": 552,
+    "sum_pct": 96.4,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsEUNH",
+    "issuers": [
+      [
+        "FRANCE (REPUBLIC OF)",
+        23.48
+      ],
+      [
+        "ITALY (REPUBLIC OF)",
+        21.46
+      ],
+      [
+        "GERMANY (FEDERAL REPUBLIC OF)",
+        19.51
+      ],
+      [
+        "SPAIN (KINGDOM OF)",
+        14.2
+      ],
+      [
+        "BELGIUM KINGDOM OF (GOVERNMENT)",
+        4.86
+      ],
+      [
+        "NETHERLANDS (KINGDOM OF)",
+        4.26
+      ],
+      [
+        "AUSTRIA (REPUBLIC OF)",
+        3.56
+      ],
+      [
+        "PORTUGAL (REPUBLIC OF)",
+        1.89
+      ],
+      [
+        "FINLAND (REPUBLIC OF)",
+        1.78
+      ],
+      [
+        "IRELAND (GOVERNMENT)",
+        1.4
+      ]
+    ]
+  },
+  {
+    "portfolio": "IGLT",
+    "site_ids": "IGLT",
+    "name": "iShares Core UK Gilts UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Строки крупнейших эмитентов по отчёту iShares. Число бумаг указано отдельно.",
+    "rows": 2,
+    "securities": 70,
+    "sum_pct": 99.87,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsIGLT",
+    "issuers": [
+      [
+        "UK CONV GILT",
+        85.93
+      ],
+      [
+        "UNITED KINGDOM OF GREAT BRITAIN AND NORTHERN IRELAND (GOVERNMENT)",
+        13.94
+      ]
+    ]
+  },
+  {
+    "portfolio": "CBU7",
+    "site_ids": "CBU7",
+    "name": "iShares $ Treasury Bond 3-7yr UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Строки крупнейших эмитентов по отчёту iShares. Число бумаг указано отдельно.",
+    "rows": 1,
+    "securities": 87,
+    "sum_pct": 99.96,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsCBU7",
+    "issuers": [
+      [
+        "UNITED STATES TREASURY",
+        99.96
+      ]
+    ]
+  },
+  {
+    "portfolio": "IAEX",
+    "site_ids": "IAEX",
+    "name": "iShares AEX UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Десять крупнейших позиций по отчёту iShares.",
+    "rows": 10,
+    "securities": 29,
+    "sum_pct": 73.35,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsIAEX",
+    "top10": [
+      [
+        "SHELL",
+        15.68
+      ],
+      [
+        "UNILEVER PLC",
+        13.5
+      ],
+      [
+        "ASML HOLDING",
+        12.98
+      ],
+      [
+        "ING GROEP",
+        8.27
+      ],
+      [
+        "RELX PLC",
+        6.93
+      ],
+      [
+        "PROSUS NV CLASS N",
+        4.19
+      ],
+      [
+        "KONINKLIJKE AHOLD DELHAIZE",
+        3.26
+      ],
+      [
+        "ASM INTERNATIONAL NV",
+        3.22
+      ],
+      [
+        "ADYEN",
+        2.8
+      ],
+      [
+        "HEINEKEN NV",
+        2.52
+      ]
+    ]
+  },
+  {
+    "portfolio": "SXR2",
+    "site_ids": "SXR2",
+    "name": "iShares MSCI Canada UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Десять крупнейших позиций по отчёту iShares.",
+    "rows": 10,
+    "securities": 82,
+    "sum_pct": 43.69,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsSXR2",
+    "top10": [
+      [
+        "ROYAL BANK OF CANADA",
+        8.8
+      ],
+      [
+        "TORONTO DOMINION",
+        6.44
+      ],
+      [
+        "SHOPIFY SUBORDINATE VOTING CLASS A",
+        5.59
+      ],
+      [
+        "BANK OF MONTREAL",
+        3.63
+      ],
+      [
+        "ENBRIDGE",
+        3.58
+      ],
+      [
+        "BANK OF NOVA SCOTIA",
+        3.47
+      ],
+      [
+        "CANADIAN NATURAL RESOURCES LTD",
+        3.26
+      ],
+      [
+        "CANADIAN IMPERIAL BANK OF COMMERCE",
+        3.21
+      ],
+      [
+        "AGNICO EAGLE MINES",
+        2.92
+      ],
+      [
+        "BROOKFIELD CLASS A",
+        2.79
+      ]
+    ]
+  },
+  {
+    "portfolio": "SAUS",
+    "site_ids": "SAUS",
+    "name": "iShares MSCI Australia UCITS ETF",
+    "as_of": "2026-11-30",
+    "scope": "Десять крупнейших позиций по отчёту iShares.",
+    "rows": 10,
+    "securities": 41,
+    "sum_pct": 64.7,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "factsSAUS",
+    "top10": [
+      [
+        "COMMONWEALTH BANK OF AUSTRALIA",
+        13.99
+      ],
+      [
+        "BHP GROUP LTD",
+        13.91
+      ],
+      [
+        "WESTPAC BANKING CORPORATION",
+        6.07
+      ],
+      [
+        "ANZ GROUP HOLDINGS",
+        5.83
+      ],
+      [
+        "NATIONAL AUSTRALIA BANK",
+        5.65
+      ],
+      [
+        "CSL",
+        4.89
+      ],
+      [
+        "WESFARMERS",
+        4.38
+      ],
+      [
+        "MACQUARIE GROUP LTD DEF",
+        4.27
+      ],
+      [
+        "WOODSIDE ENERGY GROUP LTD",
+        2.95
+      ],
+      [
+        "GOODMAN GROUP UNITS",
+        2.76
+      ]
+    ]
+  },
+  {
+    "portfolio": "CS1",
+    "site_ids": "CS1",
+    "name": "Amundi IBEX 35 UCITS ETF Acc",
+    "as_of": "2026-10-23",
+    "scope": "Десять крупнейших позиций фонда по снимку justETF.",
+    "rows": 10,
+    "securities": 35,
+    "sum_pct": 77.84,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "justetfCS1",
+    "top10": [
+      [
+        "Banco Santander SA",
+        17.36
+      ],
+      [
+        "Iberdrola SA",
+        15.14
+      ],
+      [
+        "Banco Bilbao Vizcaya Argentaria SA",
+        12.86
+      ],
+      [
+        "Industria de Diseño Textil SA",
+        10.99
+      ],
+      [
+        "CaixaBank SA",
+        6.47
+      ],
+      [
+        "Ferrovial NV",
+        3.36
+      ],
+      [
+        "Repsol SA",
+        3.33
+      ],
+      [
+        "Aena SME",
+        3.29
+      ],
+      [
+        "Amadeus IT Group SA",
+        2.53
+      ],
+      [
+        "ACS, Actividades de Construcción y Servicios SA",
+        2.51
+      ]
+    ]
+  },
+  {
+    "portfolio": "GRE",
+    "site_ids": "GRE",
+    "name": "Amundi MSCI Greece UCITS ETF Dist",
+    "as_of": "2026-10-23",
+    "scope": "Десять крупнейших позиций фонда по снимку justETF.",
+    "rows": 10,
+    "securities": 27,
+    "sum_pct": 82.34,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "justetfGRE",
+    "top10": [
+      [
+        "National Bank of Greece SA",
+        14.87
+      ],
+      [
+        "Coca-Cola HBC",
+        13.13
+      ],
+      [
+        "Eurobank",
+        12.13
+      ],
+      [
+        "Piraeus Bank SA",
+        11.63
+      ],
+      [
+        "Alpha Bank SA",
+        7.7
+      ],
+      [
+        "Public Power Corp. SA",
+        7.16
+      ],
+      [
+        "Motor Oil (Hellas) Corinth Refineries SA",
+        5.27
+      ],
+      [
+        "Jumbo SA",
+        3.72
+      ],
+      [
+        "GEK Terna SA",
+        3.44
+      ],
+      [
+        "Hellenic Telecommunications Organization SA",
+        3.29
+      ]
+    ]
+  },
+  {
+    "portfolio": "X03G",
+    "site_ids": "X03G",
+    "name": "Xtrackers II Germany Government Bond UCITS ETF 1C",
+    "as_of": "2026-10-29",
+    "scope": "Десять крупнейших позиций фонда по снимку justETF.",
+    "rows": 10,
+    "securities": 67,
+    "sum_pct": 21.54,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "justetfX03G",
+    "top10": [
+      [
+        "Germany, Bund 2.9% 15feb2036, EUR",
+        2.63
+      ],
+      [
+        "Germany, Bund 2.3% 15feb2033, EUR",
+        2.34
+      ],
+      [
+        "Germany, Bobl 2.5% 16apr2031, EUR",
+        2.23
+      ],
+      [
+        "Germany, Bund 2.5% 15feb2035, EUR",
+        2.11
+      ],
+      [
+        "Germany, Bund 2.6% 15aug2034, EUR",
+        2.1
+      ],
+      [
+        "Germany, Bund 2.2% 15feb2034, EUR",
+        2.08
+      ],
+      [
+        "Germany, Bund 2.6% 15aug2035, EUR",
+        2.03
+      ],
+      [
+        "Germany, Bobl 2.4% 18apr2030, EUR",
+        2.02
+      ],
+      [
+        "DE0001102341",
+        2.01
+      ],
+      [
+        "Germany, Bund 2.9% 15aug2056, EUR",
+        1.99
+      ]
+    ]
+  },
+  {
+    "portfolio": "XB4A",
+    "site_ids": "XB4A",
+    "name": "Xtrackers ATX UCITS ETF 1C",
+    "as_of": "2026-10-29",
+    "scope": "Десять крупнейших позиций фонда по снимку justETF.",
+    "rows": 10,
+    "securities": 20,
+    "sum_pct": 86.82,
+    "value_unit": null,
+    "nav": null,
+    "reported_subtotal": null,
+    "difference": null,
+    "source": "justetfXB4A",
+    "top10": [
+      [
+        "Erste Group Bank AG",
+        18.62
+      ],
+      [
+        "BAWAG Group",
+        14.64
+      ],
+      [
+        "OMV AG",
+        13.96
+      ],
+      [
+        "Raiffeisen Bank International AG",
+        8.78
+      ],
+      [
+        "Andritz AG",
+        6.9
+      ],
+      [
+        "voestalpine AG",
+        6.08
+      ],
+      [
+        "VERBUND AG",
+        5.54
+      ],
+      [
+        "AT & S Austria Tech",
+        4.94
+      ],
+      [
+        "STRABAG SE",
+        4.17
+      ],
+      [
+        "Vienna Insurance Group AG",
+        3.19
       ]
     ]
   }

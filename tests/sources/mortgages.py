@@ -35,7 +35,49 @@ def download(item):
             assert values == [rate], (country, key, values, rate)
         return len(markets)
     (country, (_, rate)), = markets.items()
-    if provider == 'BoC':
+    if provider == 'Banxico':
+        assert (country, markets[country][0]) == ('MX','MXN')
+        doc=html.fromstring(data)
+        table,=doc.xpath('//table[contains(@id,"_SF43426")]')
+        assert 'Nominal interest rate' in doc.text_content() and not group.get('effective')
+        labels,values=table.xpath('.//tr')
+        stamp=datetime.strptime(month,'%Y-%m').strftime('%b %Y')
+        period=[' '.join(col.text_content().split()) for col in labels.xpath('./th|./td')]
+        actual=float(values.xpath('./td')[period.index(stamp)].text_content().strip())
+    elif provider == 'BCE':
+        assert (country, markets[country][0]) == ('EC','USD') and group['effective']
+        assert 'TasasVigentes112026' in url and month=='2026-11'
+        rows=[' '.join(r.text_content().split()) for r in html.fromstring(data).xpath('//tr')]
+        start=next(i for i,row in enumerate(rows) if row.startswith('1. TASAS') and 'EFECTIVAS REFERENCIALES' in row)
+        assert any(row=='Noviembre 2026' for row in rows[:start])
+        value,=[row.split()[1] for row in rows[start:] if row.startswith('Inmobiliario ') and len(row.split())==2]
+        actual=float(value.replace(',','.'))
+    elif provider == 'BCRP':
+        assert (country, markets[country][0]) == ('PE','PEN') and group['effective']
+        body=json.loads(data)
+        series,=body['config']['series']
+        assert '/PN07848NM/' in url and 'efectivos anuales' in series['name'] and series['name'].endswith('MN - Hipotecario')
+        assert month=='2026-11'
+        record,=[r for r in body['periods'] if r['name']=='Nov.2026']
+        value,=record['values']
+        actual=float(value)
+    elif provider == 'BCB':
+        assert country=='BR' and markets[country][0]=='BRL'
+        assert 'bcdata.sgs.20774/' in url
+        day=datetime.strptime(month,'%Y-%m').strftime('01/%m/%Y')
+        row,=[r for r in json.loads(data) if r['data']==day]
+        actual=float(row['valor'])
+    elif provider == 'SSB':
+        series=json.loads(data)
+        assert markets.keys()=={'NO'} and markets[country][0]=='NOK'
+        labels={key:col['category']['label'] for key,col in series['dimension'].items()}
+        period=month.replace('-','M')
+        assert labels=={'Utlanstype':{'70':'Repayment loans secured on dwellings'},
+                        'Sektor':{'04b':'Households'},
+                        'ContentsCode':{'RenterNyeUtlan':'Interest rates on new loans'},
+                        'Tid':{period:period}}
+        actual,=series['value']
+    elif provider == 'BoC':
         body = json.loads(data)
         key = 'V122667781'
         assert body['seriesDetail'][key]['label'] == 'Residential mortgages, uninsured, Total'
@@ -76,5 +118,5 @@ def download(item):
 
 with ThreadPoolExecutor(max_workers=6) as pool:
     count = sum(pool.map(download, read('housing/rates').items()))
-assert count == 32
+assert count == 37
 print('Mortgage observations verified by date, series and currency:', count)

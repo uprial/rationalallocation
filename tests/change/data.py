@@ -74,7 +74,7 @@ for example in examples:
 
 manifest = read('research/sources')
 sources = unique(manifest, 'source')
-assert len(unique(manifest, 'url')) == 280
+assert len(unique(manifest, 'url')) == 365
 for row in manifest:
     assert row['url'].startswith('https://') and re.fullmatch('[a-f0-9]{64}', row['sha256'])
 for path in sorted((DATA / 'research').glob('*.json')):
@@ -83,6 +83,74 @@ for path in sorted((DATA / 'research').glob('*.json')):
             if row.get(key):
                 assert row[key] in sources, (path.stem, row[key])
 
+# R137. The IBKR directory can return typed rows and temporary unknowns
+# in one response. Retain the successful records and require the exact conid.
+sys.path.insert(0,str(DATA.parent/'tests/sources'))
+import product_checks
+def contract_failover():
+    vt={'conid':52197301,'type':'ETF','ticker':'VT','currency':'USD','listingExchange':'ARCA','allExchanges':'ARCA,IEX'}
+    other={**vt,'conid':150029461,'ticker':'CHSPI','currency':'CHF','listingExchange':'EBS','allExchanges':'EBS'}
+    unknown={'conid':52197301,'assetClass':'unknown','ticker':'IBCID52197301','error':'no contract found'}
+    first=[other,unknown]
+    calls=[]
+    def lookup(ids):
+        calls.append(ids)
+        return [vt]
+    assert product_checks.complete_contracts(first,lookup)==[other,vt]
+    assert product_checks.complete_contracts([other,vt],lookup)==[other,vt]
+    assert calls==[[52197301]]
+    for bad in ([],[other],[vt,vt],[unknown],[{'conid':52197301,'ticker':'VT'}]):
+        try:product_checks.complete_contracts(first,lambda ids:bad)
+        except (ValueError,AssertionError):pass
+        else:raise AssertionError(bad)
+    wrong={**vt,'type':'STK'}
+    assert product_checks.complete_contracts([wrong],lookup)==[wrong]
+    assert calls==[[52197301]]
+contract_failover()
+
+# R118. Country directories for research candidates must never grant a trade.
+candidates=read('research/international-candidates')
+assert unique(candidates,'crd')=={16843,277027,104982,288202}
+used_codes={firm['code'] for firm in read('accounts/directory')['entities'].values()}
+geography=read('geography/countries')
+for row in candidates:
+    assert not row['enabled'] and 'SEC '+row['sec'] not in used_codes
+    assert row['reason'] and set(row['references'].values())<=sources
+    assert {'broker','territory','product'}<=row['references'].keys()
+    territories=row['addressList']
+    assert territories==sorted(set(territories))
+    # Tradier also lists the US Minor Outlying Islands. The form does not.
+    hidden={x for x in territories if not geography[x].get('selectable')}
+    assert hidden==({'UM'} if row['crd']==104982 else set())
+    assert len(territories)=={16843:27,277027:56,104982:164,288202:0}[row['crd']]
+    if row['crd']==288202:
+        assert row['passports']==['KZ'] and row['identified']==['BND','VTI']
+    else:
+        assert not row['identified'] and row['clearingCRD']==13071
+# R124. Membership does not follow a person's citizenship or spending currency.
+assert {c for c,row in geography.items() if row.get('offshoreControl')=='BCEAO'}==set(
+    json.loads((DATA.parent/'tests/fixtures/access-world.json').read_text())['waemu'])
+# R110. The institution list and account terms have different roles.
+reserve=read('research/reserve-registers')
+# R134. For two bank options in one country (LT, DE), verify both.
+assert len(reserve)==len({(r['residence'],r['name'])for r in reserve})
+# R136. Adding another active bank without an independent reference is a regression.
+ir=read('accounts/ir')['banks']
+expected_banks=set(ir)-{'RU','BY'}
+assert len(expected_banks)==27 and {'PL','CH'}<=expected_banks
+assert {r['residence']for r in reserve}==expected_banks
+assert {(r['residence'],r['name'])for r in reserve}=={(c,x[0])for c in expected_banks for x in ir[c]}
+proofs={row['source']:row['url'] for row in manifest}
+source_map=read('sources/index')['registers']
+for row in reserve:
+    lines=read('accounts/ir')['banks'][row['residence']]
+    name,product,proof,*limit=next(v for v in lines if v[0]==row['name'])
+    c=row['residence']
+    # R135. The balance in KHR differs from the one in USD for the same account.
+    floors={'UZ':{'UZS':1000},'OM':{'OMR':100},'KW':{'KWD':500},'KH':{'KHR':4000,'USD':1}}
+    assert limit==([floors[c]] if c in floors else []),c
+    assert source_map[proof.removeprefix('$registers.')]==proofs[row['source']]
+    assert product!=proof and row['legalName'] and row['registry']
 pairs = read('research/pairs')
 assert len(pairs) == len({(x['country'], x['citizenship']) for x in pairs}) == 64
 assert {x['citizenship'] for x in pairs} == {'BY', 'RU'}
@@ -140,7 +208,7 @@ assert all(r['reason'] for r in archive)
 assert all(row['sources'] for row in evidence['archived'].values())
 # R79. Never drop a listing from the tax snapshot, or count hedged classes as separate portfolios.
 tax = read('research/fund-tax')
-assert unique(tax, 'site_id') == set(listings) - set('X03G IS0L IS0M IS0P IFRB EUNH IGLT CBU7 CS1 GRE XB4A IAEX SXR2 SAUS'.split()) - {'VAB','VSC','FWIA','IBCJ','VUKE_X'}
+assert unique(tax, 'site_id') == set(listings)
 classes = read('research/fund-classes')
 assert unique(classes, 'isin') == {row[1] for row in read('markets/lightyear').values()}
 for row in classes:
@@ -148,19 +216,44 @@ for row in classes:
     assert row['distribution'] in ('Accumulating', 'Distributing')
 portfolios = read('research/portfolios')
 assert unique(portfolios, 'portfolio') == {x['portfolio'] for x in tax if x['portfolio']}
-assert len(portfolios) == 41 and all(x['portfolio'] for x in tax)
+assert len(portfolios) == 58 and all(x['portfolio'] for x in tax)
 for row in tax:
     assert funds['classes'][listings[row['site_id']]['isin']]['fund'] == row['portfolio']
 for row in portfolios:
     assert set(row['site_ids'].split(', ')) == {t['site_id'] for t in tax if t['portfolio'] == row['portfolio']}
-for key, n, subtotal in [('VAGF', 12395, 6133882887), ('CHSPI', 200, 5230208921), ('IGLS', 19, 2930758000),
+for key, n, subtotal in [('IBTC', 90, 12034459), ('VAGF', 12395, 6133882887), ('CHSPI', 200, 5230208921), ('IGLS', 19, 2930758000),
                          ('SPOL', 16, 481298000), ('IMIB', 40, 129746000)]:
     row, = [r for r in portfolios if r['portfolio'] == key]
     assert (row['rows'], row['reported_subtotal'], row['difference']) == (n, subtotal, 0)
     assert round(subtotal * 100 / row['nav'], 6) == row['sum_pct']
 for t in tax:
-    if t['site_id'] in ('VAGS', 'VAGU', 'VAGF'):
+    if t['site_id'] in ('VAGS', 'VAGU', 'VAGF', 'VAGX'):
         assert (t['portfolio'], t['hmrc_history'], t['dk_2026']) == ('VAGF', 1, 0)
+# R112. A breakdown by top issuers, sectors or holdings is not a full inventory.
+snapshots={row['portfolio']:row for row in portfolios}
+for key,n in {'VAB':1353,'VSC':482,'IS0L':66,'IS0M':95,'IS0P':52,'IFRB':52,
+              'EUNH':552,'IGLT':70,'CBU7':87,'IAEX':29,'SXR2':82,'SAUS':41}.items():
+    row=snapshots[key]
+    assert row['as_of']=='2026-11-30' and row['securities']==n
+    field='sectors' if key in ('VAB','VSC') else ('top10' if key in ('IAEX','SXR2','SAUS') else 'issuers')
+    shown=row[field]
+    assert row['rows']==len(shown)==len({name for name,weight in shown})<n
+    assert abs(sum(weight for name,weight in shown)-row['sum_pct'])<0.06
+    assert row['source'] in sources and row['source'].startswith('facts')
+    assert all(weight>0 or name=='Cash' for name,weight in shown)
+    record,=[x for x in tax if x['site_id']==key]
+    assert (record['hmrc_history'],record['dk_2026'])==(int(field!='sectors'),int(field=='top10'))
+# R113. Fund weights, not benchmark constituents. Coupon rates are part
+# of the bond description and must not be read as portfolio weights.
+for key,n,total,day in [('CS1',35,77.84,'23'),('GRE',27,82.34,'23'),('X03G',67,21.54,'29'),('XB4A',20,86.82,'29')]:
+    row=snapshots[key]
+    assert (row['securities'],row['sum_pct'],row['as_of'])==(n,total,'2026-10-'+day)
+    assert row['rows']==len(row['top10'])==len({name for name,w in row['top10']})==10
+    assert abs(sum(w for name,w in row['top10'])-total)<0.06
+    assert listings[key]['isin'] in proofs[row['source']]
+    record,=[x for x in tax if x['site_id']==key]
+    assert (record['hmrc_history'],record['dk_2026'])==(1,int(key=='GRE'))
+assert snapshots['X03G']['top10'][0]==['Germany, Bund 2.9% 15feb2036, EUR',2.63]
 # R82. Securities identifiers are not proof of holdings or tradability.
 records = read('research/fund-registration')
 assert unique(records, 'site_id') == {'SBMX', 'SBRB', 'SBGB'}
@@ -206,6 +299,17 @@ assert all(m.startswith(r['country'] + '.') for r in rules for m in r['measures'
 access = read('research/broker-access')
 assert all(r['countries'] == sorted(set(r['countries'])) for r in access)
 assert {c for r in access if r['kind'] == 'unavailable' for c in r['countries']} == {'KZ','NZ','CA'}
+# R101. Distinguish an unavailable application channel from an omitted territory
+# or a form that does not admit US ETF purchases.
+channels = read('research/schwab-access')
+unique(channels, 'state')
+direct = {k for k,row in read('geography/countries').items() if row.get('schwab')}
+known = {c for r in access if r['broker'].startswith('Schwab') and r['kind']=='unavailable' for c in r['countries']} | {'SG'}
+closed = next(r['codes'] for r in channels if r['state']=='redirect')
+assert len(closed)==178 and closed['PH']==['RP','Philippines'] and closed['VE'][0]=='VE'
+all_codes = [*known, *direct, *(k for r in channels for k in r.get('countries',r.get('codes',{})))]
+assert len(all_codes)==len(set(all_codes))==249
+assert set(all_codes)=={k for k,row in read('geography/countries').items() if row.get('selectable')}
 # R81. Distinguish the contracting entity, product class and an executable instrument.
 assert {c for r in access if r['broker']=='Lightyear Europe AS' and r['kind']=='service' for c in r['countries']}=={'BE','LT'}
 uk = [r for r in access if r['broker'] == 'Schwab UK']

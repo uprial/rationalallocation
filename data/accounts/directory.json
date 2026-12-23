@@ -225,7 +225,8 @@
       ],
       "route": {
         "US": "IBUS",
-        "eea": "IBIE"
+        "eea": "IBIE",
+        "byCountry": "ibService"
       },
       "ir": "IB IE"
     },
@@ -241,6 +242,20 @@
       "route": {
         "US": "VBS",
         "citizen": "US"
+      }
+    },
+    "HAPI": {
+      "name": "Hapi",
+      "country": "hopen",
+      "market": "hproducts",
+      "venues": [
+        "NYSE Arca",
+        "NYSE",
+        "Nasdaq"
+      ],
+      "route": {
+        "flag": "hapi",
+        "entity": "HAPI"
       }
     }
   },
@@ -348,6 +363,22 @@
       "source": "edbclaim",
       "registry": "edbregister",
       "seat": "DE"
+    },
+    "TUK": {
+      "name": "Trading 212 UK Limited",
+      "code": "FCA 609146",
+      "scheme": "FSCS",
+      "registry": "tukRegister",
+      "source": "tukAssets",
+      "seat": "GB"
+    },
+    "HAPI": {
+      "name": "Hapi Securities LLC",
+      "code": "SEC 8-70646",
+      "scheme": "SIPC",
+      "registry": "sipcdb",
+      "source": "hcrs",
+      "seat": "US"
     }
   },
   "order": {
@@ -368,7 +399,10 @@
       "EXP",
       "STK",
       "HL",
-      "TD"
+      "TD",
+      "IB",
+      "T212",
+      "HAPI"
     ]
   },
   "overlaps": [

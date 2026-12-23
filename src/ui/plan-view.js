@@ -2,7 +2,9 @@ const sumRows=rows=>rows.reduce((a,b)=>a+b.value,0);
 const dot=k=>'<i class="swatch" style="background:'+palette[k]+'"></i>';
 function reserveBanks(plan){
  if(!plan.b.reserve)return [];
- return plan.today.book.banks.map(([name,url])=>({name,url}));
+ return plan.today.book.banks
+  .filter(([,,,limit])=>!limit||(Object.hasOwn(limit,a.currency)&&plan.b.reserve>=limit[a.currency]))
+  .map(([name,url,proof])=>({name,url,proof}));
 }
 function blockName(b,m){
  if(b.kind==='cash')return t('Деньги на счёте','Cash');
@@ -17,7 +19,8 @@ function blockName(b,m){
  if(b.kind==='bonds'){
   const anchor=m.blocks.find(row=>row.id===b.id)?.anchor;
   if(anchor)return t('Гособлигации · ','Government bonds · ')+(anchor==='EUR'?t('еврозона','euro area'):anchor.length===2?countryName(anchor):anchor);
-  if(['EUNA','AGGH','VAGF','AGGU','VAGU','AGBP','VAGS','AGGS','HLAG'].includes(b.id))return t('Облигации мира · хедж ','Global bonds · hedged to ')+({AGGU:'USD',VAGU:'USD',AGBP:'GBP',VAGS:'GBP',HLAG:'GBP',AGGS:'CHF'}[b.id]||'EUR');
+  if(b.id==='IBTC')return t('Облигации США · хедж CHF','US Treasuries · hedged to CHF');
+  if(['EUNA','AGGH','VAGF','AGGU','VAGU','AGBP','VAGS','AGGS','VAGX','HLAG'].includes(b.id))return t('Облигации мира · хедж ','Global bonds · hedged to ')+({AGGU:'USD',VAGU:'USD',AGBP:'GBP',VAGS:'GBP',HLAG:'GBP',AGGS:'CHF',VAGX:'CHF'}[b.id]||'EUR');
  }
  if(b.id==='SWB')return t('Корпоративные облигации','Corporate bonds');
  return placeName(b.kind,m);
@@ -41,8 +44,33 @@ function shield(acc){
  const p=acc.protection;
  return p.name+' · '+p.scheme+' · '+p.code;
 }
+function transferTerms(row){
+ const amount=n=>n.toFixed(2).replace('.',t(',','.'));
+ const channel=row.method||t('Банковский перевод','Bank transfer');
+ const fee=amount(row.rate*100)+'%'+t(', минимум $',', minimum $')+amount(row.minUSD);
+ const range=row.maxUSD?t(` Перевод от $${row.minDeposit} до $${row.maxUSD}.`,` Transfer range $${row.minDeposit}–$${row.maxUSD}.`):'';
+ const tax=row.tax?t(` У Banco Pichincha лимит $${row.pichinchaMax}. Отдельно взимается налог ISD ${row.tax*100}%.`,
+  ` Banco Pichincha has a $${row.pichinchaMax} limit. An additional ${row.tax*100}% ISD tax applies.`):'';
+ return channel+' · '+fee+'.'+range+tax+t(' Затраты на перевод в прогноз не входят.',' Transfer costs are excluded from the projection.');
+}
 function substitutions(m){
  const list=[];
+ if(m.access.residence==='LR')list.push(t(
+  'Либерия · перевод в USD через IB Liberia. Выдержите деньги на своём банковском счёте не менее 3 банковских дней до перевода. Источник условий от 6 июня 2024 года.',
+  'Liberia · USD wire via IB Liberia. Keep the money in your bank account for at least 3 banking days before the wire. The transfer guidance is dated 6 June 2024.'));
+ if(m.access.residence==='KH')list.push(t(
+  'Камбоджа · перевод в USD через уполномоченный банк, например Canadia Bank. При вложении за рубеж от 100 000 USD подайте декларацию в Национальный банк Камбоджи до перевода.',
+  'Cambodia · send USD through an authorised bank such as Canadia Bank. For an investment abroad of 100 000 USD or more, file a declaration with the National Bank of Cambodia before transferring funds.'));
+ if(m.access.residence==='NA')list.push(t(
+  'Намибия · 18+. Перевод в USD через уполномоченный банк. Расчёт предполагает, что общий лимит в 2 млн NAD на календарный год свободен. Лимит обновляется 1 января.',
+  'Namibia · 18+. USD transfer via an authorised dealer. The calculation assumes the full NAD 2 million annual allowance is available. The limit resets on 1 January.'));
+ if(m.accounts.some(a=>a.key==='HAPI')){
+  const transfer=expensesBook.brokers.HAPI.transfers[m.access.residence];
+  list.push(t(
+  'Hapi Cash · 18+, паспорт или удостоверение личности, W-8BEN. Пополнение со своего счёта, зачисление в USD. Хранение у Apex Clearing. За покупку целых паёв в основную сессию — $0,10 за заявку. При положительном остатке меньше $100 без входа 60 дней возможна плата $4,99 в месяц. В прогноз она не включена.',
+  'Hapi Cash · 18+, passport or photo ID, W-8BEN. Fund from your own account, credited in USD. Custody by Apex Clearing. Regular session whole-share purchases cost $0.10 per order. A positive balance below $100 with no login for 60 days may incur a $4.99 monthly fee, excluded from the projection.'));
+  if(transfer)list.push(transferTerms(transfer));
+ }
  if(m.accounts.some(a=>a.key==='STK')){
   if(m.access.residence==='NZ')list.push(t('Для Stake нужны местный банковский счёт на своё имя и гражданство Новой Зеландии или действующая виза. Для иностранного паспорта нужна заверенная копия.','Stake requires a local bank account in your name and New Zealand citizenship or a valid visa. Use a certified copy of an overseas passport.'));
   list.push(t('В Stake отключите передачу бумаг взаймы в Wall St → Settings → Trade Settings → Stock Lending Settings. На переданные взаймы бумаги защита SIPC может не распространяться.','In Stake turn off stock lending under Wall St → Settings → Trade Settings → Stock Lending Settings. SIPC protection may not apply to securities on loan.'));
@@ -89,28 +117,72 @@ function availableControls(m){
 function routeContent(m,later){
  const name=later?moveTitle():t('План покупок','Purchase plan');
  const accounts=m.accounts.map(acc=>{
-  const p=acc.protection;
+  const p=acc.protection,hk=acc.key==='EXP'&&m.access.residence==='HK';
+  const fees=accountTariff(acc.key,m.access.residence);
+  const ibIntl=acc.key==='IB'&&p.seat==='US'&&m.access.residence!=='US';
+  const ibIndia=ibIntl&&m.access.residence==='IN';
+  const introducer=ibIntl&&register.ibVia[m.access.residence];
   const open=acc.key==='LY'&&m.access.residence==='LT'?refs.lyLTEligibility:acc.key==='STK'?refs[markets.STK.country+m.access.residence]:acc.key==='EXP'?register.d[register.intl[m.access.residence]]:acc.key==='VBS'?register.d.vgstart:acc.key==='T212'?register.d.tgeo:acc.key==='SWED'?register.d.sw:refs[markets[acc.key].country];
-  const links=[[open,t('Условия счёта','Account information')],[p.source,t('Защита активов','Investor protection')]];
+  const links=[[open,t('Условия счёта','Account information')],[hk?register.d.hkCustody:introducer?register.d.ibuk:p.source,t('Защита активов','Investor protection')]];
+  if(acc.key==='HAPI'){
+   const d=register.d;
+   const transfer=expensesBook.brokers.HAPI.transfers[m.access.residence];
+   if(transfer)links.push([transfer.source,t('Стоимость перевода','Transfer fees')]);
+   links.push([d.hpassport,t('Документы','Documents')],[d.hagr,t('Договор','Agreement')],[d.hfund,t('Пополнение','Deposits')],[d.hblocked,t('Ограничения','Restrictions')],[d.hfin,'FINRA · Apex Clearing']);
+  }
+  if(acc.key==='T212'){
+   const d=register.d;
+   links.push([d.tid,t('Документы','Documents')]);
+   if(m.access.residence==='CH'){
+    links.push([d.chFunds,'FINMA']);
+    for(const z of acc.rows)if(z.fund.kid)links.push([d[z.fund.kid],'KID · '+z.fund.ticker]);
+   }
+   if(p.code==='FCA 609146')links.push([d.tukTerms,'Invest Terms'],[d.fcaCustody,t('Защита при хранении','Custody protection')]);
+   if(p.code==='10109603')links.push([d.tdeTerms,'Invest Terms']);
+  }
+  if(ibIntl){
+   const d=register.d;
+   const entity=ibIndia?d.iboverseas1:introducer==='DIFC'?d.ibdubinfo:m.access.residence==='CH'?d.ibch1:d.ibroute;
+   links.push([entity,t('Обслуживающая компания','Account entity')],
+    [introducer?d.ibukterm:d.ibllcterm,t('Договор','Agreement')],[d.ibexch,t('Торговля ETF','ETF trading')]);
+   if(introducer)links.push([d.ibukguide,'Principal Trading Account'],[d.ibukfee,'IBKR Pro Fixed']);
+   if(introducer==='DIFC')links.push([d.ibdifc,'DIFC · IBUK']);
+   if(m.access.residence==='LR')links.push([d.lrBank,'IB Liberia · Wire Transfers'],[d.lrTransfer,t('Условия перевода','Transfer terms')]);
+   if(m.access.residence==='KH')links.push([d.khLaw,t('Валютный закон, статьи 5, 16 и 17','Foreign exchange law, articles 5, 16 and 17')],[d.khTransfer,'Canadia Bank · SWIFT']);
+   if(m.access.residence==='KI')links.push([d.kiBank,'ANZ Kiribati · Telegraphic Transfer'],[d.kiForm,t('Форма перевода','Transfer form')]);
+   if(m.access.residence==='NU')links.push([d.nuStatus,t('Статус Ниуэ','Niue’s status')],[d.nuBank,'Kiwibank · Niue'],[d.nuTransfer,t('Перевод в США','US transfer')]);
+   if(m.access.residence==='NA')links.push([d.naTransfer,'BON 2026/01 · B.7(A)(i)']);
+   if(ibIndia)links.push([d.ibcoinover,'Trading Overseas']);
+   if(['GL','AW','BQ','CW','SX'].includes(m.access.residence))links.push([d.euOct,t('Статус территории','Territorial status')]);
+  }
+  if(hk)links.push([register.d.hkWire,t('Пополнение в USD','Funding in USD')]);
+  if(acc.key==='EXP'&&m.access.us)links.push([hk?register.d.hkExpat:register.d.schwabexp,t('Гражданам США за рубежом','US citizens abroad')]);
   if(acc.key==='HL')links.push([refs.hlidentity,t('Документы','Documents')],[refs.hlfees,t('Тарифы','Fees')]);
   if(acc.key==='TD')links.push([refs.tdentry,t('Документы','Documents')],[refs.tdfees,t('Тарифы','Fees')]);
   if(acc.key==='STK')links.push([refs['stakeLend'+m.access.residence],'Stock Lending']);
   if(acc.key==='LY')links.push(m.access.residence==='LT'?[refs.lyLT,'Lietuvos bankas']:[refs.lyBE,'FSMA']);
-  for(const url of expensesBook.brokers[acc.key].sources){
+  let tariffNumber=0;
+  for(const url of fees.sources){
+   if(introducer&&url===refs.ibfee)continue;
+   if(acc.key==='IB'&&(p.seat==='IE'?[refs.ibfee,register.d.costibfx]:[register.d.costibeu,register.d.costibfxeu]).includes(url))continue;
    if(acc.key==='STK'&&!url.includes('/'+m.access.residence.toLowerCase()+'/'))continue;
    if(acc.key==='LY'&&!url.includes(m.access.residence==='LT'?'/lt-lt/':'/en-be/'))continue;
-   if(!links.some(x=>x[0]===url))links.push([url,t('Тариф','Pricing')+(expensesBook.brokers[acc.key].sources.length>1&&!['STK','LY'].includes(acc.key)?' '+(expensesBook.brokers[acc.key].sources.indexOf(url)+1):'')]);
+   if(!links.some(x=>x[0]===url))links.push([url,t('Тариф','Pricing')+(fees.sources.length>1&&!['STK','LY'].includes(acc.key)?' '+(++tariffNumber):'')]);
   }
   const rows=acc.rows.map(z=>{
    const links=[[z.url,t('Карточка фонда','Fund details')]];
    const expense=expensesBook.funds[z.id];
    if(expense.url!==z.url)links.push([expense.url,t('Расходы фонда','Fund costs')]);
+   if(ibIntl)links.push([expensesBook.usClose.funds[z.id].url,t('Котировка','Quote')]);
+   const link=expensesBook.fx.anchors[a.currency];
+   if(link&&z.kind==='bonds'&&link.currency===z.fund.ccy&&['IB01','AGGU','VAGU','IGLS','AGBP','VAGS'].includes(z.id))
+    links.push([link.source,t('Курс ','Exchange rate ')+a.currency+' / '+link.currency]);
    if(z.terms)links.push([z.terms,t('Условия торгов','Trading terms')]);
    return {id:z.id,kind:z.kind,ticker:z.fund.ticker,name:z.fund.name,weight:percent(z.weight),
     asset:blockName(z,m),detail:routeDetail(z),initial:mainAmount(m,z),
     monthly:m.add&&!monthlyOnly(m)?'+'+money(z.add)+perMo():'',links};
   });
-  return {key:acc.key,name:markets[acc.key].name,weight:percent(acc.weight),amount:accountAmount(m,acc),
+  return {key:acc.key,name:hk?'Charles Schwab, Hong Kong, Ltd.':introducer?'Interactive Brokers · '+(introducer==='DIFC'?'DIFC → ':'')+'IBUK · Principal Trading Account · Cash':ibIntl?'Interactive Brokers · '+(ibIndia?'Trading Overseas · ':'')+'Cash · Pro Fixed':markets[acc.key].name,weight:percent(acc.weight),amount:accountAmount(m,acc),
    protection:p,rows,links};
  });
  const cash=m.hold.map(z=>[t('Оставить в банке','Keep in cash')+' · '+percent(z.weight),bankAmount(z.value,z.add)]);
@@ -153,10 +225,10 @@ const bankAmount=(v,s)=>s?(v?money(v)+' · +':'')+money(s)+perMo():money(v);
 const monthlyOnly=m=>m.amount===0&&m.add>0;
 const mainAmount=(m,z)=>monthlyOnly(m)?money(z.add)+perMo():money(z.value);
 const accountAmount=(m,acc)=>mainAmount(m,{value:sumRows(acc.rows),add:acc.rows.reduce((s,p)=>s+p.add,0)});
-function bankRows(plan){
+function bankRows(plan,banks){
  const {b,h}=plan,rows=[];
  rows.push([t('Оставить в резерве','Keep as reserve')+' · '+b.months+t(' мес.',' mo'),money(b.reserve)]);
- if(b.reserve&&!plan.today.book.banks.length)rows.push([t('Резервный счёт','Reserve account'),t('Текущий счёт','Existing bank account')]);
+ if(b.reserve&&!banks.length)rows.push([t('Резервный счёт','Reserve account'),t('Текущий счёт','Existing bank account')]);
  if(h.allocated)rows.push([t('Отложить на квартиру и сделку','Set aside for purchase and costs'),money(h.allocated)]);
  if(h.liquid)rows.push([t('На финансовый портфель','Financial portfolio'),money(h.liquid)]);
  return rows;
@@ -164,12 +236,14 @@ function bankRows(plan){
 function rateReference(c,unit){
  const r=mortgageRateFor(c,unit);
  const labels={ECB:t('ЕЦБ','ECB'),BoE:'Bank of England',BoC:'Bank of Canada',RBA:'RBA',
-  RBNZ:t('RBNZ, фиксация на 2 года','RBNZ, 2-year fixed'),PMMS:t('Freddie Mac, 30 лет','Freddie Mac, 30-year fixed')};
+  Banxico:'Banxico · SF43426',BCE:'BCE · Inmobiliario',BCRP:'BCRP · PN07848NM',
+  BCB:'Banco Central do Brasil · 20774',SSB:'Statistics Norway · 10729',RBNZ:t('RBNZ, фиксация на 2 года','RBNZ, 2-year fixed'),PMMS:t('Freddie Mac, 30 лет','Freddie Mac, 30-year fixed')};
  const url=r?.provider==='ECB'?'https://data.ecb.europa.eu/data/datasets/MIR/MIR.M.'+c+'.B.A2C.A.R.A.2250.'+unit+'.N':evidence[r?.provider];
  const reference=r?t('Ориентир по ставке ','Reference rate ')+rateView(r.value/100)+' · '+ext(url,labels[r.provider])+' · '+r.period:
   t('Для этой страны и валюты взят пример со ставкой 5%.','This country and currency use a 5% example rate.');
+ const conversion=r?.effective?t(' · эффективная ставка ',' · effective annual rate ')+rateView(r.effective/100):'';
  const note=c==='LT'?t('Взнос 10% возможен для первого жилья, если у заёмщиков не было жилья последние пять лет.','A 10% deposit may apply to first-home buyers who have not owned a home in the last five years.'):'';
- return reference+(note?' · '+note:'');
+ return reference+conversion+(note?' · '+note:'');
 }
 function homeTitle(h){
  return (h.owned?t('Своё жильё','Your home'):t('Квартира','Apartment'))+' · '+countryName(h.c);
@@ -231,10 +305,10 @@ function moveTitle(){return new Intl.DateTimeFormat(lang,{month:'long',year:'num
 // A single snapshot feeds the two renderers. Only the screen has editing controls.
 let displayedPlan;
 function planContent(plan){
- const {m,b,h}=plan;
+ const {m,b,h}=plan,banks=reserveBanks(plan);
  const tags=[countryName(a.country),countryName(a.destination),a.currency];
  return {title:t('Ваш портфель','Your portfolio'),tags:`${t('Резидентство · ','Residence · ')+tags[0]+'　 '+t('Расходы · ','Spending · ')+tags[1]+' · '+tags[2]}`,
-  cashflow:`${num(a.until)?(m.add?(t('Пополнять портфель на ','Contribute '))+money(m.add)+perMo():b.deficit?t('До начала выплат снимать по ','Until planned withdrawals draw ')+money(b.deficit)+perMo():t('Без ежемесячных пополнений','No monthly contributions')):t('Начать снятия сейчас','Start withdrawals now')}${h.planned&&h.loan?t(' после платежа по ипотеке',' after mortgage service'):''}`,budget:bankRows(plan),banks:reserveBanks(plan),scores:scores(plan.r),
+  cashflow:`${num(a.until)?(m.add?(t('Пополнять портфель на ','Contribute '))+money(m.add)+perMo():b.deficit?t('До начала выплат снимать по ','Until planned withdrawals draw ')+money(b.deficit)+perMo():t('Без ежемесячных пополнений','No monthly contributions')):t('Начать снятия сейчас','Start withdrawals now')}${h.planned&&h.loan?t(' после платежа по ипотеке',' after mortgage service'):''}`,budget:bankRows(plan,banks),banks,scores:scores(plan.r),
   housing:h.active?homeContent(h):null,routes:[m,plan.future].filter(Boolean).map((value,i)=>routeContent(value,i>0)),
   allocation:m.blocks.map(z=>({kind:z.kind,label:blockName(z,m)+' · '+percent(z.weight),amount:mainAmount(m,z)}))};
 }
@@ -259,7 +333,7 @@ function resultPage(){
   <details id="totalDetails"><summary>${t('Из накоплений','From savings')} · ${money(b.total)}
    <span><span class="whenClosed">${t('Показать расчёт','Show breakdown')}</span><span class="whenOpen">${t('Свернуть','Collapse')}</span>${icon('chevron-down',16)}</span></summary>
    ${lines(view.budget)}
-   ${view.banks.length?financialRow(t('Резервный счёт','Reserve account'),view.banks.map(({name,url})=>url?ext(url,name):name).join(' · ')):''}
+   ${view.banks.length?financialRow(t('Резервный счёт','Reserve account'),view.banks.map(({name,url,proof})=>(url?ext(url,name):name)+(proof?' · '+ext(proof,t('Источник','Source')):'')).join(' · ')):''}
   </details>
   <div class="resultActions">${mainButton()}</div>
  </div>
@@ -366,10 +440,14 @@ function netSummary(sim){
   .map(([k,label])=>[label,chartValue(first[k]),chartValue(costs[k])]);
  const brokers=new Set(sim.frames.flatMap(f=>f.m.accounts.map(x=>x.key)));
  const notes=[t('Расходы уже вычтены. Считаем покупку в начале, затем ежемесячные операции и сделки на разницу долей. Тарифы и курсы фиксируем на декабрь 2026 года.','Costs already deducted. Assumes an initial purchase, monthly orders and trades for changes in target weights. December 2026 prices and exchange rates are held constant.')];
- if(brokers.has('IB'))notes.push(t('У IBKR в Ирландии используем Fixed SmartRouting, в США — Lite.','IBKR assumes Fixed SmartRouting in Ireland and Lite in the US.'));
+ const ibPlans=sim.frames.filter(f=>f.m.accounts.some(x=>x.key==='IB'));
+ if(ibPlans.some(f=>f.m.access.residence==='US'))notes.push('IBKR Lite · US');
+ if(ibPlans.some(f=>f.m.accounts.some(x=>x.key==='IB'&&x.protection.seat==='IE')))notes.push('IBKR Ireland · Fixed SmartRouting');
+ if(ibPlans.some(f=>f.m.access.residence!=='US'&&f.m.accounts.some(x=>x.key==='IB'&&x.protection.seat==='US')))
+  notes.push(t('IBKR Pro Fixed. Комиссии за целые паи оценены по ценам закрытия 22 декабря 2026 года.','IBKR Pro Fixed. Whole-share commissions estimated at December 22, 2026 closing prices.'));
  if(brokers.has('VBS'))notes.push(t('Vanguard — стандартный тариф без скидки за электронные документы.','Vanguard uses the standard fee without e-delivery discounts.'));
  if(brokers.has('TD'))notes.push(t('TD — ежемесячное пополнение по поручению.','TD assumes pre-authorized monthly contributions.'));
- if((brokers.has('SCH')||brokers.has('EXP'))&&a.currency!=='USD')notes.push(t('Для конвертации у Schwab взята верхняя граница тарифа 3%.','Schwab conversion uses the published upper bound of 3%.'));
+ if(sim.frames.some(f=>f.m.accounts.some(x=>['SCH','EXP'].includes(x.key)&&accountTariff(x.key,f.m.access.residence).fx))&&a.currency!=='USD')notes.push(t('Для конвертации у Schwab взята верхняя граница тарифа 3%.','Schwab conversion uses the published upper bound of 3%.'));
  if(sim.frames.some(f=>f.prices.unpriced))notes.push(t('Для счетов без тарифа обмена предполагаем пополнение в валюте инструмента. Внешний обмен в сумму не включён.','For unpriced conversions we assume funding in the trading currency. External FX costs are excluded.'));
  if(sim.frames.some(f=>f.estimate))notes.push(t('При ограничении на покупку в будущем расходы оценены по последнему доступному набору фондов.','Where future subscriptions are restricted, cost estimates use the last available fund mix.'));
  const schedule=sim.frames.filter(f=>f.month<sim.years*12||sim.spendingYears||!f.month).map(f=>{

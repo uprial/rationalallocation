@@ -61,6 +61,8 @@ def run(b,touch):
  f.press('Escape');act('omit2')
  sub();assert val('currency')=='EUR'
  p.check('[name=moving]');pick('future','KZ','KZ')
+ assert p.is_enabled('button[type=submit]') and p.is_hidden('#stop')
+ pick('future','BY','BY')
  assert p.is_disabled('button[type=submit]') and p.is_visible('#stop')
  # R95. A move to Canada must clear the prior unsupported-country stop.
  pick('future','Canad','CA')
@@ -151,6 +153,9 @@ def run(b,touch):
  assert p.is_visible('#routes')
  act('reset');act('confirmReset')
  pick('country','KZ','KZ')
+ pick('citizen0','RU','RU')
+ assert p.is_enabled('button[type=submit]') and p.is_hidden('#stop')
+ pick('citizen0','BY','BY')
  assert p.is_disabled('button[type=submit]') and p.is_visible('#stop')
  pick('country','LT','LT');pick('citizen0','BY','BY')
  p.select_option('[name=permit]','none')

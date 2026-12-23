@@ -2238,5 +2238,685 @@
     "downloaded_utc": "2026-12-22T18:18:50Z",
     "sha256": "4052ba43decbf106076eab53c1ffc0cf61dd017d8c41031d99c600829425cffa",
     "bytes": 155766
+  },
+  {
+    "source": "bankListAM",
+    "publisher": "www.adgf.am",
+    "url": "https://www.adgf.am/en/text/andamakts-ogh-banker",
+    "downloaded_utc": "2026-12-23T00:40:38Z",
+    "sha256": "32d5e6bf7b0645523bc29932b070ae654e2385c7467d1bb6b3738dafe24bd8d2",
+    "bytes": 41611
+  },
+  {
+    "source": "bankListGE",
+    "publisher": "nbg.gov.ge",
+    "url": "https://nbg.gov.ge/en/licensed-commercial-banks",
+    "downloaded_utc": "2026-12-23T00:05:37Z",
+    "sha256": "1ac224acaaebcde6e6bae9375992c7587347dd71d3854ae18921386f7cc646d2",
+    "bytes": 371426
+  },
+  {
+    "source": "bankListKG",
+    "publisher": "www.nbkr.kg",
+    "url": "https://www.nbkr.kg/index1.jsp?item=69&lang=ENG",
+    "downloaded_utc": "2026-12-22T23:59:50Z",
+    "sha256": "db7686cea35fddabd852fc9c381571c08fe7694ba4b8a63a4ed3fd137bc838e9",
+    "bytes": 163571
+  },
+  {
+    "source": "bankListKZ",
+    "publisher": "kdif.kz",
+    "url": "https://kdif.kz/ru/banks/",
+    "downloaded_utc": "2026-12-23T01:12:40Z",
+    "sha256": "b00f3cffb5dd2a04a9d4d7f272f4a79acb987b5e51c51686f8f843fe84c06db4",
+    "bytes": 86438
+  },
+  {
+    "source": "bankListMD",
+    "publisher": "www.fgdsb.md",
+    "url": "https://www.fgdsb.md/en/pentru-deponenti/",
+    "downloaded_utc": "2026-12-23T01:53:57Z",
+    "sha256": "4f7ea9783b307c9ede18ffeab580c8c4177904623fc5d7d083bde2998ea1a880",
+    "bytes": 490470
+  },
+  {
+    "source": "bankListTR",
+    "publisher": "www.tbb.org.tr",
+    "url": "https://www.tbb.org.tr/en/banks-and-banking-sector-information/list-of-banks",
+    "downloaded_utc": "2026-12-23T00:36:55Z",
+    "sha256": "2977c1139424e4e95300f8bdeffb7967d40b5538340daa47d7700d558a8e6074",
+    "bytes": 100663
+  },
+  {
+    "source": "cn_safe",
+    "publisher": "www.safe.gov.cn",
+    "url": "https://www.safe.gov.cn/safe/file/file/20210402/30fab7a9646f417ca9d2f67ff4c1e5f0.pdf",
+    "downloaded_utc": "2026-12-22T23:42:03Z",
+    "sha256": "6b0ef6011ad117cb01d8e906b7203d8eff87f2f1f2f6bf8411c9297748715bdb",
+    "bytes": 201994
+  },
+  {
+    "source": "sch_choose",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro",
+    "downloaded_utc": "2026-12-22T23:30:06Z",
+    "sha256": "6a1f30c548cd0d502bf49ce76055e9ece33aee78c88a323339e131dd76052758",
+    "bytes": 167990
+  },
+  {
+    "source": "sch_eea",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/investment-products/etf-trading",
+    "downloaded_utc": "2026-12-22T23:31:08Z",
+    "sha256": "796b9981f9201aa1cdd01db1aad59e375cb323ededca013cf7cc462461365afb",
+    "bytes": 174435
+  },
+  {
+    "source": "sch_priips",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/PRIIPS-Regulation",
+    "downloaded_utc": "2026-12-22T23:29:11Z",
+    "sha256": "51946d95ca619aa3e4aba28fd10608a2ef229d9764592fa4e0a38500fc5299ba",
+    "bytes": 116861
+  },
+  {
+    "source": "factsVAB",
+    "publisher": "fund-docs.vanguard.com",
+    "url": "https://fund-docs.vanguard.com/VAB_Canadian_Aggregate_Bond_Index_ETF_9552_FS_EN_CA.pdf",
+    "downloaded_utc": "2026-12-23T01:04:37Z",
+    "sha256": "c6c632661d8b5f51e00a06ded010f4222a5227680c1a86e72aa7922a8ec1b2d6",
+    "bytes": 904177
+  },
+  {
+    "source": "factsVSC",
+    "publisher": "fund-docs.vanguard.com",
+    "url": "https://fund-docs.vanguard.com/VSC_Canadian_Short_Term_Corporate_Bond_Index_ETF_9565_FS_EN_CA.pdf",
+    "downloaded_utc": "2026-12-23T01:07:22Z",
+    "sha256": "7c909e9721401c3c690ccfd25968590280e0a64394b2bf1644e31b89aba6712e",
+    "bytes": 903987
+  },
+  {
+    "source": "factsIS0L",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/sdeu-ishares-germany-govt-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:12:59Z",
+    "sha256": "250e50f62279d8022489065d4a4136e6c3bff6da06333d726cd801f57f4b6c80",
+    "bytes": 358768
+  },
+  {
+    "source": "factsIS0M",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/iitb-ishares-italy-govt-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:18:42Z",
+    "sha256": "13ec2dc7c5c4cbde7bfd9ca293467ddeeba6c29fb92abcad97d0b01d6b25cd4a",
+    "bytes": 363892
+  },
+  {
+    "source": "factsIS0P",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/is0p-ishares-spain-govt-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:24:20Z",
+    "sha256": "105417e8631853e51ce9671890126662a5c98a4363b116ae5723e6b45c1fe3f3",
+    "bytes": 358724
+  },
+  {
+    "source": "factsIFRB",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/ifrb-ishares-france-govt-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:28:30Z",
+    "sha256": "88674e87291c31da6aa7bfe54e0f9863ff5f39d2876b53189890b4e72fd2c9c3",
+    "bytes": 360827
+  },
+  {
+    "source": "factsEUNH",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/iega-ishares-core-govt-bond-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:29:52Z",
+    "sha256": "b2abfde489c18eaeb38278d9214be22085729a439b99b8cbc4c533df6bd8af25",
+    "bytes": 375362
+  },
+  {
+    "source": "factsIGLT",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/iglt-ishares-core-uk-gilts-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:35:54Z",
+    "sha256": "8ae28fddb33cb6cbcf26e57f854ebda503a9890440311a13cf17881d3971fc3c",
+    "bytes": 383099
+  },
+  {
+    "source": "factsCBU7",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/csbgu7-ishares-treasury-bond-3-7yr-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:41:40Z",
+    "sha256": "b91fdc853413a4b7ae8ef5d39b3ddf573c130b6f641c9a5022b857682dbf6dd3",
+    "bytes": 370002
+  },
+  {
+    "source": "factsIAEX",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/iaex-ishares-aex-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:47:16Z",
+    "sha256": "b9546510db23c5ab07b81d5ee93a292888e619d9bb328340bb5a8575a3070df5",
+    "bytes": 372847
+  },
+  {
+    "source": "factsSXR2",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/csca-ishares-msci-canada-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:52:56Z",
+    "sha256": "c845f99015cdd7c342ce524ba322356248b07993bb5d054323a99590fa60e743",
+    "bytes": 355176
+  },
+  {
+    "source": "factsSAUS",
+    "publisher": "www.ishares.com",
+    "url": "https://www.ishares.com/gls-download/literature/fact-sheet/saus-ishares-msci-australia-ucits-etf-fund-fact-sheet-en-gb.pdf",
+    "downloaded_utc": "2026-12-23T01:58:31Z",
+    "sha256": "7ee8677f56942c70a9496f0cf64714c3b02752604df04dbdbf8cf9df4251fb41",
+    "bytes": 351487
+  },
+  {
+    "source": "justetfCS1",
+    "publisher": "www.justetf.com",
+    "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010655746",
+    "downloaded_utc": "2026-12-23T01:54:22Z",
+    "sha256": "bfd6ba42063343bec597e19ee54e36b67a0d9a7e03a53cc3c9e9a2a56d00cb3d",
+    "bytes": 438911
+  },
+  {
+    "source": "justetfGRE",
+    "publisher": "www.justetf.com",
+    "url": "https://www.justetf.com/en/etf-profile.html?isin=FR0010405431",
+    "downloaded_utc": "2026-12-23T02:02:34Z",
+    "sha256": "5bead06598ef4f0108f83f21da88d16026cfc97c0d9c4a3da9a5d83f57bcaa1e",
+    "bytes": 446743
+  },
+  {
+    "source": "justetfX03G",
+    "publisher": "www.justetf.com",
+    "url": "https://www.justetf.com/en/etf-profile.html?isin=LU0643975161",
+    "downloaded_utc": "2026-12-23T02:10:44Z",
+    "sha256": "d823d42f4b6ce1955c3c653b705bdeb7704425644d2ee7695fdbcb7b7974e7a0",
+    "bytes": 433889
+  },
+  {
+    "source": "justetfXB4A",
+    "publisher": "www.justetf.com",
+    "url": "https://www.justetf.com/en/etf-profile.html?isin=LU0659579063",
+    "downloaded_utc": "2026-12-23T02:18:53Z",
+    "sha256": "5907a98aeea39be8e149bfde526bd4116ffcea4d2b2c49ec9d9526f037b39025",
+    "bytes": 434327
+  },
+  {
+    "source": "bankListKW",
+    "publisher": "www.cbk.gov.kw",
+    "url": "https://www.cbk.gov.kw/en/supervision/regulated-entities/kuwaiti-banks/conventional-banks",
+    "downloaded_utc": "2026-12-23T02:06:23Z",
+    "sha256": "f6ca1552021da393273b034869df855e583f48ad7d4f8bcdc0c15876430e9719",
+    "bytes": 155624
+  },
+  {
+    "source": "bankProductKW",
+    "publisher": "www.nbk.com",
+    "url": "https://www.nbk.com/kuwait/personal/accounts/saving-accounts/saving-account.html",
+    "downloaded_utc": "2026-12-23T02:09:36Z",
+    "sha256": "ed86bba3e2250dfd175d93184d333027afe56c0a52592273e74dfcfb0c10dee0",
+    "bytes": 201128
+  },
+  {
+    "source": "bankListOM",
+    "publisher": "cbo.gov.om",
+    "url": "https://cbo.gov.om/Pages/LicensedBanks.aspx",
+    "downloaded_utc": "2026-12-23T02:35:22Z",
+    "sha256": "49abace9d407c8f4a773be2c1e824363c4d0869ce99e2e7ca4bf1ce90a219c45",
+    "bytes": 216066
+  },
+  {
+    "source": "bankProductOM",
+    "publisher": "www.bankmuscat.com",
+    "url": "https://www.bankmuscat.com/en/accounts/Pages/details.aspx",
+    "downloaded_utc": "2026-12-23T02:33:52Z",
+    "sha256": "1b33e4784345b197220bfdf53cf07b308e76388f7974f5a1d77762826cc880d9",
+    "bytes": 286044
+  },
+  {
+    "source": "bankListUZ",
+    "publisher": "cbu.uz",
+    "url": "https://cbu.uz/en/credit-organizations/banks/head-offices/",
+    "downloaded_utc": "2026-12-23T01:58:37Z",
+    "sha256": "8f782b421e9230cca5437512813466623a656a855baef6dfe08e7311e917b29c",
+    "bytes": 252939
+  },
+  {
+    "source": "bankProductUZ",
+    "publisher": "en.ipakyulibank.uz",
+    "url": "https://en.ipakyulibank.uz/physical/deposits/sum-deposits/foydali-deposit",
+    "downloaded_utc": "2026-12-23T02:36:52Z",
+    "sha256": "522f81085ad4ab5bf925911bbc8f938e5fe5b91b0a0ee38b0bfc65fefefbe555",
+    "bytes": 172458
+  },
+  {
+    "source": "candidate_firfin",
+    "publisher": "files.brokercheck.finra.org",
+    "url": "https://files.brokercheck.finra.org/firm/firm_16843.pdf",
+    "downloaded_utc": "2026-12-22T23:25:30Z",
+    "sha256": "1bdd8832caf38a0335f71bf045fe8dfe4dcfdedf1118f7d31293305f204addd7",
+    "bytes": 133502
+  },
+  {
+    "source": "candidate_fproduct",
+    "publisher": "www.firstrade.com",
+    "url": "https://www.firstrade.com/trading/etfs",
+    "downloaded_utc": "2026-12-22T23:24:48Z",
+    "sha256": "216a9198ed5fd249feaafe6b036a886535912be5128c3b2c457f2c67621f0c32",
+    "bytes": 69916
+  },
+  {
+    "source": "candidate_fagr",
+    "publisher": "cdn.firstrade.com",
+    "url": "https://cdn.firstrade.com/forms/en-us/acct_agreement.pdf",
+    "downloaded_utc": "2026-12-22T23:27:21Z",
+    "sha256": "f6f48ecbe2725deefd2762a2c3c279c4b5e377b34826448b3aac8ecf2361a4bb",
+    "bytes": 438603
+  },
+  {
+    "source": "candidate_hkAlert",
+    "publisher": "www.sfc.hk",
+    "url": "https://www.sfc.hk/en/alert-list/3123",
+    "downloaded_utc": "2026-12-22T23:38:11Z",
+    "sha256": "26bc54ce4dd3940e69b4076f95dca3064da9d54a00e0700f30081b9d4bb55f76",
+    "bytes": 89042
+  },
+  {
+    "source": "candidate_jpOrder",
+    "publisher": "laws.e-gov.go.jp",
+    "url": "https://laws.e-gov.go.jp/api/1/lawdata/340CO0000000321",
+    "downloaded_utc": "2026-12-22T23:39:07Z",
+    "sha256": "575982afba368dd8750149e6852934f69206a3ae93b1516e49e891d124bd1123",
+    "bytes": 2393530
+  },
+  {
+    "source": "candidate_fpricing",
+    "publisher": "www.firstrade.com",
+    "url": "https://www.firstrade.com/trading/pricing",
+    "downloaded_utc": "2026-12-22T23:25:25Z",
+    "sha256": "4642fee755791a6801598bd68c2bed95d77da7534d149ccf959deac4a5ea2b66",
+    "bytes": 62885
+  },
+  {
+    "source": "candidate_trfin",
+    "publisher": "files.brokercheck.finra.org",
+    "url": "https://files.brokercheck.finra.org/firm/firm_104982.pdf",
+    "downloaded_utc": "2026-12-22T23:45:03Z",
+    "sha256": "98afce3ad45eb2a7546bd3ad3b2b74919dd08f2bcbf907307070d3557cccec62",
+    "bytes": 85527
+  },
+  {
+    "source": "candidate_trcountries",
+    "publisher": "support.tradier.com",
+    "url": "https://support.tradier.com/kb/guide/en/permitted-and-blocked-countries-CLzSa0D1rf/Steps/4997916",
+    "downloaded_utc": "2026-12-22T23:45:26Z",
+    "sha256": "d8cf85240b682b551eb5b8baf04e415efa63e1e5227f701217cba1639a8e8517",
+    "bytes": 313651
+  },
+  {
+    "source": "candidate_trCRSpdf",
+    "publisher": "api.tradier.com",
+    "url": "https://api.tradier.com/v2/applications/agreements?key=form_crs",
+    "downloaded_utc": "2026-12-22T23:46:30Z",
+    "sha256": "eca59be1ca1f96b31a490a271ce89eb69649e002668394b171a9acd4e57a45e7",
+    "bytes": 333904
+  },
+  {
+    "source": "candidate_trPricePDF",
+    "publisher": "tradier.com",
+    "url": "https://tradier.com/pricing",
+    "downloaded_utc": "2026-12-22T23:45:01Z",
+    "sha256": "a2fd01dea13c3f4e7043fb52e6534d46dee1cf366fd289dc1a04fe5761d1addb",
+    "bytes": 74596
+  },
+  {
+    "source": "candidate_trFundpdf",
+    "publisher": "api.tradier.com",
+    "url": "https://api.tradier.com/v2/applications/agreements?key=funds_availability_guidelines",
+    "downloaded_utc": "2026-12-22T23:46:34Z",
+    "sha256": "8b5b19266b51c05e289ccc23725ad03ea4f028622a5cb748d08a05abea84da0f",
+    "bytes": 202353
+  },
+  {
+    "source": "candidate_tfin",
+    "publisher": "files.brokercheck.finra.org",
+    "url": "https://files.brokercheck.finra.org/firm/firm_277027.pdf",
+    "downloaded_utc": "2026-12-22T23:25:32Z",
+    "sha256": "f0b2af1a5def720e1215e11e57ffda91dae575babb6848fc79f08ea4b54a318e",
+    "bytes": 89526
+  },
+  {
+    "source": "candidate_tcountries_live",
+    "publisher": "support.tastytrade.com",
+    "url": "https://support.tastytrade.com/support/s/solutions/articles/43000435355",
+    "downloaded_utc": "2026-12-22T23:31:53Z",
+    "sha256": "3f0f7d116ff1533f10bf4aff843343e5387e625312e308b8f33cbc67258943af",
+    "bytes": 5725
+  },
+  {
+    "source": "candidate_tetf",
+    "publisher": "tastytrade.com",
+    "url": "https://tastytrade.com/etfs/",
+    "downloaded_utc": "2026-12-22T23:25:17Z",
+    "sha256": "bd66f5ec9335f8879fb28e66e8b1c24bb0553a038e2b07da2e0d28d978e164e4",
+    "bytes": 469895
+  },
+  {
+    "source": "candidate_tfees",
+    "publisher": "assets.contentstack.io",
+    "url": "https://assets.contentstack.io/v3/assets/blt7dc2e3d4a7071563/blt2b752fef372188fe/commissions-and-fees",
+    "downloaded_utc": "2026-12-22T23:25:22Z",
+    "sha256": "af5ffbe87d09aee0ff411124df4fc9e770f4d44ac7b9d5d951cecbf5de9ad210",
+    "bytes": 357682
+  },
+  {
+    "source": "candidate_alpacaFin",
+    "publisher": "files.brokercheck.finra.org",
+    "url": "https://files.brokercheck.finra.org/firm/firm_288202.pdf",
+    "downloaded_utc": "2026-12-22T23:35:27Z",
+    "sha256": "68e3e01ef00b0ac773c5486471ca72c1ae9c0a65785e3cc38b7e7166bc83c973",
+    "bytes": 100967
+  },
+  {
+    "source": "candidate_ilk_kak-otkryt-brokerskij-schet-v-kazahstane",
+    "publisher": "investlink.kz",
+    "url": "https://investlink.kz/news/investlink/kak-otkryt-brokerskij-schet-v-kazahstane/",
+    "downloaded_utc": "2026-12-22T23:55:57Z",
+    "sha256": "65f75fcee5e1511633479c230799322b25ea6486c2a7ad592bd1c5f7a70893d7",
+    "bytes": 92229
+  },
+  {
+    "source": "candidate_ilETF",
+    "publisher": "investlink.kz",
+    "url": "https://investlink.kz/etf/",
+    "downloaded_utc": "2026-12-22T23:54:49Z",
+    "sha256": "2029515a9c29ea3866e0efea34b10bd151a64b85b16f1d0342274eb938e733eb",
+    "bytes": 96984
+  },
+  {
+    "source": "candidate_ilPrice",
+    "publisher": "investlink.kz",
+    "url": "https://investlink.kz/tariffs/",
+    "downloaded_utc": "2026-12-22T23:54:52Z",
+    "sha256": "47c0405541b2b7e3b6fdfb3ac6a1dc43d9c21b8e969fbdb27255612f8dacdc09",
+    "bytes": 81995
+  },
+  {
+    "source": "candidate_iTerms",
+    "publisher": "investlink.io",
+    "url": "https://investlink.io/cloud/investlink/user_agreement.pdf",
+    "downloaded_utc": "2026-12-22T23:55:21Z",
+    "sha256": "23820301d94059a5bfcf53c1e0dfba2492bca24c28f099057433c15c4684c52f",
+    "bytes": 272146
+  },
+  {
+    "source": "candidate_ilReg",
+    "publisher": "publicreg.myafsa.com",
+    "url": "https://publicreg.myafsa.com/details/211140900412/",
+    "downloaded_utc": "2026-12-22T23:55:14Z",
+    "sha256": "e5af2cbc6cf7848bbf6821b70e6c94dbf34e7065118c3aaa9144a97a2a677855",
+    "bytes": 53294
+  },
+  {
+    "source": "rateSSB",
+    "publisher": "data.ssb.no",
+    "url": "https://data.ssb.no/api/pxwebapi/v2/tables/10729/data?lang=en&valueCodes%5BUtlanstype%5D=70&valueCodes%5BSektor%5D=04b&valueCodes%5BTid%5D=2026M10&valueCodes%5BContentsCode%5D=RenterNyeUtlan&outputFormat=json-stat2",
+    "downloaded_utc": "2026-12-23T03:48:16Z",
+    "sha256": "7a26b4b0944c40e31639afb020670bb4cef9077bad0164760feb33a9fc982ecf",
+    "bytes": 2680
+  },
+  {
+    "source": "rateBcbMethod",
+    "publisher": "dadosabertos.bcb.gov.br",
+    "url": "https://dadosabertos.bcb.gov.br/api/3/action/package_search?q=financiamento%20imobili%C3%A1rio&rows=100",
+    "downloaded_utc": "2026-12-23T03:51:09Z",
+    "sha256": "b29e8a78d46c33a5e9d6dab0eb62bea20828665bc9b6743928fd27dda6d7cc06",
+    "bytes": 1026661
+  },
+  {
+    "source": "rateBcb",
+    "publisher": "api.bcb.gov.br",
+    "url": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.20774/dados?formato=json",
+    "downloaded_utc": "2026-12-23T03:52:04Z",
+    "sha256": "20d6e9672b46c4fab4f4e54661093cc1d7b634374daa6b0c247a11e6ff5e5083",
+    "bytes": 7025
+  },
+  {
+    "source": "naTransfer",
+    "publisher": "www.bon.com.na",
+    "url": "https://www.bon.com.na/CMSTemplates/Bon/Files/bon.com.na/38/38e33a4f-2191-4da4-81a5-5e2da783b749.pdf",
+    "downloaded_utc": "2026-12-23T04:00:07Z",
+    "sha256": "6616cc0ebc7240a7271d23d0aca5a5d182efd86d7a2ed308554c03ac677cf1a2",
+    "bytes": 655827
+  },
+  {
+    "source": "naTax",
+    "publisher": "www.bon.com.na",
+    "url": "https://www.bon.com.na/CMSTemplates/Bon/Files/bon.com.na/25/25774d3a-d237-4723-ab13-4e74091c84d9.pdf",
+    "downloaded_utc": "2026-12-23T03:59:17Z",
+    "sha256": "f5d84944277e49d1d046b82a2ba6af563abd8bfcf576c0390b2a80be26e0ac07",
+    "bytes": 789766
+  },
+  {
+    "source": "nuBank",
+    "publisher": "www.kiwibank.co.nz",
+    "url": "https://www.kiwibank.co.nz/about-us/news-and-updates/media-releases/niue-renews-banking-services-relationship-with-kiwibank/",
+    "downloaded_utc": "2026-12-23T04:01:32Z",
+    "sha256": "14af6834efcf9a9f38ded7c55c337dcf4555bc65a6f8de005ba7b091ab8c0eb2",
+    "bytes": 242467
+  },
+  {
+    "source": "nuTransfer",
+    "publisher": "www.kiwibank.co.nz",
+    "url": "https://www.kiwibank.co.nz/help/payments/international-payments/send-money-overseas/",
+    "downloaded_utc": "2026-12-23T04:04:15Z",
+    "sha256": "e07c10a47c9c9abe5398d8b344469fced7e8d551ced27c5aab0fdc259088a393",
+    "bytes": 347428
+  },
+  {
+    "source": "nuStatus",
+    "publisher": "www.mfat.govt.nz",
+    "url": "https://www.mfat.govt.nz/en/countries-and-regions/australia-and-pacific/niue",
+    "downloaded_utc": "2026-12-23T03:49:33Z",
+    "sha256": "caf0f9019e515fdab95f697567f8b915b63bc32d46c876d0bc4dbc37dabf905b",
+    "bytes": 59737
+  },
+  {
+    "source": "rateBanxico",
+    "publisher": "www.banxico.org.mx",
+    "url": "https://www.banxico.org.mx/SieInternet/consultarDirectorioInternetAction.do?sector=18&accion=consultarCuadro&idCuadro=CF303&locale=en",
+    "downloaded_utc": "2026-12-23T04:03:39Z",
+    "sha256": "58d6656f5915ffdf3e7f27add6c263e2aa23daba4fc12a21d4c83c92454dee86",
+    "bytes": 191023
+  },
+  {
+    "source": "rateBCE",
+    "publisher": "contenido.bce.fin.ec",
+    "url": "https://contenido.bce.fin.ec/documentos/Estadisticas/SectorMonFin/TasasInteres/TasasVigentes112026.htm",
+    "downloaded_utc": "2026-12-23T04:12:02Z",
+    "sha256": "c2974045e99b1bf506acab159b02cfdc795b5a129eb020b57b27113ef60f79f3",
+    "bytes": 47683
+  },
+  {
+    "source": "rateBCRP",
+    "publisher": "estadisticas.bcrp.gob.pe",
+    "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN07848NM/json/2026-10/2026-11/esp",
+    "downloaded_utc": "2026-12-23T04:25:59Z",
+    "sha256": "8fcb322be1ec0ebb6188e0bdb7c0a3a92322c06b420bc0a674c67f0ee339c724",
+    "bytes": 417
+  },
+  {
+    "source": "sbPolicy",
+    "publisher": "www.cbsi.com.sb",
+    "url": "https://www.cbsi.com.sb/sites/default/files/2026-05/exchange-control-policy.pdf",
+    "downloaded_utc": "2026-12-23T04:06:52Z",
+    "sha256": "2e611c6aaa84ab0de2ba1d56ab3f1cfa60e61078b8d4e5e8e6dd7142d63188e6",
+    "bytes": 139543
+  },
+  {
+    "source": "sbControl",
+    "publisher": "www.cbsi.com.sb",
+    "url": "https://www.cbsi.com.sb/sites/default/files/2026-05/exchange-control-act.pdf",
+    "downloaded_utc": "2026-12-23T04:06:14Z",
+    "sha256": "61d0f420effb0817745c63fe38b9b73a0dbd315e6fdc9291408f65a96da72f47",
+    "bytes": 107828
+  },
+  {
+    "source": "kiBank",
+    "publisher": "www.anz.com",
+    "url": "https://www.anz.com/kiribati/en/personal/international-services/telegraphic-transfers/",
+    "downloaded_utc": "2026-12-23T04:27:56Z",
+    "sha256": "464671682ba234b31e7ab1b6deb9d924d80c01354e5a1fd8b48d572e7c59b504",
+    "bytes": 66011
+  },
+  {
+    "source": "kiForm",
+    "publisher": "www.anz.com",
+    "url": "https://www.anz.com/content/dam/kiribati/pdf/telegraphic-transfer-application-form-kiribati.pdf",
+    "downloaded_utc": "2026-12-23T04:28:20Z",
+    "sha256": "ec21c95317ff8c9ec9d2cfcc8ceba64ca73b32c819c604f7ef5d38a2690d20be",
+    "bytes": 763566
+  },
+  {
+    "source": "khLaw",
+    "publisher": "data.opendevelopmentmekong.net",
+    "url": "https://data.opendevelopmentmekong.net/dataset/1e0fde10-0a99-456b-9b31-6944c7731d77/resource/0e9aa7fe-aa14-487a-ba24-4f5b8d0fcb70/download/7489f11d-cbd1-4bf7-b05e-be43ab4d744a.pdf",
+    "downloaded_utc": "2026-12-23T04:25:54Z",
+    "sha256": "7f80e5fdc70bda96d58f54cb515fed338477fe1ff1b08c053a07bbdce3936c69",
+    "bytes": 44104
+  },
+  {
+    "source": "khTransfer",
+    "publisher": "www.canadiabank.com.kh",
+    "url": "https://www.canadiabank.com.kh/personal/swift",
+    "downloaded_utc": "2026-12-23T04:29:05Z",
+    "sha256": "4ba16561d9b547cdbdf74d44e81589de4c114937594219f38f3865230d4f88c0",
+    "bytes": 35441
+  },
+  {
+    "source": "bankProductKH",
+    "publisher": "www.canadiabank.com.kh",
+    "url": "https://www.canadiabank.com.kh/personal/savings-account",
+    "downloaded_utc": "2026-12-23T04:50:59Z",
+    "sha256": "457193d4960257c2f13c8673a711a8d54763bafb13ce088a4ef11f8479459e2d",
+    "bytes": 31695
+  },
+  {
+    "source": "bankListKH",
+    "publisher": "bakong.nbc.gov.kh",
+    "url": "https://bakong.nbc.gov.kh/",
+    "downloaded_utc": "2026-12-23T04:57:35Z",
+    "sha256": "a11218e56d89d3a7342ba6699e4196492cea1f162cf0b9e1b9602be490e8fc56",
+    "bytes": 124300
+  },
+  {
+    "source": "bankListCA",
+    "publisher": "www.cdic.ca",
+    "url": "https://www.cdic.ca/depositors/list-of-members/",
+    "downloaded_utc": "2026-12-23T04:56:55Z",
+    "sha256": "193eb790e081ab437b575bba8270f45266424a65cf86e3ddd300ef6da3ffb4d9",
+    "bytes": 634594
+  },
+  {
+    "source": "bankListAU",
+    "publisher": "www.apra.gov.au",
+    "url": "https://www.apra.gov.au/register-of-authorised-deposit-taking-institutions",
+    "downloaded_utc": "2026-12-23T04:56:36Z",
+    "sha256": "c079da7a6c52243e784a509c8ef1fa7b77f538e72633370ca1dd4aa6b367bbee",
+    "bytes": 401689
+  },
+  {
+    "source": "bankListNZ",
+    "publisher": "www.rbnz.govt.nz",
+    "url": "https://www.rbnz.govt.nz/regulation-and-supervision/cross-sector-oversight/registers-of-entities-we-regulate/registered-banks-in-new-zealand",
+    "downloaded_utc": "2026-12-23T04:56:46Z",
+    "sha256": "3b988f7209075f102fe05e04a9e5b1349215177183deae9368b59ff5f389bceb",
+    "bytes": 91334
+  },
+  {
+    "source": "bankListRS",
+    "publisher": "www.nbs.rs",
+    "url": "https://www.nbs.rs/en/finansijske-institucije/banke/spisak-banaka",
+    "downloaded_utc": "2026-12-23T04:56:03Z",
+    "sha256": "107ce5efdbd4dc0a7aa23b783545a34c288458daf1b622ce6d7f2b3f458e05bb",
+    "bytes": 28600
+  },
+  {
+    "source": "bankListAE",
+    "publisher": "ubf.ae",
+    "url": "https://ubf.ae/en/customers/member",
+    "downloaded_utc": "2026-12-23T04:59:34Z",
+    "sha256": "81aaa9dbc82c734a47d846fffec7ca81708ffbeda2a338cc95792705e6cb9ba2",
+    "bytes": 31499
+  },
+  {
+    "source": "bankListGB",
+    "publisher": "www.bankofengland.co.uk",
+    "url": "https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/authorisations/which-firms-does-the-pra-regulate/2026/banks-list-2612.csv",
+    "downloaded_utc": "2026-12-23T04:57:30Z",
+    "sha256": "8aedd86f235524329431af1c5bfe9ed0a845d49d8520f855cebafbddb56231f7",
+    "bytes": 17581
+  },
+  {
+    "source": "bankListUS",
+    "publisher": "banks.data.fdic.gov",
+    "url": "https://banks.data.fdic.gov/api/institutions?filters=CERT%3A628&fields=NAME%2CCERT%2CACTIVE%2CWEBADDR&format=json",
+    "downloaded_utc": "2026-12-23T04:59:11Z",
+    "sha256": "0568053c78cd237b8370ff12b77c27148381404940612859259a6902caf6aba7",
+    "bytes": 349
+  },
+  {
+    "source": "bankListECB",
+    "publisher": "www.bankingsupervision.europa.eu",
+    "url": "https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.listofsupervisedentities202612.en.pdf",
+    "downloaded_utc": "2026-12-23T04:56:34Z",
+    "sha256": "cb2c243326186fb78c2869b21fe17c4c0ce3fbcca8371b29ef83ff2dcad9604c",
+    "bytes": 452631
+  },
+  {
+    "source": "bankBranchLT",
+    "publisher": "www.luminor.lt",
+    "url": "https://www.luminor.lt/en/contacts",
+    "downloaded_utc": "2026-12-23T04:57:49Z",
+    "sha256": "2e2fd80bb8d95f8e993a3f94d1e929b3f72b98e3f4ac61fa376c344d6f5742d0",
+    "bytes": 51500
+  },
+  {
+    "source": "bankListCH",
+    "publisher": "www.finma.ch",
+    "url": "https://www.finma.ch/en/~/media/finma/dokumente/bewilligungstraeger/pdf/beh.pdf?sc_lang=en&hash=4ADA6BB475CA6AD29F1A491FF66DEFAE",
+    "downloaded_utc": "2026-12-23T05:01:11Z",
+    "sha256": "8780250084a8084b175c412ef197668cc52906c2f2fa7985715aef647c8a8e67",
+    "bytes": 291030
+  },
+  {
+    "source": "bankListPL",
+    "publisher": "bfg.pl",
+    "url": "https://bfg.pl/gwarantowanie-depozytow/podmioty-objete-gwarancjami/",
+    "downloaded_utc": "2026-12-23T05:01:13Z",
+    "sha256": "9af356f2576e072262720275c3f38f88a416cc2c8831d85f281efaf6b822e411",
+    "bytes": 263576
+  },
+  {
+    "source": "lrBank",
+    "publisher": "ibliberia.com",
+    "url": "https://ibliberia.com/money-transfer-service",
+    "downloaded_utc": "2026-12-23T04:59:18Z",
+    "sha256": "de398fa8a8115db0a2da13d0d84783fb649988a4ee9b95eb744a93c232094842",
+    "bytes": 36737
+  },
+  {
+    "source": "lrTransfer",
+    "publisher": "www.trade.gov",
+    "url": "https://www.trade.gov/country-commercial-guides/liberia-trade-financing",
+    "downloaded_utc": "2026-12-23T05:01:02Z",
+    "sha256": "6632eb249d855128247a5df76d604b464ae1d8ed3850b714639db40100e1952d",
+    "bytes": 274024
   }
 ]

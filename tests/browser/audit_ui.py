@@ -30,9 +30,116 @@ def precise(lang):
   filename=Path(work)/'plan.pdf'
   dl.value.save_as(filename)
   with fitz.open(filename) as doc:verify(''.join(p.get_text() for p in doc))
+def ib_introducer():
+ for lang in ('RU','EN'):
+  setup(profile('LR','LR','LRD',lang=lang,capital=8000000,expense=150000,net=230000))
+  t=pg.locator('#routes').inner_text()
+  assert 'IB Liberia' in t and ('3 банковских дней' if lang=='RU' else '3 banking days') in t
+  assert pg.locator('#routes a[href*="ibliberia.com/"]').first.is_visible()
+  assert pg.locator('#routes a[href*="trade.gov/"]').first.is_visible()
+ for lang in ('RU','EN'):
+  setup(profile('KH','DE','USD',capital=135000,lang=lang))
+  t=pg.locator('#routes').inner_text()
+  assert 'Canadia Bank' in t and '100 000 USD' in t and ('деклараци' if lang=='RU' else 'declaration') in t
+  assert pg.locator('#routes a[href*="opendevelopmentmekong.net/"]').first.is_visible()
+  setup(profile('KI','AU','AUD',lang=lang))
+  assert pg.locator('#routes a[href*="anz.com/kiribati/"]').first.is_visible()
+  assert 'Stake' not in pg.locator('#routes').inner_text()
+ setup(profile('NU','NZ','NZD'))
+ assert pg.locator('#routes a[href*="kiwibank.co.nz/"]').count()==2
+ assert 'Stake' not in pg.locator('#routes').inner_text()
+ for c,ccy in [('CH','CHF'),('AE','AED'),('GG','GBP')]:
+  setup(profile(c,'RU',ccy))
+  if c!='GG':click('[data-only="IB"]')
+  section=pg.locator('#routes')
+  text=section.inner_text()
+  assert 'Principal Trading Account' in text and 'IBUK' in text and 'Interactive Brokers LLC' in text and 'SEC 8-47257' in text and 'SIPC' in text,c
+  links=section.locator('a').evaluate_all("ls=>ls.map(x=>x.href)")
+  assert any('formdb=6207' in url for url in links) and all('formdb=3203' not in url for url in links),c
+  assert any('formdb=4677' in url for url in links)==(c=='AE'),c
+  assert ('DIFC' in text)==(c=='AE')
+  assert any('interactivebrokers.co.uk/en/pricing/commissions-stocks' in url for url in links)
+def hapi_cash():
+ setup(profile('JM','JM','JMD'))
+ section=pg.locator('#routes')
+ text=section.inner_text()
+ assert 'Hapi Securities LLC' in text and 'SEC 8-70646' in text and 'SIPC' in text
+ links=section.locator('a').evaluate_all("ls=>ls.map(x=>x.href)")
+ assert all('https://hapi.trade/en/stock/'+ticker in links for ticker in ('VT','BND'))
+ assert any('hapi-fees-schedule.pdf' in link for link in links)
+ assert 'Apex Clearing' in text and 'W-8BEN' in text
+ # R120. Funding costs belong to the bank transfer in the residence country.
+ for c,lang,expected,article in [
+    ('PA','RU',['Airtm','0,65%','2,99','100000'],'10244649'),
+    ('DO','RU',['Momento','0,90%','1,99','DOP'],'10244625'),
+    ('CO','EN',['PSE','0.45%','1.99','30000'],'10244515'),
+    ('EC','RU',['ISD','5%','Pichincha','Guayaquil'],'10244599'),
+    ('PE','EN',['Cross Payments','0.45%','2.99'],'10244510'),
+    ('MX','RU',['SPEI','0,45%','25000'],'10244556')]:
+  setup(profile(c,c,'USD',destination='US',capital=850000,lang=lang))
+  content=section.inner_text()
+  assert all(q in content for q in expected),(c,expected,content[-580:])
+  url=section.locator('a[href*="/'+article+'-"]').first.get_attribute('href')
+  assert url.startswith('https://help.hapi.trade/es/')
+  if c=='DO':
+   import fitz
+   with tempfile.TemporaryDirectory() as work:
+    with pg.expect_download() as dl:act('print')
+    file=Path(work)/'hapi.pdf'
+    dl.value.save_as(file)
+    with fitz.open(file) as doc:
+     assert url in [link.get('uri') for p in doc for link in p.get_links()]
+     assert 'Momento' in ''.join(p.get_text() for p in doc)
+def stopped_address():
+ # R126. An ordinary bank transfer and a securities transfer have different conditions.
+ for lang in ('RU','EN'):
+  setup(profile('NA','RU','NAD',lang=lang))
+  assert 'NAD' in pg.locator('#routes').inner_text() and '2026/01' in pg.locator('#routes').inner_text()
+  assert pg.locator('#routes a[href*="bon.com.na"]').first.is_visible()
+  z=fill_form(pg,profile('NA','DE','NAD',capital=2003001,lang=lang))
+  assert 'NAMRA' in z['stop'] and not z['orders'] and not z['pdf'],z['stop']
+ for lang,permit,authority in [('RU','ВНЖ в стране проживания','Центрального банка Самоа'),('EN','permit in the country of residence','Central Bank of Samoa')]:
+  for c in ['NO','IS','LI']:
+   z=fill_form(pg,profile(c,'RU',lang=lang,permit='none'))
+   assert permit in z['stop'] and not z['orders'],(c,lang,z['stop'])
+  for c,ccy,bank,domain in [('WS','WST',authority,'www.cbs.gov.ws'),
+      ('SB','SBD','портфельные инвестиции' if lang=='RU' else 'portfolio investment','www.cbsi.com.sb'),
+      ('SN','XOF','75%','www.bceao.int'),
+      ('CN','CNY','материковом Китае' if lang=='RU' else 'mainland China','www.safe.gov.cn'),
+      ('FJ','FJD','Резервного банка Фиджи' if lang=='RU' else 'Reserve Bank of Fiji','www.rbf.gov.fj'),
+      ('BZ','BZD','Центрального банка Белиза' if lang=='RU' else 'Central Bank of Belize','www.centralbank.org.bz'),
+      ('BB','BBD','Центрального банка Барбадоса' if lang=='RU' else 'Central Bank of Barbados','www.centralbank.org.bb')]:
+   for scenario in [profile(c,'AU',ccy,lang=lang),profile('DE','DE',lang=lang,moving=True,moveDate='2028-07',future=c)]:
+    z=fill_form(pg,scenario)
+    assert bank in z['stop'] and not z['orders'] and not z['pdf'],(lang,c,z['stop'])
+    if c=='FJ':
+     assert ('приостановлены' if lang=='RU' else 'suspended') in z['stop'] and '2026' in z['stop']
+    assert pg.locator('a[href^="https://'+domain+'/"]').first.is_visible(),(lang,c)
+def hk_custody():
+ setup(profile('HK','US','HKD',us=True))
+ section=pg.locator('#routes')
+ text=section.inner_text()
+ assert 'Charles Schwab, Hong Kong, Ltd.' in text and 'Charles Schwab & Co., Inc.' in text
+ assert 'SIPC' in text and 'VT' in text and 'BND' in text
+ links=section.locator('a').evaluate_all("ls=>ls.map(x=>x.href)")
+ for path in ['account-protection','pricing','investment-products/etf-trading','us-expat-investing','fund-your-account']:
+  assert 'https://www.schwab.com.hk/'+path in links,(path,links)
+ assert not any('international.schwab.com/' in url for url in links)
 def banks():
- for c,expected in [('LT',['Swedbank','Luminor']),('DE',['Comdirect','ING'])]:
-  setup(profile(c,c))
+ # R115. A new customer must be able to fund a liquid local account.
+ for c,unit,low in [('KH','KHR',1333),('UZ','UZS',333),('KW','KWD',166),('OM','OMR',33)]:
+  for ccy,expense in [('EUR',1500),(unit,low)]:
+   setup(profile(c,c,ccy,expense=expense,net=2600))
+   box=pg.locator('#totalDetails')
+   assert 'Текущий счёт' in box.text_content() and not box.locator('a').count(),(c,ccy)
+ for unit,expenses in [('KHR',1334),('USD',1000)]:
+  setup(profile('KH','KH',unit,expense=expenses))
+  assert 'Canadia Bank' in pg.locator('#totalDetails').text_content()
+ for c,expected in [('CH',['UBS','Источник']),('PL',['PKO Bank Polski','Источник']),('LT',['Swedbank','Источник','Luminor','Источник']),('DE',['Comdirect','Источник','ING','Источник']),('RS',['Raiffeisen banka','Источник']),('KH',['Canadia Bank · Savings Account','Источник']),
+                   ('MD',['maib','Источник']),('KG',['BakAi Bank','Источник']),
+                   ('UZ',['Ipak Yuli · Foydali-14','Источник']),('KW',['NBK · Savings Account','Источник']),('OM',['Bank Muscat · Al Mazyona','Источник'])]:
+  currency={'KH':'USD','UZ':'UZS','KW':'KWD','OM':'OMR'}.get(c,'EUR')
+  setup(profile(c,c,currency))
   links=pg.locator('#totalDetails a').evaluate_all("ls=>ls.map(x=>[x.textContent.trim(),x.href])")
   assert [name for name,url in links if name in expected]==expected,links
   with tempfile.TemporaryDirectory() as work:
@@ -230,7 +337,7 @@ with sync_playwright() as pw:
  b=launch(pw)
  ctx=b.new_context(viewport={'width':360,'height':800},locale='ru-RU')
  install_fixture(ctx)
- for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore),('R94-banks',banks)]:
+ for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore),('R94-banks',banks),('R97-HK',hk_custody),('R107-IBUK',ib_introducer),('R103-HAPI',hapi_cash),('R108-R109-address',stopped_address)]:
   pg=ctx.new_page()
   errors=[]
   try:

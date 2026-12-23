@@ -20,19 +20,36 @@ function remember(keys){
  fs.writeFileSync(file,JSON.stringify(merged,null,1)+'\n');
 }
 const international=Object.assign({},...Object.values(require('../fixtures/international.json')));
-const schemes={'EdB 1137':'EdB','FCA 115248':'FSCS','CIRO · TD Direct Investing':'CIPF','4.1-1/31':'Tagatisfond','SEC 8-69161':'SIPC','C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
+const worldwide=require('../fixtures/access-world.json');
+const ibAbroad=[...worldwide.ibLLC,...worldwide.ibIndia,...worldwide.ibPrincipal,...worldwide.ibDubai];
+const region212=require('../fixtures/t212-regions.json');
+const ukInvest=region212.codes.slice(0,region212.entities[0].length);
+const overseasFR=region212.codes.slice(-5);
+function retail212(c,ids){
+ if(!ukInvest.includes(c)&&c!=='CH')return false;
+ if(ids.some(x=>x in EU))return true;
+ if(ids.includes('BY'))return false;
+ return !ids.includes('RU')||ids.some(x=>['CH','NO','IS','LI'].includes(x));
+}
+const schemes={'SEC 8-70646':'SIPC','FCA 609146':'FSCS','EdB 1137':'EdB','FCA 115248':'FSCS','CIRO · TD Direct Investing':'CIPF','4.1-1/31':'Tagatisfond','SEC 8-69161':'SIPC','C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
 const mutual={HL:['HLAW','HLFT','HLST','HLAG'],SWED:['SWGL','SWEM','SWB'],FID:['FSKAX','FTIHX','FXNAX'],SCH:['SWISX','SWTSX','SFENX','SWAGX']};
 function supported(v,c=v.country,permit=v.permit){
  const ids=v.citizens;
  if(v.restricted||ids.some(x=>['IR','SY','CU','KP'].includes(x)))return false;
- if(c!=='US'&&(v.us||ids.includes('US')))return false;
- if(c in EU){
+ if(c!=='US'&&(v.us||ids.includes('US')))return ids.includes('US')&&c in international;
+ if(c in EU||overseasFR.includes(c)){
   if(ids.some(x=>['BY','RU'].includes(x))&&!ids.some(x=>x in EU)&&!['permanent','temporary'].includes(permit)&&
     (ids.includes('BY')||!ids.some(x=>['NO','LI','CH','IS'].includes(x))))return false;
   return true;
  }
- if(['NO','IS','LI'].includes(c))return !ids.some(x=>x==='RU'||x==='BY');
- return c==='US'||c==='GB'||c==='CA'||c==='NZ'||c in international;
+ if(['NO','IS','LI'].includes(c)){
+  if(ids.some(x=>x in EU))return true;
+  if(ids.includes('BY'))return false;
+  return !ids.includes('RU')||ids.some(x=>['CH','NO','IS','LI'].includes(x))||['permanent','temporary'].includes(permit);
+ }
+ if(retail212(c,ids))return true;
+ if(worldwide.hapi.includes(c)&&!ids.some(k=>['RU','BY'].includes(k)))return true;
+ return c==='US'||c==='GB'||c==='CA'||c==='NZ'||c in international||ibAbroad.includes(c)&&!ids.includes('BY');
 }
 function audit(v,p,expected=undefined){
  if(expected!==undefined)assert.equal(p.ready,expected,JSON.stringify([v.country,v.citizens,v.permit,v.until,v.destination,v.currency,p.stop]));
@@ -69,10 +86,15 @@ function audit(v,p,expected=undefined){
    if(key==='ING')assert.equal(c,'DE');
    if(key==='LY')assert(['BE','LT'].includes(c));
    if(key==='EXP')assert(c in international);
+   if(key==='HAPI')assert(worldwide.hapi.includes(c)&&!v.us&&!v.citizens.some(k=>['RU','BY','US'].includes(k)));
    if(key==='STK')assert(c==='NZ'||c==='AU');
    if(key==='SWED')assert.equal(c,'LT');
-   if(key==='T212')assert(c in EU||['IS','NO','LI'].includes(c));
-   if(key==='IB')assert(c in EU||['US','LI','NO','IS'].includes(c));
+   if(key==='T212'){
+    assert(c in EU||['IS','NO','LI'].includes(c)||overseasFR.includes(c)||retail212(c,v.citizens));
+    assert(!v.us&&!v.citizens.includes('US'));
+    if(ukInvest.includes(c))assert.equal(t.code,'FCA 609146');
+   }
+   if(key==='IB')assert(c in EU||['US','LI','NO','IS'].includes(c)||ibAbroad.includes(c));
    assert.equal(sum(a.rows,'weight'),a.weight);
    assert.equal(new Set(a.rows.map(z=>z.id)).size,a.rows.length,'R47 duplicate order at '+key);
    for(const z of a.rows){

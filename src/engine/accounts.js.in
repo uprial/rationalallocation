@@ -5,7 +5,7 @@ const accountBook=(typeof module==='undefined'?geography:require('./geography'))
 function accountOptions(tax,residence,citizens,us,base){
  const row=accountBook.priority[tax],inScope=!!row&&tax===residence;
  const aliases={...brokerRegistry.aliases};
- if(tax==='RU')aliases.IB='IB US';
+ if(tax==='RU'||brokerRegistry.entity('IB',residence)?.seat==='US')aliases.IB='IB US';
  const banned=new Set(citizens.flatMap(c=>accountBook.excludeCitizen[c]||[]));
  if(us)banned.add('Scalable Capital');
  if(banned.has('Tastyworks/TastyTrade'))banned.add('Tastyworks');

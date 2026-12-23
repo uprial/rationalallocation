@@ -59,8 +59,8 @@ function makePlan(){
  for(const item of view.budget)row(...item);
  if(view.banks.length){
   para(t('Резервный счёт','Reserve account'),10,true,ink,4);
-  for(const {name,url} of view.banks){
-   if(url)links([[url,name]]);else para(name,10,false,ink,4);
+  for(const {name,url,proof} of view.banks){
+   if(url)links([[url,name],...(proof?[[proof,t('Источник','Source')]]:[])]);else para(name,10,false,ink,4);
   }
  }
  if(view.housing){

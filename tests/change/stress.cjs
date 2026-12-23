@@ -22,10 +22,10 @@ function verifyReason(v,stop){
  const any=keys=>keys.split(' ').some(has);
  const all=keys=>keys.split(' ').every(has);
  const us=x.family==='US';
- const stocks=us?has('VT')||all('VTI VXUS')||all('FSKAX FTIHX')||all('SWTSX SWISX SFENX'):any('VWCE VWCE_AS VWRA VWRP FWRA FWIA SPYI')||all('VUAA EXUS IS3N')||all('SWGL SWEM');
+ const stocks=us?has('VT')||all('VTI VXUS')||all('FSKAX FTIHX')||all('SWTSX SWISX SFENX'):any('VWCE VWCE_AS VWRA VWRA_CH VWRP FWRA FWIA SPYI')||all('VUAA EXUS IS3N')||all('SWGL SWEM');
  const short=w.until<=5&&!(w.until===0&&w.duration>=30);
- const c=w.currency;
- const bonds=us?short?has('SGOV'):any('BND SWAGX FXNAX'):short?['USD','AED'].includes(c)?has('IB01'):c==='GBP'?has('IGLS'):any('IBCA IBGS IBGS_AS SWB'):['USD','AED'].includes(c)?any('AGGU VAGU'):c==='GBP'?any('AGBP VAGS'):any((c==='CHF'?'AGGS ':'')+'EUNA AGGH VAGF SWB');
+ const c=['QAR','SAR','OMR','BHD'].includes(w.currency)?'USD':w.currency==='GIP'?'GBP':w.currency;
+ const bonds=us?short?has('SGOV'):any('BND SWAGX FXNAX'):short?['USD','AED'].includes(c)?has('IB01'):c==='GBP'?has('IGLS'):any((c==='CHF'?'IBTC ':'')+'IBCA IBGS IBGS_AS SWB'):['USD','AED'].includes(c)?any('AGGU VAGU'):c==='GBP'?any('AGBP VAGS'):any((c==='CHF'?'AGGS VAGX ':'')+'EUNA AGGH VAGF SWB');
  switch(before){
   case 'passport':assert(['LI','NO','IS'].includes(w.country)&&w.citizens.some(id=>id==='RU'||id==='BY'));break;
   case 'us':assert(w.country!=='US'&&w.citizens.includes('US'));break;
@@ -70,7 +70,9 @@ for(let i=0;i<18000;i++){
  const v=profile(c,id,patch);
  if(rand(3)===0){
   // Preserve the original PRNG call count when adding a broker.
-  const pool=accessFor(v).candidates.filter(k=>k!=='ING');
+  const expat=['AE','QA','CH'].includes(c);
+  const oldEeaBlock=['LI','NO','IS'].includes(c)&&v.citizens.some(k=>k==='RU'||k==='BY');
+  const pool=expat?['EXP']:oldEeaBlock?[]:accessFor(v).candidates.filter(k=>k!=='ING');
   if(pool.length>1)v.exclusions=[pick(pool)];
   v.unavailable=pool.flatMap(k=>['VWCE','VWRA','VWRP','VWCE_AS','FWRA','SPYI','VT','BND','AGGU','EUNA','VUAA','EXUS','IS3N','VTI','FXNAX'].filter(()=>rand(9)<3).map(id=>k+'-'+id));
  }

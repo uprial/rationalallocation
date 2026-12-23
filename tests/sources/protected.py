@@ -35,8 +35,17 @@ def get(k):
  return k,dict(url=url,sha256=hashlib.sha256(b).hexdigest())
 terms={'vgt':['VT-Vanguard','Total World Stock ETF'],'vgb':['BND-Vanguard','Total Bond Market ETF'],'vgi':['VTI-Vanguard','Total Stock Market ETF'],'vgx':['VXUS-Vanguard','Total International Stock ETF'],
  'schwabint':['Open an Account'],'schwabint1':['All listed ETFs traded on U.S. exchanges','U.S. ETF investments'],'sg':['SIPC','500,000'],'icf':['Investor compensation schemes']}
+terms['schwabexp']=['U.S. citizen living abroad','ETFs','U.S. expatriates']
+terms['hkTrade']=['All listed ETFs traded on U.S. exchange','US$0 per trade online']
+terms['hkCustody']=['Charles Schwab & Co., Inc.','SIPC','custodian for your securities account']
+terms['hkPrice']=['Listed Stocks','US$0']
+terms['hkOne']=['no fees to open or maintain your account']
+terms['hkWire']=['Send U.S. dollars by value-dated authenticated wire transfer']
+terms['hkExpat']=['U.S. citizen living abroad']
 terms['drivewealth']=['DriveWealth is a member of the Securities Investor Protection Corporation','500,000','250,000']
-for k in expected:terms[k]=['Open a Schwab account','There is no minimum to open']
+for k in expected:
+ terms[k]=['Open a Schwab account','There is no minimum to open']
+ if expected[k][2]!='HI':terms[k]+=['Tax ID number if you', 'U.S. citizen']
 with concurrent.futures.ThreadPoolExecutor(5) as pool:
  jobs=[pool.submit(registry,r) for r in ['us','eu','lt']]
  result=dict(pool.map(get,terms))

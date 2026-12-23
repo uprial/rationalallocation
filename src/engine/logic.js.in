@@ -6,9 +6,12 @@ const sensitive=['RU','BY','IR','SY','KP','CU'];
 const rateSeries={{housing/rates.json}};
 const defaultsFor=c=>[borrowing[c]?.down??20,closingCosts[c]??3];
 function mortgageRateFor(c,currency){
- for(const [provider,{period,markets}] of Object.entries(rateSeries)){
+ for(const [provider,{period,markets,effective}] of Object.entries(rateSeries)){
   const r=markets[c];
-  if(r&&r[0]===currency)return {provider,period,value:r[1]};
+  if(r&&r[0]===currency){
+   if(effective)return {provider,period,effective:r[1],value:Math.round(120000*Math.expm1(Math.log1p(r[1]/100)/12))/100};
+   return {provider,period,value:r[1]};
+  }
  }
  return null;
 }

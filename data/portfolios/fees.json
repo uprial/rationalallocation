@@ -160,7 +160,33 @@
       "KPW": 118.91891891891892
     },
     "notes": "KPW per EUR = 110 / 0.925 (UN accounting rate only, 15 Dec 2026).",
-    "supplement": "$registers.costExchangeUN"
+    "supplement": "$registers.costExchangeUN",
+    "anchors": {
+      "AED": {
+        "currency": "USD",
+        "source": "$instruments.aepeg"
+      },
+      "BHD": {
+        "currency": "USD",
+        "source": "$registers.linkBHD"
+      },
+      "GIP": {
+        "currency": "GBP",
+        "source": "$registers.linkGIP"
+      },
+      "OMR": {
+        "currency": "USD",
+        "source": "$registers.linkOMR"
+      },
+      "QAR": {
+        "currency": "USD",
+        "source": "$registers.linkQAR"
+      },
+      "SAR": {
+        "currency": "USD",
+        "source": "$registers.linkSAR"
+      }
+    }
   },
   "brokers": {
     "LY": {
@@ -215,7 +241,19 @@
         "$instruments.schwabetf",
         "$registers.costschone",
         "$registers.costschguide"
-      ]
+      ],
+      "byResidence": {
+        "HK": {
+          "account": 0,
+          "trade": 0,
+          "fx": null,
+          "sources": [
+            "$registers.hkPrice",
+            "$registers.hkTrade",
+            "$registers.hkOne"
+          ]
+        }
+      }
     },
     "ING": {
       "account": 0,
@@ -352,6 +390,11 @@
             "Euronext Paris": 0.75,
             "Euronext Brussels": 0.75
           }
+        },
+        "proUS": {
+          "share": 0.005,
+          "min": 1,
+          "cap": 0.01
         }
       },
       "fx": 0.0003,
@@ -375,6 +418,122 @@
       "sources": [
         "$registers.vgdisclosure"
       ]
+    },
+    "HAPI": {
+      "account": 0,
+      "trade": {
+        "USD": {
+          "whole": 0.1
+        }
+      },
+      "fx": null,
+      "sources": [
+        "$registers.hfee"
+      ],
+      "transfers": {
+        "PE": {
+          "method": "Cross Payments · USD",
+          "rate": 0.0045,
+          "minUSD": 2.99,
+          "source": "$registers.hpayPE"
+        },
+        "CO": {
+          "method": "PSE · COP",
+          "rate": 0.0045,
+          "minUSD": 1.99,
+          "source": "$registers.hpayCO",
+          "minDeposit": 5,
+          "maxUSD": 30000
+        },
+        "AR": {
+          "method": null,
+          "rate": 0.0055,
+          "minUSD": 2.99,
+          "source": "$registers.hpayAR"
+        },
+        "MX": {
+          "method": "SPEI",
+          "rate": 0.0045,
+          "minUSD": 2.99,
+          "source": "$registers.hpayMX",
+          "minDeposit": 5,
+          "maxUSD": 25000
+        },
+        "EC": {
+          "method": "Banco Guayaquil",
+          "rate": 0.015,
+          "minUSD": 1.99,
+          "source": "$registers.hpayEC",
+          "tax": 0.05,
+          "minDeposit": 5,
+          "maxUSD": 10000,
+          "pichinchaMax": 1000
+        },
+        "CL": {
+          "method": "Khipu",
+          "rate": 0.0055,
+          "minUSD": 2.99,
+          "source": "$registers.hpayCL"
+        },
+        "DO": {
+          "method": "Momento · DOP",
+          "rate": 0.009,
+          "minUSD": 1.99,
+          "source": "$registers.hpayDO"
+        },
+        "UY": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpayUY"
+        },
+        "PY": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpayPY",
+          "minDeposit": 5,
+          "maxUSD": 100000
+        },
+        "PA": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpayPA",
+          "minDeposit": 5,
+          "maxUSD": 100000
+        },
+        "HN": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpayHN"
+        },
+        "GT": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpayGT"
+        },
+        "SV": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpaySV"
+        },
+        "BR": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpayBR"
+        },
+        "CR": {
+          "method": "Airtm",
+          "rate": 0.0065,
+          "minUSD": 2.99,
+          "source": "$registers.hpayCR"
+        }
+      }
     }
   },
   "funds": {
@@ -797,6 +956,57 @@
       "type": "passive",
       "metric": "TER",
       "url": "$instruments.issuerX03G"
+    },
+    "IBTC": {
+      "pct": 0.1,
+      "type": "passive",
+      "metric": "TER",
+      "url": "$instruments.ibfact"
+    },
+    "VAGX": {
+      "pct": 0.08,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vagxfact"
+    },
+    "VWRA_CH": {
+      "pct": 0.14,
+      "type": "passive",
+      "metric": "OCF",
+      "url": "$instruments.vchvwrafact"
+    }
+  },
+  "usClose": {
+    "asOf": "2026-12-22",
+    "funds": {
+      "VT": {
+        "usd": 148.8,
+        "url": "$instruments.wallSCHVT"
+      },
+      "VTI": {
+        "usd": 359.13,
+        "url": "$instruments.wallSCHVTI"
+      },
+      "BND": {
+        "usd": 70.74,
+        "url": "$instruments.wallSCHBND"
+      },
+      "EWG": {
+        "usd": 40.3,
+        "url": "$instruments.wallSCHEWG"
+      },
+      "EWU": {
+        "usd": 45.67,
+        "url": "$instruments.wallSCHEWU"
+      },
+      "VXUS": {
+        "usd": 77.55,
+        "url": "$instruments.wallSCHVXUS"
+      },
+      "SGOV": {
+        "usd": 100.3,
+        "url": "$instruments.wallSCHSGOV"
+      }
     }
   }
 }

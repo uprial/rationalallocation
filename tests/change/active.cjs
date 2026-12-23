@@ -6,6 +6,13 @@ const {build,accessFor,offer,register,markets}=require('../../dist/portfolio');
 const {listings}=require('../../dist/catalog');
 const read=n=>fs.readFileSync(path.join(__dirname,'../../dist',n+'.js'),'utf8');
 const ui=['app','plan-view','export','country'].map(read).join('\n');
+// CHF transaction currency is different from the presence of a hedge.
+for(const lang of [0,1]){
+ const label=require('node:vm').runInNewContext(read('plan-view')+'\nblockName',
+  {window:{addEventListener(){}},t:(...texts)=>texts[lang],placeName:()=>'',countryName:()=>''});
+ for(const id of ['IBTC','VAGX'])assert.match(label({id,kind:'bonds'},{blocks:[]}),lang?/hedged to CHF/i:/хедж CHF/i);
+ assert.doesNotMatch(label({id:'VWRA_CH',kind:'world'},{blocks:[]}),/хедж|hedge/i);
+}
 const handlers=[...ui.matchAll(/case '(\w+)':/g)].map(m=>m[1]);
 const controls=new Set([...ui.matchAll(/(?:button\(['"]|data-act=["'])(\w+)/g)].map(m=>m[1]));
 assert.deepEqual(handlers.filter(n=>!controls.has(n)),[],'No click handler without a control');

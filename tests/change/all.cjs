@@ -13,7 +13,7 @@ for(const file of scripts.slice(0,scripts.indexOf('app.js')))vm.runInContext(fs.
 assert.equal(vm.runInContext("defaultRate('DE','EUR')",early),4.26);
 assert.equal(vm.runInContext('rateFor([.1,.2],[80,20])',early),.12);
 const plans=require('./plans.cjs');
-for(const file of ['integrity','policy','active','international','belgium','goals','housing','audit16','stress','averaging','eligibility','ru-by','coverage','regions','regional-regressions','priority','selection','attribution','rial','alternatives','recheck','precision','access-regressions','bugs','regression','compare','accounts','exposure'])plans.run(file);
+for(const file of ['integrity','policy','active','international','world','belgium','goals','housing','audit16','stress','averaging','eligibility','ru-by','coverage','regions','regional-regressions','priority','selection','attribution','rial','alternatives','recheck','precision','access-regressions','bugs','regression','compare','accounts','exposure'])plans.run(file);
 const stats=plans.report();
 assert(stats.calculated>=147209,'Lost existing distinct calculation coverage');
 // Independent repeatability control, deliberately outside the pool.

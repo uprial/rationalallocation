@@ -1,7 +1,7 @@
 [
  [
-  "AE AR BR BS CH CL CO CR EC GT ID IL IN KR MX MY PA PE PY QA TH TT TW UY",
-  "CU IR KP SY US",
+  "AE AR BM BR BS CH CL CO CR EC GT HK ID IL JE KR KY MH MX MY PA PE PY QA TC TH TT TW UY VG",
+  "CU IR KP SY",
   "EXP"
  ],
  [
@@ -11,7 +11,7 @@
  ],
  [
   "AU",
-  "CU IR KP SY US",
+  "CU IR KP SY",
   "EXP STK"
  ],
  [
@@ -36,7 +36,7 @@
  ],
  [
   "IS LI NO",
-  "BY CU IR KP RU SY US",
+  "BY CU IR KP SY US",
   "IB T212"
  ],
  [
@@ -47,11 +47,41 @@
  [
   "NZ",
   "CU IR KP SY US",
-  "STK"
+  "IB STK"
  ],
  [
   "US",
   "CU IR KP SY",
   "FID IB SCH VBS"
+ ],
+ [
+  "AG AI AL AM AR AW AZ BA BH BM BN BQ BR BW CK CL CO CR CV CW DM DO EC EG FK FM FO GD GE GH GL GM GT HN IL JM JO KE KG KH KI KN KW KY KZ LC LR MD ME MH MK MN MO MS MU MX NA NU OM PA PE PW PY QA RS RW SA SC SV SX TC TJ TM TR TW TZ UG UY UZ VC VG VU XK ZA ZM",
+  "BY CU IR KP SY US",
+  "IB"
+ ],
+ [
+  "IN",
+  "CU IR KP SY",
+  "EXP IB"
+ ],
+ [
+  "GF GP MQ RE YT",
+  "CU IR KP SY US",
+  "T212"
+ ],
+ [
+  "AE AO BH BO CH CO EC GB GG GH GI HN IM JE KW MD MK MX OM PE PH QA RS SV TH TZ UG ZM",
+  "BY CU IR KP RU SY US",
+  "T212"
+ ],
+ [
+  "AR BR CL CO CR DO EC GT HN JM MX PA PE PY SV TT UY",
+  "BY CU IR KP RU SY US",
+  "HAPI"
+ ],
+ [
+  "AD AE CH GG IM JE MC SM",
+  "BY CU IR KP SY US",
+  "IB"
  ]
 ]

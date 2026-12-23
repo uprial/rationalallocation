@@ -7,7 +7,18 @@ const october={AT:3.71,BE:3.87,BG:2.43,CY:3.38,CZ:5.15,DE:4.26,DK:4.14,EE:4.51,E
  FI:3.39,FR:3.23,GR:3.21,HR:2.93,HU:6.81,IE:3.43,IT:3.70,LT:4.37,LU:3.68,LV:4.60,
  MT:1.85,NL:3.99,PL:6.01,PT:3.12,RO:5.65,SE:2.86,SI:3.28,SK:3.87};
 assert.deepEqual(Object.keys(october).sort(),[...euStates].sort());
-const cases={...october,AU:6.38,CA:4.43,GB:4.70,NZ:5.17,US:7.15};
+// R122. Statistics Norway, new household repayment loans secured on dwellings.
+// R125. BCB's total, not the separate market and regulated rate series.
+// R128. Banco de México nominal SF43426, not the APRC on the same table.
+// R129. Ecuador's reference rate, not the maximum or subsidised rate.
+// R130. Peru domestic currency. Effective rates use the monthly equivalent.
+for(const [c,observed] of [['PE',7.47376207158789],['EC',8.34]]){
+ const q=mortgageRateFor(c,units[c]);
+ assert.equal(q?.effective,observed,c);
+ assert.equal(q.period,'2026-11');
+ assert(Math.abs((1+q.value/1200)**12-1-observed/100)<0.00006,c);
+}
+const cases={...october,MX:11.29,PE:7.23,EC:8.04,BR:10.69,NO:5.39,AU:6.38,CA:4.43,GB:4.70,NZ:5.17,US:7.15};
 for(const [c,rate] of Object.entries(cases)){
  const v=profile(c,c,{houseCountry:c,capital:100000,price:100000,down:20,net:9500,expense:1200,housing:3,term:25,cost:2});
  assert.equal(mortgageRateFor(c,units[c])?.value,rate,c);
@@ -40,6 +51,7 @@ assert.equal(home('LT',{down:5}).down,10000);
 assert.equal(home('LT',{down:15}).down,15000);
 assert.equal(home('LT',{down:20}).down,20000);
 assert.equal(home('NO').stress,7);
+assert.equal(home('NO',{rate:undefined}).stress,8.39);
 assert.equal(home('NO',{rate:5}).stress,8);
 assert.equal(home('CA').stress,5.25);
 assert.equal(home('DE',{term:36}).term,36);
