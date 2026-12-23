@@ -36,6 +36,15 @@ urls.update({v['key']:refs[v['key']] for v in reviews.values()})
 for f in listings.values():
  for field in ('proof','quote'):
   if f.get(field):urls[f[field]]=refs[f[field]]
+for k in ('IEG','VF','XTBPL'):
+ for id,source in markets[k]['proofs'].items():
+  urls[source]=refs[source]
+for id in ['FLIN','INDA']:
+ key=listings[id]['src'];urls[key]=refs[key]
+for id in ['ETFBTBSP','ETFBCASH','XACTOBLIG']:
+ for field in ['kid','src']:
+  key=listings[id][field]
+  urls[key]=refs[key]
 urls['irview']=js("require('./dist/accounts').accountBook.matrixUrl")
 urls['mdaccount']=js("require('./dist/accounts').accountBook.banks.MD[0][1]")
 bank_terms={
@@ -50,6 +59,8 @@ urls['cyaccount']=js("require('./dist/accounts').accountBook.banks.CY[0][1]")
 urls['t212etf']='https://www.trading212.com/trading-instruments/invest'
 registers=js("require('./dist/registry').d")
 urls.update({k:registers[k] for k in world_access.REGISTRY_DOCS})
+for key,url in registers.items():
+ if key.startswith(('savings','insurance','xt','VF','IEG')):urls[key]=url
 contracts=read('ibkr')
 offers=js("require('./dist/review').regionalOffers")
 quotes=js("require('./dist/review').quotePages")
@@ -112,6 +123,9 @@ for name,rows in zip(['TUK','TCY',None,'TDE'],entities,strict=True):
 assert all(providers212[k]=='TDE' for k in region['codes'][index:])
 # Require substantive content. Redirects to marketing or sign-in pages cannot verify a listing.
 tokens={
+ 'VFOpen':['Vested','US Stocks'], 'VFTrade':['VF Securities','Customer Agreement'],
+ 'IEGOpen':['Who can open an InvestEngine account'], 'IEGTrade':['Order Execution Policy','InvestEngine'],
+ 'xtKYC':['Jakie dokumenty wymagane są do otwarcia rachunku'], 'xtTrade':['POLITYKA REALIZACJI ZLECEŃ','OMI'],
  'vchvwrafact':['SIX Swiss Exchange CHF VWRA','IE00BK5BQT80','0.14%'],
  'vagxfact':['SIX Swiss Exchange CHF VAGX','IE00BG47KF31','0.08%'],
  'ibfact':['Ticker IBTC','Listing Currency CHF','IE00BK7XZ629','0.10%','Hedged Swiss Franc'],

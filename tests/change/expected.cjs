@@ -19,6 +19,6 @@ process.stdin.on('end',()=>{
   }
   const p=build(v);
   audit(v,p);
-  return {stop:p.stop||'',orders:rows(p.m),future:rows(p.future),mix:p.ready?[p.r.stocks,p.r.bonds,p.r.cash]:[]};
+  return {stop:p.stop||'',deposits:p.m?.hold.filter(z=>z.deposit).map(z=>z.bank.url)||[],orders:rows(p.m),future:rows(p.future),mix:p.ready?[p.r.stocks,p.r.bonds,p.r.cash]:[]};
  })));
 });

@@ -29,7 +29,11 @@ for(const [country,ports] of Object.entries(matrix))for(const [id,brokers] of Ob
     require('./support.cjs').audit(v,p,ok);
     if(ok){
      assert(p.m.accounts.every(a=>brokers.includes(a.key)));
-     assert.equal(p.m.accounts.length,Math.min(p.m.target,brokers.length));
+     // The only short bond is at IB. Adding T212 to its custody group
+     // would increase the already binding 50% exposure.
+     const binding=country==='LT'&&id==='RU'&&mode==='short';
+     if(binding&&p.m.target>=3){assert.equal(p.m.blocked.broker,50);assert(!p.m.shared)}
+     assert.equal(p.m.accounts.length,Math.min(p.m.target,binding?2:brokers.length));
      assert(!p.m.pieces.some(z=>z.fund?.type==='mutual'));
     }else assert.equal(p.stop,'permit');
     focus.push([country,id,status,mode,capital,p.stop||names(p.m)]);n++;

@@ -52,9 +52,9 @@ for(const c of ['US','DE']){
   byCurrency[p.fund.ccy]=(byCurrency[p.fund.ccy]||0)+p.weight;
  }
  // Retain the independent pre-change look-through for checking the replacement.
- const w=c==='US'?{VT:64,VTI:16,BND:17.5}:chosen;
+ const w=c==='US'?{VT:59.5,VTI:20.5,BND:17.5}:chosen;
  if(c==='US'){
-  assert.deepEqual(chosen,{VTI:56,VXUS:24,BND:17.5});
+  assert.deepEqual(chosen,{VTI:57.5,VXUS:22.5,BND:17.5});
   assert(!('VT' in chosen));
   assert.equal(chosen.VXUS+chosen.VTI,w.VT+w.VTI);
  }
@@ -70,11 +70,11 @@ for(const c of ['US','DE']){
  const item={c,date:x.asof,w:chosen,byCurrency,byISIN,reference:{weights:w,usa,tech,companies,both,overlap}};
  assert.equal(Object.keys(byISIN).length,c==='DE'?4:3);assert.equal(byCurrency[c==='US'?'USD':'EUR'],97.5);
  if(c==='US'){
-  assert.deepEqual(w,{VT:64,VTI:16,BND:17.5});assert.equal(both.length,9);assert.equal(usa.toFixed(2),'55.94');assert(Math.abs(tech-28.784)<1e-8);
-  assert.equal(companies.Nvidia.toFixed(3),'4.080');assert(Math.abs(usa-chosen.VTI)<.25);
+  assert.deepEqual(w,{VT:59.5,VTI:20.5,BND:17.5});assert.equal(both.length,9);assert.equal(usa.toFixed(2),'57.63');assert(Math.abs(tech-29.1845)<1e-8);
+  assert(Math.abs(companies.Nvidia-4.1925)<1e-8);assert(Math.abs(usa-chosen.VTI)<.25);
  }else{
-  assert.deepEqual(w,{VWCE:64,EXS1:16,EUNA:8.5,X03G:9});assert.equal(usa.toFixed(2),'40.26');
-  assert.equal(companies.SAP.toFixed(4),'1.7776');
+  assert.deepEqual(w,{VWCE:59.5,EXS1:20.5,EUNA:8.5,X03G:9});assert.equal(usa.toFixed(2),'37.43');
+  assert(Math.abs(companies.SAP-2.27755)<1e-8);
  }
  exposures.push(item);
 }

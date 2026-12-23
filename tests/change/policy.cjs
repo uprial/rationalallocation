@@ -10,7 +10,7 @@ for(let y=0;y<=v.until;y++){
  assert.deepEqual([w+l,b,c],[r.stocks,r.bonds,r.cash],'year '+y);
 }
 assert(sim.weightsAt(240)[0]+sim.weightsAt(240)[1]<plan.r.stocks);
-for(const [years,n] of [[4.99,1],[5,2],[11.99,2],[12,3],[19.99,3],[20,4],[24.99,4],[25,4]]){
+for(const [years,n] of [[4.99,1],[5,2],[10,2],[14.99,2],[15,3],[19.99,3],[20,4],[24.99,4],[25,4]]){
  assert.equal(strategy(v,plan.r,years*12000,1000).target,n);
 }
 assert.equal(strategy({...v,destination:'CA'},plan.r,300000,1000).target,6);
@@ -25,7 +25,7 @@ assert(mort.equityShare<=20&&mort.price<mort.requested&&mort.loan>0);
 assert.equal(mort.price,mort.down+mort.loan);
 for(const c of ['DE','FR','IT','ES']){
  const m=build(profile(c,c,{capital:920000,duration:30}),date).m;
- assert(m.local>0&&Math.abs(m.local-.2*(m.local+m.world))<=.25,c);
+ assert(m.local>0&&Math.abs(m.local-20*920000/917000)<=.25,c);
  const bonds=m.blocks.filter(b=>b.kind==='bonds');
  assert.equal(bonds.length,2,c);
  assert.equal(bonds.filter(b=>b.anchor===c).length,1,c);
@@ -51,7 +51,7 @@ for(const country of ['AE','BH','CH','CO','EC','GG','GH','HN','IM','JE','KW','MD
  const solo=build({...x,exclusions:auto.m.access.venuePool.filter(k=>k!=='T212')},date);
  assert(solo.ready,country);
  for(const p of [auto,solo])assert.deepEqual([p.r.stocks,p.r.bonds,p.r.cash,p.m.amount],[60,35,5,50000],country);
- assert.deepEqual([solo.m.world,solo.m.local],[48,12],country);
+ assert.deepEqual([solo.m.world,solo.m.local],[39,21],country);
  assert.deepEqual(solo.m.blocks.filter(b=>b.kind==='bonds').map(b=>[b.anchor||'world',b.weight]),
   [['world',17.5],['FR',17.5]],country);
 }
@@ -85,7 +85,7 @@ assert(Math.abs(ib.paths[1].debits[0]-annual/12-trades)<1e-8);
 assert.equal(ibFees.trade,trades);
 assert.equal(ibFees.account+ibFees.fx,0);
 const hl=onlyBroker('GB','GB','HL').r.paths[1].first;
-assert.equal(hl.account,150);
+assert.equal(hl.custody,150);
 assert.equal(hl.trade,4*6.95);
 const ca=onlyBroker('CA','CA','TD',{capital:13000}).r.paths[1].first;
 assert.equal(ca.account,50);
@@ -94,7 +94,7 @@ assert(Math.abs(foreign.fx-97500*.0015)<1e-6);
 assert.equal(foreign.account+foreign.trade,0);
 for(const s of sim.paths){
  assert(Math.abs(s.debits.reduce((x,y)=>x+y,0)-s.costs.total)<.001);
- assert(Math.abs(s.costs.fund+s.costs.account+s.costs.trade+s.costs.fx-s.costs.total)<.001);
+ assert(Math.abs(s.costs.fund+s.costs.account+s.costs.custody+s.costs.trade+s.costs.fx-s.costs.total)<.001);
 }
 // With the upper FX tariff a UAE resident spending CAD runs out before the move.
 // No sales, conversion or fund expenses can accrue on a depleted account.

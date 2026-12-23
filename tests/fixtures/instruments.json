@@ -735,5 +735,55 @@
   "snapshot": "e209c11492873349801cba21961c61ca68cc832598472677c328bf845642add0",
   "quote": null,
   "catalogue": true
+ },
+ "ETFBCASH": {
+  "id": "PLBETWT00010",
+  "code": "ETFBCASH",
+  "venue": "Warsaw Stock Exchange",
+  "ccy": "PLN",
+  "source": "https://www.interactivebrokers.com/portal.proxy/v1/mkt/trsrv/secdef?conids=541185569",
+  "snapshot": null,
+  "quote": null,
+  "catalogue": false
+ },
+ "ETFBTBSP": {
+  "id": "PLBTBSP00012",
+  "code": "ETFBTBSP",
+  "venue": "Warsaw Stock Exchange",
+  "ccy": "PLN",
+  "source": "https://www.interactivebrokers.com/portal.proxy/v1/mkt/trsrv/secdef?conids=541185579",
+  "snapshot": null,
+  "quote": null,
+  "catalogue": false
+ },
+ "XACTOBLIG": {
+  "id": "SE0007491287",
+  "code": "XACTOBLIG",
+  "venue": "Nasdaq Stockholm",
+  "ccy": "SEK",
+  "source": "https://www.interactivebrokers.com/portal.proxy/v1/mkt/trsrv/secdef?conids=223665889",
+  "snapshot": null,
+  "quote": null,
+  "catalogue": false
+ },
+ "FLIN": {
+  "id": "US35473P7693",
+  "code": "FLIN",
+  "venue": "NYSE Arca",
+  "ccy": "USD",
+  "source": "https://vestedfinance.com/us-stocks/etf/flin/franklin-ftse-india-etf-share-price/",
+  "snapshot": null,
+  "quote": null,
+  "catalogue": false
+ },
+ "INDA": {
+  "id": "US46429B5984",
+  "code": "INDA",
+  "venue": "Cboe BZX",
+  "ccy": "USD",
+  "source": "https://vestedfinance.com/us-stocks/etf/inda/india-msci-etf-ishares-share-price/",
+  "snapshot": null,
+  "quote": null,
+  "catalogue": false
  }
 }

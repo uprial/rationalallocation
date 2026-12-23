@@ -438,5 +438,29 @@
   "currency": "EUR",
   "exchange": "BVME.ETF",
   "primary": "BVME.ETF"
+ },
+ "ETFBCASH": {
+  "conid": 541185569,
+  "symbol": "ETFBCASH",
+  "isin": "PLBETWT00010",
+  "currency": "PLN",
+  "exchange": "WSE",
+  "primary": "WSE"
+ },
+ "ETFBTBSP": {
+  "conid": 541185579,
+  "symbol": "ETFBTBSP",
+  "isin": "PLBTBSP00012",
+  "currency": "PLN",
+  "exchange": "WSE",
+  "primary": "WSE"
+ },
+ "XACTOBLIG": {
+  "conid": 223665889,
+  "symbol": "XACTOBLIG",
+  "isin": "SE0007491287",
+  "currency": "SEK",
+  "exchange": "SFB",
+  "primary": "SFB"
  }
 }

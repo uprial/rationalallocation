@@ -442,5 +442,35 @@
     "portfolio": "XB4A",
     "hmrc_history": 1,
     "dk_2026": 0
+  },
+  {
+    "site_id": "ETFBCASH",
+    "portfolio": "ETFBCASH",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "ETFBTBSP",
+    "portfolio": "ETFBTBSP",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "XACTOBLIG",
+    "portfolio": "XACTOBLIG",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "FLIN",
+    "portfolio": "FLIN",
+    "hmrc_history": 0,
+    "dk_2026": 0
+  },
+  {
+    "site_id": "INDA",
+    "portfolio": "INDA",
+    "hmrc_history": 0,
+    "dk_2026": 0
   }
 ]

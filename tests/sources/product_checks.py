@@ -50,9 +50,9 @@ def verify(raw,tree,text,check,urls,requests,contracts,listings,offers,quotes,ge
  codes={'Deutsche Börse Xetra':['IBIS','IBIS2'],'London Stock Exchange':['LSEETF'],
         'Euronext Paris':['SBF'],'Borsa Italiana':['BVME.ETF'],'SIX Swiss Exchange':['EBS'],
         'NYSE Arca':['ARCA'],'Nasdaq':['NASDAQ'],'NYSE':['NYSE'],'Toronto Stock Exchange':['TSE'],
-        'ASX':['ASX'],'Euronext Amsterdam':['AEB']}
+        'Nasdaq Stockholm':['SFB'],'Warsaw Stock Exchange':['WSE'],'ASX':['ASX'],'Euronext Amsterdam':['AEB']}
  rows=json.loads(raw['ibcontracts'])['secdef']
- assert len(rows)==len(set(r['conid'] for r in contracts.values()))==52
+ assert len(rows)==len(set(r['conid'] for r in contracts.values()))==55
  def regional(ids):
   # Same public IBKR contract service. Registered entity and residence
   # verification remain independent of this instrument-only endpoint.

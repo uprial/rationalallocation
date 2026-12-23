@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "fx": {
     "source": "$registers.costExchange",
     "period": "2026-12",
@@ -196,7 +196,8 @@
       "sources": [
         "$registers.costlybe",
         "$registers.costltp"
-      ]
+      ],
+      "custody": 0
     },
     "STK": {
       "account": 0,
@@ -208,7 +209,8 @@
       },
       "fx": {
         "AU": {
-          "USD_per_AUD": 0.0055
+          "USD_per_AUD": 0.0055,
+          "minUSD": 2
         },
         "NZ": {
           "pct": 0.003
@@ -217,7 +219,8 @@
       "sources": [
         "$registers.coststkAU",
         "$registers.coststkNZ"
-      ]
+      ],
+      "custody": null
     },
     "SCH": {
       "account": 0,
@@ -228,7 +231,8 @@
       "sources": [
         "$registers.costschprice",
         "$registers.costschguide"
-      ]
+      ],
+      "custody": null
     },
     "EXP": {
       "account": 0,
@@ -253,7 +257,8 @@
             "$registers.hkOne"
           ]
         }
-      }
+      },
+      "custody": null
     },
     "ING": {
       "account": 0,
@@ -269,7 +274,8 @@
       "sources": [
         "$instruments.ingx",
         "$registers.costingpdf"
-      ]
+      ],
+      "custody": 0
     },
     "T212": {
       "account": 0,
@@ -278,7 +284,8 @@
       "sources": [
         "$registers.costt212app",
         "$registers.costt212fx"
-      ]
+      ],
+      "custody": 0
     },
     "SWED": {
       "account": 0,
@@ -286,37 +293,10 @@
       "fx": null,
       "sources": [
         "$registers.sw"
-      ]
+      ],
+      "custody": 0
     },
     "HL": {
-      "account": {
-        "GBP": {
-          "ETF": {
-            "pct": 0.0035,
-            "monthCap": 12.5
-          },
-          "mutual": {
-            "bands": [
-              [
-                250000,
-                0.0035
-              ],
-              [
-                1000000,
-                0.0025
-              ],
-              [
-                2000000,
-                0.001
-              ],
-              [
-                null,
-                0
-              ]
-            ]
-          }
-        }
-      },
       "trade": {
         "GBP": {
           "ETF": 6.95,
@@ -347,7 +327,36 @@
         "$registers.costHLAGGUCost",
         "$registers.costHLIB01Cost",
         "$registers.costHLVWRPCost"
-      ]
+      ],
+      "custody": {
+        "GBP": {
+          "ETF": {
+            "pct": 0.0035,
+            "monthCap": 12.5
+          },
+          "mutual": {
+            "bands": [
+              [
+                250000,
+                0.0035
+              ],
+              [
+                1000000,
+                0.0025
+              ],
+              [
+                2000000,
+                0.001
+              ],
+              [
+                null,
+                0
+              ]
+            ]
+          }
+        }
+      },
+      "account": 0
     },
     "FID": {
       "account": 0,
@@ -355,7 +364,8 @@
       "fx": null,
       "sources": [
         "$registers.fprice"
-      ]
+      ],
+      "custody": null
     },
     "TD": {
       "account": {
@@ -371,7 +381,8 @@
       "sources": [
         "$instruments.tdfees",
         "$instruments.tdlist"
-      ]
+      ],
+      "custody": null
     },
     "IB": {
       "account": 0,
@@ -383,7 +394,9 @@
             "EUR": 3,
             "GBP": 3,
             "CHF": 5,
-            "USD": 4
+            "USD": 4,
+            "PLN": 15,
+            "SEK": 49
           },
           "ETFExecutionExtraEUR": {
             "Euronext Amsterdam": 0.75,
@@ -404,7 +417,8 @@
         "$registers.costibfx",
         "$registers.costibfxeu",
         "$registers.costibfree"
-      ]
+      ],
+      "custody": 0
     },
     "VBS": {
       "account": {
@@ -417,7 +431,8 @@
       "fx": null,
       "sources": [
         "$registers.vgdisclosure"
-      ]
+      ],
+      "custody": null
     },
     "HAPI": {
       "account": 0,
@@ -533,7 +548,47 @@
           "minUSD": 2.99,
           "source": "$registers.hpayCR"
         }
-      }
+      },
+      "custody": null
+    },
+    "VF": {
+      "account": 0,
+      "custody": null,
+      "trade": {
+        "USD": {
+          "pct": 0.0025,
+          "cap": 35
+        }
+      },
+      "fx": null,
+      "sources": [
+        "$registers.VFfees"
+      ]
+    },
+    "IEG": {
+      "account": 0,
+      "custody": 0,
+      "trade": 0,
+      "fx": null,
+      "sources": [
+        "$registers.IEGfees"
+      ]
+    },
+    "XTBPL": {
+      "account": 0,
+      "custody": {
+        "pct": 0.0002,
+        "freeEUR": 250000
+      },
+      "trade": {
+        "freeEUR": 100000,
+        "pct": 0.002,
+        "minEUR": 10
+      },
+      "fx": 0.005,
+      "sources": [
+        "$registers.xtFee"
+      ]
     }
   },
   "funds": {
@@ -974,6 +1029,36 @@
       "type": "passive",
       "metric": "OCF",
       "url": "$instruments.vchvwrafact"
+    },
+    "ETFBCASH": {
+      "pct": 0.38,
+      "metric": "TER",
+      "type": "passive",
+      "url": "$instruments.issuerETFBCASH"
+    },
+    "ETFBTBSP": {
+      "pct": 0.48,
+      "metric": "TER",
+      "type": "passive",
+      "url": "$instruments.issuerETFBCASH"
+    },
+    "XACTOBLIG": {
+      "pct": 0.1,
+      "metric": "TER",
+      "type": "passive",
+      "url": "$instruments.issuerXACTOBLIG"
+    },
+    "FLIN": {
+      "pct": 0.19,
+      "metric": "TER",
+      "type": "passive",
+      "url": "$instruments.issuerFLIN"
+    },
+    "INDA": {
+      "pct": 0.61,
+      "metric": "TER",
+      "type": "passive",
+      "url": "$instruments.issuerINDA"
     }
   },
   "usClose": {

@@ -86,6 +86,7 @@ function stopMessage(code,residence=a.living||a.country){
   product:t('У подходящих брокеров нет подходящего фонда в каталоге.','No matching fund is listed at the eligible brokers.'),
   equity:t('Нет доступного набора фондов для всей доли акций.','No eligible funds cover the full stock allocation.'),
   bonds:t('Нет доступного фонда облигаций для этого срока и валюты.','No eligible bond fund matches this horizon and currency.'),
+  india:t('Превышен годовой лимит LRS в Индии — 250 000 USD за период с апреля по март. В него входят начальный перевод и пополнения.','The Indian LRS limit is USD 250,000 from April to March including the opening transfer and contributions.')+' '+ext(refs.VFOpen,'LRS'),
   allowance:t('План превышает базовый лимит Намибии в 2 млн NAD. Лимит обновляется 1 января и включает стартовый перевод и взносы за тот же год. Отдельная инвестиционная квота требует разрешения NAMRA.',
    'This plan exceeds Namibia’s standard NAD 2 million allowance. The limit resets on 1 January and covers the opening transfer and contributions in the same year. The separate investment allowance requires NAMRA tax clearance.')+' '+ext(register.d.naTransfer,'BON 2026/01')+' · '+ext(register.d.naTax,'BON 2026/04'),
   amount:t('Суммы недостаточно для всех позиций портфеля.','The amount is too small to fund every holding.'),
@@ -163,6 +164,8 @@ function fields(){
  (a.housing===1?`<div class="houseInputs">
  ${cash('homeValue',t('Рыночная стоимость жилья','Current home value'),'240 000')}
  ${cash('outstanding',t('Остаток ипотеки без будущих процентов','Outstanding mortgage principal'),'0')}
+ <div id="repayment" ${num(a.outstanding)?'':'hidden'}>${duo(numberField('oldRate',t('Ставка текущей ипотеки','Existing mortgage rate'),'0','%',true),numberField('oldTerm',t('Осталось платить','Remaining term'),'20',t('лет','years')))}
+ ${info(t('Для прогноза погашения долга. Без срока остаток считаем постоянным, без ставки — равномерное погашение.','For the debt projection. Without a term we hold debt constant. Without a rate we assume equal principal payments.'))}</div>
  ${info(t('Если ипотеки нет, оставьте второе поле пустым. Платёж уже учтён в расходах.','If the home is paid off, leave the second field blank. Payments are already in your spending.'))}
  <div id="homePreview" aria-live="polite"></div></div>`:'')+
  (a.housing>=2?`<div class="houseInputs">${country('houseCountry',t('Где покупать квартиру','Purchase country'))}
@@ -296,6 +299,7 @@ main.addEventListener('input',e=>{
  if(el.name==='draw')a.manualDraw=true;
  if(step===3)previewSavings();
  if(['capital','expense','price','net','purchase','until'].includes(el.name))updateCount();
+ if(el.name==='outstanding'&&$('#repayment'))$('#repayment').hidden=!num(a.outstanding);
  if(step===4)previewHome();
  if(!el.dataset.search)refreshGate();
 });
@@ -398,6 +402,7 @@ function validate(i){
  case 3:if(!numeric('capital')||!numeric('expense',1)||!numeric('net'))return t('Введите целые суммы до 11 цифр. Расходы должны быть больше нуля.','Use whole amounts up to 11 digits. Expenses must be positive.');
  break;
  case 4:if(a.housing==null)return answer;
+ if(a.housing===1&&num(a.outstanding)&&(!numeric('oldRate',0,100,true,true)||!numeric('oldTerm',1,60,true)||num(a.oldRate)&&!num(a.oldTerm)))return t('Для ставки укажите срок от 1 до 60 лет.','Enter 1–60 years for a loan with a rate.');
  if(a.housing===1&&(!numeric('homeValue',1)||!numeric('outstanding',0,99999999999,true)))return t('Введите стоимость жилья больше нуля. Остаток ипотеки можно оставить пустым.','Enter a positive home value. The mortgage balance is optional.');
  if(a.housing===3&&!numeric('existing',0,num(a.expense),true))return t('Платежи по кредитам не могут превышать общие расходы.','Loan payments cannot exceed total spending.');
  if(a.housing>=2&&(!a.houseCountry||!numeric('price',1,99999999999,true)||!numeric('cost',0,60,false,true)))return t('Укажите страну и расходы от 0 до 60%. Цена должна быть положительной или пустой.','Choose a country, costs from 0 to 60% and a positive or blank price.');
@@ -441,26 +446,26 @@ main.addEventListener('submit',e=>{
 });
 function methodology(){
  // Tier 0. First paragraph protected by tests/tier0.json and AGENTS.md.
- return '<p data-tier="0">'+t('из цели, терпимости к риску и капитала - получите конкретные брокеров, фонды и их долю','Get specific brokers, funds and portfolio weights based on your goal, risk tolerance and capital.')+'</p>'+
+ return '<p data-tier="0">'+t('Учтём гражданство, резидентство, капитал, недвижимость и терпимость к риску. Подберём доступных брокеров и фонды, рассчитаем доли и суммы покупок, оценим достижимость цели.','We consider your citizenship, residence, capital, property and risk tolerance. We identify available brokers and funds, calculate weights and purchase amounts, and assess whether your goal is within reach.')+'</p>'+
  '<ol class="howSteps">'+
  '<li>'+t('Укажите гражданства и страны проживания, налогового резидентства и расходов.','Enter your citizenships and countries of residence, tax residence and spending.')+'</li>'+
- '<li>'+t('Задайте бюджет и цель. Вычтем резерв и деньги на жильё, рассчитаем ежемесячный взнос.','Set your budget and goal. We calculate monthly contributions after reserves and housing.')+'</li>'+
- '<li>'+t('Ответьте на вопросы о риске. Покажем, какие фонды купить у каждого брокера и на какую сумму. План можно сохранить в PDF.','Answer the risk questions. See funds and amounts per broker. Save your plan as a PDF.')+'</li>'+
- '</ol><p>'+t('Если составить полный план нельзя, объясним причину.','If no plan works, we explain why.')+'</p>'+
+ '<li>'+t('Задайте цель и бюджет. Вычтем резерв и затраты на жильё.','Set a goal and budget. We deduct reserves and housing costs.')+'</li>'+
+ '<li>'+t('Пройдите две анкеты о риске. Получите график покупок и прогноз в PDF.','Complete two risk questionnaires. Get a purchase schedule and projection in PDF.')+'</li>'+
+ '</ol><p>'+t('Если полного плана нет, объясним почему.','If no plan works, we explain why.')+'</p>'+
  '<details class="methodology"><summary>'+t('Методика и источники','Methodology and sources')+'</summary>'+
  '<h3>Vanguard + Charles Schwab</h3><p>'+ext(evidence.vquest,'Vanguard Investor Questionnaire')+' · '+ext(evidence.schwab,'Schwab Investor Profile Questionnaire')+'</p>'+
- '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет с равными весами. Для покупки через 1–2 года Schwab учитывает только сроки. В примере про падение на 25% акцию заменили индексным фондом, сохранив баллы.','Both questionnaires contribute equally to stock, bond and cash weights. For purchases within two years, Schwab uses only timing. The 25% drop example uses an index fund with unchanged scoring.')+'</p>'+
- '<p>'+t('В прогнозе ежегодно пересчитываем доли по оставшемуся сроку до цели. После начала снятий доли сохраняем.','We recalculate weights annually as your goal approaches and freeze them when withdrawals begin.')+'</p>'+
+ '<p>'+t('Для акций, облигаций и денег берём среднее двух анкет. Для покупки через 1–2 года Schwab учитывает только сроки. В вопросе о падении на 25% используем индексный фонд с исходными баллами.','We average stock, bond and cash weights. For purchases within two years Schwab uses only timing. The 25% decline example uses an index fund with unchanged scores.')+'</p>'+
+ '<p>'+t('Ежегодно обновляем срок до цели. После начала выплат классы активов сохраняют доли. Отдельно моделируем гибкие выплаты.','We update time to goal annually. Class weights freeze when withdrawals begin. Flexible spending is modelled separately.')+'</p>'+
  '<h3>'+t('Выбор фондов','Fund selection')+'</h3>'+
  '<p>'+t('Сначала ищем ETF, затем обычные индексные фонды. Активный фонд допустим только для облигаций без индексного варианта.','We prefer ETFs, then index mutual funds. Active funds are a last resort for bonds only.')+'</p>'+
- '<p>'+t('Фонды США обычно имеют приоритет перед европейскими UCITS. Для резидентов Швейцарии с расходами во франках — наоборот. План может пропустить местный фонд, доступный у другого брокера. Сравните варианты в разделе «Выбрать брокеров и фонды».','US funds usually take priority over European UCITS, except for Swiss residents spending Swiss francs. This can leave out local funds available elsewhere. Compare options under “Choose brokers and funds”.')+'</p>'+
+ '<p>'+t('Приоритет у фондов США, для резидентов Швейцарии с расходами во франках — у UCITS. Учитываем биржу, валюту и подтверждённые предложения брокеров.','US funds usually come first. Swiss residents spending francs get UCITS priority. We consider venues, currencies and broker listings.')+'</p>'+
  '<h3>'+t('Ориентиры Rial','Rial targets')+'</h3>'+
- '<p>'+t('Ориентир внутри акций — 80% на мировой рынок и 20% на страну расходов. Местную долю не выделяем, если там уже есть жильё, на него отложены деньги или до крупной покупки осталось не больше пяти лет.','Long-term stocks target 80% global and 20% local. We skip the local allocation for purchases within five years or if you own or have budgeted for a home in that country.')+'</p>'+
- '<p>'+t('Долгосрочные облигации делим поровну между мировым фондом и гособлигациями в валюте расходов, если обе части доступны в выбранном наборе.','We aim to split long-term bonds equally between global bonds and government bonds in your spending currency. The selected range may offer only one.')+'</p>'+
+ '<p>'+t('Цель для жилья за вычетом ипотеки и отдельной доли местных акций вместе — 20% чистого капитала. При превышении жильё сохраняем. Местные акции ограничены долей акций и доступностью фонда. Для покупки в ближайшие пять лет их не выделяем.','Home equity and a dedicated local stock allocation together target 20% of net worth. Keep an existing home above target. Local stocks depend on equity budget and availability. We omit this allocation for purchases within five years.')+'</p>'+
+ '<p>'+t('По возможности делим облигации поровну между мировым фондом и гособлигациями в валюте расходов. Для покупки через 1–3 года при отсутствии подходящего короткого фонда используем доступный накопительный счёт.','Where possible we split bonds equally between global and government funds in the spending currency. For purchases within three years, a local savings account may replace unavailable short bonds.')+'</p>'+
  '<h3>'+t('Брокеры и защита','Brokers and protection')+'</h3>'+
  '<p>'+ext(accountBook.source,'IR')+' · '+ext(evidence.rial,'Rial')+' · '+ext(register.d.sipcdb,'SIPC')+' · '+ext(register.d.icf,'EU')+' · '+ext(register.d.fscsinvest,'FSCS')+' · '+ext(register.d.cipfmembers,'CIPF')+'</p>'+
- '<p>'+t('Число счетов рассчитываем по капиталу за вычетом резерва и денег на жильё. До 5 лет расходов ориентир — один счёт, от 5 — два, от 12 — три, от 20 — четыре. От 25 лет — по два в США, Европе и стране расходов без повтора регионов.','After reserves and housing, capital below 5 years of spending calls for one account. Target two at 5, three at 12 and four at 20. From 25, target two per distinct region across the US, Europe and your spending country.')+'</p>'+
- '<p>'+t('Сначала учитываем приоритеты IR, затем пересечения по хранению, недостающие регионы и долю оставшихся покупок.','For selected funds, we follow IR priorities, avoid shared custodians, then consider missing regions and remaining coverage.')+'</p>'+
+ '<p>'+t('Каждые пять лет расходов в инвестициях добавляем счёт. Порядок регионов — местный, США, Европа, США, Европа, местный. Совпадающие позиции объединяем. Близость выплат или ограничения доступа могут ускорить переход на одну ступень.','Every five years of invested expenses adds a slot. The sequence is local, US, Europe, US, Europe, local. Matching regional slots merge. Upcoming withdrawals or access restrictions can advance one step.')+'</p>'+
+ '<p>'+t('Учитываем приоритеты IR, пересечения по хранению, переезд и лимиты защиты. Покупки планируем не реже раза в год.','We consider IR priorities, shared custody, relocation and coverage limits. Purchases occur at least annually.')+'</p>'+
  '<p>'+t('Компенсация при невозврате активов зависит от юридического лица и правил системы. Рыночные потери не покрываются.','Compensation for missing assets depends on the legal entity and scheme rules. Market losses are excluded.')+'</p>'+
  '<h3>'+t('Резерв и жильё','Reserve and housing')+'</h3>'+
  '<p>'+t('Резерв — 3–12 месяцев расходов. Жильё учитываем за вычетом ипотеки. При покупке ограничиваем эту долю 20% чистого капитала после расходов на сделку.','We reserve 3–12 months of expenses. New home equity after mortgage debt cannot exceed 20% of net worth after closing costs.')+'</p>'+

@@ -77,12 +77,19 @@ function makePlan(){
  for(const [name,values] of view.scores)para(name+' · '+riskText(values),10,true,ink);
  for(const part of view.allocation)row(part.label,part.amount);
  para(view.cashflow,11,true,blue,8);
+ function panelText(panel){
+  room(110);title(panel.title);
+  for(const entry of panel.rows)row(...entry);
+  for(const note of panel.notes)para(note,9.5);
+ }
+ panelText(view.local);
  for(const section of view.routes){
   title(section.name);
   if(section.intro)para(section.intro);
   for(const acc of section.accounts){
    room(145);title(acc.name+'  ·  '+acc.weight+'  ·  '+acc.amount);
    const a0=y;para(shield(acc),9.5,true,blue);p.link(left,a0-10,width,y-a0,{url:acc.protection.registry});
+   if(acc.coverage)para(acc.coverage,9.5);
    links(acc.links);
    for(const z of acc.rows){
     room(105);
@@ -91,6 +98,7 @@ function makePlan(){
     links(z.links);
    }
   }
+  if(section.savingsLinks.length)links(section.savingsLinks);
   for(const item of section.cash)row(...item);
   for(const note of section.notes)para(note,9.5);
  }
@@ -128,6 +136,7 @@ function makePlan(){
   });
   for(const msg of currentChart.notices)para(msg,10,true,ink);
   para(chartDisclaimer(),10);
+  for(const panel of actionRows(currentChart))panelText(panel);
   const net=netSummary(currentChart);
   title(net.fee);row(net.periods[0],net.periods.slice(1).join('  /  '));
   for(const [label,one,all] of net.costsRows)row(label,one+'  /  '+all);

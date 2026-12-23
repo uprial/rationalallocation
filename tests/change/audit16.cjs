@@ -11,13 +11,13 @@ function run(id,fn){
 }
 const us=profile('US','US',{exclusions:['FID','SCH','IB'],unavailable:['VBS-VT']});
 const eu=profile('DE','DE',{destination:'US',unavailable:['IB','T212','ING'].flatMap(k=>['VWCE','VWCE_AS','VWRA','VWRP','FWRA','FWIA','SPYI'].map(id=>k+'-'+id))});
-for(const [id,v,symbol,total] of [['R47-VTI',us,'VTI',62.5],['R47-VUAA',eu,'VUAA',63]]){
+for(const [id,v,symbol,total] of [['R47-VTI',us,'VTI',[66,64,64]],['R47-VUAA',eu,'VUAA',[66.5,64,64]]]){
  run(id,()=>{
   for(const capital of [9500,95000,950000]){
    const person={...v,capital},p=build(person);
    audit(person,p,true);
    const orders=p.m.pieces.filter(z=>z.id===symbol);
-   assert.equal(sum(orders,'weight'),total);
+   assert.equal(sum(orders,'weight'),total[[9500,95000,950000].indexOf(capital)]);
    for(const a of p.m.accounts)assert.equal(new Set(a.rows.map(z=>z.id)).size,a.rows.length,'Duplicate orders at '+a.key);
    assert.equal(p.m.blocks.filter(z=>z.id===symbol).length,1);
   }
@@ -27,7 +27,7 @@ run('R61-regional-projection',()=>{
  for(const v of [us,eu]){
   const p=build(v),q=build({...v,unavailable:[]});
   // Combining orders for one symbol must not change the local risk exposure.
-  assert.equal(q.m.local,16);
+  assert.equal(q.m.local,20.5);
   assert.equal(p.m.local,q.m.local);
   const first=project(v,p,{gross:true}),second=project(v,q,{gross:true});
   assert.deepEqual(first.paths,second.paths);
@@ -43,7 +43,7 @@ run('R48-optional-local',()=>{
  }
  assert.equal(build(profile('DE','DE',{capital:3001,net:1000})).stop,'amount');
  const standard=build(profile('DE','DE'));
- assert(standard.m.blocks.some(z=>z.id==='EXS1'&&z.weight===16));
+ assert(standard.m.blocks.some(z=>z.id==='EXS1'&&z.weight===20.5));
 });
 run('R60-PL-BY-regional',()=>{
  // All three regional funds together can substitute for a single world ETF.

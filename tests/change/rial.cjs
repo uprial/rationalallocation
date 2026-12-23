@@ -46,6 +46,10 @@ function check(label,slide,v){
   w[global]=(w[global]||0)+b.weight;delete w[b.id];
  }
  const de=slide===840&&!x.housing;
+ // The historical sleeve was 16% of liquid assets. Measure the newly
+ // authorised shift independently and retain the original absolute ISIN gap.
+ const liquid=x.capital-3000;
+ const newTilt=de?Math.min(r.stocks,liquid?Math.round(40*(liquid+3000)/liquid)/2:20):0;
  const belgianSubstitute=x.country==='BE'&&x.citizens.includes('BY');
  if(belgianSubstitute&&r.bonds){
   assert.equal(w.VAGF,r.bonds);
@@ -63,8 +67,8 @@ function check(label,slide,v){
   assert(Math.abs(w.em/r.stocks-.08)<.02);
   assert.equal(w.globalUSD,r.bonds);
  }else{
-  assert.equal(w[x.country==='AU'?'vt':'all'],r.stocks-(de?Math.round(.4*r.stocks)/2:0));
-  if(de)assert.equal(w.dax,Math.round(.4*r.stocks)/2);else assert(!w.dax);
+  assert.equal(w[x.country==='AU'?'vt':'all'],r.stocks-(de?newTilt:0));
+  if(de)assert.equal(w.dax,newTilt);else assert(!w.dax);
   if(r.bonds)assert.equal(w[x.country==='AU'?'bnd':belgianSubstitute?'VAGF':'eur'],r.bonds);
  }
  // Keep the literal instrument difference even where only asset classes are comparable.
@@ -72,7 +76,8 @@ function check(label,slide,v){
  const grouped=['GB','CA'].includes(x.country)?{all:x.country==='GB'?w.all||w.HLAW:w.VXC+w.VCN,eur:w.AGBP||w.HLAG||w.VAB}:slide===846?{us:w.sp,ex:w.dev+w.em,bnd:w.globalUSD}
   :x.country==='AU'?{all:w.vt,eur:w.bnd}:belgianSubstitute?{...w,VAGF:0,eur:w.VAGF||0}:w;
  const gap=distance({...grouped,cash:r.cash},ref[slide]);
- assert(gap<=(x.country==='GB'&&de?limits['DE-no-tilt']:x.country==='CA'?limits['AU-global']:limits[label]),name+' '+gap);
+ const agreedShift=de&&x.country!=='GB'?Math.abs(newTilt-Math.round(.4*r.stocks)/2):0;
+ assert(gap<=agreedShift+(x.country==='GB'&&de?limits['DE-no-tilt']:x.country==='CA'?limits['AU-global']:limits[label]),name+' '+gap);
  seen.push({name,slide,via:true,gap,isinGap,w:raw,cash:r.cash});
 }
 const ids=['LT','DE','RU','LT+RU','UA','BR','IN','BY','KZ','CN'];

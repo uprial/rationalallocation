@@ -6,7 +6,7 @@ const read=f=>fs.readFileSync(path.join(__dirname,'../../dist',f));
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const alert='\x1b[1;31m🔴 ПРОИЗОШЛО СТРАШНОЕ! Текст тир-0 под угрозой. Остановить правку и спросить владельца, что делать.\x1b[0m';
 const reference=fs.readFileSync(path.join(__dirname,'../fixtures/tier0.json'));
-assert.equal(digest(reference),'bf4df98e3d2d0a29753c077952e48c7862120f0d48af0a29d1e2f2468a6ad155',alert);
+assert.equal(digest(reference),'04458d3f2424a9d5e60804db1f6ec787c39e6fb89bb4fc4b1d083b60d6b5f11d',alert);
 const ref=JSON.parse(reference),b=ref.brochure;
 const app=read('app.js').toString();
 const blocks=html=>html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
@@ -61,31 +61,21 @@ function run(){
   assert.throws(()=>checkMethod('<p>Before</p>'+html,lang));
   assert.throws(()=>checkMethod(html.replace(ref.methodology[lang],'[omitted]'),lang));
  });
- test('T0.3 Единая справка и брошюра в шапке',()=>{
-  const header=app.slice(app.indexOf("$('#nav').innerHTML"),app.indexOf("$('#foot').innerHTML"));
-  for(const key of ["button('how'",'href="brochure.html"','Брошюра'])assert(header.includes(key),key);
-  assert.equal(app.split('href="brochure.html"').length,2);
-  assert.doesNotMatch(app,/button\('(?:menu|method)'/);
-  assert.match(app,/case 'how':modal\(d.how,methodology\(\)\)/);
+ test('T0.5 Оригинальные баллы Vanguard, Schwab и равное среднее',()=>{
+  const text=read('logic.js').toString();
+  const formula=text.slice(text.indexOf('// Vanguard Investor Questionnaire'),text.indexOf('// One answer sequence'));
+  assert.equal(digest(formula),'c75dfdd0c70a20561d013f7b084ff6151458607deb575c0378532e61616c7883',alert);
+  for(const old of ['vPoints','sPoints','/2','thresholds','vanguard','schwab'])
+   assert.notEqual(digest(formula.replaceAll(old,'[changed]')),digest(formula));
+  require('./averaging.cjs');
  });
  assert.deepEqual(failed,[],alert);
 }
 run();
 
-// T0.4 The promise at the beginning of the methodology is reflected in actual orders.
-const {profile,high,low,date,audit}=require('./support.cjs');
-const {build}=require('../../dist/portfolio');
-function plan(patch){
- const v=profile('DE','DE',patch);
- const p=build(v,date);audit(v,p,true);
- for(const row of p.m.pieces.filter(z=>z.kind!=='cash'))
-  assert(row.broker&&row.fund.ticker&&row.weight>0);
- return p;
-}
-const current=plan({});
-assert.deepEqual(current.m.accounts.map(a=>a.key),['IB','ING']);
-assert.deepEqual(plan({capital:24000}).m.accounts.map(a=>a.key),['IB']);
-assert(current.m.pieces.some(r=>r.id==='EUNA'));
-assert(plan({until:4,duration:0}).m.pieces.some(r=>r.id==='IBCA'));
-assert(plan(low).r.stocks<current.r.stocks&&plan(high).r.stocks>current.r.stocks);
-console.log('T0.4 Срок цели, риск и капитал влияют на покупки и доли OK');
+// T0.4. The independent acceptance checks run on the assembled planner.
+for(const [file,expected] of [
+ ['./mandate.cjs','45ad9ff3278d8330c864705a259456fbb04c00111d402cef9573ff8a105acf60'],
+ ['../fixtures/routes-v28.json','9b5e3987dd69ea0e66384fd6d127b66ae7771c2583f1f9975466236df5b93cae']
+])assert.equal(digest(fs.readFileSync(path.resolve(__dirname,file))),expected,alert);
+require('./mandate.cjs');

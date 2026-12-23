@@ -12,7 +12,7 @@ for(const outstanding of [0,80000,220000,350000]){
  assert.equal(p.h.netAssets,v.capital+p.h.equity);
  assert.equal(p.m.amount,plain.m.amount);
  assert.equal(p.m.add,plain.m.add);
- assert.equal(p.m.local,0);
+ assert.equal(p.m.local,outstanding===220000?20.5:0);
  assert.equal(p.h.payment,0);
  if(p.h.equity<0)assert.equal(p.h.equityShare,null);
 }

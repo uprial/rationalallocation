@@ -252,7 +252,12 @@ for row in classes:
     assert row['distribution'] in ('Accumulating', 'Distributing')
 portfolios = read('research/portfolios')
 assert unique(portfolios, 'portfolio') == {x['portfolio'] for x in tax if x['portfolio']}
-assert len(portfolios) == 58 and all(x['portfolio'] for x in tax)
+assert len(portfolios) == 63 and all(x['portfolio'] for x in tax)
+for k in ['ETFBCASH','ETFBTBSP','XACTOBLIG','FLIN','INDA']:
+    latest, = [r for r in portfolios if r['portfolio']==k]
+    assert latest['product_ref'] in read('sources/index')['instruments'] and latest['sum_pct'] is None
+    status, = [r for r in tax if r['site_id']==k]
+    assert status['hmrc_history']==status['dk_2026']==0
 for row in tax:
     assert funds['classes'][listings[row['site_id']]['isin']]['fund'] == row['portfolio']
 for row in portfolios:

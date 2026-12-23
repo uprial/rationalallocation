@@ -73,7 +73,7 @@ def engines():
 
 def verify():
     build()  # Includes the independent Tier 0 checks.
-    passed.add('change/tier0.cjs')
+    passed.update({'change/tier0.cjs','change/mandate.cjs','change/averaging.cjs'})
     if regular or phase in ('logic', 'release', 'published'):
         with previous(ROOT, env):
             run('change/brochure.cjs')

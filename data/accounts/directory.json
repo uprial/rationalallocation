@@ -221,7 +221,9 @@
         "NYSE",
         "NYSE Arca",
         "Nasdaq",
-        "SIX Swiss Exchange"
+        "SIX Swiss Exchange",
+        "Warsaw Stock Exchange",
+        "Nasdaq Stockholm"
       ],
       "route": {
         "US": "IBUS",
@@ -256,6 +258,71 @@
       "route": {
         "flag": "hapi",
         "entity": "HAPI"
+      }
+    },
+    "VF": {
+      "name": "Vested · Basic",
+      "country": "VFOpen",
+      "market": "VFTrade",
+      "venues": [
+        "NYSE",
+        "NYSE Arca",
+        "Nasdaq",
+        "Cboe BZX"
+      ],
+      "route": {
+        "IN": "VF",
+        "citizen": "IN"
+      },
+      "proofs": {
+        "VT": "VFVT",
+        "VTI": "VFVTI",
+        "BND": "VFBND",
+        "VXUS": "VFVXUS",
+        "SGOV": "VFSGOV",
+        "EWG": "VFEWG",
+        "EWU": "VFEWU",
+        "FLIN": "VFFLIN",
+        "INDA": "VFINDA"
+      }
+    },
+    "IEG": {
+      "name": "InvestEngine · DIY",
+      "country": "IEGOpen",
+      "market": "IEGTrade",
+      "venues": [
+        "London Stock Exchange"
+      ],
+      "route": {
+        "GB": "IEG"
+      },
+      "proofs": {
+        "VWRP": "IEGVWRP",
+        "AGBP": "IEGAGBP",
+        "IGLS": "IEGIGLS",
+        "IGLT": "IEGIGLT",
+        "VUKE": "IEGVUKE"
+      }
+    },
+    "XTBPL": {
+      "name": "XTB Polska · OMI",
+      "country": "xtKYC",
+      "market": "xtTrade",
+      "venues": [
+        "Warsaw Stock Exchange",
+        "Deutsche Börse Xetra"
+      ],
+      "route": {
+        "PL": "XTBPL",
+        "citizen": "PL"
+      },
+      "proofs": {
+        "VWCE": "xtVWCE",
+        "IBCJ": "xtIBCJ",
+        "EUNA": "xtEUNA",
+        "EUNH": "xtEUNH",
+        "ETFBTBSP": "xtETFBTBSP",
+        "ETFBCASH": "xtETFBCASH"
       }
     }
   },
@@ -379,6 +446,30 @@
       "registry": "sipcdb",
       "source": "hcrs",
       "seat": "US"
+    },
+    "VF": {
+      "name": "VF Securities, Inc.",
+      "code": "SEC 8-70745",
+      "scheme": "SIPC",
+      "seat": "US",
+      "registry": "VFregister",
+      "source": "VFcover"
+    },
+    "IEG": {
+      "name": "InvestEngine (UK) Limited",
+      "code": "FCA 801128",
+      "scheme": "FSCS",
+      "seat": "GB",
+      "registry": "IEGregister",
+      "source": "IEGcover"
+    },
+    "XTBPL": {
+      "name": "XTB S.A.",
+      "code": "KNF · KRS 0000217580",
+      "scheme": "KDPW",
+      "seat": "PL",
+      "registry": "xtKDPW",
+      "source": "xtContract"
     }
   },
   "order": {
@@ -393,7 +484,8 @@
       "T212",
       "IB",
       "LY",
-      "ING"
+      "ING",
+      "XTBPL"
     ],
     "other": [
       "EXP",
@@ -402,7 +494,9 @@
       "TD",
       "IB",
       "T212",
-      "HAPI"
+      "HAPI",
+      "VF",
+      "IEG"
     ]
   },
   "overlaps": [
@@ -413,6 +507,10 @@
     [
       "SCH",
       "EXP"
+    ],
+    [
+      "VF",
+      "STK"
     ]
   ]
 }

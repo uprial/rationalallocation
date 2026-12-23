@@ -6,7 +6,7 @@ const src=require('../fixtures/ir-source.json');
 const stats={pairs:0,plans:0,stops:{},byEntity:{},exclusions:0};
 const ids=Object.keys(register.entities);
 assert.equal(codes.length,249);
-assert.deepEqual(ids.sort(),['DW','FID','HAPI','HL','IBIE','IBUS','ING','LY','SCH','SWED','TCY','TD','TDE','TUK','VBS']);
+assert.deepEqual(ids.sort(),['DW','FID','HAPI','HL','IBIE','IBUS','IEG','ING','LY','SCH','SWED','TCY','TD','TDE','TUK','VBS','VF','XTBPL']);
 for(const c of codes)for(const id of codes){
  const v=profile(c,id),a=accessFor(v),ok=supported(v);
  stats.pairs++;
@@ -23,7 +23,7 @@ for(const c of codes)for(const id of codes){
  }
 }
 assert.equal(stats.pairs,62001);
-assert.equal(Object.keys(stats.byEntity).length,15);
+assert.equal(Object.keys(stats.byEntity).length,18);
 for(const [country,keys] of [['LT',['SWED','IB','T212','LY']],['DE',['IB','ING','T212']]])for(const id of ['BY','RU','FR','DE'])for(let mask=0;mask<2**keys.length;mask++){
  const exclusions=keys.filter((k,i)=>mask&(1<<i));
  const v=profile(country,id,{exclusions}),a=accessFor(v);

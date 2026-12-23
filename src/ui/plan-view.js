@@ -7,6 +7,8 @@ function reserveBanks(plan){
   .map(([name,url,proof])=>({name,url,proof}));
 }
 function blockName(b,m){
+ if(b.deposit)return b.bank.bank+' · '+t('Накопительный счёт','Savings account');
+ if(b.id==='XACTOBLIG')return t('Шведские облигации · SEK','Swedish bonds · SEK');
  if(b.kind==='cash')return t('Деньги на счёте','Cash');
  if(b.kind==='local')return countryName(a.destination);
  if(['SWEM','IS3N','SFENX'].includes(b.id))return t('Развивающиеся рынки','Emerging markets');
@@ -83,6 +85,15 @@ function substitutions(m){
  }
  if(m.pieces.some(z=>z.id==='HLST'))list.push(t('L&G Short Dated · корпоративные облигации с кредитным риском. Срок менее 5 лет короче рекомендованного фондом.','L&G Short Dated carries corporate credit risk. The fund recommends a holding period of at least five years.'));
  if(m.pieces.some(z=>z.broker==='HL'&&z.fund.type==='mutual'))list.push(t('Британские фонды HL · минимум £100 разово или £25 в месяц на фонд по Direct Debit.','HL UK funds · minimum £100 per lump sum or £25 a month per fund by Direct Debit.'));
+ for(const z of m.hold.filter(z=>z.deposit)){
+  const b=z.bank;
+  list.push(t('Вместо коротких облигаций — накопительный счёт. В прогнозе считаем его деньгами. ','Savings replace short bonds and count as cash in the projection. ')+
+   t(b.eligibility+' '+b.liquidity,'Domestic account and local onboarding conditions apply.')+' '+b.scheme+t(' · общий лимит на вкладчика в банке ',' · combined limit per depositor at this bank ')+money(b.cap,b.capCurrency)+'.');
+ }
+ if(m.accounts.some(z=>z.key==='IEG'))list.push(t('InvestEngine DIY GIA · от £100 на портфель и £1 на заявку. Нужны домициль в Великобритании и личный британский расчётный счёт.','InvestEngine DIY GIA · £100 minimum portfolio, £1 per order. Requires UK domicile and a personal UK current account.'));
+ if(m.accounts.some(z=>z.key==='VF'))list.push(t('Vested Basic · перевод со своего индийского счёта. Хранение у DriveWealth. TCS — аванс налога, в прогноз не входит.','Vested Basic · fund from your Indian bank. DriveWealth custody. The projection excludes the TCS tax advance.'));
+ if(m.accounts.some(z=>z.key==='XTBPL'))list.push(t('XTB Polska · счёт OMI, только целые паи ETF. Исключены CFD и дробные права. Немецкие бумаги могут исполняться через KBC или внутри XTB.','XTB Poland · OMI, whole ETFs only. Excludes CFDs and fractional rights. German orders may execute via KBC or internally.'));
+ if(m.blocks.some(z=>z.id?.startsWith('ETFB')))list.push(t('BETA · польский фонд FIZ. Для него нужен доступ к сложным инструментам и польскому KID. Стоимость облигаций меняется.','BETA is a Polish FIZ. Requires complex product access and Polish KID. Bond values fluctuate.'));
  if(m.shared)list.push(t('У Trading 212 и IBKR возможен общий хранитель.','Trading 212 and IBKR may share a custodian.'));
  if(m.pieces.some(z=>z.fund?.type==='mutual'))list.push(t('Для долей без доступного ETF выбраны обычные фонды. Покупка у брокера по сумме, без биржевой заявки.','Mutual funds cover allocations without an available ETF. Use a direct amount-based fund purchase.'));
  if(m.pieces.some(z=>z.id==='SWB'))list.push(t('Для облигаций нет доступного индексного фонда. SWB — активный фонд корпоративных облигаций Европы с кредитным риском.','No bond index fund is available. SWB is an active European corporate bond fund with credit risk.'));
@@ -172,6 +183,7 @@ function routeContent(m,later){
   const rows=acc.rows.map(z=>{
    const links=[[z.url,t('Карточка фонда','Fund details')]];
    const expense=expensesBook.funds[z.id];
+   if(z.fund.kid&&refs[z.fund.kid])links.push([refs[z.fund.kid],'KID']);
    if(expense.url!==z.url)links.push([expense.url,t('Расходы фонда','Fund costs')]);
    if(ibIntl)links.push([expensesBook.usClose.funds[z.id].url,t('Котировка','Quote')]);
    const link=expensesBook.fx.anchors[a.currency];
@@ -183,29 +195,32 @@ function routeContent(m,later){
     monthly:m.add&&!monthlyOnly(m)?'+'+money(z.add)+perMo():'',links};
   });
   return {key:acc.key,name:hk?'Charles Schwab, Hong Kong, Ltd.':introducer?'Interactive Brokers · '+(introducer==='DIFC'?'DIFC → ':'')+'IBUK · Principal Trading Account · Cash':ibIntl?'Interactive Brokers · '+(ibIndia?'Trading Overseas · ':'')+'Cash · Pro Fixed':markets[acc.key].name,weight:percent(acc.weight),amount:accountAmount(m,acc),
-   protection:p,rows,links};
+   protection:p,rows,links,coverage:acc.limit?t('Лимит схемы до ','Scheme limit up to ')+money(acc.limit.cap,acc.limit.unit)+
+     (p.scheme==='KDPW'?t(' · 100% первых €3 000 и 90% остатка до €22 000',' · 100% of the first €3,000 and 90% up to €22,000'):acc.limit.fraction<1?' · '+rateView(acc.limit.fraction):''):''};
  });
- const cash=m.hold.map(z=>[t('Оставить в банке','Keep in cash')+' · '+percent(z.weight),bankAmount(z.value,z.add)]);
- return {name,later,accounts,cash,notes:substitutions(m),
+ const cash=m.hold.map(z=>[(z.deposit?z.bank.bank+' · '+z.bank.name:t('Оставить в банке','Keep in cash'))+' · '+percent(z.weight),bankAmount(z.value,z.add)]);
+ const savingsLinks=m.hold.filter(z=>z.deposit).flatMap(({bank:b})=>[[b.url,b.bank],[b.insurance,b.scheme]]);
+ return {name,later,accounts,cash,savingsLinks,notes:substitutions(m),
   intro:(later?t('Целевые суммы на дату переезда по базовому прогнозу. ','Targets at the move date under the base projection. '):'')+
    t('Счетов в плане — ','Accounts in plan — ')+accounts.length+t(', ориентир по капиталу — ', ', target by capital — ')+m.target+
-   t('. По регионам (в плане / ориентир от 25 лет расходов) — ','. By region (planned / target from 25 years of spending) — ')+
+   t('. По регионам (в плане / ориентир) — ','. By region (planned / target) — ')+
    m.regions.map(({region,count,goal})=>(region==='Europe'?t('Европа','Europe'):countryName(region))+' '+count+(goal?' / '+goal:'')).join(' · ')+'.',
   terms:t('Суммы до комиссий и конвертации. Остаток меньше цены пая переходит на следующий взнос. Одобрение счёта индивидуально. Рыночные убытки не застрахованы.','Before fees and conversion. Carry residual cash to the next contribution. Accounts are subject to approval. Market losses are not insured.')};
 }
 const linkList=links=>links.map(([url,label])=>ext(url,label)).join(' · ');
-function routingView({name,later,accounts,cash,notes,intro,terms}){
+function routingView({name,later,accounts,cash,savingsLinks,notes,intro,terms}){
  return `<section class="panel ${later?'after':''}" id="${later?'future':'routes'}"><div class="sectionLine"><h2>${name}</h2><b>${t('Счетов · ','Accounts · ')+accounts.length}</b></div>
  ${intro?'<p>'+intro+'</p>':''}
  ${accounts.map(acc=>{
   const p=acc.protection;
   return `<div class="account"><div class="sectionLine"><h3>${acc.name}</h3><b>${acc.weight} · ${acc.amount}</b></div>
-  <p class="firm">${p.name} · ${ext(p.registry,p.scheme)} · ${p.code}</p>
+  <p class="firm">${p.name} · ${ext(p.registry,p.scheme)} · ${p.code} · ${acc.coverage}</p>
   ${acc.rows.map(z=>`<div class="order" data-instrument="${z.id}" data-company="${acc.key}"><div><b>${dot(z.kind)}${z.ticker}</b><small>${z.weight} · ${z.asset}</small></div>
   <div><strong>${z.name}</strong><small>${z.detail}</small><small>${linkList(z.links)}</small></div>
   <div><b>${z.initial}</b><small>${z.monthly}</small></div></div>`).join('')}
   <p class="firm">${linkList(acc.links)}</p></div>`;
  }).join('')}
+ ${savingsLinks.length?linkList(savingsLinks):''}
  ${cash.map(([name,amount])=>`<div class="reserve"><b>${name}</b><p>${amount}</p></div>`).join('')}
  ${notes.map(x=>'<p class="task">'+x+'</p>').join('')}
  <p class="fineprint">${terms}</p>
@@ -310,7 +325,7 @@ function planContent(plan){
  const tags=[countryName(a.country),countryName(a.destination),a.currency];
  return {title:t('Ваш портфель','Your portfolio'),tags:`${t('Резидентство · ','Residence · ')+tags[0]+'　 '+t('Расходы · ','Spending · ')+tags[1]+' · '+tags[2]}`,
   cashflow:`${num(a.until)?(m.add?(t('Пополнять портфель на ','Contribute '))+money(m.add)+perMo():b.deficit?t('До начала выплат снимать по ','Until planned withdrawals draw ')+money(b.deficit)+perMo():t('Без ежемесячных пополнений','No monthly contributions')):t('Начать снятия сейчас','Start withdrawals now')}${h.planned&&h.loan?t(' после платежа по ипотеке',' after mortgage service'):''}`,budget:bankRows(plan,banks),banks,scores:scores(plan.r),
-  housing:h.active?homeContent(h):null,routes:[m,plan.future].filter(Boolean).map((value,i)=>routeContent(value,i>0)),
+  local:localRows(m),housing:h.active?homeContent(h):null,routes:[m,plan.future].filter(Boolean).map((value,i)=>routeContent(value,i>0)),
   allocation:m.blocks.map(z=>({kind:z.kind,label:blockName(z,m)+' · '+percent(z.weight),amount:mainAmount(m,z)}))};
 }
 function resultPage(){
@@ -338,7 +353,7 @@ function resultPage(){
   </details>
   <div class="resultActions">${mainButton()}</div>
  </div>
- ${modelExplanation()}</section>
+ ${modelExplanation()}${panelDetails(view.local,'concentration')}</section>
  ${view.housing?homePanel(view.housing):''}
  ${view.routes.map(routingView).join('')+simulationPanel(m)}
  <div class="resultActions bottom">${button('edit',d.edit,'soft','pencil')}${button('print',d.print,'primary','download')}</div></article>`;
@@ -390,7 +405,7 @@ function chartDisclaimer(){
  (resultPlan.future?t(' После переезда предполагаем переход к новому портфелю.',' We assume transition to the new portfolio on moving.'):'');
 }
 function drawChart(){
- const sim=project(a,resultPlan),{years:y,spendingYears:duration,add,draw,principal}=sim;
+ const sim=currentChart||project(a,resultPlan),{years:y,spendingYears:duration,add,draw,principal}=sim;
  if(sim.purchase)$('#purchasePlan').innerHTML=lines(purchaseRows(sim));
  const end=y+duration;
  const at=Math.min(end,Number(forecast.point??end));
@@ -427,6 +442,13 @@ function drawChart(){
  $('#assetYear').innerHTML=`<b>${t('Базовый состав на выбранный год','Base holdings in selected year')}</b><div class="assetStack">${m.blocks.map(b=>`<i style="width:${base?b.weight:0}%;background:${palette[b.kind]}"></i>`).join('')}</div>
  <div class="baseParts">${m.blocks.map((b,i)=>`<span>${dot(b.kind)}${placeName(b.kind,m)} <b>${chartValue(parts[i])}</b></span>`).join('')}</div>`;
 
+ const frame=sim.modelAt(at*12);
+ if(resultPlan.h.active){
+  const c=frame.concentration;
+  const value=c.home+base*shown[1]/100;
+  const full=base+resultPlan.b.reserve+homeAt(a,resultPlan.h,at*12);
+  $('#assetYear').insertAdjacentHTML('beforeend','<p class="fineprint">'+t('Жильё и местные акции · ','Home and local stocks · ')+chartValue(value)+(full>0?' · '+rateView(value/full):'')+'</p>');
+ }
  let note=y&&duration?t('К началу снятий через '+y+' г. — ','At year '+y+', before withdrawals — ')+chartValue(sim.paths[1].points[y])+'. ':'';
  if(resultPlan.h.loan)note+=t('Ипотека учтена в платежах. ','Mortgage payments included. ');
  const shortage=sim.paths.map((p,i)=>p.empty?chartKeys()[i]+t(' · дефицит с '+Math.ceil(p.empty/12)+'-го года. Не покрыто расходов на ',' · shortfall from year '+Math.ceil(p.empty/12)+'. Unfunded spending totals ')+chartValue(p.missing):'').filter(Boolean);
@@ -435,12 +457,81 @@ function drawChart(){
  $('#projectionNote').innerHTML=(adjust?'<p class="task tweak">'+adjust+'</p>':'')+'<p>'+note+'</p>'+shortage.map(s=>'<p class="shortage">'+s+'</p>').join('')+'<p class="fineprint">'+t('Сценарии условны. Фактический результат может выйти за эти границы.','Illustrative only. Actual outcomes may fall outside this range.')+'</p>';
 }
 window.addEventListener('resize',()=>{if(document.getElementById('plot'))drawChart()});
+function localRows(m){
+ const c=m.concentration;
+ const label=t('Жильё и местные акции','Home and local stocks');
+ const share=n=>c.total?rateView(n/c.total):'—';
+ const rows=[[t('Чистый капитал','Net worth'),chartValue(c.total)],
+  [t('Ориентир · 20%','Target · 20%'),chartValue(c.goal)],
+  [t('Жильё за вычетом долга','Local home equity'),chartValue(c.home)],
+  [t('Отдельно в местных акциях','Dedicated local equity'),chartValue(c.stocks)],
+  [label,share(c.home+c.stocks)]];
+ if(c.excess)rows.push([t('Сверх ориентира · жильё сохраняем','Over target · keep the home'),chartValue(c.excess)]);
+ if(c.bonds)rows.push([t('Местные облигации','Local bonds'),chartValue(c.bonds)]);
+ if(c.deposits)rows.push([t('Накопительный счёт','Savings account'),chartValue(c.deposits)]);
+ if(c.bonds||c.deposits)rows.push([t('Прямые вложения в стране расходов','Direct holdings in spending country'),share(c.direct)]);
+ const notes=[t('Без разбивки мировых фондов по странам. Местные облигации и накопительный счёт в ориентир 20% не входят.','Excludes country holdings inside global funds. Local bonds and savings are outside the 20% target.')];
+ if(c.desired>m.local&&m.local===0&&!c.excess)
+  notes.push(m.short&&!num(a.duration)?t('До покупки не больше пяти лет. Вся доля акций остаётся в широком рынке.','The purchase is within five years. Keep the equity allocation in the broad market.'):t('Для отдельной местной доли нет подходящей покупки. Сумма остаётся в широком рынке.','No eligible dedicated local purchase. The amount stays in broad equities.'));
+ const risk=m.blocked;
+ if(m.accounts.length){
+  rows.push([t('У одного брокера, максимум','Largest broker exposure'),percent(risk.broker)],
+   [t('В одной юрисдикции, максимум','Largest jurisdiction exposure'),percent(risk.jurisdiction)]);
+  if(risk.common)rows.push([t('У общего хранителя, до','Shared custody exposure, up to'),percent(risk.common)]);
+  notes.push(t('Доли блокировки считаем от финансового портфеля по месту регистрации брокеров и известным связям хранения.','Freeze exposures use financial portfolio weights, broker jurisdictions and known custody links.'));
+ }
+ return {title:label+' · '+share(c.home+c.stocks),rows,notes};
+}
+function actionRows(sim){
+ const panels=[];
+ if(sim.schedule.length){
+  const rows=[];
+  for(const z of sim.schedule){
+   const times=[...new Set(z.purchases.map(p=>p.month))];
+   const first=z.purchases.filter(p=>p.month===times[0]);
+   rows.push([markets[z.key].name,t('Месяцы ','Months ')+times.join(', ')]);
+   for(const p of first)rows.push([(listings[p.id]||register.mutual[p.id]).ticker,chartValue(p.amount)]);
+   const partial=z.purchases.filter(p=>p.month===times.at(-1));
+   if(partial[0].amount!==first[0].amount)for(const p of partial)
+    rows.push([t('Последний взнос · ','Final payment · ')+(listings[p.id]||register.mutual[p.id]).ticker,chartValue(p.amount)]);
+   if(z.monthly>z.fees)rows.push([t('Экономия на сделках за полный год','Trading fees saved per full year'),chartValue(z.monthly-z.fees)]);
+  }
+  panels.push({title:t('Календарь покупок','Purchase calendar'),rows,notes:[
+   t('Откладывайте взнос каждый месяц. Ниже суммы одной покупки на первый год или до переезда. Сначала пополняйте позиции с наибольшим отставанием от цели.','Save monthly. Amounts are per purchase for year one or until relocation. Fill the largest shortfalls first.'),
+   t('Сравниваем интервалы 1, 3, 6 и 12 месяцев, комиссию и ожидание в деньгах. Ориентир по комиссии — 0,5%. Покупки не реже раза в год.','We compare 1, 3, 6 and 12 months, fees and time in cash. The fee target is 0.5%. Buy at least annually.')]});
+ }
+ const gap=sim.shortfall;
+ if(gap.capital){
+  const rows=[[t('Добавить сейчас','Add now'),chartValue(gap.capital)]];
+  if(sim.extra)rows.push([t('Или увеличить взнос','Or increase contributions'),chartValue(sim.extra)+perMo()]);
+  if(gap.delay)rows.push([t('Или отложить цель на','Or defer the goal by'),gap.delay+t(' г.',' yr')]);
+  if(sim.spendingYears&&sim.maxDraw)rows.push([t('Или снизить снятия до','Or reduce spending to'),chartValue(sim.maxDraw)+perMo()]);
+  panels.push({title:t('Как закрыть дефицит','Closing the gap'),rows,notes:[t('Отдельные варианты в базовом сценарии. Сумма сегодня предполагает текущий состав портфеля.','Alternatives in the base case. The lump sum assumes the current allocation.')]});
+ }
+ if(sim.spendingYears){
+  const rows=[];
+  sim.adaptive.forEach((p,i)=>{
+   const key=chartKeys()[i],first=p.changes[0];
+   if(first)rows.push([key+t(' · год выплат ',' · withdrawal year ')+first.year,chartValue(first.to)+perMo()]);
+   rows.push([key+t(' · остаток',' · remaining'),chartValue(p.value)]);
+   if(p.missing)rows.push([key+t(' · дефицит',' · shortfall'),chartValue(p.missing)]);
+  });
+  panels.push({title:t('Если менять сумму снятий','Flexible withdrawals'),rows,notes:[t('График выше сохраняет выплаты. Здесь сравниваем отношение годовых выплат к капиталу с исходным. Раз в год при превышении на 20% уменьшаем выплаты на 10%, при снижении на 20% повышаем на 10%. Показаны первое изменение и итог.','The chart keeps spending fixed. This alternative reviews the withdrawal rate annually. Above 120% of the initial rate, cut spending by 10%. Below 80%, raise it by 10%. First change and outcome shown.')]});
+ }
+ return panels;
+}
+function panelDetails(panel,id){
+ return '<details class="extras" id="'+id+'"><summary>'+panel.title+'</summary><p>'+panel.notes[0]+'</p>'+lines(panel.rows)+(panel.notes[1]?'<p class="fineprint">'+panel.notes[1]+'</p>':'')+'</details>';
+}
+
 function netSummary(sim){
  const {first,costs}=sim.paths[1],fee=t('Расходы в базовом сценарии','Base case costs');
- const costsRows=[['fund',t('Расходы фондов','Fund costs')],['account',t('Обслуживание','Account fees')],['trade',t('Сделки','Trading')],['fx',t('Обмен валют','Conversion')],['total',t('Всего','Total')]]
+ const costsRows=[['fund',t('Расходы фондов','Fund costs')],['custody',t('Хранение активов','Custody')],['account',t('Обслуживание','Account fees')],['trade',t('Сделки','Trading')],['fx',t('Обмен валют','Conversion')],['total',t('Всего','Total')]]
   .map(([k,label])=>[label,chartValue(first[k]),chartValue(costs[k])]);
  const brokers=new Set(sim.frames.flatMap(f=>f.m.accounts.map(x=>x.key)));
- const notes=[t('Расходы уже вычтены. Считаем покупку в начале, затем ежемесячные операции и сделки на разницу долей. Тарифы и курсы фиксируем на декабрь 2026 года.','Costs already deducted. Assumes an initial purchase, monthly orders and trades for changes in target weights. December 2026 prices and exchange rates are held constant.')];
+ const notes=[t('Расходы уже вычтены. Считаем покупку в начале, затем покупки по календарю и сделки на разницу долей. Тарифы и курсы фиксируем на декабрь 2026 года.','Costs already deducted. Assumes an initial purchase, scheduled orders and trades for changes in target weights. December 2026 prices and exchange rates are held constant.')];
+ if([...brokers].some(k=>expensesBook.brokers[k].custody==null))notes.push(t('Если в тарифе хранение отдельно не указано, дополнительную плату в расчёт не включаем.','Where custody is not itemised we do not add a separate fee.'));
+ if(brokers.has('HL'))notes.push(t('HL · плата платформы за позиции учтена один раз в хранении.','HL platform fee counted once under custody.'));
  const ibPlans=sim.frames.filter(f=>f.m.accounts.some(x=>x.key==='IB'));
  if(ibPlans.some(f=>f.m.access.residence==='US'))notes.push('IBKR Lite · US');
  if(ibPlans.some(f=>f.m.accounts.some(x=>x.key==='IB'&&x.protection.seat==='IE')))notes.push('IBKR Ireland · Fixed SmartRouting');
@@ -451,10 +542,15 @@ function netSummary(sim){
  if(sim.frames.some(f=>f.m.accounts.some(x=>['SCH','EXP'].includes(x.key)&&accountTariff(x.key,f.m.access.residence).fx))&&a.currency!=='USD')notes.push(t('Для конвертации у Schwab взята верхняя граница тарифа 3%.','Schwab conversion uses the published upper bound of 3%.'));
  if(sim.frames.some(f=>f.prices.unpriced))notes.push(t('Для счетов без тарифа обмена предполагаем пополнение в валюте инструмента. Внешний обмен в сумму не включён.','For unpriced conversions we assume funding in the trading currency. External FX costs are excluded.'));
  if(sim.frames.some(f=>f.estimate))notes.push(t('При ограничении на покупку в будущем расходы оценены по последнему доступному набору фондов.','Where future subscriptions are restricted, cost estimates use the last available fund mix.'));
- const schedule=sim.frames.filter(f=>f.month<sim.years*12||sim.spendingYears||!f.month).map(f=>{
+ const schedule=sim.frames.filter((f,i)=>{
+  if(!i||f.month===resultPlan.move)return true;
+  if(!sim.spendingYears&&f.month>=sim.years*12)return false;
+  const prev=sim.frames[i-1].weights;
+  return f.weights[2]!==prev[2]||f.weights[3]!==prev[3];
+ }).map(f=>{
   const label=f.month?f.month%12?f.month+t(' мес.',' mo'):t('Год ','Year ')+f.month/12:t('Сейчас','Now');
-  const {stocks,bonds,cash}=f.r;
-  return [label,stocks,bonds,cash];
+  const [world,local,bonds,cash]=f.weights;
+  return [label,world+local,bonds,cash];
  });
  return {fee,costsRows,notes,schedule,title:t('Ежегодная ребалансировка','Annual rebalancing'),
   hint:t('Раз в год верните портфель к указанным долям. Сначала направьте взносы в недостающие активы. В таблице показаны даты изменения цели и переезда.','Reset to target weights annually. Direct new savings to underweight assets first. Dates show changed targets and relocation.'),
@@ -463,6 +559,6 @@ function netSummary(sim){
 function renderNetPlan(sim){
  const {fee,costsRows,notes,schedule,title,hint,columns,periods}=netSummary(sim);
  const table=(labels,rows)=>'<table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((v,i)=>i?'<td>'+v+'</td>':'<th>'+v+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
- $('#netPlan').innerHTML='<details class="extras" id="rebalance"><summary>'+title+'</summary><p>'+hint+'</p>'+table(columns,schedule.map(([year,...w])=>[year,...w.map(percent)]))+'</details>'+
+ $('#netPlan').innerHTML=actionRows(sim).map((p,i)=>panelDetails(p,'action'+i)).join('')+'<details class="extras" id="rebalance"><summary>'+title+'</summary><p>'+hint+'</p>'+table(columns,schedule.map(([year,...w])=>[year,...w.map(percent)]))+'</details>'+
   '<details class="extras" id="costs"><summary>'+fee+' · '+costsRows.at(-1)[2]+'</summary>'+table(periods,costsRows)+'<p class="fineprint">'+notes.join(' ')+' '+ext(expensesBook.fx.source,t('Курсы валют','FX rates'))+'</p></details>';
 }

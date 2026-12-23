@@ -41,12 +41,12 @@ function verifyReason(v,stop){
    assert(moves&&month>0&&month<12*(v.until+v.duration));
    const stay={...v,moving:false},plan=build(stay,date);
    assert(plan.ready);
-   const costs=project(stay,plan).paths[1].debits;
+   const costs=project(stay,plan).paths[1];
    let val=h.liquid;
    for(let j=1;j<=month;j++){
     const risk=allocate({...v,until:Math.max(0,v.until-Math.floor((j-1)/12))});
     const growth=(1+(4*risk.stocks+risk.bonds)/10000)**(1/12);
-    val=Math.max(0,growth*val+(j<=v.until*12?v.net-v.expense:-v.draw)-(j<=h.term*12?h.payment:0)-costs[j-1]);
+    val=Math.max(0,growth*val+(j<=v.until*12?v.net-v.expense:-v.draw)-(j<=h.term*12?h.payment:0)-costs.debits[j-1]-costs.idle[j-1]);
    }
    assert(Math.round(val)===0&&(left===0||v.net<=v.expense));
    break;
@@ -72,7 +72,7 @@ for(let i=0;i<18000;i++){
   // Preserve the original PRNG call count when adding a broker.
   const expat=['AE','QA','CH'].includes(c);
   const oldEeaBlock=['LI','NO','IS'].includes(c)&&v.citizens.some(k=>k==='RU'||k==='BY');
-  const pool=expat?['EXP']:oldEeaBlock?[]:accessFor(v).candidates.filter(k=>k!=='ING');
+  const pool=expat?['EXP']:oldEeaBlock?[]:accessFor(v).candidates.filter(k=>k!=='ING'&&k!=='XTBPL');
   if(pool.length>1)v.exclusions=[pick(pool)];
   v.unavailable=pool.flatMap(k=>['VWCE','VWRA','VWRP','VWCE_AS','FWRA','SPYI','VT','BND','AGGU','EUNA','VUAA','EXUS','IS3N','VTI','FXNAX'].filter(()=>rand(9)<3).map(id=>k+'-'+id));
  }
@@ -89,17 +89,17 @@ for(let i=0;i<18000;i++){
   const sim=project(v,p);
   const recalc=(add,draw,scenario)=>{
    const rates=[[-.02,-.01,-.015],[.04,.01,0],[.065,.025,.005]][scenario];
-   const debit=(add||draw!==v.draw?sim.run(add,draw,scenario):sim.paths[scenario]).debits;
+   const debit=(add||draw!==v.draw?sim.run(add,draw,scenario):sim.paths[scenario]);
    let growth;
    let count=0,x=h.liquid,miss=0,first=0;
    for(let j=1;j<=12*(v.until+v.duration);j++){
     if(j%12===1||j===p.move+1){
      const risk=allocate({...v,until:Math.max(0,v.until-Math.floor((j-1)/12))});
      const [w,l,b,c]=sim.weightsAt(j-1);
-     assert.equal(risk.stocks,w+l);assert.equal(risk.bonds,b);assert.equal(risk.cash,c);
-     growth=Math.pow(1+(rates[0]*risk.stocks+(scenario===0?0.01*l:0)+rates[1]*risk.bonds+rates[2]*risk.cash)/100,1/12);
+     assert.equal(risk.stocks,w+l);const deposit=sim.modelAt(j-1).hold.filter(z=>z.deposit).reduce((s,z)=>s+z.weight,0);assert.equal(risk.bonds,b+deposit);assert.equal(risk.cash+deposit,c);
+     growth=Math.pow(1+(rates[0]*risk.stocks+(scenario===0?0.01*l:0)+rates[1]*b+rates[2]*c)/100,1/12);
     }
-    x=x*growth-debit[j-1]+(j<=12*v.until?net-expense+add:-draw)-(j<=12*h.term?h.payment:0);
+    x=x*growth-debit.debits[j-1]-debit.idle[j-1]+(j<=12*v.until?net-expense+add:-draw)-(j<=12*h.term?h.payment:0);
     if(x<0){if(!first)first=j;miss-=x;x=0}
     if(j%12===0&&add===0&&draw===v.draw)assert(Math.abs(x-sim.paths[scenario].points[j/12])<0.005);
     count++;

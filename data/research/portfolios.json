@@ -1502,5 +1502,55 @@
         3.19
       ]
     ]
+  },
+  {
+    "portfolio": "ETFBCASH",
+    "site_ids": "ETFBCASH",
+    "name": "BETA ETF Obligacji 6M Portfelowy FIZ",
+    "as_of": "2026-12-23",
+    "scope": "Проверены класс, индекс, валюта и тариф. Состав по отдельным бумагам не загружен.",
+    "rows": 0,
+    "sum_pct": null,
+    "product_ref": "issuerETFBCASH"
+  },
+  {
+    "portfolio": "ETFBTBSP",
+    "site_ids": "ETFBTBSP",
+    "name": "BETA ETF TBSP Portfelowy FIZ",
+    "as_of": "2026-12-23",
+    "scope": "Проверены класс, индекс, валюта и тариф. Состав по отдельным бумагам не загружен.",
+    "rows": 0,
+    "sum_pct": null,
+    "product_ref": "issuerETFBCASH"
+  },
+  {
+    "portfolio": "XACTOBLIG",
+    "site_ids": "XACTOBLIG",
+    "name": "XACT Obligation (UCITS ETF)",
+    "as_of": "2026-12-23",
+    "scope": "Проверены класс, индекс, валюта и тариф. Состав по отдельным бумагам не загружен.",
+    "rows": 0,
+    "sum_pct": null,
+    "product_ref": "issuerXACTOBLIG"
+  },
+  {
+    "portfolio": "FLIN",
+    "site_ids": "FLIN",
+    "name": "Franklin FTSE India ETF",
+    "as_of": "2026-12-23",
+    "scope": "Проверены класс, индекс, валюта и тариф. Состав по отдельным бумагам не загружен.",
+    "rows": 0,
+    "sum_pct": null,
+    "product_ref": "issuerFLIN"
+  },
+  {
+    "portfolio": "INDA",
+    "site_ids": "INDA",
+    "name": "iShares MSCI India ETF",
+    "as_of": "2026-12-23",
+    "scope": "Проверены класс, индекс, валюта и тариф. Состав по отдельным бумагам не загружен.",
+    "rows": 0,
+    "sum_pct": null,
+    "product_ref": "issuerINDA"
   }
 ]

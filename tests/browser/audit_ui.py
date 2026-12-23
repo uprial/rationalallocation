@@ -16,6 +16,19 @@ def setup(v):
  assert z['orders'] and not z['stop'],z['stop']
  clean(z['text'])
 def submit():click('button[type=submit]')
+def navigation():
+ w=pg.viewport_size['width'];lang='ru'
+ links=pg.locator('#nav [data-act=how],#nav [data-act=method],#nav a.brochure-link')
+ assert links.count()==2 and not pg.locator('[data-act=method]').count()
+ assert links.evaluate_all('''xs=>xs.every((e,i)=>{
+   const r=e.getBoundingClientRect();
+   return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth+0.5 &&
+     r.width>0 && r.height>=40 && getComputedStyle(e).visibility==='visible' &&
+     e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) &&
+     xs.every((n,j)=>i===j||r.right<=n.getBoundingClientRect().left+0.5||r.left>=n.getBoundingClientRect().right-0.5)
+ })'''),(w,lang,'navigation')
+ assert not pg.locator('footer .brochure-link,[data-act=menu]').count()
+
 def precise(lang):
  setup({**housing,'lang':lang})
  tokens=['4.125%','6.125%','0.049%'] if lang=='EN' else ['4,125%','6,125%','0,049%']
@@ -343,7 +356,7 @@ with sync_playwright() as pw:
  b=launch(pw)
  ctx=b.new_context(viewport={'width':360,'height':800},locale='ru-RU')
  install_fixture(ctx)
- for code,fn in [('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore),('R94-banks',banks),('R97-HK',hk_custody),('R107-IBUK',ib_introducer),('R103-HAPI',hapi_cash),('R108-R109-address',stopped_address)]:
+ for code,fn in [('Header',navigation),('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore),('R94-banks',banks),('R97-HK',hk_custody),('R107-IBUK',ib_introducer),('R103-HAPI',hapi_cash),('R108-R109-address',stopped_address)]:
   pg=ctx.new_page()
   errors=[]
   try:

@@ -57,7 +57,12 @@
     "SXR2": "iShares MSCI Canada (Acc)",
     "SAUS": "iShares MSCI Australia (Acc)",
     "X03G": "Xtrackers II Germany Government Bond (Acc)",
-    "IBTC": "iShares $ Treasury Bond 1–3yr UCITS ETF"
+    "IBTC": "iShares $ Treasury Bond 1–3yr UCITS ETF",
+    "ETFBCASH": "BETA ETF Obligacji 6M Portfelowy FIZ",
+    "ETFBTBSP": "BETA ETF TBSP Portfelowy FIZ",
+    "XACTOBLIG": "XACT Obligation (UCITS ETF)",
+    "FLIN": "Franklin FTSE India ETF",
+    "INDA": "iShares MSCI India ETF"
   },
   "classes": {
     "IE00BK5BQT80": {
@@ -330,6 +335,26 @@
       "fund": "VAGF",
       "src": "vagxfact",
       "class": "CHF Hedged · Acc"
+    },
+    "PLBETWT00010": {
+      "fund": "ETFBCASH",
+      "src": "issuerETFBCASH"
+    },
+    "PLBTBSP00012": {
+      "fund": "ETFBTBSP",
+      "src": "issuerETFBCASH"
+    },
+    "SE0007491287": {
+      "fund": "XACTOBLIG",
+      "src": "issuerXACTOBLIG"
+    },
+    "US35473P7693": {
+      "fund": "FLIN",
+      "src": "issuerFLIN"
+    },
+    "US46429B5984": {
+      "fund": "INDA",
+      "src": "issuerINDA"
     }
   },
   "listings": {
@@ -864,6 +889,44 @@
       "ticker": "VWRA",
       "retail": "CH",
       "kid": "chvwrade"
+    },
+    "ETFBCASH": {
+      "isin": "PLBETWT00010",
+      "ticker": "ETFBCASH",
+      "venue": "Warsaw Stock Exchange",
+      "ccy": "PLN",
+      "retail": "PL",
+      "kid": "keyETFBCASH"
+    },
+    "ETFBTBSP": {
+      "isin": "PLBTBSP00012",
+      "ticker": "ETFBTBSP",
+      "venue": "Warsaw Stock Exchange",
+      "ccy": "PLN",
+      "retail": "PL",
+      "kid": "keyETFBTBSP"
+    },
+    "XACTOBLIG": {
+      "isin": "SE0007491287",
+      "ticker": "XACTOBLIG",
+      "venue": "Nasdaq Stockholm",
+      "ccy": "SEK",
+      "retail": "SE",
+      "kid": "keyXACTOBLIG"
+    },
+    "FLIN": {
+      "isin": "US35473P7693",
+      "ticker": "FLIN",
+      "venue": "NYSE Arca",
+      "ccy": "USD",
+      "retail": "IN"
+    },
+    "INDA": {
+      "isin": "US46429B5984",
+      "ticker": "INDA",
+      "venue": "Cboe BZX",
+      "ccy": "USD",
+      "retail": "IN"
     }
   }
 }

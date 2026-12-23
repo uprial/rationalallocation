@@ -58,7 +58,7 @@
  for(const k of ['capital','net','expense'])if(v[k]!=null)set(k,v[k]);
  if(!next())return view();
  set('housing',v.housing);
- if(v.housing===1){set('homeValue',v.homeValue);if(v.outstanding)set('outstanding',v.outstanding)}
+ if(v.housing===1){set('homeValue',v.homeValue);if(v.outstanding){set('outstanding',v.outstanding);for(const field of ['oldRate','oldTerm'])if(v[field]!=null)set(field,v[field])}}
  if(v.housing>=2){
   if(v.houseCountry)pick('houseCountry',v.houseCountry);
   for(const k of ['price','cost','down','rate','term','existing'])if(v[k]!=null)set(k,v[k]);

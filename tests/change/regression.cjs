@@ -68,7 +68,8 @@ function diff(key,variant,base={}){
  function outcome(v){
   const p=build(v,date);if(!p.ready)return p.stop;
   const rows=m=>m?.pieces.map(z=>[z.id,z.broker,z.value,z.add]);
-  return [rows(p.m),rows(p.future),p.h.down,p.h.payment,p.h.allocated,p.h.loan,p.h.equity,project(v,p).gap,project(v,p).paths[1].points];
+  const sim=project(v,p);
+  return [rows(p.m),rows(p.future),p.h.down,p.h.payment,p.h.allocated,p.h.loan,p.h.equity,sim.modelAt(60).concentration.home,sim.gap,sim.paths[1].points];
  }
  assert.notDeepEqual(outcome(x),outcome(y),key);impact.push(key);
 }
@@ -78,6 +79,8 @@ diff('purchase',5500000,{duration:0,goal:1,purchase:100000});
 diff('homeValue',260000,{housing:1,homeValue:235000,outstanding:78000});
 diff('outstanding',91000,{housing:1,homeValue:235000,outstanding:78000});
 diff('citizens',['RU','DE'],{citizens:['RU'],permit:'none'});
+const oldLoan={housing:1,homeValue:100000,outstanding:85000,oldRate:4,oldTerm:20,capital:303000};
+diff('oldRate',0,oldLoan);diff('oldTerm',15,oldLoan);
 diff('net',3800,{net:4300});
 diff('permit','none',{citizens:['RU']});
 diff('moving',true,{...move,moving:false});diff('moveDate','2029-08',move);diff('future','LT',move);

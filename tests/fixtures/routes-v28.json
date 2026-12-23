@@ -1,0 +1,18 @@
+[
+  {
+    "where": "AD AG AI AL AM AW AZ BA BH BN BQ BW CK CV CW DM DO EG FK FM FO GD GE GG GH GL GM HN IM IS JM JO KE KG KH KI KN KW KZ LC LI LR MC MD ME MK MN MO MS MU NA NO NU OM PW RS RW SA SC SM SV SX TJ TM TR TZ UG UZ VC VU XK ZA ZM",
+    "omit": "BY CU IR KP SY US"
+  },
+  {
+    "where": "AE AR AU BM BR BS CH CL CO CR EC GT HK ID IL IN JE KR KY MH MX MY PA PE PY QA TC TH TT TW US UY VG",
+    "omit": "CU IR KP SY"
+  },
+  {
+    "where": "AO BO GI PH",
+    "omit": "BY CU IR KP RU SY US"
+  },
+  {
+    "where": "AT BE BG CA CY CZ DE DK EE ES FI FR GB GF GP GR HR HU IE IT LT LU LV MQ MT NL NZ PL PT RE RO SE SI SK YT",
+    "omit": "CU IR KP SY US"
+  }
+]

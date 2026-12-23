@@ -22,7 +22,12 @@ cases=[
  profile('DE','RU',us=True),profile('LT','BY',living='PL'),profile('LT','BY',until=4,us=True),profile('LT','LT',duration=0,until=0),
  profile('NZ','BY','NZD'),profile('NZ','RU','NZD',until=4),profile('MX','RU','MXN'),
  profile('NZ','NZ','NZD',moving=True,future='AU',moveDate=move),
- profile('BE','BY'),profile('BE','RU',housing=1,homeValue=215000,outstanding=52000),profile('BE','BY','GBP',duration=45),profile('BE','BY','USD')]
+ profile('BE','BY'),profile('BE','RU',housing=1,homeValue=215000,outstanding=52000),profile('BE','BY','GBP',duration=45),profile('BE','BY','USD'),
+ profile('PL','PL','PLN',capital=900000),profile('SE','SE','SEK',capital=183000),
+ profile('GB','GB','GBP'),profile('IN','IN','INR',capital=3000000),
+ profile('CZ','CZ','CZK',until=2,duration=0),profile('NZ','NZ','NZD',until=1,duration=0),
+ profile('DE','DE',housing=1,homeValue=215000,outstanding=52000,oldRate=4,oldTerm=14),
+ profile('DE','DE',net=1050,expense=1000)]
 summary=[];fail=[]
 with sync_playwright() as pw:
  b=launch(pw)
@@ -65,6 +70,13 @@ with sync_playwright() as pw:
        assert ''.join(val.split()).replace(',','.') in tidy,(code,val)
       for url in pg.locator('.order a,.account .firm a').evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))'):
        assert url in pdf_links,(code,url)
+      assert ('Хранение активов' if lang=='RU' else 'Custody') in text
+      assert ('Жильё и местные акции' if lang=='RU' else 'Home and local stocks') in ' '.join(text.split())
+      if i>=38:
+       marker=['XTB','XACTOBLIG','InvestEngine','FLIN','Fio banka','Kiwibank','215','ING'][i-38]
+       assert marker in z['text'] and marker in text,(i,marker)
+       if e['orders']:assert ('Календарь покупок' if lang=='RU' else 'Purchase calendar') in ' '.join(text.split())
+       for url in e['deposits']:assert url in pdf_links and url in z['links']
       if v['housing']==1:
        for n in (215000,52000,163000,258000):assert str(n) in tidy.replace('.','')
       if v['duration']==0:
@@ -89,7 +101,8 @@ with sync_playwright() as pw:
        assert 'DriveWealth' in text and 'Stock Lending Settings' in ' '.join(text.split())
        region=v['country'].lower()
        links=pg.locator('#routes a').evaluate_all('(xs)=>xs.map(x=>x.href).filter(x=>x.includes("hellostake.com"))')
-       assert len(links)>=6 and all('hellostake.com/'+region+'/' in x for x in links),links
+       # Pricing, account opening, lending, terms, then one card per distinct holding.
+       assert len(set(links))>=4+len([o for o in e['orders'] if o[0]=='STK']) and all('hellostake.com/'+region+'/' in x for x in links),links
       if any(o[0]=='LY' for o in e['orders']):
        links=pg.locator('#routes a[href*="lightyear.com"][href*="/pricing"]').evaluate_all('(xs)=>xs.map(x=>x.href)')
        code='lt-lt' if v['country']=='LT' else 'en-be'
@@ -109,4 +122,4 @@ with sync_playwright() as pw:
  b.close()
 Path('web.json').write_text(json.dumps(summary,ensure_ascii=False))
 print('Checked',len(summary),'PDFs',sum(bool(x['pages']) for x in summary),'failures',fail)
-assert not fail and len(summary)==76 and sum(bool(x['pages']) for x in summary)==46
+assert not fail and len(summary)==92 and sum(bool(x['pages']) for x in summary)==62

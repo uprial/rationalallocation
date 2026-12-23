@@ -31,7 +31,7 @@ function retail212(c,ids){
  if(ids.includes('BY'))return false;
  return !ids.includes('RU')||ids.some(x=>['CH','NO','IS','LI'].includes(x));
 }
-const schemes={'SEC 8-70646':'SIPC','FCA 609146':'FSCS','EdB 1137':'EdB','FCA 115248':'FSCS','CIRO · TD Direct Investing':'CIPF','4.1-1/31':'Tagatisfond','SEC 8-69161':'SIPC','C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
+const schemes={'KNF · KRS 0000217580':'KDPW','SEC 8-70745':'SIPC','FCA 801128':'FSCS','SEC 8-70646':'SIPC','FCA 609146':'FSCS','EdB 1137':'EdB','FCA 115248':'FSCS','CIRO · TD Direct Investing':'CIPF','4.1-1/31':'Tagatisfond','SEC 8-69161':'SIPC','C423427':'ICS / ICCL','398/21':'ICF','10109603':'EdW',LB000298:'IID','SEC 8-47257':'SIPC','SEC 8-23292':'SIPC','SEC 8-16514':'SIPC','SEC 8-21570':'SIPC'};
 const mutual={HL:['HLAW','HLFT','HLST','HLAG'],SWED:['SWGL','SWEM','SWB'],FID:['FSKAX','FTIHX','FXNAX'],SCH:['SWISX','SWTSX','SFENX','SWAGX']};
 function supported(v,c=v.country,permit=v.permit){
  const ids=v.citizens;
@@ -61,7 +61,7 @@ function audit(v,p,expected=undefined){
   const exact=allocate(m===p.m?v:{...v,until:Math.max(0,v.until-Math.floor(p.move/12))});
   const risk=m===p.m?r:exact;
   const c=m.access.residence;
-  assert(m.accounts.length>0&&m.pieces.length&&!m.access.reason);
+  assert((m.accounts.length>0||m.pieces.some(z=>z.deposit&&z.bank.country===c))&&m.pieces.length&&!m.access.reason);
   const weights=['stocks','bonds','cash'].map((k,i)=>{
    const w=sum(m.pieces.filter(z=>i===0?['world','local'].includes(z.kind):z.kind===k),'weight');
    assert.equal(w,(risk.vanguard[i]+risk.schwab[i])/2);assert.equal(w,exact[k]);return w;
@@ -69,7 +69,7 @@ function audit(v,p,expected=undefined){
   assert.equal(sum(m.pieces,'weight'),100);
   assert.equal(sum(m.pieces,'value'),m.amount);
   assert.equal(sum(m.pieces,'add'),m.add);
-  assert(m.hold.every(z=>z.kind==='cash'&&!z.broker));
+  assert(m.hold.every(z=>(z.kind==='cash'||z.deposit&&z.bank.currency===v.currency)&&!z.broker));
   for(const z of m.blocks){
    const parts=m.pieces.filter(row=>row.id===z.id&&row.kind===z.kind);
    for(const k of ['value','add','weight'])assert.equal(sum(parts,k),z[k]);

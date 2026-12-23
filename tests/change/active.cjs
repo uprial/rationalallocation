@@ -47,7 +47,7 @@ assert.equal(build({...caseGB,unavailable:['HL-HLAW']},date).ready,false);
 assert.equal(build({...caseGB,citizens:['RU','US']},date).ready,false);
 const ca=build(profile('CA','BY',{duration:30}),date);
 assert.deepEqual(ca.m.pieces.filter(z=>z.broker).map(z=>z.id).sort(),['VAB','VCN','VXC']);
-assert.equal(ca.m.pieces.find(z=>z.id==='VCN').weight,ca.r.stocks*.2);
+assert.equal(ca.m.pieces.find(z=>z.id==='VCN').weight,20.5);
 assert.equal(build(profile('CA','BY',{unavailable:['TD-VXC']}),date).ready,false);
 for(const [destination,id] of [['GB','VUKE_X'],['PL','IBCJ']]){
  const p=build(profile('DE','DE',{destination,currency:'EUR',exclusions:['IB','T212']}),date);

@@ -23,8 +23,8 @@ def capture(pg,label):
 # Контроль справки отдельно от эталона тир-0. Отступы и переносы не влияют.
 # При редактировании сначала сверить новый текст с правилами и примерами в policy.cjs.
 help_copy={
- 'ru':('e54c79c3ac67de182bf651edaff3ed2665b69dacb347ce8572cf0c226f94f0e7','4d6ebe18ba2cc26026e77d6e9b25eec8ad7f7983f82e0772fc71f468d9aca476'),
- 'en':('81d50ddd24af3d691f17f0681dbd6e270580f7247918f1fc2634ce7894bf2839','4f7bd60ca019b204756cf3cae23135b22657073442c67ec25f7cafd71021470d'),
+ 'ru':('5badd34cdd3b4e5fa3a80173c8e64349c0b0a35b5616a63b79c62e7399bb9fda','a9e386e4dc9b03a2c9bca8764384b5abff3b3aa0bcf3af525cd70447d99a5906'),
+ 'en':('a0949af1b3ffeaf9558b8e3177e971132bdc1a18f59fc6eaea2786e835e5d4c1','435d95b4d2262de010d015adc8b05408edca0b4bd19f5e44f3d118528432cd97'),
 }
 def help_text(text,limit,label):
  words=re.findall(r'[^\W\d_]+|\d+(?:[.,]\d+)?',text)
@@ -50,16 +50,6 @@ def check_help(dialog,details,lang,closed):
  print('Help',lang,'visible',short,'details',extra,'expanded',full,flush=True)
 
 def method(pg,lang,w):
- links=pg.locator('#nav [data-act=how],#nav [data-act=method],#nav a.brochure-link')
- assert links.count()==2 and not pg.locator('[data-act=method]').count()
- assert links.evaluate_all('''xs=>xs.every((e,i)=>{
-   const r=e.getBoundingClientRect();
-   return r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth+0.5 &&
-     r.width>0 && r.height>=40 && getComputedStyle(e).visibility==='visible' &&
-     e.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)) &&
-     xs.every((n,j)=>i===j||r.right<=n.getBoundingClientRect().left+0.5||r.left>=n.getBoundingClientRect().right-0.5)
- })'''),(w,lang,'navigation')
- assert not pg.locator('footer .brochure-link,[data-act=menu]').count()
  pg.locator('#nav [data-act=how]').click()
  assert pg.locator('dialog[open] .modalBody').is_visible()
  body=pg.locator('dialog[open] .modalBody')

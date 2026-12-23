@@ -32,7 +32,7 @@ def check(pg,v,e):
  if e['stop']:
   assert not z['orders'] and not z['future'] and not z['pdf'] and not z['mix']
   return z
- assert z['orders'] and z['pdf'] and z['mix']==e['mix'],(z['mix'],e['mix'])
+ assert (z['orders'] or e['deposits'] and all(url in z['links'] for url in e['deposits'])) and z['pdf'] and z['mix']==e['mix'],(z['mix'],e['mix'])
  assert [r[:2] for r in z['orders']]==[r[:2] for r in e['orders']],(z['orders'],e['orders'])
  assert z['future']==[r[:2] for r in e['future']]
  for a,r in zip(z['orders'],e['orders']):

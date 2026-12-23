@@ -42,7 +42,7 @@ for(const buy of [0,3]){
   const risk=allocate({...v,until:Math.max(0,until-Math.floor((i-1)/12))});
   const rate=(4*risk.stocks+risk.bonds)/10000;
   const payment=i<=plan.h.term*12?plan.h.payment:0;
-  amount=Math.max(0,amount*Math.pow(1+rate,1/12)+(i<=until*12?2300:-1800)-payment-row.debits[i-1]);
+  amount=Math.max(0,amount*Math.pow(1+rate,1/12)+(i<=until*12?2300:-1800)-payment-row.debits[i-1]-row.idle[i-1]);
   if(i===month&&plan.future){
    assert(Math.abs(amount-row.atMove)<1e-5);
    assert.equal(Math.round(amount),plan.future.amount);
