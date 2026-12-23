@@ -103,6 +103,7 @@ def stopped_address():
    z=fill_form(pg,profile(c,'RU',lang=lang,permit='none'))
    assert permit in z['stop'] and not z['orders'],(c,lang,z['stop'])
   for c,ccy,bank,domain in [('WS','WST',authority,'www.cbs.gov.ws'),
+      ('UA','UAH','6211','zakon.rada.gov.ua'),
       ('SB','SBD','портфельные инвестиции' if lang=='RU' else 'portfolio investment','www.cbsi.com.sb'),
       ('SN','XOF','75%','www.bceao.int'),
       ('CN','CNY','материковом Китае' if lang=='RU' else 'mainland China','www.safe.gov.cn'),
@@ -112,6 +113,9 @@ def stopped_address():
    for scenario in [profile(c,'AU',ccy,lang=lang),profile('DE','DE',lang=lang,moving=True,moveDate='2028-07',future=c)]:
     z=fill_form(pg,scenario)
     assert bank in z['stop'] and not z['orders'] and not z['pdf'],(lang,c,z['stop'])
+    if c=='UA':
+     assert ('за рубежом' if lang=='RU' else 'held abroad') in z['stop']
+     assert '14' in z['stop']
     if c=='FJ':
      assert ('приостановлены' if lang=='RU' else 'suspended') in z['stop'] and '2026' in z['stop']
     assert pg.locator('a[href^="https://'+domain+'/"]').first.is_visible(),(lang,c)

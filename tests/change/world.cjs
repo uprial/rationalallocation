@@ -238,7 +238,9 @@ for(const id of ['CN','RU','DE']){
 // R117. A suspension of retail remittances in Fiji differs from an approval requirement.
 // R124. Foreign securities in WAEMU require authorisations and external funding.
 // R131. Solomon Islands regulations prohibit an ordinary foreign portfolio purchase.
-for(const c of ['WS','BB','BZ','FJ','SB',...routes.waemu])for(const id of [c,'RU','AU']){
+// R139. NBU rules refer to money sent from Ukraine, not a Ukrainian passport abroad.
+for(const c of ['PL','LT','KZ','DE'])assert(build(profile(c,'UA'),date).ready,c+'/UA');
+for(const c of ['WS','BB','BZ','FJ','SB','UA',...routes.waemu])for(const id of [c,'RU','AU']){
  const v=profile(c,id);
  assert(!accessFor(v).candidates.length&&gate(v,1),c+'/'+id);
  assert.equal(gate({...v,country:'AU',moving:true,future:c},2),'move-country');

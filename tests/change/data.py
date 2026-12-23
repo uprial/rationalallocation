@@ -74,7 +74,7 @@ for example in examples:
 
 manifest = read('research/sources')
 sources = unique(manifest, 'source')
-assert len(unique(manifest, 'url')) == 365
+assert len(unique(manifest, 'url')) == 366
 for row in manifest:
     assert row['url'].startswith('https://') and re.fullmatch('[a-f0-9]{64}', row['sha256'])
 for path in sorted((DATA / 'research').glob('*.json')):
@@ -130,6 +130,7 @@ for row in candidates:
 # R124. Membership does not follow a person's citizenship or spending currency.
 assert {c for c,row in geography.items() if row.get('offshoreControl')=='BCEAO'}==set(
     json.loads((DATA.parent/'tests/fixtures/access-world.json').read_text())['waemu'])
+assert {c for c,row in geography.items() if row.get('offshoreControl')=='NBU'}=={'UA'}
 # R110. The institution list and account terms have different roles.
 reserve=read('research/reserve-registers')
 # R134. For two bank options in one country (LT, DE), verify both.

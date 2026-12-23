@@ -53,6 +53,9 @@ function stopMessage(code,residence=a.living||a.country){
   if(control==='BCEAO')return t('Для покупки иностранных бумаг через местный банк нужны разрешения и подтверждение, что не менее 75% суммы поступает из внешних источников. Для такой схемы нет готового плана.',
    'A local bank transfer to buy foreign securities requires authorisation and proof of at least 75% external funding. This funding arrangement is outside the model.')+
    ' '+ext(register.d.waemuRules,t('BCEAO, приложение 3, пункт 3','BCEAO, annex 3, item 3'));
+  if(control==='NBU')return t('НБУ ограничивает переводы из Украины за границу. Разрешение на обычные платежи не распространяется на брокерские операции с кодом 6211. Для пополнения из украинского банка плана нет. Деньги, уже находящиеся за рубежом, в расчёт не входят.',
+   'Ukraine restricts transfers out of the country. The ordinary payment exception excludes brokerage payments coded 6211. There is no plan for funding from a Ukrainian bank. The model excludes money already held abroad.')+
+   ' '+ext(register.d.uaControl,t('Постановление НБУ № 18, пункт 14, подпункт 8','NBU Resolution 18, paragraph 14(8)'));
   if(control==='CBSI')return t('Центробанк Соломоновых Островов запрещает постоянным резидентам портфельные инвестиции за рубежом. Специальные разрешения в расчёт не входят.',
    'Solomon Islands exchange control rules prohibit overseas portfolio investment by permanent residents. Special authorisations are outside this model.')+
    ' '+ext(register.d.sbPolicy,t('Правила CBSI','CBSI policy'))+' · '+ext(register.d.sbControl,t('Статья 10','Regulation 10'));

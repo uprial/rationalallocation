@@ -59,6 +59,8 @@ def get(k):
  # R121. Comdirect uses a temporary cookie across redirects, including on
  # the public price page. Hold it in curl memory for this request only.
  session=['--cookie',''] if k=='deaccount' else []
+ # R139. The official Rada print page may send gzip even without Accept-Encoding.
+ if k=='uaControl':session.append('--compressed')
  data=['-H','Content-Type: application/json','-d',json.dumps(requests[k],separators=(',',':'))] if k in requests else []
  return subprocess.check_output(['curl','-fsSL',*session,*data,'--proto','=https','--proto-redir','=https','--max-time','38','--retry','2','--retry-delay','1','--max-filesize','18000000',urls[k]])
 raw={};errors=[]

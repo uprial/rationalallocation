@@ -1390,7 +1390,8 @@
   "UA": {
     "currency": "UAH",
     "selectable": true,
-    "ib": true
+    "ib": true,
+    "offshoreControl": "NBU"
   },
   "UG": {
     "currency": "UGX",

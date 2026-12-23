@@ -2918,5 +2918,13 @@
     "downloaded_utc": "2026-12-23T05:01:02Z",
     "sha256": "6632eb249d855128247a5df76d604b464ae1d8ed3850b714639db40100e1952d",
     "bytes": 274024
+  },
+  {
+    "source": "uaControl",
+    "publisher": "zakon.rada.gov.ua",
+    "url": "https://zakon.rada.gov.ua/laws/show/v0018500-22/print",
+    "downloaded_utc": "2026-12-23T05:14:36Z",
+    "sha256": "a31befb7bf57fb1bdca864cc1fd0a5a0a5b725ed3340cdca8b24d03e21d013e9",
+    "bytes": 644741
   }
 ]
