@@ -47,6 +47,49 @@ def test_monthly_observation():
 test_monthly_observation()
 
 
+# R147. A maib HTTP 200 sometimes contains just a script and an empty body.
+# Only a fresh successful rendering of the exact document may supply visible text.
+def test_current_account_page():
+    from web_fetch import render_empty_page
+    from playwright.sync_api import TimeoutError as BrowserTimeout
+    url='https://www.maib.md/en/persoane-fizice/conturi-curente'
+    shell=b'<html><head><script src="/loader"></script></head><body></body></html>'
+    calls=[]
+    def render(address):
+        calls.append(address)
+        return address,200,' Current accounts\n  New terms '
+    assert render_empty_page(url,shell,render)=='Current accounts New terms'
+    for raw in (b'<body>New terms<script src="/x"></script></body>',
+                b'<html><body></body></html>', b'<body>Refused</body>'):
+        assert render_empty_page(url,raw,render) is None
+    assert calls==[url]
+    def delayed(address):
+        calls.append(address)
+        if len(calls)<3:
+            raise BrowserTimeout('temporary')
+        return address,200,'Fresh response'
+    assert render_empty_page(url,shell,delayed,pause=lambda _:None)=='Fresh response'
+    assert calls==[url]*3
+    calls.clear()
+    def outage(address):
+        calls.append(address)
+        raise BrowserTimeout('missing main')
+    try:
+        render_empty_page(url,shell,outage,pause=lambda _:None)
+    except BrowserTimeout:
+        assert calls==[url]*3
+    else:
+        raise AssertionError('Persistent timeout accepted')
+    for response in [(url+'/other',200,'current accounts'),('https://example.org/',200,'current accounts'),
+                     (url,403,'current accounts'),(url,200,'   ')]:
+        try:
+            render_empty_page(url,shell,lambda _:response)
+        except ValueError:
+            continue
+        raise AssertionError('Accepted unrelated, empty or unsuccessful evidence')
+test_current_account_page()
+
+
 def read(name):
     if name.startswith('research/'):
         return list(rows(name.split('/')[1]))

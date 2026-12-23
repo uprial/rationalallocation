@@ -350,5 +350,17 @@
     "source": "requirements/allocation.md#RISK-08",
     "next": "Искать действующее приложение к договору по резидентству, счёту и типу инструмента.",
     "fingerprint": "393e32fd66431f743996efa159a95b42793ed2fd794348e2cafb148fc433ca6f"
+  },
+  {
+    "id": "F03",
+    "topic": "maib-evidence",
+    "area": "sources",
+    "kind": "fact",
+    "date": "2026-12-23",
+    "body": "На дату проверки maib возвращал для текущих счетов пустую HTML-страницу со скриптом, хотя в Chromium по тому же адресу условия отображались.",
+    "reason": "При пустом ответе со скриптом сверяем видимый текст основной части страницы по тому же HTTPS-адресу. Содержательный ответ не заменяем. Обязательны все три условия.",
+    "source": "tests/sources/sources.py",
+    "anchor": "render_empty_page(urls['mdaccount']",
+    "fingerprint": "0eef1ea856e99ecee0473d156f373a53c1adf09318947afd87cc283af80e0a62"
   }
 ]

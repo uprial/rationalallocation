@@ -1,5 +1,5 @@
 """Public pages only. A country list is never sufficient evidence of personal eligibility."""
-from web_fetch import public_document
+from web_fetch import public_document, render_empty_page
 from pathlib import Path
 import concurrent.futures,datetime,hashlib,json,os,re,subprocess,sys
 from lxml import html
@@ -149,7 +149,12 @@ tokens={
  'ingb':['Girokonto'],'ingx':['Xetra'],'dr':['Depot'],'hlr':['Fund and Share Account'],'ukconv':['ETFs'],'fidaccount':['Fidelity','Open an Account'],
  'fidp':['Fidelity','ETF'],'schus':['Brokerage Account'],'sch':['ETF','Schwab'],'schwabetf':['ETF','Schwab'],'can':['Questrade','ETF'],
  'td':['Direct Investing','ETF'],'au':['CommSec','ETF'],'ibfee':['Interactive Brokers','Stocks'],'course':['VWRA'],'fwraB':['FWRA','IE000716YHJ7']}
-for k,t in tokens.items():check(k,t)
+# R147. Keep the original three required conditions and use the exact same live URL.
+rendered={}
+if not cache:
+ visible=render_empty_page(urls['mdaccount'],raw['mdaccount'])
+ if visible is not None:rendered['mdaccount']=visible
+for k,t in tokens.items():check(k,t,rendered.get(k))
 # Verify the same exact listing AND execution venue; a repeated ticker is insufficient.
 for key,terms in {
  'lyFund':['Lightyear Europe AS'],
@@ -235,6 +240,8 @@ report={'source':'replay' if cache else 'https','utc':datetime.datetime.now(date
  'brokers':len(markets),'ib':len(expected),'ibNamedEntity':len(firms),'t212':len(geo['t212']),'directProviders':providers,'comparisonProviders':['SC'],
  'withoutDirectProductProof':sorted(set(markets)-set(providers)),
  'sources':{k:{'url':u,'query':requests.get(k),'sha256':hashlib.sha256(raw[k]).hexdigest()} for k,u in sorted(urls.items())},'errors':errors}
+for k,body in rendered.items():
+ report['sources'][k]['visibleMainSHA256']=hashlib.sha256(body.encode()).hexdigest()
 if os.environ.get('QA_OUT'):(Path(os.environ['QA_OUT'])/'sources.json').write_text(json.dumps(report,ensure_ascii=False,indent=1))
 if errors:raise RuntimeError(errors)
 print('9/10/14/18 Public evidence',report['source'],len(urls),'pages',stats,'IBKR',len(expected),'Trading 212',len(geo['t212']))

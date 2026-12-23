@@ -1,6 +1,6 @@
 """Reproduce edits and resets on the actual form. Run against a local checkout or a published domain."""
 from pathlib import Path
-import os,json,shutil,tempfile,traceback
+import os,json,shutil,tempfile,traceback,sys
 from playwright.sync_api import sync_playwright
 from rendered import profile,fill_form,clean
 from fixture import install_fixture, target, launch, load_form
@@ -354,6 +354,13 @@ def alternatives():
 
 with sync_playwright() as pw:
  b=launch(pw)
+ # R147. A hidden copy of withdrawn terms is not live evidence.
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'sources'))
+ from web_fetch import visible_terms
+ probe=b.new_page()
+ probe.set_content('<nav>Old offer</nav><main>New terms<span style="display:none">Old offer</span><script type="text/plain">Old offer</script></main>')
+ assert visible_terms(probe)=='New terms'
+ probe.close()
  ctx=b.new_context(viewport={'width':360,'height':800},locale='ru-RU')
  install_fixture(ctx)
  for code,fn in [('Header',navigation),('R47-US',substitute),('R48-DE',tiny),('R49-RU',lambda:precise('RU')),('R49-EN',lambda:precise('EN')),('R50-currency',changed_currency),('R51-reset',reset_edit),('R52-early',early),('R53-mutual',mutual),('R54-cash',no_credit),('R55-axis',chart_limits),('R56-draft',pending_country),('R57-home',unconfirmed_home),('R58-partial',partial_passports),('R59-search',no_matches),('R84-form',simpler_form),('R85-goals',goals),('R86-brokers',alternatives),('R87-rounding',goal_rounding),('R88-restore',manual_restore),('R94-banks',banks),('R97-HK',hk_custody),('R107-IBUK',ib_introducer),('R103-HAPI',hapi_cash),('R108-R109-address',stopped_address)]:
