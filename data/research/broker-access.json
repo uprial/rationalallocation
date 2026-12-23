@@ -145,7 +145,8 @@
     ],
     "kind": "conditional",
     "scope": "Для аккредитованных инвесторов. Стандартный розничный профиль не достаточен.",
-    "source": "sch_sg"
+    "source": "sch_sg",
+    "source2": "sgOpenAccredited"
   },
   {
     "broker": "Interactive Brokers UK",
@@ -274,5 +275,40 @@
     "source": "ca_investors",
     "source2": "ca_scope",
     "scheme": "CIPF"
+  },
+  {
+    "broker": "Interactive Brokers Securities Japan Inc.",
+    "countries": [
+      "JP"
+    ],
+    "kind": "conditional_custody",
+    "scope": "SIPC относится к бумагам, фактически переданным на хранение в Interactive Brokers LLC. Договор допускает выбор хранителя. Привязка конкретных ETF к американскому юрлицу не установлена.",
+    "source": "ibProtectionJP",
+    "source2": "ibAgreementJP"
+  },
+  {
+    "broker": "Interactive Brokers Singapore Pte. Ltd.",
+    "countries": [
+      "SG"
+    ],
+    "kind": "conditional_custody",
+    "scope": "SIPC относится к бумагам, фактически переданным на хранение в Interactive Brokers LLC. Договор допускает выбор хранителя. Привязка конкретных ETF к американскому юрлицу не установлена.",
+    "source": "ibProtectionSG",
+    "source2": "ibAgreementSG"
+  },
+  {
+    "broker": "Hapi Securities LLC",
+    "countries": [
+      "JM",
+      "TT"
+    ],
+    "kind": "wire",
+    "scope": "Международный перевод SWIFT. Брокер не берёт плату за приём. Возможны комиссии банка отправителя и банков-посредников. Для этих двух стран таблица исключает пополнение картой и через Airtm.",
+    "days": [
+      1,
+      3
+    ],
+    "broker_receipt_usd": 0,
+    "source": "hapiDepositTerms"
   }
 ]

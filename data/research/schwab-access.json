@@ -240,13 +240,31 @@
       "SY"
     ],
     "source": "sch_choose",
-    "note": "Форма отдельного ограниченного канала /restrict."
+    "note": "На странице /restrict для каждого адреса показан прямой отказ открыть счёт.",
+    "evidence": {
+      "CU": "schDeniedCU",
+      "IR": "schDeniedIR",
+      "KP": "schDeniedKP",
+      "SY": "schDeniedSY"
+    }
   },
   {
     "state": "us-channel",
-    "countries": ["PR", "US"],
+    "countries": [
+      "PR",
+      "US"
+    ],
     "source": "sch_choose",
     "note": "Переход к американской анкете. Для резидентства США используется отдельный договор."
+  },
+  {
+    "state": "two-forms",
+    "countries": [
+      "SJ"
+    ],
+    "source": "schSvalbard",
+    "source2": "schJanMayen",
+    "note": "Единому коду SJ соответствуют две строки селектора. Отдельно получен отказ для Шпицбергена и Ян-Майена."
   },
   {
     "state": "unresolved",
@@ -255,7 +273,6 @@
       "BQ",
       "GL",
       "PS",
-      "SJ",
       "SS",
       "SX"
     ],

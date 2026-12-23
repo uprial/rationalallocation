@@ -109,7 +109,7 @@ for example in examples:
 
 manifest = read('research/sources')
 sources = unique(manifest, 'source')
-assert len(unique(manifest, 'url')) == 366
+assert len(unique(manifest, 'url')) == 378
 for row in manifest:
     assert row['url'].startswith('https://') and re.fullmatch('[a-f0-9]{64}', row['sha256'])
 for path in sorted((DATA / 'research').glob('*.json')):
@@ -346,6 +346,25 @@ assert len(closed)==178 and closed['PH']==['RP','Philippines'] and closed['VE'][
 all_codes = [*known, *direct, *(k for r in channels for k in r.get('countries',r.get('codes',{})))]
 assert len(all_codes)==len(set(all_codes))==249
 assert set(all_codes)=={k for k,row in read('geography/countries').items() if row.get('selectable')}
+# R143. Two public Schwab choices cover SJ, one form must never stand for both.
+by_channel={r['state']:r for r in channels}
+split=by_channel['two-forms']
+assert split['countries']==['SJ'] and split['source']!=split['source2']
+restricted=by_channel['restricted-form']
+assert set(restricted['evidence'])==set(restricted['countries'])=={'IR','CU','SY','KP'}
+assert set(restricted['evidence'].values())<=sources
+assert {r['source2']for r in access if r['broker']=='Charles Schwab Singapore'}=={'sgOpenAccredited'}
+# R144. A possible sub-custodian cannot be treated as full SIPC protection.
+conditional=[r for r in access if r['kind']=='conditional_custody']
+assert {tuple(r['countries'])for r in conditional}=={('JP',),('SG',)}
+assert all(not r.get('scheme') and r.get('source2') and r['source2']!=r['source']for r in conditional)
+assert not any(geography[r['countries'][0]].get('ibService') for r in conditional)
+# R145. Two markets are not in the local funding tariff grid.
+wire,=[r for r in access if r['broker']=='Hapi Securities LLC' and r['kind']=='wire']
+assert wire['countries']==['JM','TT'] and wire['days']==[1,3]
+assert wire['broker_receipt_usd']==0 and 'bank_fee' not in wire
+local=set(read('portfolios/fees')['brokers']['HAPI']['transfers'])
+assert {c for c,row in geography.items()if row.get('hapi')}-local==set(wire['countries'])
 # R81. Distinguish the contracting entity, product class and an executable instrument.
 assert {c for r in access if r['broker']=='Lightyear Europe AS' and r['kind']=='service' for c in r['countries']}=={'BE','LT'}
 uk = [r for r in access if r['broker'] == 'Schwab UK']

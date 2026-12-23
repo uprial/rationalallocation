@@ -2926,5 +2926,101 @@
     "downloaded_utc": "2026-12-23T05:14:36Z",
     "sha256": "a31befb7bf57fb1bdca864cc1fd0a5a0a5b725ed3340cdca8b24d03e21d013e9",
     "bytes": 644741
+  },
+  {
+    "source": "sgOpenAccredited",
+    "publisher": "www.schwab.com.sg",
+    "url": "https://www.schwab.com.sg/open-account-intro/open-account?country=SN&branchCode=SQ",
+    "downloaded_utc": "2026-12-23T05:50:28Z",
+    "sha256": "52beefb74c673a601277ca8db8672fea7f835161e18c275e2c2dc850701263bd",
+    "bytes": 222032
+  },
+  {
+    "source": "ibProtectionJP",
+    "publisher": "www.interactivebrokers.co.jp",
+    "url": "https://www.interactivebrokers.co.jp/en/general/security-investor-protection.php",
+    "downloaded_utc": "2026-12-23T05:17:33Z",
+    "sha256": "ae5f21d7a40c10050f5bde93a60aa7bc60024e355c8b172d61f22aa6281a556e",
+    "bytes": 106624
+  },
+  {
+    "source": "ibAgreementJP",
+    "publisher": "ndcdyn.interactivebrokers.com",
+    "url": "https://ndcdyn.interactivebrokers.com/Universal/servlet/Registration_v2.formSampleView?formdb=4397",
+    "downloaded_utc": "2026-12-23T05:27:58Z",
+    "sha256": "ae6015a0ac7abd48542807f7cf78ac23ad8a89e9cc5104eda64874a781f167c8",
+    "bytes": 583175
+  },
+  {
+    "source": "ibProtectionSG",
+    "publisher": "www.interactivebrokers.com.sg",
+    "url": "https://www.interactivebrokers.com.sg/en/general/security-investor-protection.php",
+    "downloaded_utc": "2026-12-23T05:17:41Z",
+    "sha256": "dee30c0d317b12b5852b4ddb315a562cae9b7e49d45273851aca2fa2e87accf3",
+    "bytes": 162322
+  },
+  {
+    "source": "ibAgreementSG",
+    "publisher": "ndcdyn.interactivebrokers.com",
+    "url": "https://ndcdyn.interactivebrokers.com/Universal/servlet/Registration_v2.formSampleView?formdb=4544",
+    "downloaded_utc": "2026-12-23T05:28:11Z",
+    "sha256": "02310b3439c7d99fb59abe1d58a94d3a67ff9aef7fd32206509ec3cfbbb93009",
+    "bytes": 641748
+  },
+  {
+    "source": "hapiDepositTerms",
+    "publisher": "help.hapi.trade",
+    "url": "https://help.hapi.trade/en/articles/8976002-what-are-hapi-s-commissions-and-fees",
+    "downloaded_utc": "2026-12-23T05:54:17Z",
+    "sha256": "72688b0bdbed83dbc2fe5bb2d958285473c0874a1915451539735f75ffe7edab",
+    "bytes": 206872
+  },
+  {
+    "source": "schDeniedCU",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/restrict?country=CU",
+    "downloaded_utc": "2026-12-23T05:49:55Z",
+    "sha256": "a6ead088f86a650330cfefc3fe192110b31219d98392aa2a69140292482006a7",
+    "bytes": 106184
+  },
+  {
+    "source": "schDeniedIR",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/restrict?country=IR",
+    "downloaded_utc": "2026-12-23T05:49:44Z",
+    "sha256": "b4b9f1bb4d114df951c7de57ecfe00860358044ccadc8188ecab8ff8059e21b9",
+    "bytes": 106184
+  },
+  {
+    "source": "schDeniedKP",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/restrict?country=KN",
+    "downloaded_utc": "2026-12-23T05:50:06Z",
+    "sha256": "3504a4fca9623d42a2ce9a48e66a07237275cf6b88c6debe51ecf888eaf3270d",
+    "bytes": 106184
+  },
+  {
+    "source": "schDeniedSY",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/restrict?country=SY",
+    "downloaded_utc": "2026-12-23T05:50:17Z",
+    "sha256": "3be6549c9729e1e416a338ab77ab7f6b8728410672eb79d494f51b5797740024",
+    "bytes": 106184
+  },
+  {
+    "source": "schSvalbard",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/redirect?country=SV",
+    "downloaded_utc": "2026-12-23T05:50:39Z",
+    "sha256": "d1098bfd1853b3ed4198ac89a310b8d20da1d38dcebfefd30834b1edae1815aa",
+    "bytes": 106157
+  },
+  {
+    "source": "schJanMayen",
+    "publisher": "international.schwab.com",
+    "url": "https://international.schwab.com/open-account-intro/redirect?country=JN",
+    "downloaded_utc": "2026-12-23T05:50:51Z",
+    "sha256": "588c617bb9f1fdcbd6e237d574b0b60f446f846c0ef098d3986831e3886feffe",
+    "bytes": 106157
   }
 ]
