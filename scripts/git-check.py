@@ -25,6 +25,11 @@ for commit in dict.fromkeys(commits):
             subprocess.run(['git', 'checkout-index', '--all', '--prefix=' + folder + '/'], cwd=root, check=True)
         if not (here / 'scripts/check.py').is_file():
             raise RuntimeError('Missing test entry point in staged project')
+        gate = here / 'workflow/gate.py'
+        if gate.is_file():
+            base = commit+'^' if commit else 'HEAD'
+            subprocess.run([sys.executable, '-B', str(gate), str(root), base, *([commit] if commit else [])],
+                           cwd=here, env=env, check=True)
         same_lock = (here / 'package-lock.json').read_bytes() == (root / 'package-lock.json').read_bytes()
         if not commit and same_lock and (root / 'node_modules').is_dir():
             (here / 'node_modules').symlink_to(root / 'node_modules', target_is_directory=True)

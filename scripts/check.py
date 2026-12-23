@@ -80,6 +80,7 @@ def verify():
     if live:
         run('published/verify_live.py')
     if regular or phase in ('logic', 'release'):
+        run('change/agent_checks.py')
         run('change/parity.py')
         run('change/reachability.cjs')
         run('change/routes.cjs')

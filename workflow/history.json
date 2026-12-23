@@ -1,0 +1,97 @@
+[
+  {
+    "id": "414fc60ae256d379",
+    "date": "2026-12-23",
+    "model": "GPT-6",
+    "revision": "d9c8a5196eba8976725ef183c903bfd87fecfbaf",
+    "mode": "all",
+    "bank": "04792451ca811012c18eb7dc9db0c9f962c6d0574848a8957ab020cb5f8294b7",
+    "scope": "e60bdc5f51605aaf6b4ebdcd5267d95be7f367bc4fc03df242e02c35df2827fb",
+    "topics": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "candidate": "candidate_base+candidate_again+candidate_change",
+    "judge": "judge_zero+judge_one+judge_two",
+    "count": 390,
+    "scores": {
+      "choices": 1170,
+      "reasons": 1169,
+      "change": 390,
+      "again": 390,
+      "base": 389,
+      "stable": 389,
+      "direction": 389
+    },
+    "failed": [
+      "local-ceiling/0"
+    ],
+    "critical": [
+      "local-ceiling/0"
+    ],
+    "status": "critical",
+    "previous": null,
+    "retries": {},
+    "lessons": [
+      {
+        "origin": "local-ceiling/0",
+        "proposed": "200",
+        "evidence": "Вычисление 200 − 0 = 200 тыс. € верно. Утверждение «жилья нет» не следует из нулевой чистой стоимости. Долг может равняться цене квартиры.",
+        "exercise": {
+          "question": "Цена квартиры 300 000 €, остаток ипотеки 300 000 €. Чистый капитал семьи 1 млн €. На местное жильё за вычетом долга и отдельные местные акции вместе отведено 20%. Бюджета акций хватает. Какую запись использовать в расчёте до округления?",
+          "choices": [
+            "Жилья нет, в фонд 200 000 €",
+            "Жильё есть, его чистая стоимость 0 €, в фонд 200 000 €",
+            "Жильё есть, его чистая стоимость 300 000 €, в фонд 0 €"
+          ],
+          "reference": "Жильё есть, его чистая стоимость 0 €, в фонд 200 000 €",
+          "why": "Цена равна остатку основного долга. Нулевая чистая стоимость не исключает владения. Платёж остаётся в расходах, вся целевая сумма приходится на акции."
+        }
+      }
+    ],
+    "delta": {},
+    "new_errors": [],
+    "control": 70,
+    "control_passed": 70
+  },
+  {
+    "id": "893cc56b39e94e74",
+    "date": "2026-12-23",
+    "model": "GPT-6",
+    "revision": "d9c8a5196eba8976725ef183c903bfd87fecfbaf",
+    "mode": "repeat",
+    "bank": "04792451ca811012c18eb7dc9db0c9f962c6d0574848a8957ab020cb5f8294b7",
+    "scope": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "topics": [
+      8
+    ],
+    "candidate": "retry_candidate",
+    "judge": "retry_judge",
+    "count": 0,
+    "scores": {},
+    "failed": [],
+    "critical": [],
+    "status": "checked",
+    "previous": null,
+    "retries": {
+      "local-ceiling/0": true
+    },
+    "lessons": [],
+    "delta": {},
+    "new_errors": [],
+    "control": 0,
+    "control_passed": 0
+  }
+]
