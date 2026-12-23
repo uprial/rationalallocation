@@ -236,9 +236,23 @@ def main():
     scopes = areas(args.files) | set(args.areas)
     chosen, topics, full = plan(scopes,args.model,read(HERE/'history.json'),roles)
     active, expired = memory(read(HERE/'memory.json'))
-    notes = [r for r in active if r['area'] in scopes | {'quality','process'}]
+    if __package__:
+        from .versions import overview
+    else:
+        from versions import overview
+    state,rules,topics_open,definitions=overview(active,ROUTES,scopes | {'quality','process'})
+    notes=[r for r in active if r['area'] in scopes and r['kind']!='decision']
+    for d in rules:
+        notes.append(dict(id='v'+str(d['version']),kind=d['origin'],body=d['text'],source=d['source']))
     for r in notes:
-        print(r['id'],r['kind'],r['body'],r['reason'],r.get('next',''),r['source'])
+        print(r['id'],r['kind'],r['body'],r.get('next',''),r['source'])
+    print('Открыта v'+str(state['version']))
+    for t in topics_open:
+        if scopes.intersection(t['areas']):
+            print(t['id'],t['title'])
+            for k in state['selected']:
+                if k.startswith(t['id']+'.'):
+                    print('Выбрано',k,definitions[state['version']][k])
     for r in chosen:
         print(f"3.{r['id']} {r['title']}.",r['task'])
         if args.packets:

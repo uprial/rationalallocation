@@ -819,7 +819,7 @@
       "products": {
         "IE00BK5BQT80": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "VWCE",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",
@@ -834,7 +834,7 @@
         },
         "DE0005933931": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "EXS1",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",
@@ -846,7 +846,7 @@
         },
         "IE00B4M7GH52": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "IBCJ",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",
@@ -858,7 +858,7 @@
         },
         "IE00BFMXXD54": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "VUAA",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",
@@ -870,7 +870,7 @@
         },
         "IE0006WW1TQ4": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "EXUS",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",
@@ -882,7 +882,7 @@
         },
         "IE00BKM4GZ66": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "EMIM",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",
@@ -894,7 +894,7 @@
         },
         "IE00B3YLTY66": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "IMIE",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",
@@ -906,7 +906,7 @@
         },
         "IE000716YHJ7": {
           "dealer_exclusions": "",
-          "broker_symbol": "",
+          "broker_symbol": "FWIA",
           "broker_ccy": "",
           "broker_venue": "",
           "broker_market_code": "",

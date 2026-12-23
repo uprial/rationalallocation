@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+# Read from the same index as pre-commit, even if the working tree has advanced.
+python3 -B - "$1" <<'PY'
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+files = subprocess.check_output(['git','ls-files','workflow/versions/v*.json'],text=True).splitlines()
+closed = max(doc['version'] for doc in (json.loads(subprocess.check_output(['git','show',':'+f]))
+             for f in files) if doc['closed'])
+if not re.match(rf'^v{closed}\s+\S',Path(sys.argv[1]).read_text()):
+    raise SystemExit(f'Начните заголовок с v{closed} и кратко опишите результат')
+PY

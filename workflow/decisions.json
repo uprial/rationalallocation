@@ -1,0 +1,1250 @@
+[
+  {
+    "topic": "primary-host",
+    "area": "product",
+    "version": 2,
+    "text": "Основной адрес сайта — rationalallocation.com.",
+    "source": "git:98874ae:requirements/product.md",
+    "tests": [],
+    "origin": "decision",
+    "memory": "D01",
+    "until": 4
+  },
+  {
+    "topic": "audience",
+    "area": "product",
+    "version": 2,
+    "text": "После короткой анкеты начинающий инвестор получает план на русском или английском языке на телефоне и компьютере.",
+    "source": "requirements/product.md#PLAN-01",
+    "tests": [
+      "tests/browser/browser.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "practical-output",
+    "area": "product",
+    "version": 2,
+    "text": "Показывать полный план с конкретными счетами, бумагами и суммами. Если купить обязательную часть нельзя, сразу объяснить причину и дать исправить ответы.",
+    "source": "requirements/execution.md#BROKER-07",
+    "tests": [
+      "tests/change/strict.cjs",
+      "tests/browser/checkout.py"
+    ],
+    "origin": "decision",
+    "memory": "D05"
+  },
+  {
+    "topic": "order-details",
+    "area": "product",
+    "version": 2,
+    "text": "По каждой позиции показать долю, стартовую сумму, пополнение, идентификатор и способ покупки. Для биржевых бумаг указать тикер, биржу и валюту.",
+    "source": "requirements/product.md#PLAN-03",
+    "tests": [
+      "tests/browser/webtest.py",
+      "tests/change/accounts.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "visitor-research",
+    "area": "product",
+    "version": 2,
+    "text": "Подбор выполняет сервис. Ссылки обосновывают готовую рекомендацию, посетителю не поручают проверять доступ у брокера.",
+    "source": "requirements/product.md#PLAN-07",
+    "tests": [
+      "tests/change/strict.cjs",
+      "tests/browser/webtest.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "capital-chart",
+    "area": "product",
+    "version": 2,
+    "text": "На графике можно выбрать год, увидеть состав капитала, сценарии, начало выплат, возможный дефицит и допущения.",
+    "source": "requirements/product.md#PLAN-05",
+    "tests": [
+      "tests/browser/journey.py",
+      "tests/change/precision.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "privacy",
+    "area": "product",
+    "version": 2,
+    "text": "Хранить ответы только во вкладке, исключить их передачу серверу и поисковым сервисам.",
+    "source": "requirements/product.md#PLAN-06",
+    "tests": [
+      "tests/browser/browser.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "plan-editing",
+    "area": "product",
+    "version": 2,
+    "text": "Дать изменить ответы, скачать план в PDF и сбросить анкету.",
+    "source": "git:98874ae:requirements/product.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 12
+  },
+  {
+    "topic": "citizenships",
+    "area": "access",
+    "version": 2,
+    "text": "Гражданства можно добавлять и удалять по одному без ограничения двумя. Повторять одно гражданство нельзя.",
+    "source": "requirements/profile.md#FORM-01",
+    "tests": [
+      "tests/change/ru-by.cjs",
+      "tests/browser/journey.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "country-search",
+    "area": "product",
+    "version": 2,
+    "text": "Искать страну по названию, коду или привычному написанию с клавиатуры и на сенсорном экране. Не подставлять старый выбор при ошибке ввода.",
+    "source": "requirements/profile.md#FORM-02",
+    "tests": [
+      "tests/browser/journey.py",
+      "tests/change/access-regressions.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "spending-defaults",
+    "area": "product",
+    "version": 2,
+    "text": "Подставлять страну и валюту расходов по резидентству, дать изменить их и вернуть автоматический выбор.",
+    "source": "requirements/profile.md#FORM-03",
+    "tests": [
+      "tests/browser/audit_ui.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "residence-change",
+    "area": "access",
+    "version": 2,
+    "text": "При переезде заново подобрать счета и бумаги на месяц смены страны с учётом будущего статуса проживания.",
+    "source": "requirements/profile.md#FORM-04",
+    "tests": [
+      "tests/change/eligibility.cjs",
+      "tests/browser/audit_ui.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "goal-questions",
+    "area": "goal",
+    "version": 2,
+    "text": "После выбора цели запросить годы до первого снятия, продолжительность выплат и их сумму.",
+    "source": "git:98874ae:requirements/profile.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 9
+  },
+  {
+    "topic": "question-impact",
+    "area": "product",
+    "version": 2,
+    "text": "Оставлять вопросы, от которых зависит допуск, сумма, состав портфеля, счёт, срок или график.",
+    "source": "git:98874ae:requirements/profile.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 30
+  },
+  {
+    "topic": "editing-reset",
+    "area": "product",
+    "version": 2,
+    "text": "При смене валюты заново запросить суммы. Отмена правки возвращает исходный план, полный сброс удаляет черновик.",
+    "source": "requirements/profile.md#FORM-07",
+    "tests": [
+      "tests/browser/audit_ui.py",
+      "tests/browser/journey.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "access-proof",
+    "area": "access",
+    "version": 2,
+    "text": "При отборе счетов учитывать все гражданства, фактическое и налоговое резидентство, статус в США, ВНЖ и личные ограничения.",
+    "source": "requirements/execution.md#BROKER-01",
+    "tests": [
+      "tests/change/accounts.cjs",
+      "tests/change/priority.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D14"
+  },
+  {
+    "topic": "entity-protection",
+    "area": "brokers",
+    "version": 2,
+    "text": "У конкретного юрлица должна быть подтверждена защита инвесторов в ЕС или членство в SIPC.",
+    "source": "git:98874ae:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 13
+  },
+  {
+    "topic": "trade-proof",
+    "area": "access",
+    "version": 2,
+    "text": "Подтвердить доступ к конкретной сделке у брокера. Для ETF проверить класс, идентификатор, тикер, биржу и валюту торгов.",
+    "source": "requirements/execution.md#BROKER-03",
+    "tests": [
+      "tests/change/routes.cjs",
+      "tests/sources/new_routes.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "vehicles",
+    "area": "instruments",
+    "version": 2,
+    "text": "Сначала искать близкий по составу ETF, при нехватке покрытия проверить доступные фонды прямой покупки.",
+    "source": "git:98874ae:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 15
+  },
+  {
+    "topic": "custodians",
+    "area": "brokers",
+    "version": 2,
+    "text": "Число брокеров подбирать по капиталу и расходам. Показывать общих хранителей.",
+    "source": "git:98874ae:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 15
+  },
+  {
+    "topic": "broker-priority",
+    "area": "brokers",
+    "version": 2,
+    "text": "Среди доступных брокеров сохранять приоритеты таблицы IR.",
+    "source": "git:98874ae:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 9
+  },
+  {
+    "topic": "account-controls",
+    "area": "brokers",
+    "version": 2,
+    "text": "Позволять исключить счёт или отдельную бумагу у брокера, восстановить выбор и пересчитать результат.",
+    "source": "git:98874ae:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 9
+  },
+  {
+    "topic": "coverage-gap",
+    "area": "quality",
+    "version": 2,
+    "text": "Пропавший вариант для поддерживаемого сочетания стран считать дефектом с отдельной проверкой. Ограничения каталога указывать в отчёте.",
+    "source": "requirements/execution.md#BROKER-08",
+    "tests": [
+      "tests/change/coverage.cjs",
+      "tests/change/parity.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "monthly-budget",
+    "area": "housing",
+    "version": 2,
+    "text": "До покупки учитывать дорогой долг и резерв, зависящий от устойчивости дохода.",
+    "source": "git:98874ae:requirements/housing.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 9
+  },
+  {
+    "topic": "property-type",
+    "area": "housing",
+    "version": 2,
+    "text": "Учитывать реальное жильё, купленное за свои средства или с ипотекой. Фонды недвижимости его не заменяют.",
+    "source": "git:98874ae:requirements/housing.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 9
+  },
+  {
+    "topic": "housing-cost",
+    "area": "housing",
+    "version": 2,
+    "text": "Оценить доступность жилья для иностранца и предел цены с кредитом и без него с учётом страны, взноса, издержек, ставки и срока.",
+    "source": "requirements/housing.md#HOME-04",
+    "tests": [
+      "tests/change/housing.cjs",
+      "tests/sources/mortgages.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "mortgage-stress",
+    "area": "housing",
+    "version": 2,
+    "text": "Показать платёж при заданной и повышенной ставке, остаток и дефицит. Решение о кредите принимает банк.",
+    "source": "requirements/housing.md#HOME-05",
+    "tests": [
+      "tests/change/precision.cjs",
+      "tests/change/housing.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "housing-cashflow",
+    "area": "housing",
+    "version": 2,
+    "text": "Исключить резерв и взнос за жильё из вложений в фонды. Вычитать новую ипотеку до погашения, включая период снятий.",
+    "source": "requirements/housing.md#HOME-06",
+    "tests": [
+      "tests/change/regression.cjs",
+      "tests/change/precision.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "questionnaires",
+    "area": "risk",
+    "version": 2,
+    "text": "Сохранить вопросы, баллы, пороги и досрочный результат двух исходных анкет. Общие факты собирать один раз.",
+    "source": "git:98874ae:requirements/allocation.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 9
+  },
+  {
+    "topic": "risk-split",
+    "area": "risk",
+    "version": 2,
+    "text": "Для акций, облигаций и денег отдельно усреднять доли Vanguard и Schwab с равными весами. Показывать обе исходные оценки и итог.",
+    "source": "requirements/allocation.md#RISK-02",
+    "tests": [
+      "tests/change/compare.cjs",
+      "tests/change/attribution.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D07"
+  },
+  {
+    "topic": "model-priority",
+    "area": "portfolio",
+    "version": 2,
+    "text": "Наполнение классов выбирать по пяти примерам Rial с учётом страны и валюты расходов, жилья и этапа инвестирования.",
+    "source": "requirements/allocation.md#RISK-03",
+    "tests": [
+      "tests/change/rial.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D08"
+  },
+  {
+    "topic": "fund-replacement",
+    "area": "instruments",
+    "version": 2,
+    "text": "При замене бумаг сохранять риск и охват мирового рынка. Слишком малую местную долю можно вернуть в мировые акции.",
+    "source": "requirements/allocation.md#RISK-04",
+    "tests": [
+      "tests/change/selection.cjs",
+      "tests/change/audit16.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "rounding",
+    "area": "portfolio",
+    "version": 2,
+    "text": "Сохранять при округлении весь капитал, взнос и 100% долей. Объединять покупки одной бумаги на одном счёте.",
+    "source": "requirements/allocation.md#RISK-05",
+    "tests": [
+      "tests/change/precision.cjs",
+      "tests/change/regression.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "start-with-contributions",
+    "area": "portfolio",
+    "version": 2,
+    "text": "При достаточных пополнениях можно начать без свободного капитала.",
+    "source": "requirements/allocation.md#RISK-05",
+    "tests": [
+      "tests/change/regression.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "domestic-target",
+    "area": "portfolio",
+    "version": 2,
+    "text": "Без местного жилья при долгом накоплении выделялось 20% акций страны расходов. При немедленном начале длительных выплат эту долю не выделяли.",
+    "source": "git:98874ae:src/engine/portfolio.js.in",
+    "tests": [],
+    "origin": "observed",
+    "until": 15
+  },
+  {
+    "topic": "rial-sources",
+    "area": "sources",
+    "version": 2,
+    "text": "При работе с курсом Rial учитывать презентацию, её первоисточники, статьи и комментарии автора.",
+    "source": "requirements/rial.md#RIAL-01",
+    "tests": [
+      "tests/change/data.py",
+      "tests/sources/sources.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "design",
+    "area": "product",
+    "version": 2,
+    "text": "На странице анкеты оставить авторскую фотографию Тракая с указанием исходного слайда.",
+    "source": "git:98874ae:requirements/rial.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 10
+  },
+  {
+    "topic": "header-links",
+    "area": "product",
+    "version": 2,
+    "text": "Ссылку на брошюру разместить внизу страницы.",
+    "source": "git:98874ae:requirements/rial.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 10
+  },
+  {
+    "topic": "protected-material",
+    "area": "process",
+    "version": 2,
+    "text": "Для изменения защищённых материалов требуется предупредить владельца, показать точную правку и дождаться его отдельного согласия.",
+    "source": "AGENTS.md",
+    "tests": [],
+    "origin": "decision"
+  },
+  {
+    "topic": "repeat-bugs",
+    "area": "quality",
+    "version": 2,
+    "text": "До исправления воспроизвести ошибку постоянным тестом. Затем повторить этот сценарий и весь регулярный набор. Сохранить историю проблемных анкет.",
+    "source": "requirements/quality.md#QA-03",
+    "tests": [],
+    "origin": "decision",
+    "memory": "D13"
+  },
+  {
+    "topic": "reference-profiles",
+    "area": "quality",
+    "version": 2,
+    "text": "Сверять расчёты с исходными анкетами и примерами Rial. Называть профили понятными словами, сохраняя ссылки на слайды.",
+    "source": "requirements/quality.md#QA-04",
+    "tests": [
+      "tests/change/compare.cjs",
+      "tests/change/rial.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "regional-checks",
+    "area": "quality",
+    "version": 2,
+    "text": "Проверять ЕС, Five Eyes, остальную Европу, СНГ и ОАЭ, включая паспорта РФ и Беларуси, несколько гражданств, разные ВНЖ и переезды.",
+    "source": "requirements/quality.md#QA-05",
+    "tests": [
+      "tests/change/regions.cjs",
+      "tests/change/ru-by.cjs",
+      "tests/change/priority.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "reports",
+    "area": "quality",
+    "version": 2,
+    "text": "Отдельно считать успешные тесты, готовые планы и ожидаемые остановки. Различать запрет, нехватку данных и ошибку приложения.",
+    "source": "requirements/quality.md#QA-06",
+    "tests": [
+      "tests/change/coverage.cjs",
+      "tests/change/parity.py"
+    ],
+    "origin": "decision",
+    "memory": "D15"
+  },
+  {
+    "topic": "interface-checks",
+    "area": "quality",
+    "version": 2,
+    "text": "Проверять поиск, редактирование, графики и PDF на разных устройствах, включая видимость защищённых материалов.",
+    "source": "requirements/quality.md#QA-07",
+    "tests": [
+      "tests/browser/browser.py",
+      "tests/browser/webtest.py",
+      "tests/change/tier0.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "release-report",
+    "area": "quality",
+    "version": 2,
+    "text": "После согласованной публикации проверить домен. В отдельном PDF показать результат, пробелы, ошибки, основания добавления брокеров и ссылку на сайт.",
+    "source": "requirements/quality.md#QA-08",
+    "tests": [],
+    "origin": "decision"
+  },
+  {
+    "topic": "release-permission",
+    "area": "process",
+    "version": 2,
+    "text": "Публикацию на действующем домене согласовывать отдельно от изменений проекта.",
+    "source": "AGENTS.md",
+    "tests": [],
+    "origin": "decision"
+  },
+  {
+    "topic": "repository-privacy",
+    "area": "process",
+    "version": 2,
+    "text": "Хранить за пределами репозитория результаты сборки и проверок, логи, частные базы, ключи и данные посетителей.",
+    "source": "AGENTS.md",
+    "tests": [],
+    "origin": "decision"
+  },
+  {
+    "topic": "rebuild",
+    "area": "engineering",
+    "version": 3,
+    "text": "Из чистой копии проекта должны получаться две сборки, совпадающие с публикацией по составу и байтам, результатам анкет и содержанию PDF.",
+    "source": "requirements/quality.md#QA-02",
+    "tests": [
+      "tests/published/verify_live.py",
+      "tests/published/compare.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "primary-host",
+    "area": "product",
+    "version": 4,
+    "text": "Основной адрес — ra.iroslyakov.com. Сохранить доступ по прежнему адресу.",
+    "source": "requirements/product.md#PLAN-01",
+    "tests": [
+      "tests/published/verify_live.py"
+    ],
+    "origin": "decision",
+    "memory": "D02"
+  },
+  {
+    "topic": "questionnaires",
+    "area": "risk",
+    "version": 9,
+    "text": "У двух анкет сохранить баллы, пороги и ранний выход. В вопросе Schwab о падении на 25% использовать индексный фонд мировых акций.",
+    "source": "requirements/allocation.md#RISK-01",
+    "tests": [
+      "tests/change/averaging.cjs",
+      "tests/browser/original_ui.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "goal-questions",
+    "area": "goal",
+    "version": 9,
+    "text": "Для дохода спросить начало, сумму и срок выплат в 30, 45 или 60 лет. Для разовой покупки нужны срок и цена в сегодняшних деньгах.",
+    "source": "requirements/profile.md#FORM-05",
+    "tests": [
+      "tests/change/goals.cjs",
+      "tests/browser/webtest.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "monthly-budget",
+    "area": "housing",
+    "version": 9,
+    "text": "Показывать месячный остаток или дефицит. Размер резерва зависит от устойчивости дохода. Сумму дорогого долга не спрашивать.",
+    "source": "requirements/housing.md#HOME-02",
+    "tests": [
+      "tests/browser/audit_ui.py",
+      "tests/change/bugs.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "budget-input",
+    "area": "housing",
+    "version": 9,
+    "text": "Финансовый капитал включает резерв и исключает жильё. В расходах учесть платежи по кредитам, для новой ипотеки уточнить их сумму.",
+    "source": "requirements/housing.md#HOME-01",
+    "tests": [
+      "tests/change/housing.cjs",
+      "tests/browser/audit_ui.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "budget-output",
+    "area": "product",
+    "version": 9,
+    "text": "Показывать отдельно резерв, затраты на жильё, остаток для портфеля и ежемесячный взнос.",
+    "source": "requirements/product.md#PLAN-02",
+    "tests": [
+      "tests/browser/audit_ui.py",
+      "tests/browser/webtest.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "property-type",
+    "area": "housing",
+    "version": 9,
+    "text": "Собственное жильё, включая ипотечное, учитывать за вычетом долга отдельно от денег на инвестиции. Не заменять его фондами недвижимости.",
+    "source": "requirements/housing.md#HOME-03",
+    "tests": [
+      "tests/browser/webtest.py",
+      "tests/change/goals.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "account-controls",
+    "area": "brokers",
+    "version": 9,
+    "text": "Показывать все подходящие счета. Можно выбрать один или несколько, исключить бумагу и вернуть автоматический подбор.",
+    "source": "requirements/execution.md#BROKER-05",
+    "tests": [
+      "tests/browser/audit_ui.py",
+      "tests/change/priority.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "broker-priority",
+    "area": "brokers",
+    "version": 9,
+    "text": "После приоритета IR избегать известных совпадений хранителей, затем сравнивать покрытие оставшейся доли портфеля.",
+    "source": "git:3f4e0b6:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 15
+  },
+  {
+    "topic": "design",
+    "area": "product",
+    "version": 10,
+    "text": "Дизайн «Фокус» с анкетой по центру, синей шкалой этапов и компактным распределением портфеля. Не загружать тяжёлые иллюстрации.",
+    "source": "requirements/rial.md#RIAL-02",
+    "tests": [
+      "tests/change/bugs.cjs",
+      "tests/browser/tier0_ui.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "header-links",
+    "area": "product",
+    "version": 10,
+    "text": "В шапке сразу показывать «Как это работает», «Методика» и «Брошюра», в том числе на телефоне.",
+    "source": "git:2e923af:requirements/rial.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 12
+  },
+  {
+    "topic": "brochure",
+    "area": "product",
+    "version": 11,
+    "text": "Брошюра открывается отдельно с сохранением ответов. Один текст для экрана и печати на листе А4. Оригиналы плакатов остаются в архиве.",
+    "source": "requirements/rial.md#RIAL-06",
+    "tests": [
+      "tests/browser/tier0_ui.py",
+      "tests/published/verify_live.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "plan-editing",
+    "area": "product",
+    "version": 12,
+    "text": "На экране и в PDF показывать один план. Дать изменить ответы, сохранить PDF или начать заново.",
+    "source": "requirements/product.md#PLAN-06",
+    "tests": [
+      "tests/browser/journey.py",
+      "tests/browser/webtest.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "header-links",
+    "area": "product",
+    "version": 12,
+    "text": "В шапке сразу показывать «Как это работает» и «Брошюра», в том числе на телефоне.",
+    "source": "requirements/product.md#PLAN-01",
+    "tests": [
+      "tests/browser/audit_ui.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "sections",
+    "area": "product",
+    "version": 12,
+    "text": "В единой справке сразу видны введение и краткие шаги. Подробные правила и источники раскрываются по запросу.",
+    "source": "git:b5e1a48:requirements/rial.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 23
+  },
+  {
+    "topic": "shared-data",
+    "area": "engineering",
+    "version": 12,
+    "text": "Хранить рабочие справочники без дублей, отдельно от архивов источников и независимых эталонов.",
+    "source": "requirements/quality.md#QA-10",
+    "tests": [
+      "tests/change/integrity.cjs",
+      "tests/change/data.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "reuse-results",
+    "area": "quality",
+    "version": 12,
+    "text": "Повторно использовать план только при одинаковых ответах и дате в одной серии. Независимые проверки выполнять отдельно.",
+    "source": "requirements/quality.md#QA-11",
+    "tests": [
+      "tests/change/all.cjs",
+      "tests/change/parity.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "requirement-ids",
+    "area": "quality",
+    "version": 12,
+    "text": "Каждому требованию дать постоянный номер и проверки. В отчёте показывать покрытие, пропуски и дубли.",
+    "source": "requirements/quality.md#QA-12",
+    "tests": [
+      "tests/change/data.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "entity-protection",
+    "area": "brokers",
+    "version": 13,
+    "text": "Подтверждать защиту конкретного юрлица по схеме ЕС, SIPC в США, FSCS в Великобритании или CIPF в Канаде.",
+    "source": "git:5372d85:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 17
+  },
+  {
+    "topic": "route-matrix",
+    "area": "quality",
+    "version": 13,
+    "text": "При обновлении проверить все пары резидентства и гражданства, потери вариантов, примеры первого места каждого брокера и покупок каждого фонда.",
+    "source": "requirements/quality.md#QA-13",
+    "tests": [
+      "tests/change/routes.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "public-catalog",
+    "area": "engineering",
+    "version": 13,
+    "text": "Включать в сайт только используемые записи. Сверять планы и остановки полной и публичной сборок на одинаковых анкетах.",
+    "source": "requirements/quality.md#QA-14",
+    "tests": [
+      "tests/change/pruning.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "annual-targets",
+    "area": "portfolio",
+    "version": 15,
+    "text": "До цели ежегодно пересчитывать доли по обеим анкетам, после начала выплат сохранять целевые доли на эту дату.",
+    "source": "requirements/allocation.md#RISK-06",
+    "tests": [
+      "tests/change/policy.cjs",
+      "tests/browser/journey.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "domestic-target",
+    "area": "portfolio",
+    "version": 15,
+    "text": "При долгом сроке без своего местного жилья ориентир страны расходов — 20% внутри акций.",
+    "source": "git:da2f927:requirements/allocation.md",
+    "tests": [],
+    "origin": "decision",
+    "memory": "D03",
+    "until": 24
+  },
+  {
+    "topic": "bond-split",
+    "area": "portfolio",
+    "version": 15,
+    "text": "В долгосрочных облигациях ориентир — поровну мировой фонд и госбумаги в валюте расходов с предпочтением страны расходов.",
+    "source": "git:da2f927:requirements/allocation.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 24
+  },
+  {
+    "topic": "forecast-costs",
+    "area": "fees",
+    "version": 15,
+    "text": "Вычитать из прогноза расходы фондов, обслуживание, сделки и конвертацию. Показать затраты за первый год и весь срок.",
+    "source": "git:da2f927:requirements/allocation.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 24
+  },
+  {
+    "topic": "vehicles",
+    "area": "instruments",
+    "version": 15,
+    "text": "Сначала искать ETF, затем обычный фонд. Активный облигационный фонд без потолка комиссии допустим в последнюю очередь с явной пометкой.",
+    "source": "requirements/execution.md#BROKER-04",
+    "tests": [
+      "tests/change/selection.cjs",
+      "tests/change/alternatives.cjs",
+      "tests/change/policy.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D06"
+  },
+  {
+    "topic": "custodians",
+    "area": "brokers",
+    "version": 15,
+    "text": "До 5 лет расходов ориентир — один счёт, от 5, 12 и 20 лет — два, три и четыре. От 25 лет — по два на регион без дублей.",
+    "source": "git:da2f927:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 24
+  },
+  {
+    "topic": "broker-priority",
+    "area": "brokers",
+    "version": 15,
+    "text": "После IR учитывать пересечения по хранению, недостающие регионы и покрытие оставшейся доли портфеля.",
+    "source": "git:da2f927:requirements/execution.md",
+    "tests": [],
+    "origin": "decision",
+    "until": 24
+  },
+  {
+    "topic": "purchase-limit",
+    "area": "housing",
+    "version": 15,
+    "text": "При покупке ограничить долю жилья 20% капитала с резервом за вычетом издержек. При превышении у владельца показать нехватку активов без продажи.",
+    "source": "requirements/housing.md#HOME-07",
+    "tests": [
+      "tests/change/policy.cjs",
+      "tests/change/bugs.cjs",
+      "tests/browser/journey.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "brochure-check",
+    "area": "quality",
+    "version": 15,
+    "text": "Сверять 11 принципов брошюры на тех же анкетах, что в предыдущей версии. Отдельно показывать ухудшения, недоступные проверки и технический итог.",
+    "source": "requirements/quality.md#QA-15",
+    "tests": [
+      "tests/change/brochure.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "entity-protection",
+    "area": "brokers",
+    "version": 17,
+    "text": "Проверять роли посредника и хранителя по договору и защиту юрлица по схеме ЕС, SIPC в США, FSCS в Великобритании или CIPF в Канаде.",
+    "source": "requirements/execution.md#BROKER-02",
+    "tests": [
+      "tests/change/eligibility.cjs",
+      "tests/change/world.cjs",
+      "tests/sources/new_routes.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "transfer-limits",
+    "area": "access",
+    "version": 17,
+    "text": "Для нынешней и будущей страны показать известную причину ограничения перевода и документ регулятора.",
+    "source": "requirements/execution.md#BROKER-07",
+    "tests": [
+      "tests/change/world.cjs",
+      "tests/browser/checkout.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "brand",
+    "area": "product",
+    "version": 22,
+    "text": "Зелёный знак «Копилка Rial» виден в шапке анкеты и брошюры, его упрощённый вариант — во вкладке в светлой и тёмной темах.",
+    "source": "requirements/product.md#PLAN-01",
+    "tests": [
+      "tests/change/parity.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "sections",
+    "area": "product",
+    "version": 23,
+    "text": "На обоих языках в справке сразу видны введение и шаги до 100 слов. Раскрываемая методика с источниками занимает до 400 слов.",
+    "source": "requirements/rial.md#RIAL-03",
+    "tests": [
+      "tests/browser/tier0_ui.py",
+      "tests/change/tier0.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D12"
+  },
+  {
+    "topic": "domestic-target",
+    "area": "portfolio",
+    "version": 24,
+    "text": "На долгом сроке ориентир для местного жилья за вычетом долга и акций страны расходов вместе — 20% чистого капитала включая резерв.",
+    "source": "requirements/allocation.md#RISK-07",
+    "tests": [
+      "tests/change/policy.cjs",
+      "tests/change/rial.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D04"
+  },
+  {
+    "topic": "local-limits",
+    "area": "portfolio",
+    "version": 24,
+    "text": "Ограничить местную долю бюджетом акций. Для покупки в ближайшие пять лет и при отсутствии подходящего фонда эту долю не выделять.",
+    "source": "requirements/allocation.md#RISK-07",
+    "tests": [
+      "tests/change/policy.cjs",
+      "tests/change/routes.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "zero-balance-tilt",
+    "area": "portfolio",
+    "version": 24,
+    "text": "При долгом сроке без своего жилья и без стартовой суммы для инвестиций ориентир местных акций — 20% пополнения в пределах доли акций.",
+    "source": "data/portfolios/routing.js",
+    "tests": [
+      "tests/change/rial.cjs"
+    ],
+    "origin": "observed"
+  },
+  {
+    "topic": "bond-split",
+    "area": "portfolio",
+    "version": 24,
+    "text": "Для долгого срока при доступности обоих фондов делить облигации поровну между мировым с хеджированием и местным государственным.",
+    "source": "requirements/allocation.md#RISK-07",
+    "tests": [
+      "tests/change/policy.cjs",
+      "tests/change/rial.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "forecast-costs",
+    "area": "fees",
+    "version": 24,
+    "text": "В прогнозе вычитать расходы фондов, хранение, обслуживание, сделки и обмен валют без двойного счёта. Показать первый год и весь срок.",
+    "source": "requirements/allocation.md#RISK-08",
+    "tests": [
+      "tests/change/policy.cjs",
+      "tests/change/goals.cjs",
+      "tests/browser/webtest.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "custody-fees",
+    "area": "fees",
+    "version": 24,
+    "text": "Если в тарифе нет отдельной ставки за хранение, бесплатность услуги не подтверждена.",
+    "source": "requirements/allocation.md#RISK-08",
+    "tests": [],
+    "origin": "decision"
+  },
+  {
+    "topic": "short-savings",
+    "area": "instruments",
+    "version": 24,
+    "text": "Для покупки через 1–3 года при нехватке короткого инструмента в валюте цели разрешён местный накопительный счёт. В прогнозе считать замену деньгами.",
+    "source": "requirements/allocation.md#RISK-09",
+    "tests": [
+      "tests/change/implementation.cjs",
+      "tests/browser/webtest.py"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "shortfall",
+    "area": "goal",
+    "version": 24,
+    "text": "При дефиците отдельно оценить изменение стартового капитала, взноса, срока и снятий. Не придумывать ответы на пропущенные вопросы.",
+    "source": "requirements/allocation.md#RISK-10",
+    "tests": [
+      "tests/change/goals.cjs",
+      "tests/change/implementation.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "adaptive-withdrawals",
+    "area": "goal",
+    "version": 24,
+    "text": "Отдельно моделировать ежегодную корректировку выплат на 10% при выходе текущей ставки снятия за пределы 80–120% начальной.",
+    "source": "requirements/allocation.md#RISK-10",
+    "tests": [
+      "tests/change/mandate.cjs",
+      "tests/change/implementation.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "buy-timing",
+    "area": "fees",
+    "version": 24,
+    "text": "Сравнить у брокера интервалы 1, 3, 6 и 12 месяцев по комиссии и цене ожидания. При взносах покупать хотя бы раз в год даже при комиссии выше 0,5%.",
+    "source": "requirements/allocation.md#RISK-11",
+    "tests": [
+      "tests/change/implementation.cjs",
+      "tests/change/precision.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D09"
+  },
+  {
+    "topic": "custodians",
+    "area": "brokers",
+    "version": 24,
+    "text": "На каждые пять лет расходов в инвестициях добавлять место для счёта. Порядок с нуля — свой регион, США, Европа, США, Европа, свой. Дубли объединять.",
+    "source": "requirements/execution.md#BROKER-05",
+    "tests": [
+      "tests/change/policy.cjs",
+      "tests/change/priority.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D10"
+  },
+  {
+    "topic": "account-acceleration",
+    "area": "brokers",
+    "version": 24,
+    "text": "До начала выплат менее пяти лет или есть ограничения для граждан РФ и Беларуси с ВНЖ в ЕЭЗ — добавить одну ступень без суммирования.",
+    "source": "requirements/execution.md#BROKER-05",
+    "tests": [
+      "tests/change/priority.cjs",
+      "tests/change/policy.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "broker-priority",
+    "area": "brokers",
+    "version": 24,
+    "text": "Среди полных наборов предпочитать по порядку IR, новые регионы, разных хранителей и юрисдикции, сохранение бумаг при переезде, охват и защиту.",
+    "source": "requirements/execution.md#BROKER-05",
+    "tests": [
+      "tests/change/priority.cjs",
+      "tests/change/selection.cjs",
+      "tests/change/policy.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "custody-risk",
+    "area": "brokers",
+    "version": 24,
+    "text": "Оценивать потерю доступа по брокеру, юрисдикции и общему хранителю. Без полных данных независимость хранения не подтверждена.",
+    "source": "requirements/execution.md#BROKER-05",
+    "tests": [
+      "tests/change/selection.cjs",
+      "tests/change/priority.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "existing-debt",
+    "area": "housing",
+    "version": 24,
+    "text": "Платёж по действующей ипотеке уже входит в расходы. Погашение основного долга по новой и действующей ипотеке меняет местную долю.",
+    "source": "requirements/housing.md#HOME-08",
+    "tests": [
+      "tests/change/mandate.cjs",
+      "tests/change/regression.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D11"
+  },
+  {
+    "topic": "missing-loan-data",
+    "area": "housing",
+    "version": 24,
+    "text": "Без срока действующей ипотеки считать долг постоянным. Если указан срок без ставки, считать погашение основного долга равномерным.",
+    "source": "requirements/housing.md#HOME-08",
+    "tests": [
+      "tests/change/mandate.cjs",
+      "tests/change/regression.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "protected-checks",
+    "area": "quality",
+    "version": 24,
+    "text": "При каждой сборке защищать утверждённые тексты, матрицу доступности и обе методики оценки риска, включая ранний выход и усреднение.",
+    "source": "requirements/rial.md#RIAL-07",
+    "tests": [
+      "tests/change/tier0.cjs",
+      "tests/change/mandate.cjs",
+      "tests/change/averaging.cjs"
+    ],
+    "origin": "decision"
+  },
+  {
+    "topic": "owner-control",
+    "area": "process",
+    "version": 26,
+    "text": "В ответе о тир-0 перечислять только действующие блоки с текущими номерами. Историю давать по отдельному запросу.",
+    "source": "AGENTS.md",
+    "tests": [],
+    "origin": "decision",
+    "memory": "D16"
+  },
+  {
+    "topic": "review-flow",
+    "area": "process",
+    "version": 27,
+    "text": "Хранить решения и допущения. Независимо проверять работу и ответы на экзамене при смене модели или изменении инвестиционных правил.",
+    "source": "workflow/start.md",
+    "tests": [
+      "tests/change/agent_checks.py"
+    ],
+    "origin": "decision",
+    "memory": "D17"
+  },
+  {
+    "topic": "docs",
+    "area": "docs",
+    "version": 27,
+    "text": "В документации подробнее раскрывать требования, смысл курса и назначение тестов. Справочники и установку описывать кратко.",
+    "source": "README.md",
+    "tests": [],
+    "origin": "decision",
+    "memory": "D18"
+  },
+  {
+    "topic": "docs-revision",
+    "area": "docs",
+    "version": 27,
+    "text": "Сокращены восемь вводных документов проекта.",
+    "source": "git:eae2440:README.md",
+    "tests": [],
+    "origin": "observed",
+    "once": true
+  },
+  {
+    "topic": "owner-communication",
+    "area": "process",
+    "version": 30,
+    "text": "Давать предложениям постоянные номера и проверкам понятные названия. В отчёте перечислять конкретные изменения и пропуски.",
+    "source": "workflow/start.md",
+    "tests": [
+      "tests/change/versions.py"
+    ],
+    "origin": "decision",
+    "memory": "D19"
+  },
+  {
+    "topic": "question-impact",
+    "area": "product",
+    "version": 30,
+    "text": "Для нового вопроса показать две анкеты с одним различием в ответе и конкретное изменение допуска, суммы, состава, счёта, срока или графика.",
+    "source": "workflow/start.md",
+    "tests": [
+      "tests/change/regression.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D20"
+  },
+  {
+    "topic": "preference-boundaries",
+    "area": "brokers",
+    "version": 30,
+    "text": "Объяснять выбор по IR, независимости хранения и покрытию портфеля. Приоритет брокера применим только при подтверждённой сделке.",
+    "source": "workflow/start.md",
+    "tests": [
+      "tests/change/selection.cjs",
+      "tests/change/routes.cjs"
+    ],
+    "origin": "decision",
+    "memory": "D21"
+  },
+  {
+    "topic": "decision-log",
+    "area": "process",
+    "version": 30,
+    "text": "По темам показывать одну строку на действующее решение с версией последнего изменения. Наблюдения и прежние редакции хранить отдельно.",
+    "source": "workflow/start.md",
+    "tests": [
+      "tests/change/versions.py"
+    ],
+    "origin": "decision",
+    "memory": "D22"
+  },
+  {
+    "topic": "version-numbers",
+    "area": "process",
+    "version": 30,
+    "text": "В чате и журнале использовать один номер с версией. До успешного коммита сохранять текущую версию, после него открывать следующую.",
+    "source": "workflow/start.md",
+    "tests": [
+      "tests/change/versions.py"
+    ],
+    "origin": "decision",
+    "memory": "D23"
+  },
+  {
+    "topic": "research-review",
+    "area": "sources",
+    "version": 30,
+    "text": "Готовить правку данных в отдельной копии и показывать владельцу разницу на тех же анкетах. Не включать находки в рекомендации автоматически.",
+    "source": "workflow/start.md",
+    "tests": [
+      "tests/change/study.py",
+      "tests/change/evidence.py"
+    ],
+    "origin": "decision",
+    "memory": "D24"
+  }
+]

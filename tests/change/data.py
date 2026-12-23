@@ -257,6 +257,14 @@ listings = funds['listings']
 matches = read('research/matches')
 assert len(matches) == len({(x['source'], x['product_id'], x['site_id']) for x in matches}) == 179
 assert len({(x['source'], x['product_id']) for x in matches}) == 124
+# R149. Bolero names the broker symbol next to the ISIN, without a trading venue or currency.
+# An ISIN can match multiple site listings. Do not copy their tickers into the broker column.
+bolero = [row for row in matches if row['source'] == 'bolcat']
+assert len({r['isin'] for r in bolero}) == 8
+assert all(r['broker_symbol'] and r['match']=='playlist' and not r['broker_ccy']
+           and not r['broker_venue'] for r in bolero)
+assert {r['broker_symbol'] for r in bolero if r['isin']=='IE00BK5BQT80'} == {'VWCE'}
+assert {(r['symbol'],r['broker_symbol']) for r in bolero if r['isin']=='IE00B3YLTY66'} == {('SPYI','IMIE')}
 for row in matches:
     listing = listings[row['site_id']]
     for key, field in [('isin', 'isin'), ('symbol', 'ticker'), ('exchange', 'venue'), ('ccy', 'ccy')]:

@@ -4,9 +4,11 @@ import json
 import subprocess
 import sys
 if __package__:
+    from .versions import transition
     from .exam import HERE, read, require, bank, digest, case_ids
     from .team import areas, plan, canonical
 else:
+    from versions import transition
     from exam import HERE, read, require, bank, digest, case_ids
     from team import areas, plan, canonical
 
@@ -50,6 +52,7 @@ def check(repo, base, tip=None):
     if 'workflow/memory.json' not in available:
         return  # the earlier revision predates the first memory snapshot
     paths = git('diff','--no-renames','--name-only',base,*( [tip] if tip else ['--cached'] )).splitlines()
+    transition(git,base,paths)
     before = {name:json.loads(git('show',base+':workflow/'+name+'.json')) for name in names}
     after = {name:read(HERE/(name+'.json')) for name in names}
     groups, control = bank()

@@ -1,0 +1,45 @@
+{
+  "version": 31,
+  "closed": false,
+  "selected": [],
+  "results": [],
+  "forward": {},
+  "unselected": [],
+  "topics": [
+    {
+      "id": "v31.10",
+      "areas": [
+        "portfolio",
+        "risk"
+      ],
+      "title": "Местная доля при первом взносе"
+    },
+    {
+      "id": "v31.11",
+      "areas": [
+        "access",
+        "brokers",
+        "fees",
+        "instruments",
+        "housing",
+        "sources"
+      ],
+      "title": "Глубокое исследование на 12 часов"
+    },
+    {
+      "id": "v31.12",
+      "areas": [
+        "sources",
+        "engineering"
+      ],
+      "title": "Хранение исследовательской базы"
+    },
+    {
+      "id": "v31.13",
+      "areas": [
+        "process"
+      ],
+      "title": "Имена 15 агентов"
+    }
+  ]
+}

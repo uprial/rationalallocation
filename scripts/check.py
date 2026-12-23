@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 from previous import previous
+from study import watch
 from coverage_report import report
 from build import build, ROOT, ENTRIES
 
@@ -81,6 +82,8 @@ def verify():
         run('published/verify_live.py')
     if regular or phase in ('logic', 'release'):
         run('change/agent_checks.py')
+        for script in ('versions.py','packets.py','evidence.py','study.cjs','study.py'):
+            run('change/'+script)
         run('change/parity.py')
         run('change/reachability.cjs')
         run('change/routes.cjs')
@@ -129,6 +132,16 @@ def verify():
     print(f'\nPassed: {phase}. Reports: {out}')
 
 
+source_file=out/'sources.json'
+checks_sources=phase in ('push','sources','release')
+def last_sources(path):
+    try:
+        return json.loads(path.read_text())
+    except (OSError,ValueError):
+        return {}
+
+baseline=last_sources(source_file) if checks_sources else {}
+stamp=source_file.stat().st_mtime_ns if source_file.exists() else None
 status = {'phase': phase, 'status': 'incomplete'}
 try:
     verify()
@@ -141,4 +154,9 @@ except BaseException as exc:
     raise
 finally:
     status['passed'] = sorted(passed)
+    fresh=checks_sources and source_file.exists() and source_file.stat().st_mtime_ns!=stamp
+    events=watch(baseline if fresh else {},last_sources(source_file) if fresh else {},status['status']!='passed')
+    (out/'research-events.json').write_text(json.dumps(events,ensure_ascii=False,indent=2)+'\n')
+    if events:
+        print('Сигналы для проверки источников и тестов',len(events),out/'research-events.json')
     (out / 'technical.json').write_text(json.dumps(status, ensure_ascii=False, indent=2)+'\n')

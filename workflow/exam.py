@@ -200,10 +200,18 @@ def issue(folder, groups, control, topics, mode, model, revision, history):
     public, answers = packets(groups, cases, secrets.randbits(128))
     add_lessons(public, answers, groups, control, history, mode)
     require(public, 'Нет доступных повторных заданий')
-    put(folder/'private/key.json', dict(model=model, revision=revision, mode=mode,
-        bank=digest([groups,sorted(control)]), issued=digest(public), answers=answers))
+    key = dict(model=model, revision=revision, mode=mode,
+               bank=digest([groups,sorted(control)]), issued=digest(public), answers=answers)
+    put(folder/'private/key.json', key)
+    put(folder/'private/issue.json', dict(lock=digest(key)))
     put(folder/'solve/questions.json', public)
     return len(cases)
+
+
+def read_key(folder):
+    key = read(folder/'private/key.json')
+    require(digest(key) == read(folder/'private/issue.json')['lock'], 'Изменён ключ после выдачи')
+    return key
 
 
 def index(rows, required):
@@ -214,7 +222,7 @@ def index(rows, required):
 
 def seal(folder, candidate, submission):
     identities(candidate)
-    key = read(folder/'private/key.json')
+    key = read_key(folder)
     public = read(folder/'solve/questions.json')
     require(digest(public) == key['issued'], 'Билеты изменены')
     answers = index(submission, key['answers'])
@@ -232,7 +240,7 @@ def seal(folder, candidate, submission):
 def grade(folder, judge, results, groups, control, history):
     grading = read(folder/'judge/papers.json')
     seal = read(folder/'private/seal.json')
-    key = read(folder/'private/key.json')
+    key = read_key(folder)
     require(key['bank'] == digest([groups,sorted(control)]), 'Эталоны изменились после выдачи')
     require(digest(grading) == seal['checksum'] and digest(key) == seal['lock'], 'Изменено после сдачи')
     require(identities(judge).isdisjoint(identities(seal['candidate'])),
@@ -310,6 +318,35 @@ def grade(folder, judge, results, groups, control, history):
     return report, failures, questions
 
 
+def result_checksum(report, failed, disputes, marks):
+    return digest([report, failed, disputes, sorted(marks, key=lambda mark: mark['id'])])
+
+
+def finish_grade(folder, judge, marks, groups, control, history, record):
+    report, failed, disputes = grade(folder, judge, marks, groups, control, history)
+    if record:
+        require(not any(h['id'] == report['id'] for h in history), 'Уже учтено')
+        path = folder/'results.json'
+        resume = path.exists()
+        if resume:
+            saved = read(path)
+            require(not saved['disputes'], 'Спорная оценка сохранена. Нужно решение владельца')
+            # Сбой между двумя записями. Сверяем всю попытку, сохраняя исходную дату.
+            report['date'] = saved['report']['date']
+        result = dict(report=report, failed=failed, disputes=disputes,
+                      checksum=result_checksum(report, failed, disputes, marks))
+        if resume:
+            require(saved == result, 'Изменены результаты или оценки. История не обновлена')
+        else:
+            put(path, result, True)
+        if not disputes:
+            put(HERE/'history.json', [*history, report], True)
+    print(json.dumps(report, ensure_ascii=False))
+    if record and disputes:
+        print('На ручное утверждение владельцу:', json.dumps(disputes, ensure_ascii=False))
+    return int(report['status'] != 'checked' or bool(failed))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -342,17 +379,8 @@ def main():
         seal(args.folder, args.agent, read(args.file))
         print(args.folder/'judge/papers.json')
     else:
-        report, failed, disputes = grade(args.folder, args.agent, read(args.file), groups, control, history)
-        print(json.dumps(report, ensure_ascii=False))
-        if args.record:
-            require(not any(h['id'] == report['id'] for h in history), 'Уже учтено')
-            put(args.folder/'results.json', dict(report=report, failed=failed, disputes=disputes))
-            if disputes:
-                print('На ручное утверждение владельцу:', json.dumps(disputes, ensure_ascii=False))
-            else:
-                put(history_file, [*history, report], True)
-        if report['status'] != 'checked' or failed:
-            raise SystemExit(1)
+        raise SystemExit(finish_grade(args.folder, args.agent, read(args.file),
+                                      groups, control, history, args.record))
 
 
 if __name__ == '__main__':
