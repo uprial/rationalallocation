@@ -44,3 +44,17 @@ jobs:
       - name: Reconcile public evidence
         if: github.event_name == 'workflow_dispatch'
         run: npm run test:sources
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python3 tests/change/structure.py
+          python3 tests/change/freshness.py
+          python3 tests/change/agent_checks.py
+          python3 tests/change/versions.py
+          python3 workflow/versions.py v31.20.2.64
+          python3 workflow/gate.py . 3aecec119e69772074f6fb34b70b1c27896b1473 HEAD

@@ -7,8 +7,10 @@ from pathlib import Path
 import re
 
 if __package__:
+    from .rules import registry_records, registry_decisions
     from .exam import HERE, ROOT, normalized, identities, read, require, put, valid_text, bank, digest
 else:
+    from rules import registry_records, registry_decisions
     from exam import HERE, ROOT, normalized, identities, read, require, put, valid_text, bank, digest
 
 
@@ -169,7 +171,7 @@ def check_history(log, roles):
 
 
 def verify():
-    records = read(HERE/'memory.json')
+    records = registry_records()
     active, expired = memory(records)
     roles = read(HERE/'roles.json')
     require([r['id'] for r in roles] == list(range(1,16)), 'Состав группы')
@@ -188,7 +190,7 @@ def verify():
         require((0 < h['count'] <= 390 or (h['mode']=='repeat' and h['count']==0 and h['retries'])) and all(0 <= v <= h['count']*(3 if k in ('choices','reasons') else 1)
                   for k,v in h['scores'].items()), h['id'])
     checks, fixes, pending = check_history(read(HERE/'reviews.json'),roles)
-    print(f'Память {len(active)} актуальных записей, экспертов {len(roles)}, групп задач {len(groups)}')
+    print(f'Требований и оснований с идентификатором {len(active)}, экспертов {len(roles)}, групп задач {len(groups)}')
     if expired:
         print('Срок сверки наступил, заново подтвердите перед использованием:', *expired)
     for item in pending:
@@ -235,7 +237,7 @@ def main():
         return
     scopes = areas(args.files) | set(args.areas)
     chosen, topics, full = plan(scopes,args.model,read(HERE/'history.json'),roles)
-    active, expired = memory(read(HERE/'memory.json'))
+    active, expired = memory(registry_records())
     if __package__:
         from .versions import overview
     else:

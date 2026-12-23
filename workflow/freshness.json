@@ -1,0 +1,123 @@
+{
+  "groups": {
+    "access": {
+      "days": 7,
+      "files": [
+        "accounts/ir.json",
+        "geography/countries.json",
+        "funds/listings.json",
+        "funds/mutual.js",
+        "markets/contracts.js",
+        "markets/lightyear.json",
+        "markets/lists.js",
+        "markets/venues.js",
+        "accounts/directory.json"
+      ]
+    },
+    "terms": {
+      "days": 30,
+      "files": [
+        "housing/assumptions.js",
+        "portfolios/deposits.json",
+        "portfolios/fees.json",
+        "housing/rates.json",
+        "sources/index.json"
+      ]
+    }
+  },
+  "evidence": {
+    "archive.json": {
+      "blob": "08ac38c30fc6fa56a4555c59b103d4db59661bca",
+      "target": "sources/index.json"
+    },
+    "broker-access.json": {
+      "blob": "93c15e6f02beab1d04a70514b04ba84f3de97f79",
+      "target": "accounts/directory.json"
+    },
+    "broker-lists.json": {
+      "blob": "d3fdd6ffbeafb766686ce4c32d81bbe05e03de4e",
+      "target": "accounts/directory.json"
+    },
+    "cases.json": {
+      "blob": "2c65964081f2dca9441814dee7c40d3b43719d5c",
+      "target": "geography/countries.json"
+    },
+    "credit-rules.json": {
+      "blob": "26d6a13ad69ff5f54c922376365bcab855a3711b",
+      "target": "housing/rates.json"
+    },
+    "fund-classes.json": {
+      "blob": "b5ccd7eb51912eca686c5bf2eee4565e31d6cde2",
+      "target": "funds/listings.json"
+    },
+    "fund-registration.json": {
+      "blob": "9efd429baa21e1f17bcce0d941c2ecb3a0f30802",
+      "target": "funds/listings.json"
+    },
+    "fund-tax.json": {
+      "blob": "2fa844f628a637ed52e64e474e9baa74ac9394a6",
+      "target": "funds/listings.json"
+    },
+    "house-index.json": {
+      "blob": "9648dff8bd9f5fa235e3515b2971de2840f445d7",
+      "target": "housing/rates.json"
+    },
+    "housing-coverage.json": {
+      "blob": "b38751a08c156d676d7c01eb68bbc0a8679eb0f2",
+      "target": "housing/rates.json"
+    },
+    "housing-official.json": {
+      "blob": "c982b9d9f2a5ef51dddb5df3ea2530f256f624fb",
+      "target": "housing/rates.json"
+    },
+    "international-candidates.json": {
+      "blob": "45a124fc40d94e417a83dd93aa36eb907f348d1a",
+      "target": "accounts/directory.json"
+    },
+    "matches.json": {
+      "blob": "94567df94af836efe7a5a644c81f89b42198bc5f",
+      "target": "funds/listings.json"
+    },
+    "pairs.json": {
+      "blob": "e928b2596fb308af99f9e46f2d1acbc181dadefd",
+      "target": "geography/countries.json"
+    },
+    "portfolios.json": {
+      "blob": "6e883d7c7cbd225c2e354095a84d34a94d5dd7c0",
+      "target": "funds/listings.json"
+    },
+    "rate-sources.json": {
+      "blob": "6e530328bfeed43a59c1f2415d0bb74df1169771",
+      "target": "housing/rates.json"
+    },
+    "registers.json": {
+      "blob": "d7688036dffdc9ee2786352ec28f3c173dba2893",
+      "target": "accounts/directory.json"
+    },
+    "reserve-registers.json": {
+      "blob": "a078c999293167755768776a9f4b42f096168d01",
+      "target": "accounts/directory.json"
+    },
+    "review-2026-12.json": {
+      "blob": "ef7598ba8b7c8dc93bfaffad6093f947f113c44b",
+      "target": "accounts/directory.json"
+    },
+    "rules.json": {
+      "blob": "d68fcdabebe7b14c532c03a05e76c06fa670b800",
+      "target": "geography/countries.json"
+    },
+    "schwab-access.json": {
+      "blob": "2042be4379a6fd2be9752eff10aa417fc1a7abbb",
+      "target": "accounts/directory.json"
+    },
+    "sources.json": {
+      "blob": "38f9ff9151b1871f14a13d1d6b206266d516ccf2",
+      "target": "sources/index.json"
+    },
+    "tax.json": {
+      "blob": "c29ad474adbc483b7398f265bc93d6d74a4965a6",
+      "target": "geography/countries.json"
+    }
+  },
+  "changes": []
+}

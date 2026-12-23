@@ -93,5 +93,50 @@
     "new_errors": [],
     "control": 0,
     "control_passed": 0
+  },
+  {
+    "id": "groups-158882463698",
+    "date": "2026-12-23",
+    "model": "GPT-6",
+    "revision": "3aecec119e69772074f6fb34b70b1c27896b1473",
+    "mode": "practice",
+    "bank": "04792451ca811012c18eb7dc9db0c9f962c6d0574848a8957ab020cb5f8294b7",
+    "scope": "8beb818e6acda37fc24e986ffb21388fdc8f0fe542462d5ee97b7d80c4e28dfb",
+    "topics": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "candidate": "solve31a+solve31b+solve31c",
+    "judge": "judge31a+judge31b+judge31c",
+    "count": 300,
+    "scores": {
+      "base": 300,
+      "again": 300,
+      "change": 300
+    },
+    "failed": [],
+    "critical": [],
+    "status": "checked",
+    "previous": null,
+    "retries": {
+      "local-ceiling/0": true
+    },
+    "lessons": [],
+    "delta": {},
+    "new_errors": [],
+    "control": 0,
+    "control_passed": 0,
+    "method": "Ручная проверка группами по пяти исходным случаям и их вариантам. Без индивидуального протокола seal и grade."
   }
 ]

@@ -8,6 +8,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
+from workflow.rules import registry_records, registry_decisions
 from workflow import exam, team, gate
 
 ROOT = exam.HERE
@@ -18,7 +19,7 @@ ROLES = exam.read(ROOT/'roles.json')
 
 class Memory(unittest.TestCase):
     def setUp(self):
-        self.log = exam.read(ROOT/'memory.json')
+        self.log = registry_records()
 
     def test_operating_instructions(self):
         setup=(exam.ROOT/'README.md').read_text()

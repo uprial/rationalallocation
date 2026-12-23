@@ -7,13 +7,14 @@ import unittest
 
 root=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(root))
+from workflow.rules import registry_records, registry_decisions
 from workflow import team, versions
 from workflow.exam import HERE, read
 
 
 class Journal(unittest.TestCase):
     def setUp(self):
-        self.live=team.memory(read(HERE/'memory.json'))[0]
+        self.live=team.memory(registry_records())[0]
 
     def test_only_active_in_plan(self):
         # R150. Historic selection numbers in D17/D18 must not leak into a new task.
@@ -58,7 +59,7 @@ class Journal(unittest.TestCase):
             self.assertRaises(ValueError,versions.check_record,bad,names)
 
     def test_replacements(self):
-        rows=read(HERE/'decisions.json')
+        rows=registry_decisions()
         def check(values):
             return versions.verify_decisions(values,self.live,team.ROUTES,versions.versions()[0]['version'])
         active=check(rows)
@@ -70,6 +71,15 @@ class Journal(unittest.TestCase):
             self.assertRaises(ValueError,check,rows+[replacing])
         self.assertRaises(ValueError,check,[r for r in rows if r.get('memory')!='D02'])
 
+    def test_v31_choices_and_transfers(self):
+        state,index=versions.versions()
+        doc=read(versions.ARCHIVE/'v31.json')
+        self.assertEqual(len(set(doc['selected'])),131)
+        self.assertEqual({k.split('.')[1] for k in doc['forward']},{'11','12','13','14'})
+        self.assertIn('v31.20.2.64',index[31])
+        self.assertNotIn('v31.20.2.63',index[31])
+        self.assertTrue(all('until' not in row for row in registry_decisions()))
+
     def test_change_at_same_number_is_refused(self):
         old={'v31.11.1':'Исследование на 12 часов'}
         versions.preserve(old,dict(old,**{'v31.11.2':'Другая тема'}))
@@ -78,7 +88,7 @@ class Journal(unittest.TestCase):
 
     def test_no_observation_in_place_of_owner(self):
         # R161. Both direct demotion and replacement must fail.
-        rows=read(HERE/'decisions.json')
+        rows=registry_decisions()
         current=versions.versions()[0]['version']
         d=next(x for x in rows if x.get('memory')=='D02')
         d['origin']='observed'

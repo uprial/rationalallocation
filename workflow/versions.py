@@ -4,8 +4,10 @@ import json
 import re
 import subprocess
 if __package__:
+    from .rules import registry_records, registry_decisions
     from .exam import HERE, ROOT, read, require, normalized
 else:
+    from rules import registry_records, registry_decisions
     from exam import HERE, ROOT, read, require, normalized
 
 ARCHIVE = HERE/'versions'
@@ -63,7 +65,16 @@ def versions(folder=ARCHIVE):
     for d in docs:
         n=d['version']
         text=(folder/f'v{n}.md').read_text()
-        names[n]=check_record(d,choices(text,n))
+        definitions=choices(text,n)
+        if d.get('grouped'):
+            for group in d['results']:
+                number,*related=group['items']
+                require(definitions.get(number)==group['decision'], 'Нет общего итога '+number)
+                for key in related:
+                    require(key not in definitions and re.fullmatch(r'v[1-9]\d*(?:\.[1-9]\d*){2,}',key)
+                            and key.split('.')[:2]==number.split('.')[:2], 'Неверный номер группы '+key)
+                    definitions[key]=definitions[number]
+        names[n]=check_record(d,definitions)
         for target in re.findall(r'\]\(([^)#]+)',text):
             if '://' not in target:
                 require((folder/target).is_file(),target)
@@ -132,7 +143,7 @@ def committed_version():
 
 def overview(active, areas, scopes=None):
     current,names=versions()
-    decisions=verify_decisions(read(HERE/'decisions.json'),active,areas,current['version'])
+    decisions=verify_decisions(registry_decisions(),active,areas,current['version'])
     current=working(current,committed_version() or current['version'])
     relevant=lambda d:not scopes or d['area'] in scopes
     selected=[d for d in decisions if relevant(d)]
@@ -149,7 +160,7 @@ def main():
     cli.add_argument('number',nargs='?')
     cli.add_argument('--areas',nargs='+',choices=ROUTES)
     args=cli.parse_args()
-    state,rows,topics,names=overview(memory(read(HERE/'memory.json'))[0],ROUTES,set(args.areas or []))
+    state,rows,topics,names=overview(memory(registry_records())[0],ROUTES,set(args.areas or []))
     if args.number:
         found=False
         for index in names.values():

@@ -82,7 +82,7 @@ def verify():
         run('published/verify_live.py')
     if regular or phase in ('logic', 'release'):
         run('change/agent_checks.py')
-        for script in ('versions.py','packets.py','evidence.py','study.cjs','study.py'):
+        for script in ('versions.py','structure.py','freshness.py','packets.py','evidence.py','study.cjs','study.py'):
             run('change/'+script)
         run('change/parity.py')
         run('change/reachability.cjs')
@@ -127,6 +127,14 @@ def verify():
         run('sources/vanguard.py')
         run('sources/mortgages.py')
     if phase == 'release':
+        from freshness import verified, read, META, inventory
+        from datetime import date
+        meta=read(META)
+        inventory(meta)
+        receipts=Path(env.get('RA_RECEIPTS',ROOT/'reports/receipts.json'))
+        if not receipts.is_file():
+            raise SystemExit('Нет дат сверки рабочих данных. См. scripts/study.md и RA_RECEIPTS')
+        verified(meta,json.loads(receipts.read_text()),date.today())
         run('release/package.py')
     report(out, phase, passed)
     print(f'\nPassed: {phase}. Reports: {out}')

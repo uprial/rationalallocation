@@ -1,16 +1,5 @@
 [
   {
-    "topic": "primary-host",
-    "area": "product",
-    "version": 2,
-    "text": "Основной адрес сайта — rationalallocation.com.",
-    "source": "git:98874ae:requirements/product.md",
-    "tests": [],
-    "origin": "decision",
-    "memory": "D01",
-    "until": 4
-  },
-  {
     "topic": "audience",
     "area": "product",
     "version": 2,
@@ -32,7 +21,11 @@
       "tests/browser/checkout.py"
     ],
     "origin": "decision",
-    "memory": "D05"
+    "id": "D05",
+    "kind": "decision",
+    "date": "2026-12-22",
+    "reason": "Пользователю нужен исполнимый план. Предложение выяснить доступность самому перекладывает отбор на него.",
+    "fingerprint": "669f63ccf24856257750c381486f85ef929a63837dd45571864ca45a4fbe48ac"
   },
   {
     "topic": "order-details",
@@ -82,16 +75,6 @@
     "origin": "decision"
   },
   {
-    "topic": "plan-editing",
-    "area": "product",
-    "version": 2,
-    "text": "Дать изменить ответы, скачать план в PDF и сбросить анкету.",
-    "source": "git:98874ae:requirements/product.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 12
-  },
-  {
     "topic": "citizenships",
     "area": "access",
     "version": 2,
@@ -139,26 +122,6 @@
     "origin": "decision"
   },
   {
-    "topic": "goal-questions",
-    "area": "goal",
-    "version": 2,
-    "text": "После выбора цели запросить годы до первого снятия, продолжительность выплат и их сумму.",
-    "source": "git:98874ae:requirements/profile.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 9
-  },
-  {
-    "topic": "question-impact",
-    "area": "product",
-    "version": 2,
-    "text": "Оставлять вопросы, от которых зависит допуск, сумма, состав портфеля, счёт, срок или график.",
-    "source": "git:98874ae:requirements/profile.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 30
-  },
-  {
     "topic": "editing-reset",
     "area": "product",
     "version": 2,
@@ -181,17 +144,11 @@
       "tests/change/priority.cjs"
     ],
     "origin": "decision",
-    "memory": "D14"
-  },
-  {
-    "topic": "entity-protection",
-    "area": "brokers",
-    "version": 2,
-    "text": "У конкретного юрлица должна быть подтверждена защита инвесторов в ЕС или членство в SIPC.",
-    "source": "git:98874ae:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 13
+    "id": "D14",
+    "kind": "decision",
+    "date": "2026-12-22",
+    "reason": "Условия по стране не подтверждают право конкретного человека на открытие счёта или покупку.",
+    "fingerprint": "ddad226a771a4221602a9460a132346a6982fb8355e007fca7c7d8c5738653d4"
   },
   {
     "topic": "trade-proof",
@@ -206,46 +163,6 @@
     "origin": "decision"
   },
   {
-    "topic": "vehicles",
-    "area": "instruments",
-    "version": 2,
-    "text": "Сначала искать близкий по составу ETF, при нехватке покрытия проверить доступные фонды прямой покупки.",
-    "source": "git:98874ae:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 15
-  },
-  {
-    "topic": "custodians",
-    "area": "brokers",
-    "version": 2,
-    "text": "Число брокеров подбирать по капиталу и расходам. Показывать общих хранителей.",
-    "source": "git:98874ae:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 15
-  },
-  {
-    "topic": "broker-priority",
-    "area": "brokers",
-    "version": 2,
-    "text": "Среди доступных брокеров сохранять приоритеты таблицы IR.",
-    "source": "git:98874ae:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 9
-  },
-  {
-    "topic": "account-controls",
-    "area": "brokers",
-    "version": 2,
-    "text": "Позволять исключить счёт или отдельную бумагу у брокера, восстановить выбор и пересчитать результат.",
-    "source": "git:98874ae:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 9
-  },
-  {
     "topic": "coverage-gap",
     "area": "quality",
     "version": 2,
@@ -256,26 +173,6 @@
       "tests/change/parity.py"
     ],
     "origin": "decision"
-  },
-  {
-    "topic": "monthly-budget",
-    "area": "housing",
-    "version": 2,
-    "text": "До покупки учитывать дорогой долг и резерв, зависящий от устойчивости дохода.",
-    "source": "git:98874ae:requirements/housing.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 9
-  },
-  {
-    "topic": "property-type",
-    "area": "housing",
-    "version": 2,
-    "text": "Учитывать реальное жильё, купленное за свои средства или с ипотекой. Фонды недвижимости его не заменяют.",
-    "source": "git:98874ae:requirements/housing.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 9
   },
   {
     "topic": "housing-cost",
@@ -314,16 +211,6 @@
     "origin": "decision"
   },
   {
-    "topic": "questionnaires",
-    "area": "risk",
-    "version": 2,
-    "text": "Сохранить вопросы, баллы, пороги и досрочный результат двух исходных анкет. Общие факты собирать один раз.",
-    "source": "git:98874ae:requirements/allocation.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 9
-  },
-  {
     "topic": "risk-split",
     "area": "risk",
     "version": 2,
@@ -334,7 +221,11 @@
       "tests/change/attribution.cjs"
     ],
     "origin": "decision",
-    "memory": "D07"
+    "id": "D07",
+    "kind": "decision",
+    "date": "2026-12-22",
+    "reason": "Два несовместимых набора баллов сначала переводятся в распределения. Дополнительная поправка меняла бы результат анкет.",
+    "fingerprint": "5e51722655e82ad3da13a90576e2f4072eb7a37287b46aab06ab2a96ffb1bdfe"
   },
   {
     "topic": "model-priority",
@@ -346,7 +237,11 @@
       "tests/change/rial.cjs"
     ],
     "origin": "decision",
-    "memory": "D08"
+    "id": "D08",
+    "kind": "decision",
+    "date": "2026-12-22",
+    "reason": "При смене тикера сохраняем требуемый охват и риск, учитываем страну и валюту расходов.",
+    "fingerprint": "4e910799e4956a8f9ee65508cb74f7a3043665a297a6276946a70d0ed5b215af"
   },
   {
     "topic": "fund-replacement",
@@ -384,16 +279,6 @@
     "origin": "decision"
   },
   {
-    "topic": "domestic-target",
-    "area": "portfolio",
-    "version": 2,
-    "text": "Без местного жилья при долгом накоплении выделялось 20% акций страны расходов. При немедленном начале длительных выплат эту долю не выделяли.",
-    "source": "git:98874ae:src/engine/portfolio.js.in",
-    "tests": [],
-    "origin": "observed",
-    "until": 15
-  },
-  {
     "topic": "rial-sources",
     "area": "sources",
     "version": 2,
@@ -404,26 +289,6 @@
       "tests/sources/sources.py"
     ],
     "origin": "decision"
-  },
-  {
-    "topic": "design",
-    "area": "product",
-    "version": 2,
-    "text": "На странице анкеты оставить авторскую фотографию Тракая с указанием исходного слайда.",
-    "source": "git:98874ae:requirements/rial.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 10
-  },
-  {
-    "topic": "header-links",
-    "area": "product",
-    "version": 2,
-    "text": "Ссылку на брошюру разместить внизу страницы.",
-    "source": "git:98874ae:requirements/rial.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 10
   },
   {
     "topic": "protected-material",
@@ -442,7 +307,11 @@
     "source": "requirements/quality.md#QA-03",
     "tests": [],
     "origin": "decision",
-    "memory": "D13"
+    "id": "D13",
+    "kind": "decision",
+    "date": "2026-12-22",
+    "reason": "При замене справочников сохранённые профили ловят возврат ошибки даже при прежнем общем числе планов.",
+    "fingerprint": "39abbc53b4f42a3851d13656c3d6dec20709cd10ba05da047b5cdb504852faed"
   },
   {
     "topic": "reference-profiles",
@@ -480,7 +349,11 @@
       "tests/change/parity.py"
     ],
     "origin": "decision",
-    "memory": "D15"
+    "id": "D15",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Даже верная остановка не доказывает невозможность открыть счёт вне каталога.",
+    "fingerprint": "3f7496d1e004849f35dd2c20396ce9bc6b2d34d393a251623e6df08b6b4308e7"
   },
   {
     "topic": "interface-checks",
@@ -507,10 +380,13 @@
   {
     "topic": "release-permission",
     "area": "process",
-    "version": 2,
-    "text": "Публикацию на действующем домене согласовывать отдельно от изменений проекта.",
-    "source": "AGENTS.md",
-    "tests": [],
+    "version": 31,
+    "text": "Автоматически публиковать только проверенные числовые обновления курсов валют, цен закрытия и ставок ипотеки после сверки опубликованной базы и полного тестирования. Остальные изменения выпускать по отдельному согласованию.",
+    "source": "requirements/operations.md#OPS-08",
+    "tests": [
+      "tests/change/freshness.py",
+      "tests/published/compare.py"
+    ],
     "origin": "decision"
   },
   {
@@ -544,7 +420,12 @@
       "tests/published/verify_live.py"
     ],
     "origin": "decision",
-    "memory": "D02"
+    "id": "D02",
+    "kind": "decision",
+    "date": "2026-12-22",
+    "reason": "Переезд по решению владельца с сохранением доступа по старым ссылкам.",
+    "commit": "a200c08",
+    "fingerprint": "eca4cee3ee31a91c32d189cecd27ebc76d09a7242da78d0d26cdca17cd4447e5"
   },
   {
     "topic": "questionnaires",
@@ -631,16 +512,6 @@
     "origin": "decision"
   },
   {
-    "topic": "broker-priority",
-    "area": "brokers",
-    "version": 9,
-    "text": "После приоритета IR избегать известных совпадений хранителей, затем сравнивать покрытие оставшейся доли портфеля.",
-    "source": "git:3f4e0b6:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 15
-  },
-  {
     "topic": "design",
     "area": "product",
     "version": 10,
@@ -651,16 +522,6 @@
       "tests/browser/tier0_ui.py"
     ],
     "origin": "decision"
-  },
-  {
-    "topic": "header-links",
-    "area": "product",
-    "version": 10,
-    "text": "В шапке сразу показывать «Как это работает», «Методика» и «Брошюра», в том числе на телефоне.",
-    "source": "git:2e923af:requirements/rial.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 12
   },
   {
     "topic": "brochure",
@@ -698,16 +559,6 @@
     "origin": "decision"
   },
   {
-    "topic": "sections",
-    "area": "product",
-    "version": 12,
-    "text": "В единой справке сразу видны введение и краткие шаги. Подробные правила и источники раскрываются по запросу.",
-    "source": "git:b5e1a48:requirements/rial.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 23
-  },
-  {
     "topic": "shared-data",
     "area": "engineering",
     "version": 12,
@@ -741,16 +592,6 @@
       "tests/change/data.py"
     ],
     "origin": "decision"
-  },
-  {
-    "topic": "entity-protection",
-    "area": "brokers",
-    "version": 13,
-    "text": "Подтверждать защиту конкретного юрлица по схеме ЕС, SIPC в США, FSCS в Великобритании или CIPF в Канаде.",
-    "source": "git:5372d85:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 17
   },
   {
     "topic": "route-matrix",
@@ -787,37 +628,6 @@
     "origin": "decision"
   },
   {
-    "topic": "domestic-target",
-    "area": "portfolio",
-    "version": 15,
-    "text": "При долгом сроке без своего местного жилья ориентир страны расходов — 20% внутри акций.",
-    "source": "git:da2f927:requirements/allocation.md",
-    "tests": [],
-    "origin": "decision",
-    "memory": "D03",
-    "until": 24
-  },
-  {
-    "topic": "bond-split",
-    "area": "portfolio",
-    "version": 15,
-    "text": "В долгосрочных облигациях ориентир — поровну мировой фонд и госбумаги в валюте расходов с предпочтением страны расходов.",
-    "source": "git:da2f927:requirements/allocation.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 24
-  },
-  {
-    "topic": "forecast-costs",
-    "area": "fees",
-    "version": 15,
-    "text": "Вычитать из прогноза расходы фондов, обслуживание, сделки и конвертацию. Показать затраты за первый год и весь срок.",
-    "source": "git:da2f927:requirements/allocation.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 24
-  },
-  {
     "topic": "vehicles",
     "area": "instruments",
     "version": 15,
@@ -829,27 +639,11 @@
       "tests/change/policy.cjs"
     ],
     "origin": "decision",
-    "memory": "D06"
-  },
-  {
-    "topic": "custodians",
-    "area": "brokers",
-    "version": 15,
-    "text": "До 5 лет расходов ориентир — один счёт, от 5, 12 и 20 лет — два, три и четыре. От 25 лет — по два на регион без дублей.",
-    "source": "git:da2f927:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 24
-  },
-  {
-    "topic": "broker-priority",
-    "area": "brokers",
-    "version": 15,
-    "text": "После IR учитывать пересечения по хранению, недостающие регионы и покрытие оставшейся доли портфеля.",
-    "source": "git:da2f927:requirements/execution.md",
-    "tests": [],
-    "origin": "decision",
-    "until": 24
+    "id": "D06",
+    "kind": "decision",
+    "date": "2026-12-22",
+    "reason": "Сохранить требуемую экспозицию при недоступности биржевого варианта.",
+    "fingerprint": "31d69ea9f15e5dc73c2465020c27ad5b0da9d7c21e046144669ec32a4573ed73"
   },
   {
     "topic": "purchase-limit",
@@ -922,7 +716,11 @@
       "tests/change/tier0.cjs"
     ],
     "origin": "decision",
-    "memory": "D12"
+    "id": "D12",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Владелец ограничил объём для первого знакомства и полного объяснения.",
+    "fingerprint": "9500743c396344be2bc1592d2b12d33d7720ba1c46572d7b1a51b4a7e3059a78"
   },
   {
     "topic": "domestic-target",
@@ -935,7 +733,13 @@
       "tests/change/rial.cjs"
     ],
     "origin": "decision",
-    "memory": "D04"
+    "id": "D04",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Не наращивать местную концентрацию второй покупкой. Сверх ориентира отдельный фонд получает ноль, продажи жилья нет.",
+    "commit": "7564cdf",
+    "anchor": "20% чистого капитала",
+    "fingerprint": "e7cce8bb24e129578c77d5ea27c165d5a70a8d64cb869856cc0adb25c6bc3562"
   },
   {
     "topic": "local-limits",
@@ -952,13 +756,14 @@
   {
     "topic": "zero-balance-tilt",
     "area": "portfolio",
-    "version": 24,
-    "text": "При долгом сроке без своего жилья и без стартовой суммы для инвестиций ориентир местных акций — 20% пополнения в пределах доли акций.",
-    "source": "data/portfolios/routing.js",
+    "version": 31,
+    "text": "Если после резерва инвестировать пока нечего, учесть первый взнос, резерв и чистую стоимость жилья в общей цели. Покупки ограничены взносом и долей акций. Повторно резерв не добавлять. Доплату для устранения дефицита проверять повторным расчётом с новыми суммами.",
+    "source": "requirements/allocation.md#RISK-12",
     "tests": [
+      "tests/change/policy.cjs",
       "tests/change/rial.cjs"
     ],
-    "origin": "observed"
+    "origin": "decision"
   },
   {
     "topic": "bond-split",
@@ -1041,7 +846,12 @@
       "tests/change/precision.cjs"
     ],
     "origin": "decision",
-    "memory": "D09"
+    "id": "D09",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Минимальная комиссия может сделать ежемесячный ордер невыгодным. Ограничение ожидания действует и при расходе выше 0,5%.",
+    "anchor": "не реже раза в год",
+    "fingerprint": "1a8c26362444d52d2128c13a688e65ce84e68a62d7e128a21082a746e611abbb"
   },
   {
     "topic": "custodians",
@@ -1054,7 +864,12 @@
       "tests/change/priority.cjs"
     ],
     "origin": "decision",
-    "memory": "D10"
+    "id": "D10",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Крупный капитал повышает цену потери доступа. Разные бренды могут зависеть от одного хранителя.",
+    "anchor": "каждые пять лет",
+    "fingerprint": "ddca2af40d55a0b4aec5cfed4885287109387d9c039738a3f419b44d0ccfaa3f"
   },
   {
     "topic": "account-acceleration",
@@ -1104,7 +919,11 @@
       "tests/change/regression.cjs"
     ],
     "origin": "decision",
-    "memory": "D11"
+    "id": "D11",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Не списывать один платёж дважды и не считать всю залоговую стоимость собственным капиталом.",
+    "fingerprint": "dad588c9eb97e5bfd32f3932a3ec218e2665b439a485f57c7a086ce63c59067f"
   },
   {
     "topic": "missing-loan-data",
@@ -1139,7 +958,13 @@
     "source": "AGENTS.md",
     "tests": [],
     "origin": "decision",
-    "memory": "D16"
+    "id": "D16",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Исключить возврат устаревших пунктов в перечень действующих.",
+    "anchor": "только действующие блоки",
+    "commit": "d9c8a51",
+    "fingerprint": "f857f43808f9bf919d13759858011f7628137fd36c2cc39179603b9014c8cfd5"
   },
   {
     "topic": "review-flow",
@@ -1151,7 +976,12 @@
       "tests/change/agent_checks.py"
     ],
     "origin": "decision",
-    "memory": "D17"
+    "id": "D17",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Выбор владельца 2.1, 2.9–10, 2.12–18, 3.1–21, 3.23–25, 5.1–14, 5.16, 5.20–35. Требуется воспроизводимая проверка качества в новых контекстах.",
+    "anchor": "Сначала собери независимые выводы",
+    "fingerprint": "ab25a4d6ba95b1e84cd3c7461134da20537f8c35ec7a7aa0833560a549b0b0df"
   },
   {
     "topic": "docs",
@@ -1161,17 +991,12 @@
     "source": "README.md",
     "tests": [],
     "origin": "decision",
-    "memory": "D18"
-  },
-  {
-    "topic": "docs-revision",
-    "area": "docs",
-    "version": 27,
-    "text": "Сокращены восемь вводных документов проекта.",
-    "source": "git:eae2440:README.md",
-    "tests": [],
-    "origin": "observed",
-    "once": true
+    "id": "D18",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Выбор 6.55 и 6.57–71 касается только редакции README. Объём служит ориентиром этой правки.",
+    "anchor": "Требования](requirements",
+    "fingerprint": "982f594a3eed9b49a0d052c174f38aeb07b803241e0597a4722526ec2f56d2f8"
   },
   {
     "topic": "owner-communication",
@@ -1183,7 +1008,12 @@
       "tests/change/versions.py"
     ],
     "origin": "decision",
-    "memory": "D19"
+    "id": "D19",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "По одному номеру можно восстановить суть обсуждения без старых ответов чата.",
+    "anchor": "Дай каждому предложению",
+    "fingerprint": "f1b8ae18715b068630f5c4a31301d03baf24515ae294a2b4ed624c39c8ac6482"
   },
   {
     "topic": "question-impact",
@@ -1195,7 +1025,12 @@
       "tests/change/regression.cjs"
     ],
     "origin": "decision",
-    "memory": "D20"
+    "id": "D20",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Инвестор заполняет только то, что влияет на результат.",
+    "anchor": "Прежде чем добавить вопрос",
+    "fingerprint": "ae96b9a3edcf971d4638400278b50a24abfc93dc91b3f196b7f7fa521d188e20"
   },
   {
     "topic": "preference-boundaries",
@@ -1208,19 +1043,30 @@
       "tests/change/routes.cjs"
     ],
     "origin": "decision",
-    "memory": "D21"
+    "id": "D21",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Совпадение фонда с моделью само по себе не подтверждает доступ клиента к покупке.",
+    "anchor": "Объясняй приоритет",
+    "fingerprint": "e7bc41de8a2a33ba160e66e1a1b3cb6118c2416d8d1c08b35ab1d1317a78f6cb"
   },
   {
     "topic": "decision-log",
     "area": "process",
-    "version": 30,
-    "text": "По темам показывать одну строку на действующее решение с версией последнего изменения. Наблюдения и прежние редакции хранить отдельно.",
-    "source": "workflow/start.md",
+    "version": 31,
+    "text": "Действующие требования хранить по одной записи на тему, включая основания и ссылки. Вопросы владельцу отделять от проверки фактов. Закрытое оставлять в истории Git. Переносить обсуждения только по просьбе владельца.",
+    "source": "requirements/operations.md#OPS-04",
     "tests": [
-      "tests/change/versions.py"
+      "tests/change/versions.py",
+      "tests/change/agent_checks.py",
+      "tests/change/structure.py"
     ],
     "origin": "decision",
-    "memory": "D22"
+    "id": "D22",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Наблюдаемый результат программы без подтверждения владельца не отменяет утверждённое правило.",
+    "fingerprint": "0015d4edabd547d1ff193adfbe7040508238e7d3d4a356cc9a4fb5e04a9ce6cb"
   },
   {
     "topic": "version-numbers",
@@ -1232,19 +1078,208 @@
       "tests/change/versions.py"
     ],
     "origin": "decision",
-    "memory": "D23"
+    "id": "D23",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "После неудачной попытки коммита выбранные номера должны сохраняться.",
+    "anchor": "Подготовь архив",
+    "fingerprint": "84fccd5a08204500ef1c63c6bf6759b1da725b7e66367f0478643dbeaa957cc9"
   },
   {
     "topic": "research-review",
     "area": "sources",
-    "version": 30,
-    "text": "Готовить правку данных в отдельной копии и показывать владельцу разницу на тех же анкетах. Не включать находки в рекомендации автоматически.",
-    "source": "workflow/start.md",
+    "version": 31,
+    "text": "Каждое изменение исследовательских данных сопровождать ссылкой на рабочее правило, подтверждением совпадения или объяснением неприменимости. Перед выпуском пересобрать сайт из исходников и сверить после публикации.",
+    "source": "requirements/operations.md#OPS-05",
     "tests": [
-      "tests/change/study.py",
-      "tests/change/evidence.py"
+      "tests/change/structure.py",
+      "tests/change/freshness.py",
+      "tests/published/verify_live.py"
     ],
     "origin": "decision",
-    "memory": "D24"
+    "id": "D24",
+    "kind": "decision",
+    "date": "2026-12-23",
+    "reason": "Так видны и улучшения, и профили, которые теряют работающий план.",
+    "fingerprint": "f6558f7879eaa9a43bafe82683bf457ff81480fa33f061ce3667e374c30315cc"
+  },
+  {
+    "id": "F01",
+    "topic": "portfolio-examples",
+    "area": "portfolio",
+    "kind": "fact",
+    "date": "2026-12-23",
+    "reason": "Каждый пример проверяется в собственных условиях.",
+    "source": "data/rial/model-portfolios.json",
+    "anchor": "\"slide\": 846",
+    "fingerprint": "75803d15b056add69bb9dc4f9e79845c1d444ae5129160dbc9efe9411e4be803",
+    "text": "В справочнике пять примеров с отдельными целями, горизонтами и наборами бумаг."
+  },
+  {
+    "id": "F02",
+    "topic": "fee-date",
+    "area": "fees",
+    "kind": "fact",
+    "date": "2026-12-23",
+    "reason": "Это дата среза. Перед применением к новому тарифу требуется свежее подтверждение.",
+    "source": "data/portfolios/fees.json",
+    "anchor": "\"date\": \"2026-12-23\"",
+    "review": "2027-01-23",
+    "fingerprint": "25322120c946b157f5543cf0dda6083a8df3dccf58d15ab59b77664dca335d59",
+    "text": "Справочник комиссий датирован 23 декабря 2026 года."
+  },
+  {
+    "id": "A01",
+    "topic": "waiting-cost",
+    "area": "fees",
+    "kind": "assumption",
+    "date": "2026-12-23",
+    "reason": "При сравнении редких заявок учитывается время нахождения взносов в деньгах. Число взято из расчёта, отдельного решения владельца о ставке нет.",
+    "source": "data/portfolios/cadence.js",
+    "anchor": "monthly*.04",
+    "fingerprint": "19af026db742cfcdece8a97a1139d748530f85cd91838eed9378f3c6c2467911",
+    "text": "Ожидание покупки оценивается по условной годовой ставке 4%."
+  },
+  {
+    "id": "A02",
+    "topic": "base-growth",
+    "area": "goal",
+    "kind": "assumption",
+    "date": "2026-12-23",
+    "reason": "Это параметры прогноза в постоянных ценах. Они не предсказывают доходность.",
+    "source": "data/portfolios/scenarios.js",
+    "anchor": "[.04,.04,.01,0]",
+    "fingerprint": "4bbf4e8a04985463cdf043be10c20988d58a4fbc333eb05dabdecbeb9e689ca3",
+    "text": "Базовый сценарий до расходов использует 4% для обоих блоков акций, 1% для облигаций и 0% для денег."
+  },
+  {
+    "id": "A03",
+    "topic": "mortgage-limit",
+    "area": "housing",
+    "kind": "assumption",
+    "date": "2026-12-23",
+    "reason": "Расчётный запас ликвидности нельзя переносить на требования любого банка.",
+    "source": "src/engine/logic.js.in",
+    "anchor": "Math.floor(b.surplus*.8)",
+    "fingerprint": "f173699cf9d8ad5d9d0e7120716bb16d1251e3bff786c9458a11fe8acc29d449",
+    "text": "В модели ограничиваем новый платёж меньшим из 80% свободного остатка и 35% дохода за вычетом текущих кредитных платежей."
+  },
+  {
+    "id": "A04",
+    "topic": "home-growth",
+    "area": "housing",
+    "kind": "assumption",
+    "date": "2026-12-23",
+    "reason": "В расчёте нет временного ряда будущих цен конкретного жилья.",
+    "source": "data/portfolios/routing.js",
+    "anchor": "return h.price-outstanding",
+    "fingerprint": "49ba971ea08dc35ecf16011dde50d01a435de3020f059e931a0decad35759ff2",
+    "text": "График меняет чистую долю квартиры при погашении тела, не прогнозируя переоценку самого объекта."
+  },
+  {
+    "id": "I01",
+    "topic": "combined-risk",
+    "area": "brokers",
+    "kind": "inference",
+    "date": "2026-12-23",
+    "reason": "При общем хранителе блокировка может затронуть обе позиции. Сравнивать также по хранителю.",
+    "source": "requirements/execution.md#BROKER-05",
+    "fingerprint": "ddca2af40d55a0b4aec5cfed4885287109387d9c039738a3f419b44d0ccfaa3f",
+    "text": "Два юридических лица не всегда дают два независимых канала доступа."
+  },
+  {
+    "id": "I02",
+    "topic": "currency",
+    "area": "instruments",
+    "kind": "inference",
+    "date": "2026-12-23",
+    "reason": "Один класс может торговаться в разных валютах, тогда как хедж покрывает отдельный риск.",
+    "source": "requirements/allocation.md#RISK-07",
+    "fingerprint": "e7cce8bb24e129578c77d5ea27c165d5a70a8d64cb869856cc0adb25c6bc3562",
+    "text": "Нельзя автоматически считать валюту торгов валютой риска фонда."
+  },
+  {
+    "id": "H01",
+    "topic": "waiting-sensitivity",
+    "area": "fees",
+    "kind": "hypothesis",
+    "date": "2026-12-23",
+    "reason": "Сравнение в модели зависит от соотношения комиссии и неинвестированной суммы. Проверить чувствительность до изменения допущения.",
+    "source": "data/portfolios/cadence.js",
+    "anchor": "monthly*.04",
+    "fingerprint": "19af026db742cfcdece8a97a1139d748530f85cd91838eed9378f3c6c2467911",
+    "text": "Иная цена ожидания может изменить лучший интервал покупки для малых взносов."
+  },
+  {
+    "id": "F03",
+    "topic": "maib-evidence",
+    "area": "sources",
+    "kind": "fact",
+    "date": "2026-12-23",
+    "reason": "При пустом ответе со скриптом сверяем видимый текст основной части страницы по тому же HTTPS-адресу. Содержательный ответ не заменяем. Обязательны все три условия.",
+    "source": "tests/sources/sources.py",
+    "anchor": "render_empty_page(urls['mdaccount']",
+    "fingerprint": "0eef1ea856e99ecee0473d156f373a53c1adf09318947afd87cc283af80e0a62",
+    "text": "На дату проверки maib возвращал для текущих счетов пустую HTML-страницу со скриптом, хотя в Chromium по тому же адресу условия отображались."
+  },
+  {
+    "topic": "tax-detail",
+    "area": "product",
+    "version": 31,
+    "origin": "decision",
+    "source": "requirements/operations.md#OPS-01",
+    "text": "Показывать текущую и будущую налоговую страну и месяц переезда. Пересчитать счета и сделки с месяца переезда для всех указанных паспортов. Не оценивать личные налоги без данных по периодам владения и доходам.",
+    "tests": [
+      "tests/change/v31.cjs",
+      "tests/change/policy.cjs"
+    ],
+    "reason": "Q01 закрыт в пределах расчёта до личных налогов. Одновременные резидентства и договоры по доходам не моделируются."
+  },
+  {
+    "topic": "access-report",
+    "area": "access",
+    "version": 31,
+    "origin": "decision",
+    "source": "requirements/operations.md#OPS-02",
+    "text": "Сохранять по каждой паре стран исполнимые сделки или причину остановки. Разделять ограничение, отсутствие подтверждения и сбой источника. Проверять юрлицо, статус клиента, защиту, фонд, площадку и запасной вариант.",
+    "tests": [
+      "tests/change/routes.cjs",
+      "tests/change/study.cjs",
+      "tests/change/mandate.cjs"
+    ]
+  },
+  {
+    "topic": "fee-gaps",
+    "area": "fees",
+    "version": 31,
+    "origin": "decision",
+    "source": "requirements/operations.md#OPS-03",
+    "text": "Выбирать тариф для страны счёта. Учитывать нулевую, фиксированную, процентную и ограниченную ставку хранения по условиям. При неизвестной ставке назвать брокера и страну, обозначить неполный итог в отчёте.",
+    "tests": [
+      "tests/change/v31.cjs",
+      "tests/change/precision.cjs"
+    ]
+  },
+  {
+    "topic": "freshness",
+    "area": "sources",
+    "version": 31,
+    "origin": "decision",
+    "source": "requirements/operations.md#OPS-06",
+    "text": "Проверять запреты, допуск к счёту и сделке за последние 7 дней, остальные меняющиеся условия за 30 дней. Дата относится к проверке у источника. Загрузка страницы, архив и повторная сборка её не продлевают.",
+    "tests": [
+      "tests/change/freshness.py"
+    ]
+  },
+  {
+    "topic": "research-schedule",
+    "area": "process",
+    "version": 31,
+    "origin": "decision",
+    "source": "requirements/operations.md#OPS-07",
+    "text": "Ежедневно сверять источники, еженедельно разбирать пять главных пробелов и искать новых поставщиков. Отдельный ежемесячный запуск не нужен.",
+    "tests": [
+      "tests/change/structure.py"
+    ]
   }
 ]

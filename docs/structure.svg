@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120" role="img" aria-labelledby="title desc">
+<title id="title">Rational Allocation. Устройство проекта</title>
+<desc id="desc">Требования определяют расчёт. Справочники поступают в сборку. Тесты сверяют результат до и после публикации. Задачи Codex работают отдельно от репозитория.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4 0 8Z" fill="#52667c"/></marker>
+<style>text{font-family:Arial,'DejaVu Sans',sans-serif;fill:#162b43;font-size:21px}.h{font-size:30px;font-weight:700}.t{font-size:24px;font-weight:700}.mono{font-family:'DejaVu Sans Mono',monospace;font-size:18px;fill:#43546b}.s{font-size:18px;fill:#42556d}.line{stroke:#52667c;stroke-width:2.4;marker-end:url(#arrow);fill:none}</style></defs>
+<rect width="1440" height="1120" rx="18" fill="#f7fafc"/>
+<text x="44" y="58" style="font-size:36px;font-weight:bold">Rational Allocation</text>
+<text x="1396" y="55" text-anchor="end" class="t">Карта проекта</text>
+<rect x="34" y="90" width="1372" height="730" rx="22" fill="white" stroke="#cdd8e3"/>
+<text x="64" y="134" class="t">GitHub · uprial/rationalallocation</text>
+<text class="s" x="1372" y="132" text-anchor="end">Версии и проверки агентов  ·  VERSIONS.md  /  workflow/</text>
+<g transform="translate(58 160)">
+<rect width="424" height="448" rx="16" fill="#EDF4FF"/>
+<text class="h" style="fill:#2158A3" x="22" y="45">Требования</text>
+<text class="mono" x="22" y="77">requirements/</text>
+<g data-paths="requirements/profile.md requirements/product.md"><text x="22" y="116" style="font-size:20px;font-weight:600">Анкета и результат</text><text x="22" y="143" class="mono">profile.md · product.md</text></g>
+<g data-paths="requirements/allocation.md requirements/rial.md"><text x="22" y="184" style="font-size:20px;font-weight:600">Риск и модели Rial</text><text x="22" y="211" class="mono">allocation.md · rial.md</text></g>
+<g data-paths="requirements/execution.md requirements/housing.md"><text x="22" y="252" style="font-size:20px;font-weight:600">Счета, фонды и жильё</text><text x="22" y="279" class="mono">execution.md · housing.md</text></g>
+<g data-paths="requirements/quality.md requirements/operations.md"><text x="22" y="320" style="font-size:20px;font-weight:600">Качество и обновления</text><text x="22" y="347" class="mono">quality.md · operations.md</text></g>
+<g data-paths="requirements/registry.json requirements/questions.json"><text x="22" y="388" style="font-size:20px;font-weight:600">Указатель и открытые вопросы</text><text x="22" y="415" class="mono">registry.json · questions.json</text></g>
+</g>
+<g transform="translate(508 160)">
+<rect width="424" height="448" rx="16" fill="#E5F6F1"/>
+<text class="h" style="fill:#087565" x="22" y="45">Данные</text>
+<text class="mono" x="22" y="77">data/</text>
+<g data-paths="data/rial data/questionnaires"><text x="22" y="116" style="font-size:20px;font-weight:600">Курс и баллы анкет</text><text x="22" y="143" class="mono">rial/ · questionnaires/</text></g>
+<g data-paths="data/geography data/accounts"><text x="22" y="184" style="font-size:20px;font-weight:600">Страны и счета</text><text x="22" y="211" class="mono">geography/ · accounts/</text></g>
+<g data-paths="data/funds data/markets"><text x="22" y="252" style="font-size:20px;font-weight:600">Инструменты и площадки</text><text x="22" y="279" class="mono">funds/ · markets/</text></g>
+<g data-paths="data/housing data/portfolios"><text x="22" y="320" style="font-size:20px;font-weight:600">Жильё, доли и тарифы</text><text x="22" y="347" class="mono">housing/ · portfolios/</text></g>
+<g data-paths="data/sources data/research"><text x="22" y="388" style="font-size:20px;font-weight:600">Источники и исследования</text><text x="22" y="415" class="mono">sources/ · research/</text></g>
+</g>
+<g transform="translate(958 160)">
+<rect width="424" height="448" rx="16" fill="#FFF2DA"/>
+<text class="h" style="fill:#80521A" x="22" y="45">Тесты</text>
+<text class="mono" x="22" y="77">tests/</text>
+<g data-paths="tests/fixtures"><text x="22" y="116" style="font-size:20px;font-weight:600">Сценарии и независимые эталоны</text><text x="22" y="143" class="mono">fixtures/</text></g>
+<g data-paths="tests/change"><text x="22" y="184" style="font-size:20px;font-weight:600">Каждая правка · логика и матрица</text><text x="22" y="211" class="mono">change/</text></g>
+<g data-paths="tests/browser"><text x="22" y="252" style="font-size:20px;font-weight:600">Экран, печать и PDF</text><text x="22" y="279" class="mono">browser/</text></g>
+<g data-paths="tests/sources tests/release"><text x="22" y="320" style="font-size:20px;font-weight:600">Внешняя сверка и выпуск</text><text x="22" y="347" class="mono">sources/ · release/</text></g>
+<g data-paths="tests/published"><text x="22" y="388" style="font-size:20px;font-weight:600">Сравнение с доменом</text><text x="22" y="415" class="mono">published/</text></g>
+</g>
+<path class="line" d="M270 609v68"/><text class="s" x="283" y="649">задают</text>
+<g data-paths="src/engine src/ui src/templates"><rect x="58" y="683" width="424" height="110" rx="14" fill="#eff3f8"/>
+<text class="t" x="73" y="725">Расчёт и интерфейс</text>
+<text class="mono" x="73" y="761">src/engine · src/ui · src/templates</text></g>
+<path class="line" d="M482 737h23"/>
+<path class="line" d="M720 609v68"/><text class="s" x="733" y="649">входят в сборку</text>
+<g data-paths="scripts workflow/freshness.json"><rect x="508" y="683" width="424" height="110" rx="14" fill="#eff3f8"/>
+<text class="t" x="523" y="725">Сборка и сверка</text>
+<text class="mono" x="523" y="761">scripts/ · workflow/freshness.json</text></g>
+<path class="line" d="M932 737h23"/>
+<path class="line" d="M1170 609v68"/><text class="s" x="1183" y="649">проверяют</text>
+<g data-paths="package.json .github/workflows/sources.yml"><rect x="958" y="683" width="424" height="110" rx="14" fill="#eff3f8"/>
+<text class="t" x="973" y="725">Проверка результата</text>
+<text class="mono" x="973" y="761">npm test  ·  test:release</text></g>
+<path class="line" d="M270 899V844H493V565H507"/>
+<path class="line" d="M720 795V899"/>
+<path class="line" d="M1170 899V795" marker-start="url(#arrow)"/>
+<text class="s" x="284" y="882">проверенные факты</text>
+<text class="s" x="735" y="866">собирает</text>
+<text class="s" x="1184" y="865">сверка сайта</text>
+<rect x="58" y="904" width="424" height="157" rx="15" stroke="#64758a" stroke-dasharray="8 5" stroke-width="2" fill="none"/>
+<text x="79" y="944" class="t">Задачи Codex</text>
+<text x="79" y="984" class="s">Каждый день · проверка источников</text>
+<text x="79" y="1018" class="s">Раз в неделю · поиск пробелов</text>
+<rect x="508" y="904" width="424" height="157" rx="15" fill="#e1eaf4"/>
+<text x="528" y="944" class="t">Локально и в CI</text>
+<text x="528" y="984" class="mono">dist/ · reports/</text>
+<text x="528" y="1018" class="s">Сайт и отчёты вне Git</text>
+<path class="line" d="M932 982h23"/>
+<rect x="958" y="904" width="424" height="157" rx="15" fill="#133753"/>
+<text x="978" y="944" class="t" style="fill:white">ra.iroslyakov.com</text>
+<text x="978" y="984" style="fill:white;font-size:19px">Публикуется содержимое dist/</text>
+<text x="978" y="1018" style="fill:white;font-size:19px">Анкета и PDF в браузере</text>
+<text x="58" y="1098" class="s">Пунктиром отмечены задачи вне GitHub. Данные посетителей остаются в браузере.</text>
+</svg>

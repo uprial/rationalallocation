@@ -47,14 +47,37 @@ def validate(paths, revision, before, after, fingerprint):
 def check(repo, base, tip=None):
     def git(*args):
         return subprocess.check_output(['git', *args],cwd=repo,text=True)
-    names = ('memory','reviews','history')
-    available = git('ls-tree','-r','--name-only',base,'workflow/').splitlines()
-    if 'workflow/memory.json' not in available:
+    names = ('reviews','history')
+    available = git('ls-tree','-r','--name-only',base,'workflow/', 'requirements/').splitlines()
+    registry='requirements/registry.json'
+    if registry not in available and 'workflow/memory.json' not in available:
         return  # the earlier revision predates the first memory snapshot
     paths = git('diff','--no-renames','--name-only',base,*( [tip] if tip else ['--cached'] )).splitlines()
     transition(git,base,paths)
+    if 'workflow/freshness.json' in available:
+        sys.path.insert(0,str(HERE.parent/'scripts'))
+        import freshness
+        meta=freshness.read(freshness.META)
+        freshness.inventory(meta)
+        freshness.transition(json.loads(git('show',base+':'+freshness.META)),meta,set(paths))
     before = {name:json.loads(git('show',base+':workflow/'+name+'.json')) for name in names}
     after = {name:read(HERE/(name+'.json')) for name in names}
+    # Compare current requirements by topic, never by list position. Keep the two
+    # audit trails append-only. A replacement must retain the owner's authority.
+    previous = registry if registry in available else 'workflow/decisions.json'
+    prior = json.loads(git('show',base+':'+previous))
+    rows = read(HERE.parent/registry)
+    current = {r['topic']:r for r in rows}
+    require(len(current)==len(rows),'Дубль действующего требования')
+    for item in prior:
+        if item.get('once') or 'until' in item:
+            continue
+        key = item['topic']
+        require(key in current, 'Требование потеряно '+key)
+        if item.get('origin') == 'decision':
+            require(current[key].get('origin')=='decision','Нельзя подменять решения наблюдениями')
+    before['memory'] = []
+    after['memory'] = [r for r in rows if r not in prior]
     groups, control = bank()
     validate(paths,git('rev-parse',base).strip(),before,after,digest([groups,sorted(control)]))
 
