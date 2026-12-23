@@ -125,4 +125,15 @@ console.log('Brochure rules: annual averages, fees, concentration, local sleeves
  assert.deepEqual([mortgage.m.concentration.goal,mortgage.m.local],[975,40]);
  assert(project(first,build(first,date)).modelAt(12).local<m.local);
  assert.equal(build({...first,goal:1,purchase:40000,duration:0,until:5},date).m.local,0);
+
+ const local=project(first,build(first,date)).schedule.flatMap(z=>z.purchases).filter(p=>p.id==='EXS1');
+ assert.equal(local.reduce((n,p)=>n+p.amount,0),4200,'Do not repeat the reserve in each deposit');
+ for(const change of [{draw:3000},{goal:1,purchase:200000,duration:0,until:6},
+                      {goal:1,purchase:100000,duration:0,until:6,net:1100}]){
+  const v={...first,...change},p=project(v,build(v,date));
+  for(const [key,n] of [['capital',p.shortfall.capital],['net',p.extra]]){
+   const a={...v,[key]:v[key]+n},q=project(a,build(a,date));
+   assert(q.paths[1].missing<=1e-8&&q.gap===0,key+' '+n+' must close the gap');
+  }
+ }
 }
