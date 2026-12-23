@@ -536,6 +536,10 @@ function netSummary(sim){
   const c=f.m.access.residence;
   if(accountTariff(acct.key,c).custody==null)unknown.add(markets[acct.key].name+' ('+c+')');
  }
+ if(unknown.size){
+  costsRows[1][0]=t('Хранение · известные расходы','Custody · known costs');
+  costsRows.at(-1)[0]=t('Всего по известным тарифам','Total known charges');
+ }
  if(unknown.size)notes.push(t('Отдельная комиссия за хранение неизвестна и в расчёт не входит для ','Separate custody fees are unknown and excluded for ')+[...unknown].join(', ')+'.');
  if(resultPlan.future)notes.push(t('Смена резидентства с ','Change of tax residence from ')+countryName(a.country)+t(' на ',' to ')+countryName(a.future)+' · '+a.moveDate+'. '+t('Счета и покупки пересчитаны. Личные налоги до и после переезда в прогноз не входят.','Accounts and purchases are recalculated. Personal taxes before and after the move are excluded.'));
  if(brokers.has('HL'))notes.push(t('HL · плата платформы за позиции учтена один раз в хранении.','HL platform fee counted once under custody.'));

@@ -198,6 +198,12 @@ function evaluatePath(v,plan,frames,index,extra,draw,details,gross=false,initial
   after:rateFor(row,(frames.find(f=>f.month===move)||frames[0]).weights)};
 }
 function project(v,plan,{gross=false}={}){
+ // A supplied surplus override is a new payment with an already signed loan.
+ const surplusDelta=plan.b.surplus-core.budget(v).surplus;
+ if(surplusDelta){
+  v={...v,net:core.num(v.net)+surplusDelta};
+  plan=build(v,plan.date,{...plan.h,monthly:plan.h.monthly+surplusDelta});
+ }
  const {m,future,move}=plan,years=core.num(v.until),spendingYears=core.num(v.duration);
  const draw=spendingYears?core.num(v.draw):0,principal=m.amount,purchase=spendingYears?0:core.num(v.purchase);
  const frames=calendar(v,plan,(years+spendingYears)*12);
@@ -205,7 +211,7 @@ function project(v,plan,{gross=false}={}){
  const run=(add,d,index=1,full=true,initial=0)=>{
   if(add||initial){
    const option={...v,net:core.num(v.net)+add,capital:core.num(v.capital)+initial};
-   const changed=build(option,plan.date);
+   const changed=build(option,plan.date,add?{...plan.h,monthly:plan.h.monthly+add}:null);
    if(!changed.ready)return {missing:Infinity,value:0};
    return evaluatePath(option,changed,calendar(option,changed,(years+spendingYears)*12),index,0,d,full,gross);
   }

@@ -30,6 +30,8 @@ jobs:
         run: |
           npm run build
           node tests/change/policy.cjs
+          node tests/change/goals.cjs
+          node tests/change/v31.cjs
           python3 scripts/check.py tier0
       - name: Portfolio, data and browser tests
         if: always()
@@ -42,18 +44,3 @@ jobs:
       - name: Reconcile public evidence
         if: github.event_name == 'workflow_dispatch'
         run: npm run test:sources
-  references:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: |
-          python -m pip install -r requirements.txt
-          npm ci --ignore-scripts
-          python -m playwright install --with-deps chromium
-          npm run test:sources

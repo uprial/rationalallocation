@@ -410,11 +410,11 @@ function possibleStop(v,now=new Date()){
  }
  return blocked;
 }
-function build(v,now=new Date()){
+function build(v,now=new Date(),signedHome=null){
  const stop=gate(v,5,now);
  const fail=reason=>({stop:reason,ready:false,m:null,future:null});
  if(stop)return fail(stop);
- const b=core.budget(v),h=core.planHousing(v,b),today=accessFor(v);
+ const b=core.budget(v),h=signedHome||core.planHousing(v,b),today=accessFor(v);
  const p={...withHome(v,b,h),capital:h.liquid},r=core.allocate(p);
  const until=core.num(v.until),duration=core.num(v.duration);
  const move=v.moving?core.inMonths(v.moveDate,now):null;
