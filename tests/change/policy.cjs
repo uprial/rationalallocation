@@ -31,6 +31,30 @@ for(const c of ['DE','FR','IT','ES']){
  assert.equal(bonds.filter(b=>b.anchor===c).length,1,c);
  assert(Math.abs(bonds[0].weight-bonds[1].weight)<=.5);
 }
+// «Как это работает». Контроль условий, при которых меняется состав портфеля.
+for(const [until,local] of [[5,false],[6,true]]){
+ const x=profile('DE','DE',{goal:1,purchase:40000,duration:0,until});
+ assert.equal(build(x,date).m.local>0,local);
+}
+for(const [capital,housing,invested,target] of [[60000,0,57000,1],[63000,0,60000,2],[63000,2,50000,1]]){
+ const x=profile('DE','DE',{duration:30,capital,housing,houseCountry:'DE',price:10000,cost:0});
+ const {m,b}=build(x,date);
+ assert.deepEqual([b.reserve,m.amount,m.target],[3000,invested,target]);
+}
+// Unchanged answers must preserve risk weights across brokers. Local funds may
+// depend on the catalogue. Do not require the automatic plan to omit them.
+for(const country of ['AE','BH','CH','CO','EC','GG','GH','HN','IM','JE','KW','MD','MK','MX','OM','PE','QA','RS','SV','TH','TZ','UG','ZM']){
+ const x=profile(country,'FR',{destination:'FR',currency:'EUR',capital:53000,net:2500,expense:1000,
+  goal:0,duration:30,until:20,knowledge:0,appetite:0});
+ const auto=build(x,date);
+ assert(auto.ready,country);
+ const solo=build({...x,exclusions:auto.m.access.venuePool.filter(k=>k!=='T212')},date);
+ assert(solo.ready,country);
+ for(const p of [auto,solo])assert.deepEqual([p.r.stocks,p.r.bonds,p.r.cash,p.m.amount],[60,35,5,50000],country);
+ assert.deepEqual([solo.m.world,solo.m.local],[48,12],country);
+ assert.deepEqual(solo.m.blocks.filter(b=>b.kind==='bonds').map(b=>[b.anchor||'world',b.weight]),
+  [['world',17.5],['FR',17.5]],country);
+}
 const lt=profile('LT','BY',{duration:30}),normal=build(lt,date);
 assert(!normal.m.pieces.some(b=>b.id==='SWB'));
 const only=build({...lt,exclusions:normal.today.venuePool.filter(k=>k!=='SWED')},date);

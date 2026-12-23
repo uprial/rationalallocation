@@ -188,7 +188,8 @@ function routeContent(m,later){
  const cash=m.hold.map(z=>[t('Оставить в банке','Keep in cash')+' · '+percent(z.weight),bankAmount(z.value,z.add)]);
  return {name,later,accounts,cash,notes:substitutions(m),
   intro:(later?t('Целевые суммы на дату переезда по базовому прогнозу. ','Targets at the move date under the base projection. '):'')+
-   t('Сейчас по плану ','Planned now ')+accounts.length+t(' из ',' of ')+m.target+t(' по размеру капитала. К началу снятий ориентир по регионам брокеров — ',' based on capital. Long-term broker regions, actual / target — ')+
+   t('Счетов в плане — ','Accounts in plan — ')+accounts.length+t(', ориентир по капиталу — ', ', target by capital — ')+m.target+
+   t('. По регионам (в плане / ориентир от 25 лет расходов) — ','. By region (planned / target from 25 years of spending) — ')+
    m.regions.map(({region,count,goal})=>(region==='Europe'?t('Европа','Europe'):countryName(region))+' '+count+(goal?' / '+goal:'')).join(' · ')+'.',
   terms:t('Суммы до комиссий и конвертации. Остаток меньше цены пая переходит на следующий взнос. Одобрение счёта индивидуально. Рыночные убытки не застрахованы.','Before fees and conversion. Carry residual cash to the next contribution. Accounts are subject to approval. Market losses are not insured.')};
 }

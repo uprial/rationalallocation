@@ -1,5 +1,6 @@
 """Independent browser comparison for Tier 0. No data are collected from visitors."""
 import json,os,shutil,sys,re
+from hashlib import sha256
 import fitz
 from pathlib import Path
 from urllib.parse import urlparse
@@ -18,6 +19,36 @@ def fit(pg,label):
 def capture(pg,label):
  if out and engine=='chromium':
   pg.screenshot(path=out/('tier0-'+label+'.png'),full_page=True)
+
+# Контроль справки отдельно от эталона тир-0. Отступы и переносы не влияют.
+# При редактировании сначала сверить новый текст с правилами и примерами в policy.cjs.
+help_copy={
+ 'ru':('e54c79c3ac67de182bf651edaff3ed2665b69dacb347ce8572cf0c226f94f0e7','4d6ebe18ba2cc26026e77d6e9b25eec8ad7f7983f82e0772fc71f468d9aca476'),
+ 'en':('81d50ddd24af3d691f17f0681dbd6e270580f7247918f1fc2634ce7894bf2839','4f7bd60ca019b204756cf3cae23135b22657073442c67ec25f7cafd71021470d'),
+}
+def help_text(text,limit,label):
+ words=re.findall(r'[^\W\d_]+|\d+(?:[.,]\d+)?',text)
+ assert 0<len(words)<=limit,(label,len(words),limit)
+ return len(words),sha256(''.join(text.split()).encode()).hexdigest()
+
+def check_help(dialog,details,lang,closed):
+ # Считаем заголовок, шаги, подписи ссылок, числа и примечание об ответах.
+ short,d1=help_text(closed,100,'visible')
+ full,d2=help_text(dialog.inner_text(),400,'expanded')
+ extra,_=help_text(details.inner_text(),400,'methodology')
+ summary,_=help_text(details.locator('summary').inner_text(),100,'summary')
+ assert full>short and full-short==extra-summary,(short,full,extra)
+ assert dialog.locator('.howSteps > li:visible').count()==3
+ assert details.locator('h3:visible').count()==5
+ links=details.locator('a:visible')
+ hosts=['investor.vanguard.com','www.schwab.com','docs.google.com','rationalanswer.club',
+        'www.sipc.org','finance.ec.europa.eu','www.fscs.org.uk','www.cipf.ca']
+ hrefs=links.evaluate_all('(links)=>links.map(a=>a.getAttribute("href"))')
+ assert all(urlparse(url).scheme=='https' for url in hrefs)
+ assert [urlparse(url).hostname for url in hrefs]==hosts,hrefs
+ assert (d1,d2)==help_copy[lang],('Changed help text',lang,d1,d2)
+ print('Help',lang,'visible',short,'details',extra,'expanded',full,flush=True)
+
 def method(pg,lang,w):
  links=pg.locator('#nav [data-act=how],#nav [data-act=method],#nav a.brochure-link')
  assert links.count()==2 and not pg.locator('[data-act=method]').count()
@@ -40,6 +71,8 @@ def method(pg,lang,w):
  assert not details.evaluate('d=>d.open') and body.locator('.howSteps').is_visible()
  assert body.evaluate('b=>b.parentNode.scrollTop===0')
  assert lead.evaluate('el=>el.getBoundingClientRect().top>=0 && el.getBoundingClientRect().bottom<=innerHeight')
+ dialog=pg.locator('dialog[open]')
+ closed=dialog.inner_text()
  if w==390 and lang=='ru':capture(pg,'overview')
  details.locator('summary').click()
  assert details.evaluate('d=>d.open') and details.locator('h3').first.is_visible()
@@ -47,9 +80,11 @@ def method(pg,lang,w):
  assert body.locator('a').first.get_attribute('href').startswith('https://investor.vanguard.com/')
  assert 'schwab' in body.locator('a').nth(1).get_attribute('href').lower()
  assert body.evaluate('b=>b.scrollWidth<=b.clientWidth')
+ check_help(dialog,details,lang,closed)
  if w==390 and lang=='ru':capture(pg,'method')
  details.locator('summary').click()
  assert lead.is_visible() and not details.evaluate('d=>d.open')
+ assert dialog.inner_text()==closed
  pg.locator('dialog[open] [data-act=close]').click()
 def page_copy(pg):
  a=pg.locator('article[data-tier="0"]')

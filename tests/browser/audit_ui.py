@@ -295,6 +295,8 @@ def goals():
  assert pg.locator('#point').get_attribute('max')=='5'
  assert '700000' in ''.join(pg.inner_text('#purchasePlan').split())
  assert 'увелич' in pg.inner_text('#purchasePlan').lower()
+ # R146. Для крупной покупки нет даты начала регулярных выплат.
+ assert 'к началу снятий' not in pg.inner_text('#routes').lower()
  edit(5);fill('purchase',1000);submit()
  assert 'хватает' in pg.inner_text('#purchasePlan').lower()
  edit(5);click('[name=goal][value="0"]')

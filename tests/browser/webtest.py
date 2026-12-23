@@ -70,6 +70,9 @@ with sync_playwright() as pw:
       if v['duration']==0:
        assert ('Стоимость покупки' if lang=='RU' else 'Purchase price') in text
        assert ('Снятие в месяц' if lang=='RU' else 'Monthly withdrawals') not in text
+       for phrase in ('к началу снятий','before withdrawals','at the start of withdrawals'):
+        for result in (text,pg.inner_text('#routes')):
+         assert phrase not in ' '.join(result.lower().split()),(code,phrase)
        assert str(v['purchase']) in tidy.replace('.','')
        assert pg.locator('#chartFigures b').nth(1).inner_text()==pg.locator('#purchasePlan b').nth(1).inner_text()
        for val in pg.locator('#purchasePlan b').all_inner_texts():
