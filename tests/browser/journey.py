@@ -120,7 +120,11 @@ def run(b,touch):
    p.evaluate("window.dispatchEvent(new Event('resize'))")
   assert p.locator('#costs tbody tr').first.is_visible(),trigger
   assert p.locator('#rebalance tbody tr').first.is_visible(),trigger
- assert p.locator('#costs tbody tr').count()==5
+ assert p.locator('#costs tbody tr').count()==6
+ assert p.locator('#costs tbody th').nth(1).inner_text() in ('Хранение активов','Custody')
+ for selector in ('#concentration','#action0'):
+  p.locator(selector+'>summary').click()
+  assert p.locator(selector).inner_text().strip() and p.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
  assert int(digits('#costs tbody tr:last-child td:last-child'))>int(digits('#costs tbody tr:last-child td:first-of-type'))>0
  # R13: rerouting must restore keyboard focus without a script error.
  p.locator('#alternatives>summary').click()
