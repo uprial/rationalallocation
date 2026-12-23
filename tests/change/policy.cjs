@@ -105,3 +105,20 @@ assert.equal(build({...drawdown,moving:true,future:'LT',moveDate:'2047-09'},date
 assert(depleted.debits.slice(depleted.empty).every(n=>n===0));
 assert.equal(net.maxDraw,353);
 console.log('Brochure rules: annual averages, fees, concentration, local sleeves, broker regions, active fallback OK');
+
+{
+ // A first contribution is invested once. The reserve is part of wealth, never order cash.
+ const first=profile('DE','DE',{...high,capital:3000,expense:1000,net:2500,until:20,duration:30});
+ const {b,m,r}=build(first,date);
+ assert.deepEqual([b.reserve,m.amount,m.add],[3000,0,1500]);
+ assert.deepEqual([m.concentration.total,m.concentration.goal],[4500,900]);
+ assert.equal(m.local,Math.min(60,r.stocks));
+ assert.equal(m.concentration.stocks,m.local*15);
+ assert.equal(m.world+m.local,r.stocks);
+ assert.equal(m.pieces.reduce((a,z)=>a+z.value,0),0);
+ assert(Math.abs(m.pieces.reduce((a,z)=>a+z.add,0)-1500)<.01);
+ const tiny=build({...first,net:1100},date);
+ assert(tiny.m.local<=tiny.r.stocks);
+ const covered=build({...first,housing:1,houseCountry:'DE',price:120000,existing:0},date);
+ assert.equal(covered.m.local,0);
+}

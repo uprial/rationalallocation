@@ -6,6 +6,32 @@ on:
 permissions:
   contents: read
 jobs:
+  preparation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3aecec119e69772074f6fb34b70b1c27896b1473
+          persist-credentials: false
+      - run: |
+          python3 workflow/team.py plan --model GPT-6 --files data/portfolios/routing.js src/engine/portfolio.js.in src/ui/plan-view.js tests/change/policy.cjs scripts/check.py README.md requirements/allocation.md data/portfolios/forecast.js
+          python3 workflow/exam.py issue reports/session --mode practice --model GPT-6 --topics 1 2 3 4 5 7 8 9 10 11 12 13 14
+          python3 - <<'PY'
+          import json,glob
+          from pathlib import Path
+          from workflow import exam
+          groups,ctrl=exam.bank()
+          # Group repetitions for review, excluding control questions, private answers and scoring.
+          questions=exam.read(Path('reports/session/solve/questions.json'))
+          print("Families",len(questions))
+          prompts={a['question'] for a in questions}
+          for n,g in enumerate(sorted(groups.values(),key=lambda z:z['key'])):
+              if not all(g['question'].replace('{}',v[0]) in prompts for v in g['rows']): continue
+              print("EX31",json.dumps([n,g['question'],g['again'],[x[0] for x in g['rows']],g['choices']],ensure_ascii=False))
+          for q in questions:
+              if q['question'].startswith("Оцените решение"): print("RETRY31",json.dumps(q,ensure_ascii=False))
+          print("bank",glob.glob('workflow/bank/*.json'))
+          PY
   sources:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -26,6 +52,7 @@ jobs:
           python -m pip install -r requirements.txt
           npm ci --ignore-scripts
           python -m playwright install --with-deps chromium
+      - run: npm run build && node tests/change/policy.cjs
       - name: Portfolio, data and browser tests
         run: npm test
       - name: Reconcile public evidence
