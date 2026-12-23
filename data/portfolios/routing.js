@@ -37,7 +37,7 @@ function stockBudget(v,amount,add){
  // The first payment is part of wealth. The reserve never funds an order.
  const goal=.20*total;
  return {total,goal,home,excess:Math.max(0,home-goal),
-  desired:liquid&&!(v.home&&!v.propertyCountry)?Math.max(0,Math.round(200*(goal-home)/liquid)/2):0};
+  desired:liquid&&!(v.home&&!v.propertyCountry)?Math.max(0,Math.round(200*(v.remainingLocal??(goal-home))/liquid)/2):0};
 }
 function limitFor(t,currency){
  const limits={'KDPW':[20100,'EUR',.9],'SIPC':[500000,'USD',1],'FSCS':[85000,'GBP',1],'ICS / ICCL':[20000,'EUR',.9],

@@ -461,7 +461,7 @@ function localRows(m){
  const c=m.concentration;
  const label=t('Жильё и местные акции','Home and local stocks');
  const share=n=>c.total?rateView(n/c.total):'—';
- const rows=[[t('Чистый капитал','Net worth'),chartValue(c.total)],
+ const rows=[[monthlyOnly(m)?t('Чистый капитал после первого взноса','Net worth after the first contribution'):t('Чистый капитал','Net worth'),chartValue(c.total)],
   [t('Ориентир · 20%','Target · 20%'),chartValue(c.goal)],
   [t('Жильё за вычетом долга','Local home equity'),chartValue(c.home)],
   [t('Отдельно в местных акциях','Dedicated local equity'),chartValue(c.stocks)],
@@ -506,7 +506,7 @@ function actionRows(sim){
   if(sim.extra)rows.push([t('Или увеличить взнос','Or increase contributions'),chartValue(sim.extra)+perMo()]);
   if(gap.delay)rows.push([t('Или отложить цель на','Or defer the goal by'),gap.delay+t(' г.',' yr')]);
   if(sim.spendingYears&&sim.maxDraw)rows.push([t('Или снизить снятия до','Or reduce spending to'),chartValue(sim.maxDraw)+perMo()]);
-  panels.push({title:t('Как закрыть дефицит','Closing the gap'),rows,notes:[t('Отдельные варианты в базовом сценарии. Сумма сегодня предполагает текущий состав портфеля.','Alternatives in the base case. The lump sum assumes the current allocation.')]});
+  panels.push({title:t('Как закрыть дефицит','Closing the gap'),rows,notes:[t('Отдельные варианты в базовом сценарии. Счета и доли пересчитаны для каждой суммы.','Alternatives in the base case. Accounts and weights are recalculated for each amount.')]});
  }
  if(sim.spendingYears){
   const rows=[];
@@ -553,15 +553,15 @@ function netSummary(sim){
   if(!i||f.month===resultPlan.move)return true;
   if(!sim.spendingYears&&f.month>=sim.years*12)return false;
   const prev=sim.frames[i-1].weights;
-  return f.weights[2]!==prev[2]||f.weights[3]!==prev[3];
+  return f.weights.some((w,j)=>w!==prev[j]);
  }).map(f=>{
   const label=f.month?f.month%12?f.month+t(' мес.',' mo'):t('Год ','Year ')+f.month/12:t('Сейчас','Now');
   const [world,local,bonds,cash]=f.weights;
-  return [label,world+local,bonds,cash];
+  return [f.topUp?t('Следующие взносы','Later deposits'):label,world,local,bonds,cash];
  });
  return {fee,costsRows,notes,schedule,title:t('Ежегодная ребалансировка','Annual rebalancing'),
   hint:t('Раз в год верните портфель к указанным долям. Сначала направьте взносы в недостающие активы. В таблице показаны даты изменения цели и переезда.','Reset to target weights annually. Direct new savings to underweight assets first. Dates show changed targets and relocation.'),
-  columns:[t('Период','Period'),t('Акции','Stocks'),t('Облигации','Bonds'),t('Деньги','Cash')],periods:[t('Статья','Item'),t('Первый год','Year one'),t('Весь срок','Full term')]};
+  columns:[t('Период','Period'),t('Мир','Global'),t('Местные акции','Local stocks'),t('Облигации','Bonds'),t('Деньги','Cash')],periods:[t('Статья','Item'),t('Первый год','Year one'),t('Весь срок','Full term')]};
 }
 function renderNetPlan(sim){
  const {fee,costsRows,notes,schedule,title,hint,columns,periods}=netSummary(sim);

@@ -89,6 +89,10 @@ function calendar(v,plan,end){
  // A first deposit is a flow, not a balance to reuse at later reviews.
  const revalue=h.active||(!m.amount&&m.add>0);
  const dates=[0];
+ // One-off contribution includes the reserve in the local target. Subsequent
+ // payments fund only the outstanding amount through the next review.
+ const firstOnly=!m.amount&&m.add>0&&m.local>0&&end>1&&until>0;
+ if(firstOnly)dates.push(1);
  for(let month=12;month<=(h.active?end:Math.min(end,until*12));month+=12)dates.push(month);
  if(future&&!dates.includes(move))dates.push(move);
  dates.sort((a,b)=>a-b);
@@ -106,7 +110,13 @@ function calendar(v,plan,end){
    reference=evaluatePath(v,state,[{...last,end:month}],1,0,core.num(v.draw),true).value;
   }
   const balance=revalue?Math.max(0,Math.round(reference)):base.amount;
-  const full=month===0||moved&&month===move?base:model(p,r,balance,p.until?b.surplus-(month<h.term*12?h.payment:0):0,base.access);
+  const topUp=firstOnly&&month===1&&!moved;
+  const months=Math.min(12,end,future?move:12)-1;
+  if(topUp){
+   const c=m.concentration;
+   p.remainingLocal=Math.max(0,(c.goal+.20*m.add*months-c.home-c.stocks)/months);
+  }
+  const full=topUp?model(p,r,0,m.add,base.access):month===0||moved&&month===move?base:model(p,r,balance,p.until?b.surplus-(month<h.term*12?h.payment:0):0,base.access);
   // A minimum holding period can rule out NEW subscriptions near the goal.
   // Existing holdings may still be held. Do not fabricate a new executable order.
   const current=full.stop?last.m:full;
@@ -115,8 +125,8 @@ function calendar(v,plan,end){
    weights[1]=Math.min(weights[1],r.stocks);weights[0]=r.stocks-weights[1];weights[2]=r.bonds;weights[3]=r.cash;
   }
   const prices=pricedOrders(current,v.currency);
-  const changes=turnover(last?.prices.orders||[],prices.orders);
-  last={marker,month,m:current,r,weights,prices,changes,estimate:!!full.stop};
+  const changes=topUp?[]:turnover(last?.prices.orders||[],prices.orders);
+  last={marker,month,topUp,m:current,r,weights,prices,changes,estimate:!!full.stop};
   frames.push(last);
  }
  for(let i=0;i<frames.length;i++)frames[i].end=frames[i+1]?.month??end;
@@ -129,11 +139,13 @@ function evaluatePath(v,plan,frames,index,extra,draw,details,gross=false,initial
  let value=m.amount+initial,empty=0,missing=0,atMove=null,startRate=null;
  const changes=[],idle=[];
  for(const f of frames){
-  const {prices,weights}=f,growth=monthlyGrowth(row,weights);
+  const {prices,weights}=f,baseGrowth=monthlyGrowth(row,weights);
   if(f.month===f.end)continue;
   const change=gross?{trade:0,fx:0}:tradingCost(f.changes,value);
   let prev=null,table,begin,end,tail;
   for(let i=f.month+1;i<=f.end;i++){
+   // The first purchase remains invested when the saving rate changes.
+   const growth=f.topUp?baseGrowth+(monthlyGrowth(row,appliedWeights(m))-baseGrowth)/(i-1):baseGrowth;
    if(adaptive&&i>start&&(i-1-start)%12===0&&value>0){
     const rate=12*draw/value;
     if(startRate===null)startRate=rate;
@@ -190,12 +202,14 @@ function project(v,plan,{gross=false}={}){
  const draw=spendingYears?core.num(v.draw):0,principal=m.amount,purchase=spendingYears?0:core.num(v.purchase);
  const frames=calendar(v,plan,(years+spendingYears)*12);
  const frameAt=month=>frames.findLast(f=>f.month<=month);
- const run=(add,d,index=1,full=true)=>{
-  if(add&&(plan.h.active||(!plan.m.amount&&plan.m.add>0))){
-   const changed={...plan,b:{...plan.b,surplus:plan.b.surplus+add}};
-   return evaluatePath(v,changed,calendar(v,changed,(years+spendingYears)*12),index,0,d,full,gross);
+ const run=(add,d,index=1,full=true,initial=0)=>{
+  if(add||initial){
+   const option={...v,net:core.num(v.net)+add,capital:core.num(v.capital)+initial};
+   const changed=build(option,plan.date);
+   if(!changed.ready)return {missing:Infinity,value:0};
+   return evaluatePath(option,changed,calendar(option,changed,(years+spendingYears)*12),index,0,d,full,gross);
   }
-  return evaluatePath(v,plan,frames,index,add,d,full,gross);
+  return evaluatePath(v,plan,frames,index,0,d,full,gross);
  };
  const paths=scenarioRates.map((row,i)=>run(0,draw,i));
  const gap=Math.max(0,Math.ceil(purchase-paths[1].value-1e-8));
@@ -207,13 +221,14 @@ function project(v,plan,{gross=false}={}){
   return lo;
  }
  // Order minima and capped custody make the net path nonlinear. Search integer cash flows.
- const extra=years&&!feasible(paths[1])?1+boundary(n=>!feasible(run(n,draw,1,false)),(gap+paths[1].missing)/(12*years)):0;
+ let extra;
+ const contribution=()=>years&&!feasible(paths[1])?1+boundary(n=>!feasible(run(n,draw,1,false)),(gap+paths[1].missing)/(12*years)):0;
  const maxDraw=spendingYears?boundary(n=>feasible(run(0,n,1,false)),draw):null;
  const initial=frames[0].weights,later=future?frameAt(move).weights:initial;
  let shortfall,adaptive;
  function correction(){
   if(feasible(paths[1]))return {capital:0,delay:0};
-  const capital=1+boundary(n=>!feasible(evaluatePath(v,plan,frames,1,0,draw,false,gross,n)),gap+paths[1].missing);
+  const capital=1+boundary(n=>!feasible(run(0,draw,1,false,n)),gap+paths[1].missing);
   let delay=null;
   for(let i=1;i<=60-years;i++){
    if(years+i>=3&&['knowledge','appetite','owned','stock25','band'].some(k=>v[k]==null||v[k]===''))break;
@@ -225,7 +240,13 @@ function project(v,plan,{gross=false}={}){
  }
  return {get shortfall(){return shortfall??=correction()},
   get adaptive(){return adaptive??=spendingYears?scenarioRates.map((_,i)=>evaluatePath(v,plan,frames,i,0,draw,true,gross,0,true)):[]},
-  get schedule(){return cadence(frames[0].prices,m.add,Math.min(12,frames[0].end))},
-  frames,paths,purchase,gap,extra,maxDraw,years,spendingYears,add:m.add,draw,principal,initial,later,
+  get schedule(){
+   return frames.filter(f=>!f.month||f.topUp).flatMap(f=>{
+    const rows=cadence(f.prices,m.add,Math.min(12,f.end)-f.month);
+    for(const z of rows)for(const p of z.purchases)p.month+=f.month;
+    return rows;
+   });
+  },
+  frames,paths,purchase,gap,get extra(){return extra??=contribution()},maxDraw,years,spendingYears,add:m.add,draw,principal,initial,later,
   weightsAt:month=>frameAt(month).weights,modelAt:month=>frameAt(month).m,run};
 }

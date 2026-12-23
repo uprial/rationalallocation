@@ -48,25 +48,30 @@ def download(item):
         actual=float(values.xpath('./td')[period.index(stamp)].text_content().strip())
     elif provider == 'BCE':
         assert (country, markets[country][0]) == ('EC','USD') and group['effective']
-        assert 'TasasVigentes112026' in url and month=='2026-11'
+        stamp=datetime.strptime(month,'%Y-%m')
+        assert 'TasasVigentes'+stamp.strftime('%m%Y') in url
+        name='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split()[stamp.month-1]
         rows=[' '.join(r.text_content().split()) for r in html.fromstring(data).xpath('//tr')]
         start=next(i for i,row in enumerate(rows) if row.startswith('1. TASAS') and 'EFECTIVAS REFERENCIALES' in row)
-        assert any(row=='Noviembre 2026' for row in rows[:start])
+        assert any(row==f'{name} {stamp.year}' for row in rows[:start])
         value,=[row.split()[1] for row in rows[start:] if row.startswith('Inmobiliario ') and len(row.split())==2]
         actual=float(value.replace(',','.'))
     elif provider == 'BCRP':
         assert (country, markets[country][0]) == ('PE','PEN') and group['effective']
         # R142. BCRP sometimes returns an empty page with HTTP 200.
-        # Ask the same bank for November alone. Series, labels, date and
+        # Ask the same bank for the selected period alone. Series, labels, date and
         # annual effective rate must still pass all the checks below.
-        assert url.endswith('/PN07848NM/json/2026-10/2026-11/esp')
+        stamp=datetime.strptime(month,'%Y-%m')
+        prev=stamp.replace(day=1).toordinal()-1
+        start=datetime.fromordinal(prev).strftime('%Y-%m')
+        assert url.endswith(f'/PN07848NM/json/{start}/{month}/esp')
         def refetch():
-            return public_document([*request[:-1],url.replace('/2026-10/','/2026-11/')])
+            return public_document([*request[:-1],url.replace(f'/{start}/',f'/{month}/')])
         body=parse_public_json(data,refetch)
         series,=body['config']['series']
         assert '/PN07848NM/' in url and 'efectivos anuales' in series['name'] and series['name'].endswith('MN - Hipotecario')
-        assert month=='2026-11'
-        record,=[r for r in body['periods'] if r['name']=='Nov.2026']
+        abbr='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split()[stamp.month-1]
+        record,=[r for r in body['periods'] if r['name']==f'{abbr}.{stamp.year}']
         value,=record['values']
         actual=float(value)
     elif provider == 'BCB':

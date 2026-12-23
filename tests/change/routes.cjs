@@ -5,7 +5,7 @@ const {profile,date,write,codes,units}=require('./support.cjs');
 const {build,accessFor,offer,register,markets}=require('../../dist/portfolio');
 const {listings}=require('../../dist/catalog'),{accountBook}=require('../../dist/accounts');
 const brokers=Object.keys(markets),funds=[...Object.keys(listings),...Object.keys(register.mutual)];
-const report={first:{},automatic:{},orders:{},banks:{},coverage:{},profiles:0,ready:0,stops:{}};
+const report={pairs:{},first:{},automatic:{},orders:{},banks:{},coverage:{},profiles:0,ready:0,stops:{}};
 const sorted=s=>[...s].sort().join(' ');
 function check(v){
  const p=build(v,date);
@@ -34,6 +34,10 @@ for(const country of codes){
  for(const id of codes){
   const v=profile(country,id,{duration:30,permit:'permanent'}),p=check(v);
   report.profiles++;
+  const key=country+'-'+id;
+  assert(!report.pairs[key]);
+  report.pairs[key]=p.ready?{orders:p.m.pieces.filter(z=>z.broker).map(z=>[z.broker,z.id])}:{stop:p.stop};
+  assert(p.ready?report.pairs[key].orders.length:p.stop,key);
   if(!p.ready){report.stops[p.stop]=(report.stops[p.stop]||0)+1;continue}
   report.ready++;pass.add(id);
   for(const a of p.m.accounts)used.add(a.key);
@@ -80,6 +84,7 @@ if(process.env.QA_OUT){
  fs.writeFileSync(out,'\ufeff'+[header,...rows.map(([c,a])=>[c,...Object.values(a)].join(';'))].join('\r\n')+'\r\n');
 }
 assert.equal(report.profiles,62001);
+assert.equal(Object.keys(report.pairs).length,report.profiles);
 for(const missing of Object.values(report.missing))assert.deepEqual(missing,[]);
 const floor=require('../fixtures/coverage-floor.json');
 for(const [residents,except,venues] of floor){

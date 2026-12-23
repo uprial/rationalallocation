@@ -42,15 +42,18 @@ jobs:
       - name: Reconcile public evidence
         if: github.event_name == 'workflow_dispatch'
         run: npm run test:sources
-  inventory:
+  references:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: |
-          git ls-files -s data/
-          git grep -nE '(memory|decisions)\.json' -- ':!*.json' | cut -c1-160
-          head -c 700 data/housing/rates.json
-          head -c 650 data/portfolios/fees.json
-          head -c 600 data/research/review-2026-12.json
+          python -m pip install -r requirements.txt
+          npm ci --ignore-scripts
+          python -m playwright install --with-deps chromium
+          npm run test:sources

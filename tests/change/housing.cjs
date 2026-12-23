@@ -61,7 +61,7 @@ assert.equal(home('LT',{down:5}).down,10000);
 assert.equal(home('LT',{down:15}).down,15000);
 assert.equal(home('LT',{down:20}).down,20000);
 assert.equal(home('NO').stress,7);
-assert.equal(home('NO',{rate:undefined}).stress,8.39);
+assert.equal(home('NO',{rate:undefined}).stress,Math.max(7,Math.round((cases.NO+3)*100)/100));
 assert.equal(home('NO',{rate:5}).stress,8);
 assert.equal(home('CA').stress,5.25);
 assert.equal(home('DE',{term:36}).term,36);
